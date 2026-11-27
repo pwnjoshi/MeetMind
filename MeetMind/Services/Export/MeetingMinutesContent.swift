@@ -153,7 +153,7 @@ public struct MeetingMinutesContent: Equatable, Sendable {
     public var hasMinutes: Bool { !summary.isEmpty || !discussion.isEmpty || !decisions.isEmpty }
 
     public static func make(from meeting: Meeting, record: MeetingRecordData) -> MeetingMinutesContent {
-        let summary = meeting.summary
+        let summary = readableSummary(of: meeting)
         let points = clean(summary?.keyPoints ?? [])
         let overview = (summary?.executiveSummary ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         // Older minutes stored the discussion joined into the summary; show it once.
@@ -244,6 +244,18 @@ public struct MeetingMinutesContent: Equatable, Sendable {
     public func decisionLine(_ decision: Decision) -> String {
         guard let name = decision.decidedBy else { return decision.text }
         return "\(decision.text) (Decided by \(name))"
+    }
+
+    /// `meeting.summary`, or nil when that summary was deleted or detached from its context.
+    /// The relationship can still hand back such a summary (for example right after it was
+    /// replaced), and reading its attributes trips a SwiftData assertion instead of returning
+    /// a value, so the record treats it as having no minutes yet.
+    static func readableSummary(of meeting: Meeting) -> Summary? {
+        guard let summary = meeting.summary, !summary.isDeleted else { return nil }
+        // A meeting that is not in a context yet (previews, unsaved drafts) owns a plain
+        // in-memory summary; once the meeting is persisted, its summary must be too.
+        if meeting.modelContext != nil && summary.modelContext == nil { return nil }
+        return summary
     }
 
     private static func clean(_ values: [String]) -> [String] {
