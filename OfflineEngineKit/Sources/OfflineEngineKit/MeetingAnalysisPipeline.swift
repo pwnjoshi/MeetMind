@@ -958,51 +958,55 @@ public actor MeetingAnalysisPipeline {
         return checkpoint
     }
 
-    /// Runs the two task steps over the whole meeting. Returns nil when the session answers no step-1 call, so the
-    /// reducer keeps its earlier task sources. A failed call for one window or one owner is skipped, never fatal.
+    /// Runs the two task steps over the whole meeting. Step 1 marks candidate lines; step 2 classifies each marked
+    /// line with its context, titles it and picks the owner, and only assignments and promises are kept. Returns nil
+    /// when the session answers no step-1 call, so the reducer keeps its earlier task sources. A failed call for one
+    /// window or one line is skipped, never fatal.
     static func findTasks(in turns: [AnalysisTurn], session: any MeetingAnalysisSession,
                           participants: [String]) throws -> [TaskFinding]? {
         let speakerNames = SpeakerNameInference.infer(turns: turns, participants: participants, speakerNames: [:])
         let lines = TaskFindingPlanner.lines(turns)
         guard !lines.isEmpty else { return [] }
         var answered = false
-        var picked: [(index: Int, title: String)] = []
+        var marked: [Int] = []
         for window in TaskFindingPlanner.windows(lines, speakerNames: speakerNames) {
             try Task.checkCancellation()
             let prompts = lines[window].map { TaskFindingPlanner.promptText($0, speakerNames: speakerNames) }
-            let answer: [TaskLineSelection]?
+            let marks: [Bool]?
             do {
-                answer = try session.findTaskLines(prompts)
+                marks = try session.markTaskLines(prompts)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
                 try Task.checkCancellation()
                 continue
             }
-            guard let answer else { continue }
+            guard let marks, let indices = TaskFindingPlanner.markedIndices(marks, window: window) else { continue }
             answered = true
-            picked += TaskFindingPlanner.selections(answer, window: window, lines: lines)
+            marked += indices
         }
         guard answered else { return nil }
         let names = TaskFindingPlanner.candidateNames(turns: turns, participants: participants, speakerNames: speakerNames)
         var findings: [TaskFinding] = []
-        for choice in picked.prefix(TaskFindingPlanner.maxFindings) {
+        for index in marked.prefix(TaskFindingPlanner.maxFindings) {
             try Task.checkCancellation()
-            var owner: String?
-            if !names.isEmpty {
-                let context = TaskFindingPlanner.ownerContext(lines, index: choice.index, speakerNames: speakerNames)
-                do {
-                    let answer = try session.chooseTaskOwner(title: choice.title, before: context.before,
-                                                             line: context.line, after: context.after, names: names)
-                    if case .person(let name) = answer { owner = TaskFindingPlanner.verifiedOwner(name, names: names) }
-                } catch is CancellationError {
-                    throw CancellationError()
-                } catch {
-                    try Task.checkCancellation()
-                }
+            let context = TaskFindingPlanner.ownerContext(lines, index: index, speakerNames: speakerNames)
+            let review: TaskLineReview?
+            do {
+                review = try session.reviewTaskLine(before: context.before, line: context.line, after: context.after,
+                                                    names: names)
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                try Task.checkCancellation()
+                continue
             }
-            let line = lines[choice.index]
-            findings.append(TaskFinding(turnID: line.turnID, sentence: line.sentence, title: choice.title, owner: owner))
+            guard let review, review.kind.isTask else { continue }
+            let title = review.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !title.isEmpty else { continue }
+            let line = lines[index]
+            findings.append(TaskFinding(turnID: line.turnID, sentence: line.sentence, title: title,
+                                        owner: TaskFindingPlanner.verifiedOwner(review.owner, names: names)))
         }
         return findings
     }
