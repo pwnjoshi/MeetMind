@@ -50,6 +50,19 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertFalse(names.contains { SpeakerNameInference.isGenericLabel($0) }, "\(names)")
     }
 
+    func testNamesSpokenWithoutAnAddressBecomeCandidates() {
+        let turns = [
+            turn("t1", "So, Marco is here, good.", at: 0),
+            turn("t2", "And for Selin, I would love if you can redo the pricing page.", at: 5),
+            turn("t3", "We checked the Figma site and the Figma plugin today.", at: 10),
+            turn("t4", "okay so selin will be doing the vendor review and marco takes the design.", at: 15)
+        ]
+        let names = TaskFindingPlanner.candidateNames(turns: turns, participants: [], speakerNames: [:])
+        XCTAssertTrue(names.contains("Marco"), "\(names)")
+        XCTAssertTrue(names.contains("Selin"), "\(names)")
+        XCTAssertFalse(names.contains("Figma"), "a product named twice but never as a person: \(names)")
+    }
+
     func testReviewGrammarAllowsOnlySafeNamesNullAndKnownKinds() {
         let grammar = TaskFindingPlanner.reviewGrammar(names: ["Arjun", "Bad\"Name"])
         XCTAssertTrue(grammar.contains("\"\\\"Arjun\\\"\""), grammar)
@@ -158,12 +171,12 @@ final class TaskFindingTests: XCTestCase {
     }
 
     func testRequestThatBecameATaskIsNotAlsoAnOpenIssue() {
-        let sentence = "But if you can find a lighter model for us, that would be really appreciated."
+        let sentence = "But if you can draft a shorter survey for us, that would be a big help."
         let turns = [turn("t1", "Thanks Arjun, good update.", at: 0), turn("t2", sentence, at: 5)]
         let model = LocalAnalysisResult(discussion: [], decisions: [], tasks: [], openIssues: [
-            SupportedPoint(text: "Whether a lighter model can be found is still open.", evidence: [SourceEvidence(turnID: "t2", quote: sentence)])
+            SupportedPoint(text: "Whether a shorter survey is possible is still open.", evidence: [SourceEvidence(turnID: "t2", quote: sentence)])
         ])
-        let reduced = reduce(turns, findings: [TaskFinding(turnID: "t2", sentence: sentence, title: "Find a lighter model", owner: "Arjun")],
+        let reduced = reduce(turns, findings: [TaskFinding(turnID: "t2", sentence: sentence, title: "Draft a shorter survey", owner: "Arjun")],
                              participants: ["Arjun"], model: model)
         XCTAssertEqual(reduced.tasks.map(\.owner), ["Arjun"], describe(reduced))
         XCTAssertFalse(reduced.openIssues.contains { $0.evidence.contains { $0.turnID == "t2" } }, describe(reduced))
@@ -239,6 +252,10 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertTrue(MinutesBuilder.isSpokenFragment("So, Arjun is so...", turns: turns))
         XCTAssertTrue(MinutesBuilder.isSpokenFragment("And everything or you I think.", turns: turns))
         XCTAssertFalse(MinutesBuilder.isSpokenFragment("The prototype now opens offline.", turns: turns))
+        let spoken = [turn("t3", "Tell me what you all finished this sprint, I need it for the report.", at: 10),
+                      turn("t4", "Where the second warehouse keeps its spare parts for the vans.", at: 15)]
+        XCTAssertTrue(MinutesBuilder.isSpokenFragment("Tell me what you all finished this sprint, I need it for the report.", turns: spoken))
+        XCTAssertTrue(MinutesBuilder.isSpokenFragment("Where the second warehouse keeps its spare parts for the vans.", turns: spoken))
     }
 
     // MARK: Pipeline with a scripted model

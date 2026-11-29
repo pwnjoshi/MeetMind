@@ -37,8 +37,12 @@ enum MinutesBuilder {
         let own = words(trimmed)
         guard own.count >= 4 else { return true }
         let fillerOpenings: Set<String> = ["so", "and", "but", "or", "as", "like", "it's", "its", "okay", "ok", "um",
-                                           "uh", "yeah", "basically", "actually"]
-        guard let first = own.first, fillerOpenings.contains(first) else { return false }
+                                           "uh", "yeah", "basically", "actually", "where", "which", "when", "while",
+                                           "because", "whether", "if", "what", "meet"]
+        // A copied line spoken in the first or second person ("Tell me what you all finished ...") is speech, not an
+        // overview sentence.
+        let speakerWords: Set<String> = ["i", "i'm", "i've", "i'll", "you", "your", "we", "we're", "our", "me", "my"]
+        guard let first = own.first, fillerOpenings.contains(first) || !speakerWords.isDisjoint(with: own) else { return false }
         let ownSet = Set(own)
         for turn in turns {
             let spoken = Set(words(turn.text))
