@@ -37,6 +37,9 @@ final class TaskFindingTests: XCTestCase {
         let windows = TaskFindingPlanner.windows(lines, speakerNames: [:], maxBytes: 500)
         XCTAssertGreaterThan(windows.count, 1)
         XCTAssertEqual(windows.flatMap { Array($0) }, Array(lines.indices))
+        let byLines = TaskFindingPlanner.windows(lines, speakerNames: [:])
+        XCTAssertTrue(byLines.allSatisfy { $0.count <= TaskFindingPlanner.maxLinesPerWindow }, "\(byLines)")
+        XCTAssertEqual(byLines.flatMap { Array($0) }, Array(lines.indices))
     }
 
     func testCandidateNamesUseAttendeesVoicesAndSpokenNamesButNeverVoiceLabels() {

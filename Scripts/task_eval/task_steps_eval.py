@@ -18,6 +18,8 @@ ARGS.add_argument("--llama-dir", required=True)
 ARGS.add_argument("--model", required=True)
 ARGS.add_argument("--merge", action="store_true", help="join same-speaker fragments that do not end a sentence")
 ARGS.add_argument("--only", help="comma-separated meeting ids")
+ARGS.add_argument("--max-lines", type=int, default=8, help="step-1 window size (app: TaskFindingPlanner.maxLinesPerWindow)")
+ARGS.add_argument("--any-case", action="store_true", help="let step 1 answer Yes/No as well as yes/no")
 ARGS.add_argument("--data", help="meetings file in the same format (default: synthetic_meetings.json)")
 A = ARGS.parse_args()
 LLAMA, MODEL = A.llama_dir, A.model
@@ -56,7 +58,8 @@ def chat(system, user):
 
 def verdict_grammar(n):
     items = ' "," ws '.join(f'"\\"L{k}\\":" ws verdict' for k in range(1, n + 1))
-    return f'root ::= "{{" ws {items} ws "}}"\nverdict ::= "\\"yes\\"" | "\\"no\\""\nws ::= [ \\t\\n\\r]?\n'
+    verdict = '"\\"yes\\"" | "\\"no\\""' + (' | "\\"Yes\\"" | "\\"No\\""' if A.any_case else "")
+    return f'root ::= "{{" ws {items} ws "}}"\nverdict ::= {verdict}\nws ::= [ \\t\\n\\r]?\n'
 
 KINDS = ["assignment", "promise", "report", "question", "summary", "scheduling", "other"]
 def review_grammar(names):
@@ -97,7 +100,7 @@ for m in DATA["meetings"]:
     ranges, start, size = [], 0, 0
     for k, l in enumerate(lines):
         b = len(l.encode("utf-8")) + 6
-        if k > start and (size + b > 1700 or k - start >= 30): ranges.append((start, k)); start, size = k, 0
+        if k > start and (size + b > 1700 or k - start >= A.max_lines): ranges.append((start, k)); start, size = k, 0
         size += b
     if start < len(lines): ranges.append((start, len(lines)))
     for start, end in ranges:
@@ -106,7 +109,7 @@ for m in DATA["meetings"]:
         out = run(chat(P.STEP1, numbered), verdict_grammar(len(window)), 12 * len(window) + 24, f"{m['id']}_s1_{start}")
         try: v = json.loads(out)
         except Exception: errors.append(f"{m['id']}: step1 parse fail {out[:80]}"); continue
-        marked += [start + k for k in range(len(window)) if v.get(f"L{k+1}") == "yes"]
+        marked += [start + k for k in range(len(window)) if str(v.get(f"L{k+1}", "")).lower() == "yes"]
     for i, label in enumerate(labels):
         is_line = label is not None
         if i in marked and is_line: tot["s1_tp"] += 1

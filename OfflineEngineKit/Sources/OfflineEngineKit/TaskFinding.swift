@@ -91,8 +91,9 @@ enum TaskFindingPlanner {
     static let promptLineCharacters = 280
     /// Prompt bytes of lines per step-1 call. The compact model reads 1,280 input tokens including instructions.
     static let windowBytes = 1_700
-    /// Step 1 answers every line of a window, about 8 output tokens each, so a window stays short.
-    static let maxLinesPerWindow = 30
+    /// Step 1 answers every line of a window. In windows of 20 or more lines the 1.7B model's verdicts were close
+    /// calls that flipped between runtimes (CPU, GPU, batch size); eight lines keep each verdict local and stable.
+    static let maxLinesPerWindow = 8
     /// Step-2 calls per meeting are bounded so a long meeting cannot add minutes of model time.
     static let maxFindings = 16
     static let maxNames = 12
