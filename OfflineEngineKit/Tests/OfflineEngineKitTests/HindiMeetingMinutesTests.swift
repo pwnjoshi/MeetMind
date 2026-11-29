@@ -229,7 +229,9 @@ final class HindiMeetingMinutesTests: XCTestCase {
         let vocabulary = SpeechVocabulary.make(participants: ["Neha", "Pawan"], agenda: nil)
         defer { SpeechPromptSettings.evaluationOverride = nil }
         SpeechPromptSettings.evaluationOverride = nil
-        XCTAssertEqual(SpeechPromptSettings.apply(vocabulary), vocabulary, "production keeps the shipped prompt")
+        XCTAssertNil(SpeechPromptSettings.apply(vocabulary), "production sends Whisper no prompt")
+        SpeechPromptSettings.evaluationOverride = .mixedScript
+        XCTAssertEqual(SpeechPromptSettings.apply(vocabulary), vocabulary)
         SpeechPromptSettings.evaluationOverride = .latinOnly
         let latin = SpeechPromptSettings.apply(vocabulary)?.promptText(languageCode: nil) ?? ""
         XCTAssertEqual(latin, "Meeting with Neha, Pawan.")
