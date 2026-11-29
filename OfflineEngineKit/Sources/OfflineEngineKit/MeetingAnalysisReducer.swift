@@ -573,7 +573,9 @@ public enum MeetingAnalysisReducer {
         let english = HindiText.containsDevanagari(raw) ? HindiText.englishPhrase(raw) : raw
         let title = tidyTaskTitle(cleanFindingTitle(polishedTask(english), names: names))
         guard isSubstantive(title), TaskGrounding.claimDetailsMatch(title, cited: [sentence]) else { return nil }
-        let object = verbAndObject(title).object
+        // Compare meaningful words only: small words such as "at" or "in" are not counted on either side.
+        let meaningful = stems(title)
+        let object = verbAndObject(title).object.filter { meaningful.contains($0) }
         guard !object.isEmpty else { return nil }
         let source = stems(sentence).union(stems(HindiText.englishPhrase(sentence)))
             .union(stems(HindiRomanizer.romanize(sentence)))
