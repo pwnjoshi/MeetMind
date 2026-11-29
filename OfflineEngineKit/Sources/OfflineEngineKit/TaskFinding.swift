@@ -154,7 +154,7 @@ enum TaskFindingPlanner {
         kind ::= \(kinds)
         owner ::= \(owners)
         title ::= "\\"" char{1,80} "\\""
-        char ::= [^"\\\\\\x00-\\x1F]
+        char ::= [^\\x22\\\\\\x00-\\x1F]
         ws ::= [ \\t\\n\\r]?
         """
     }
