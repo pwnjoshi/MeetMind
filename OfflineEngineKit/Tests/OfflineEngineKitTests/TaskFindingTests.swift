@@ -55,9 +55,11 @@ final class TaskFindingTests: XCTestCase {
             turn("t1", "So, Marco is here, good.", at: 0),
             turn("t2", "And for Selin, I would love if you can redo the pricing page.", at: 5),
             turn("t3", "We checked the Figma site and the Figma plugin today.", at: 10),
-            turn("t4", "okay so selin will be doing the vendor review and marco takes the design.", at: 15)
+            turn("t4", "okay so selin will be doing the vendor review and marco takes the design.", at: 15),
+            turn("t5", "Our budget is tight, and for our team that is fine.", at: 20)
         ]
         let names = TaskFindingPlanner.candidateNames(turns: turns, participants: [], speakerNames: [:])
+        XCTAssertFalse(names.contains("Our"), "a capitalised everyday word is not a person: \(names)")
         XCTAssertTrue(names.contains("Marco"), "\(names)")
         XCTAssertTrue(names.contains("Selin"), "\(names)")
         XCTAssertFalse(names.contains("Figma"), "a product named twice but never as a person: \(names)")
@@ -231,6 +233,18 @@ final class TaskFindingTests: XCTestCase {
                              findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Prepare the launch checklist", owner: "Asha")],
                              participants: ["Asha", "Ben"])
         XCTAssertEqual(reduced.tasks.map(\.owner), ["Ben"], describe(reduced))
+    }
+
+    func testTheOnePersonNamedInTheLineIsTheOwner() {
+        let names = ["Maya", "Neha", "Dev"]
+        XCTAssertEqual(MeetingAnalysisReducer.soleNamedPerson("However, I would recommend that Maya looks at the rival apps.", names: names), "Maya")
+        XCTAssertNil(MeetingAnalysisReducer.soleNamedPerson("Share them with Neha before the review.", names: names))
+        XCTAssertNil(MeetingAnalysisReducer.soleNamedPerson("Dev, you take the dashboard, and Neha will do the import.", names: names))
+        let sentence = "However, I would recommend that Maya looks at the rival apps first."
+        let turns = [turn("t1", sentence, at: 0), turn("t2", "And Neha, you continue your survey.", at: 5)]
+        let reduced = reduce(turns, findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Look at the rival apps", owner: "Neha")],
+                             participants: names)
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Maya" && $0.title.lowercased().contains("rival") }, describe(reduced))
     }
 
     func testTidyTitleRemovesSpokenFiller() {

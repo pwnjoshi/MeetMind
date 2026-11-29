@@ -121,6 +121,10 @@ for m in DATA["meetings"]:
                 if re.match(r"^(?:(?:and|so|okay|ok|now|then)[, ]+)?" + name + r"\b\s*,", text, re.I) or \
                    re.match(r"^(?:(?:and|so|okay|ok|now|then)[, ]+)?" + name + r"\s+(?:will|should|is going to|to)\b", text, re.I):
                     a["owner"] = name
+            # 1b. Exactly one person named in the line itself (not as "with X" / "to X") is the owner.
+            named = {n for n in m["names"] if re.search(r"(?<!\bwith )(?<!\bto )(?<!\bfrom )(?<!\babout )(?<!\bby )\b" + re.escape(n) + r"\b", text, re.I)}
+            if len(named) == 1:
+                a["owner"] = named.pop()
             # 2. A short acknowledgement accepts the request before it; it is not a new task.
             ack = {"yes", "yeah", "sure", "okay", "ok", "haan", "han", "theek", "thik", "ji", "will", "done", "fine"}
             if len(words) <= 6 and words and words[0] in ack and "please" not in words and "you" not in words:

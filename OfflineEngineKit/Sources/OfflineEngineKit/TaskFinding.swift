@@ -126,6 +126,16 @@ enum TaskFindingPlanner {
     /// Words before or after a name that show it refers to a person: "for Neha", "Neha will", "Rahul is".
     private static let personBefore: Set<String> = ["for", "with", "to", "and", "ask", "tell", "tells", "asked", "told", "thanks", "thank"]
     private static let personAfter: Set<String> = ["will", "is", "was", "should", "can", "could", "would", "has", "you", "and", "ko", "ne"]
+    /// Everyday words that are capitalised at the start of a sentence and are never a person ("Our use case ...").
+    private static let commonCapitalised: Set<String> = [
+        "our", "your", "their", "his", "her", "its", "my", "mine", "yours", "ours", "theirs", "him", "them", "us",
+        "this", "these", "those", "what", "where", "when", "how", "why", "who", "whom", "whose", "which", "whatever",
+        "some", "any", "every", "each", "many", "most", "more", "much", "such", "other", "another", "same", "own",
+        "currently", "recently", "today", "tomorrow", "yesterday", "maybe", "please", "also", "even", "just", "only",
+        "really", "very", "still", "already", "again", "never", "always", "sometimes", "usually", "probably",
+        "everyone", "someone", "anyone", "nobody", "everything", "something", "anything", "nothing", "since", "until",
+        "though", "although", "unless", "whether", "either", "neither", "both", "few", "several", "here", "there"
+    ]
 
     /// Names spoken without a direct address. Speech recognition often writes "for Neha" or "neha will", which
     /// the vocative scan does not see. A capitalised word counts when it is a plausible name, occurs at least twice
@@ -140,7 +150,7 @@ enum TaskFindingPlanner {
             for (index, token) in tokens.enumerated() {
                 let key = token.raw.lowercased()
                 count[key, default: 0] += 1
-                if display[key] == nil, NameMentions.isNameToken(token) {
+                if display[key] == nil, !commonCapitalised.contains(key), NameMentions.isNameToken(token) {
                     display[key] = NameMentions.displayName(token)
                     order.append(key)
                 }
