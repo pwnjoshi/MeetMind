@@ -966,25 +966,44 @@ public actor MeetingAnalysisPipeline {
                           participants: [String]) throws -> [TaskFinding]? {
         let speakerNames = SpeakerNameInference.infer(turns: turns, participants: participants, speakerNames: [:])
         let lines = TaskFindingPlanner.lines(turns)
+        var counts = TaskStepCounts()
+        counts.lines = lines.count
+        defer { TaskStepDiagnostics.record(counts) }
         guard !lines.isEmpty else { return [] }
         var answered = false
         var marked: [Int] = []
-        for window in TaskFindingPlanner.windows(lines, speakerNames: speakerNames) {
+        /// Marks one window; a window that fails whole (too long for the model, or an answer cut short) is
+        /// retried once as two halves, so one bad window cannot hide every task in it.
+        func mark(_ window: Range<Int>, splitOnFailure: Bool) throws {
             try Task.checkCancellation()
+            counts.windows += 1
             let prompts = lines[window].map { TaskFindingPlanner.promptText($0, speakerNames: speakerNames) }
-            let marks: [Bool]?
+            var indices: [Int]?
             do {
-                marks = try session.markTaskLines(prompts)
+                if let marks = try session.markTaskLines(prompts) {
+                    indices = TaskFindingPlanner.markedIndices(marks, window: window)
+                }
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
                 try Task.checkCancellation()
-                continue
             }
-            guard let marks, let indices = TaskFindingPlanner.markedIndices(marks, window: window) else { continue }
-            answered = true
-            marked += indices
+            if let indices {
+                counts.windowsAnswered += 1
+                answered = true
+                marked += indices
+            } else if splitOnFailure, window.count > 1 {
+                let middle = window.lowerBound + window.count / 2
+                try mark(window.lowerBound..<middle, splitOnFailure: false)
+                try mark(middle..<window.upperBound, splitOnFailure: false)
+            } else {
+                counts.linesUnanswered += window.count
+            }
         }
+        for window in TaskFindingPlanner.windows(lines, speakerNames: speakerNames) {
+            try mark(window, splitOnFailure: true)
+        }
+        counts.marked = marked.count
         guard answered else { return nil }
         let names = TaskFindingPlanner.candidateNames(turns: turns, participants: participants, speakerNames: speakerNames)
         var findings: [TaskFinding] = []
@@ -992,6 +1011,7 @@ public actor MeetingAnalysisPipeline {
             try Task.checkCancellation()
             let context = TaskFindingPlanner.ownerContext(lines, index: index, speakerNames: speakerNames)
             let review: TaskLineReview?
+            counts.reviews += 1
             do {
                 review = try session.reviewTaskLine(before: context.before, line: context.line, after: context.after,
                                                     names: names)
@@ -999,15 +1019,19 @@ public actor MeetingAnalysisPipeline {
                 throw CancellationError()
             } catch {
                 try Task.checkCancellation()
+                counts.reviewFailures += 1
                 continue
             }
-            guard let review, review.kind.isTask else { continue }
+            guard let review else { counts.reviewFailures += 1; continue }
+            counts.kinds[review.kind.rawValue, default: 0] += 1
+            guard review.kind.isTask else { continue }
             let title = review.title.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !title.isEmpty else { continue }
             let line = lines[index]
             findings.append(TaskFinding(turnID: line.turnID, sentence: line.sentence, title: title,
                                         owner: TaskFindingPlanner.verifiedOwner(review.owner, names: names)))
         }
+        counts.findings = findings.count
         return findings
     }
 

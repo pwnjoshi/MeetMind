@@ -18,10 +18,11 @@ ARGS.add_argument("--llama-dir", required=True)
 ARGS.add_argument("--model", required=True)
 ARGS.add_argument("--merge", action="store_true", help="join same-speaker fragments that do not end a sentence")
 ARGS.add_argument("--only", help="comma-separated meeting ids")
+ARGS.add_argument("--data", help="meetings file in the same format (default: synthetic_meetings.json)")
 A = ARGS.parse_args()
 LLAMA, MODEL = A.llama_dir, A.model
 WORK = os.path.join(ROOT, "build", "task_eval"); os.makedirs(WORK, exist_ok=True)
-DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthetic_meetings.json"), encoding="utf-8"))
+DATA = json.load(open(A.data or os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthetic_meetings.json"), encoding="utf-8"))
 ONLY = A.only
 
 def _system_prompt(func):
@@ -92,8 +93,15 @@ for m in DATA["meetings"]:
     lines = [f"[{tag(s)}] {t}" for s, t, _ in rows]
     labels = [l for _, _, l in rows]
     marked = []
-    for start in range(0, len(lines), 30):
-        window = lines[start:start + 30]
+    # Windows as TaskFindingPlanner.windows builds them: at most 30 lines and 1,700 prompt bytes.
+    ranges, start, size = [], 0, 0
+    for k, l in enumerate(lines):
+        b = len(l.encode("utf-8")) + 6
+        if k > start and (size + b > 1700 or k - start >= 30): ranges.append((start, k)); start, size = k, 0
+        size += b
+    if start < len(lines): ranges.append((start, len(lines)))
+    for start, end in ranges:
+        window = lines[start:end]
         numbered = "\n".join(f"L{k+1} {l}" for k, l in enumerate(window))
         out = run(chat(P.STEP1, numbered), verdict_grammar(len(window)), 12 * len(window) + 24, f"{m['id']}_s1_{start}")
         try: v = json.loads(out)

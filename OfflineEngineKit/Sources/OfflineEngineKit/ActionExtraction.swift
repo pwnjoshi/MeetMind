@@ -332,12 +332,41 @@ enum ActionExtractor {
     ])
 
     static func startsWithVerb(_ action: String) -> Bool {
-        for word in action.split(whereSeparator: { $0.isWhitespace }) {
-            let lower = String(word).lowercased().trimmingCharacters(in: .punctuationCharacters)
+        let words = action.split(whereSeparator: { $0.isWhitespace })
+            .map { String($0).lowercased().trimmingCharacters(in: .punctuationCharacters) }
+        for (index, lower) in words.enumerated() {
+            // "go through the report" / "go over the totals" is work; "go ahead and send" is not the verb.
+            if lower == "go", index + 1 < words.count, goParticles.contains(words[index + 1]) { return true }
             if leadingAdverbs.contains(lower) { continue }
             return actionVerbs.contains(lower)
         }
         return false
+    }
+
+    private static let goParticles: Set<String> = ["through", "over", "further", "back"]
+
+    /// "audits the invoices" -> "audit the invoices": a recommendation names the person in the third
+    /// person, so its verb carries an -s. Only a word whose base form is a known action verb is changed.
+    static func baseFormFirstVerb(_ action: String) -> String {
+        guard let first = action.split(whereSeparator: { $0.isWhitespace }).first else { return action }
+        let word = String(first)
+        let lower = word.lowercased()
+        guard !isVerbWord(lower), lower.hasSuffix("s"), lower.count > 3 else { return action }
+        var candidates: [String] = []
+        if lower.hasSuffix("ies") { candidates.append(String(lower.dropLast(3)) + "y") }
+        if lower.hasSuffix("es") { candidates.append(String(lower.dropLast(2))) }
+        candidates.append(String(lower.dropLast()))
+        guard let base = candidates.first(where: { isVerbWord($0) || $0 == "go" }) else { return action }
+        // A second verb joined by "and" agrees with the first: "audits the invoices and files" -> "and file".
+        var rest = action.dropFirst(word.count).split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+        for index in rest.indices.dropFirst() where rest[index - 1].lowercased() == "and" {
+            let next = rest[index]
+            if next.count > 3, next.lowercased().hasSuffix("s"), !isVerbWord(next),
+               isVerbWord(String(next.lowercased().dropLast())) {
+                rest[index] = String(next.dropLast())
+            }
+        }
+        return base + rest.joined(separator: " ")
     }
 
     static func isVerbWord(_ word: String) -> Bool {
@@ -419,6 +448,9 @@ enum ActionExtractor {
         add([#"^(?i:(?:i'll|i\s+will|i'm\s+going\s+to|let\s+me|we'll|we\s+will)\s+(?:ask|get|have|tell|request|remind)\s+)"#, name, #"\s+(?i:to\s+)?(.+)$"#], .ownerAction)
         add([#"^(?i:(?:i|we)\s+(?:need|want|would\s+like|'d\s+like)\s+)"#, name, #"\s+(?i:to\s+)(.+)$"#], .ownerAction)
         add([#"^(?i:(?:please\s+)?(?:ask|get|tell|remind)\s+)"#, name, #"\s+(?i:to\s+)(.+)$"#], .ownerAction)
+        // "I would recommend that Neha audits the invoices" / "I suggest Rahul checks the logs"
+        add([#"^(?i:(?:however|but|so|and)[,]?\s+)?(?i:(?:i|we)\s+(?:would\s+|'d\s+|will\s+)?(?:recommend|suggest|propose)\s+(?:that\s+)?)"#,
+             name, #"\s+(.+)$"#], .ownerAction)
         // "Pawan to share the notes"
         add(["^", name, #"\s+(?i:to)\s+(.+)$"#], .ownerAction)
         // "Rahul will send the estimate tomorrow"
@@ -462,6 +494,7 @@ enum ActionExtractor {
                 let rawAction = rule.kind == .ownerAction ? groups[2] : groups[1]
                 var action = replace(#"(?i)^can\s+(?=continue\s)"#, in: rawAction)
                 action = replace(#"(?i),\s*(?:right|okay|ok)$"#, in: action)
+                action = baseFormFirstVerb(action)
                 guard let owner = resolveOwner(ownerRaw, context: context), startsWithVerb(action),
                       let task = makeTask(action: action, object: nil, owner: owner, evidence: evidence) else { continue }
                 return task

@@ -153,6 +153,8 @@ public struct EvaluationResult: Codable, Sendable {
     public let rawTasks: [Action]
     /// What the two model task steps returned before the reducer's checks; nil when they did not run.
     public let taskFindings: [Action]?
+    /// Where lines went in the two task steps (numbers only); nil when they did not run.
+    public let taskSteps: TaskStepCounts?
     public let decisions: [String]
     public let openIssues: [String]
     public let summary: String
@@ -188,6 +190,7 @@ public enum MeetingEvaluation {
         SpeechPromptSettings.evaluationOverride = speechPrompt
         defer { SpeechPromptSettings.evaluationOverride = nil }
         SpeechDiagnostics.reset()
+        TaskStepDiagnostics.reset()
         let model = VidurModel.selected
         let duration = try await AVURLAsset(url: audio).load(.duration).seconds
         let meetingDate = Date()
@@ -239,7 +242,7 @@ public enum MeetingEvaluation {
             osVersion: ProcessInfo.processInfo.operatingSystemVersionString,
             model: model.rawValue, promptVersion: OfflineAnalysisContract.promptVersion,
             audioSeconds: duration.isFinite ? duration : 0, languageHint: languageCode,
-            turns: turns, tasks: actions, rawTasks: rawTasks, taskFindings: findings, decisions: decisions, openIssues: openIssues,
+            turns: turns, tasks: actions, rawTasks: rawTasks, taskFindings: findings, taskSteps: TaskStepDiagnostics.lastRun(), decisions: decisions, openIssues: openIssues,
             summary: overview, speakerWarning: warning,
             timings: EvaluationResult.Timings(
                 totalMs: totalMs, transcribeMs: timings.transcriptionMs, speakersMs: timings.speakersMs,
