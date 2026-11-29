@@ -166,6 +166,59 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertFalse(reduced.tasks.contains { $0.owner == "Neha" && $0.title.lowercased().contains("interface") }, describe(reduced))
     }
 
+    func testLooselyWordedSwapStillReplacesBothEarlierOwners() {
+        let turns = [
+            turn("t1", "Kabir, please look into a lighter speech engine for the app.", at: 0),
+            turn("t2", "Meera, please rebuild the settings screens from scratch.", at: 5),
+            turn("t3", "Honestly I am happier with layouts than with engines.", speaker: "S2", at: 10),
+            turn("t4", "Fine, Kabir, you take over the settings screens then.", at: 15),
+            turn("t5", "And Meera, you handle the engine search instead.", at: 20)
+        ]
+        let findings = [
+            TaskFinding(turnID: "t1", sentence: turns[0].text, title: "Look into a lighter speech engine", owner: "Kabir"),
+            TaskFinding(turnID: "t2", sentence: turns[1].text, title: "Rebuild the settings screens from scratch", owner: "Meera"),
+            TaskFinding(turnID: "t4", sentence: turns[3].text, title: "Take over the settings screens", owner: "Kabir"),
+            TaskFinding(turnID: "t5", sentence: turns[4].text, title: "Handle the engine search", owner: "Meera")
+        ]
+        let reduced = reduce(turns, findings: findings, participants: ["Kabir", "Meera"])
+        XCTAssertEqual(reduced.tasks.count, 2, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Kabir" && $0.title.lowercased().contains("settings") }, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("engine") }, describe(reduced))
+    }
+
+    func testWorkTopicIgnoresTheVerbAndGenericWorkWords() {
+        XCTAssertEqual(MeetingAnalysisReducer.workTopic("Polish the checkout page fully"),
+                       MeetingAnalysisReducer.workTopic("Do the checkout page bit"))
+        XCTAssertEqual(MeetingAnalysisReducer.workTopic("Find a better cache library"),
+                       MeetingAnalysisReducer.workTopic("Do the cache library work"))
+        XCTAssertNotEqual(MeetingAnalysisReducer.workTopic("Draft the budget"), MeetingAnalysisReducer.workTopic("Draft the agenda"))
+    }
+
+    func testRecommendationThatNamesAPersonIsTheirTask() {
+        let turns = [
+            turn("t1", "However, I would recommend that Tara goes through the billing rules and checks the refund limits.", at: 0),
+            turn("t2", "I suggest Dev reviews the crash logs before Friday.", at: 5),
+            turn("t3", "I would recommend this approach for everyone.", at: 10)
+        ]
+        // Empty findings: the model steps ran and kept nothing, so the rules are the floor.
+        let reduced = reduce(turns, findings: [], participants: ["Tara", "Dev"])
+        let tara = reduced.tasks.first { $0.owner == "Tara" }
+        XCTAssertNotNil(tara, describe(reduced))
+        XCTAssertTrue(tara?.title.hasPrefix("Go through the billing rules") == true, describe(reduced))
+        XCTAssertTrue(tara?.title.contains("and check the refund") == true, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Dev" && $0.title.lowercased().hasPrefix("review the crash logs") }, describe(reduced))
+        XCTAssertEqual(reduced.tasks.count, 2, describe(reduced))
+    }
+
+    func testThirdPersonVerbBecomesItsBaseForm() {
+        XCTAssertEqual(ActionExtractor.baseFormFirstVerb("goes over the totals and files the receipts"), "go over the totals and file the receipts")
+        XCTAssertEqual(ActionExtractor.baseFormFirstVerb("verifies the numbers"), "verify the numbers")
+        XCTAssertEqual(ActionExtractor.baseFormFirstVerb("process the refunds"), "process the refunds")
+        XCTAssertEqual(ActionExtractor.baseFormFirstVerb("send the deck"), "send the deck")
+        XCTAssertTrue(ActionExtractor.startsWithVerb("go through the contract"))
+        XCTAssertFalse(ActionExtractor.startsWithVerb("go home early"))
+    }
+
     func testRuleTaskOnTheSameSentenceIsNotDuplicated() {
         let sentence = "Neha, please draft the onboarding email."
         let reduced = reduce([turn("t1", sentence, at: 0)],
@@ -312,6 +365,33 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertTrue(reduced.tasks.contains { $0.owner == "Neha" && $0.title.lowercased().contains("onboarding") }, describe(reduced))
     }
 
+    func testWindowThatFailsWholeIsRetriedInHalves() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("task-steps-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let backend = TaskStepBackend(root: root, maxWindowLines: 2)
+        let pipeline = MeetingAnalysisPipeline(backend: backend, checkpointRoot: root)
+        let turns = [
+            turn("t0", "Thanks Arjun, that was a useful update.", at: 0),
+            turn("t1", "Sure, I compared three vendors this week.", speaker: "S2", at: 5),
+            turn("t2", "So I want you to shortlist two vendors for the pilot.", at: 10),
+            turn("t3", "Neha, please draft the onboarding email.", at: 15)
+        ]
+        let checkpoint = try await pipeline.reprocessTranscript(meetingID: UUID(), turns: turns,
+            meetingDate: Date(timeIntervalSince1970: 1_700_000_000), timezone: "UTC", model: .fast,
+            participants: ["Arjun", "Neha", "Ravi"], agenda: nil)
+        XCTAssertEqual(try XCTUnwrap(checkpoint.taskFindings).map(\.turnID), ["t2", "t3"])
+        let counts = try XCTUnwrap(TaskStepDiagnostics.lastRun())
+        XCTAssertEqual(counts.lines, 4)
+        XCTAssertEqual(counts.windows, 3, "one whole window and its two halves")
+        XCTAssertEqual(counts.windowsAnswered, 2)
+        XCTAssertEqual(counts.linesUnanswered, 0)
+        XCTAssertEqual(counts.marked, 3)
+        XCTAssertEqual(counts.reviews, 3)
+        XCTAssertEqual(counts.kinds["report"], 1)
+        XCTAssertEqual(counts.findings, 2)
+    }
+
     func testPipelineLeavesFindingsEmptyWhenTheModelCannotAnswer() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("task-steps-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -338,8 +418,12 @@ private final class TaskStepRecorder: @unchecked Sendable {
 private final class TaskStepBackend: MeetingAnalysisBackend, @unchecked Sendable {
     let root: URL
     let answers: Bool
+    /// A step-1 call with more lines than this returns no answer, like a window too long for the model.
+    let maxWindowLines: Int?
     let recorder = TaskStepRecorder()
-    init(root: URL, answers: Bool = true) { self.root = root; self.answers = answers }
+    init(root: URL, answers: Bool = true, maxWindowLines: Int? = nil) {
+        self.root = root; self.answers = answers; self.maxWindowLines = maxWindowLines
+    }
     func verifiedFolder(_ profile: ModelProfile) async throws -> URL { root }
     func transcribe(audio: URL, folder: URL, languageCode: String?) async throws -> [AnalysisTurn] { [] }
     func diarize(audio: URL, folder: URL) async throws -> [SpeakerSpan] { [] }
@@ -359,6 +443,7 @@ private struct TaskStepSession: MeetingAnalysisSession {
     }
     func markTaskLines(_ lines: [String]) throws -> [Bool]? {
         guard backend.answers else { return nil }
+        if let limit = backend.maxWindowLines, lines.count > limit { return nil }
         backend.recorder.record(lines: lines)
         return lines.map { $0.contains("shortlist") || $0.contains("onboarding") || $0.contains("compared") }
     }

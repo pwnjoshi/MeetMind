@@ -714,13 +714,13 @@ public enum MeetingAnalysisReducer {
         var dropped = Set<Int>()
         for (index, earlier) in tasks.enumerated() {
             guard let earlierOwner = earlier.owner, position(earlier) != Int.max else { continue }
-            let work = verbAndObject(earlier.title).object
+            let work = workTopic(earlier.title)
             guard !work.isEmpty else { continue }
             let replaced = tasks.indices.contains { other in
                 let later = tasks[other]
                 guard other != index, let laterOwner = later.owner, normalize(laterOwner) != normalize(earlierOwner),
                       position(later) != Int.max, position(later) > position(earlier),
-                      overlaps(work, verbAndObject(later.title).object) else { return false }
+                      overlaps(work, workTopic(later.title)) else { return false }
                 return tasks.indices.contains { next in
                     next != index && tasks[next].owner.map(normalize) == normalize(earlierOwner)
                         && position(tasks[next]) > position(earlier) && abs(position(tasks[next]) - position(later)) <= 2
@@ -730,6 +730,27 @@ public enum MeetingAnalysisReducer {
         }
         return tasks.enumerated().compactMap { dropped.contains($0.offset) ? nil : $0.element }
     }
+
+    /// Words that name what a task is about. A swap is usually spoken loosely, so the leading verb (known or
+    /// not) and words that only describe the amount or kind of work are left out: "Polish the checkout page
+    /// fully" and "Do the checkout page bit" are both about the checkout page.
+    static func workTopic(_ title: String) -> Set<String> {
+        var words: [String] = []
+        for piece in HindiText.englishPhrase(title).split(whereSeparator: { $0.isWhitespace }) {
+            let word = String(piece).lowercased().trimmingCharacters(in: CharacterSet.punctuationCharacters)
+            if !word.isEmpty { words.append(word) }
+        }
+        if words.count > 1 { words.removeFirst() }
+        return Set(words.filter { !objectFiller.contains($0) && !genericWork.contains($0) }.map(stem))
+            .subtracting(genericWork.map(stem))
+    }
+
+    private static let genericWork: Set<String> = [
+        "do", "doing", "done", "part", "parts", "side", "work", "thing", "things", "stuff", "bit", "piece",
+        "complete", "completely", "whole", "entire", "full", "fully", "next", "best", "better", "good", "new",
+        "more", "further", "again", "continue", "finding", "find", "redesign", "design", "make", "sure", "all",
+        "everything", "something", "it", "them", "as", "you", "said", "discussed", "whatever", "we", "about"
+    ]
 
     private static func isHindiGrounded(_ task: SuggestedTask) -> Bool {
         task.evidence.contains { HindiText.containsDevanagari($0.quote) }

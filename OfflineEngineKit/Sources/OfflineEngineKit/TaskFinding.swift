@@ -32,6 +32,53 @@ struct TaskLineReview: Equatable, Sendable {
     let owner: String?
 }
 
+/// Counters for one run of the task steps. Numbers only, never text, so they are safe to log and report.
+public struct TaskStepCounts: Codable, Equatable, Sendable {
+    /// Step-1 calls, including the halves of a window that failed whole.
+    public var windows = 0
+    /// Step-1 calls that answered every line.
+    public var windowsAnswered = 0
+    /// Lines that no step-1 call answered, so step 2 never saw them.
+    public var linesUnanswered = 0
+    public var lines = 0
+    public var marked = 0
+    /// Step-2 calls made, and those that threw or returned no usable answer.
+    public var reviews = 0
+    public var reviewFailures = 0
+    /// Step-2 answers by kind (`TaskLineKind` raw values).
+    public var kinds: [String: Int] = [:]
+    public var findings = 0
+
+    public init() {}
+}
+
+/// The counts of the most recent task-step run in this process.
+public enum TaskStepDiagnostics {
+    private final class Store: @unchecked Sendable {
+        let lock = NSLock()
+        var latest: TaskStepCounts?
+    }
+    private static let store = Store()
+
+    public static func lastRun() -> TaskStepCounts? {
+        store.lock.lock()
+        defer { store.lock.unlock() }
+        return store.latest
+    }
+
+    public static func reset() {
+        store.lock.lock()
+        store.latest = nil
+        store.lock.unlock()
+    }
+
+    static func record(_ counts: TaskStepCounts) {
+        store.lock.lock()
+        store.latest = counts
+        store.lock.unlock()
+    }
+}
+
 /// Pure helpers for the two task steps. No model calls here, so every rule is unit tested.
 enum TaskFindingPlanner {
     struct Line: Equatable {
