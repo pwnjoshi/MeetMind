@@ -1,7 +1,7 @@
 import Foundation
 
 public enum OfflineAnalysisContract {
-    public static let promptVersion = "meeting-analysis-v14"
+    public static let promptVersion = "meeting-analysis-v15"
 }
 
 public struct AnalysisTurn: Codable, Sendable, Identifiable, Equatable {
@@ -146,6 +146,8 @@ public struct AnalysisStageTimings: Sendable, Equatable {
     public var cpuChunks = 0
     /// Chunks redone on the CPU after the move to the background interrupted them.
     public var backgroundRetries = 0
+    /// Both task steps (find task lines, choose owners), including every model call they make.
+    public var taskStepMs = 0
 
     public init() {}
 
@@ -154,6 +156,6 @@ public struct AnalysisStageTimings: Sendable, Equatable {
         return "transcribe_ms=\(transcriptionMs) speakers_ms=\(speakersMs) minutes_ms=\(minutesMs) "
             + "model_load_ms=\(modelLoadMs) model_loads=\(modelLoads) chunks=\(chunkMs.count) "
             + "chunk_avg_ms=\(average) chunk_max_ms=\(chunkMs.max() ?? 0) cpu_chunks=\(cpuChunks) "
-            + "background_retries=\(backgroundRetries)"
+            + "background_retries=\(backgroundRetries) task_step_ms=\(taskStepMs)"
     }
 }

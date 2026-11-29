@@ -25,6 +25,29 @@ enum MinutesBuilder {
 
     // MARK: - Phrase helpers
 
+    /// A discussion point that trails off ("So, X is so...") or repeats a transcript sentence that starts like
+    /// spoken filler ("And everything or ...", "It's like ...") says nothing an overview needs. A well-formed
+    /// sentence the model kept verbatim ("The prototype now opens offline.") stays.
+    static func isSpokenFragment(_ text: String, turns: [AnalysisTurn]) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.contains("...") || trimmed.contains("\u{2026}") { return true }
+        func words(_ value: String) -> [String] {
+            value.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber && $0 != "'" }).map(String.init)
+        }
+        let own = words(trimmed)
+        guard own.count >= 4 else { return true }
+        let fillerOpenings: Set<String> = ["so", "and", "but", "or", "as", "like", "it's", "its", "okay", "ok", "um",
+                                           "uh", "yeah", "basically", "actually"]
+        guard let first = own.first, fillerOpenings.contains(first) else { return false }
+        let ownSet = Set(own)
+        for turn in turns {
+            let spoken = Set(words(turn.text))
+            guard !spoken.isEmpty else { continue }
+            if Double(ownSet.intersection(spoken).count) / Double(ownSet.count) >= 0.85 { return true }
+        }
+        return false
+    }
+
     /// A decision without conversational lead-ins: "We agreed to launch on 20 November." -> "launch on 20 November".
     static func shortPhrase(_ text: String) -> String {
         var value = text.replacingOccurrences(of: "\u{2019}", with: "'")
@@ -547,9 +570,11 @@ enum MinutesBuilder {
             }
             var overview = MinutesComposer.executiveSummary(names: summaryNames(), topics: Array(titles),
                 decisionPhrases: phrases, tasks: input.tasks, openSubjects: subjects)
-            if issues.contains(where: { $0.topic == nil }) {
+            let untopical = issues.filter { $0.topic == nil }.count
+            if untopical > 0 {
                 if !overview.isEmpty { overview += " " }
-                overview += "Review the open questions for details that still need clarification."
+                overview += untopical == 1 ? "One open question still needs an answer."
+                    : "\(untopical) open questions still need answers."
             }
             guard titles.isEmpty || !input.rankedDiscussion.isEmpty else { return overview }
             let outcomeTurns = Set((input.decisions.flatMap(\.evidence) + input.openIssues.flatMap(\.evidence)
@@ -559,6 +584,7 @@ enum MinutesBuilder {
                 !HindiText.looksHindi(point.text) && !point.evidence.isEmpty
                     && MeetingAnalysisReducer.isSummaryContext(point.text)
                     && point.evidence.contains { !outcomeTurns.contains($0.turnID) }
+                    && !MinutesBuilder.isSpokenFragment(point.text, turns: input.turns)
                     && selectedText.insert(MeetingAnalysisReducer.clauseKey(point.text)).inserted
             }.prefix(2).map { point in
                 let text = point.text.trimmingCharacters(in: .whitespacesAndNewlines)

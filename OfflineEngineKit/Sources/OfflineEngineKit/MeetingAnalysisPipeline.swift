@@ -56,6 +56,10 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     public var minutes: MinutesContent? = nil
     public var transcriptCorrections: [TranscriptCorrection]? = nil
     public var rankedOverviewFacts: [SupportedPoint]? = nil
+    /// Tasks from the two model steps (find task lines, then choose each owner from a fixed name list).
+    /// nil when the steps did not run (older checkpoints, or the model could not answer); the reducer then
+    /// uses the per-chunk model tasks and the transcript rules instead.
+    public var taskFindings: [TaskFinding]? = nil
     /// L2-normalised voice embedding per speaker label, from the diarization clustering. Used only to
     /// recognise known voices on this device. Absent in checkpoints saved by older versions.
     public var speakerEmbeddings: [String: [Float]]? = nil
@@ -922,6 +926,13 @@ public actor MeetingAnalysisPipeline {
                 try Task.checkCancellation()
             }
         }
+        if checkpoint.taskFindings == nil, let session, !ComputeEnvironment.needsReload(session.placement) {
+            let started = Date()
+            checkpoint.taskFindings = try Self.findTasks(in: checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns),
+                                                          session: session, participants: participants)
+            lastStageTimings.taskStepMs = elapsedMs(started)
+            try save(checkpoint)
+        }
         if let session, !ComputeEnvironment.needsReload(session.placement) {
             let reduced = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
                 meetingDate: meetingDate, timeZone: TimeZone(identifier: timezone) ?? .current)
@@ -945,6 +956,55 @@ public actor MeetingAnalysisPipeline {
         checkpoint.stage = .completed
         try save(checkpoint)
         return checkpoint
+    }
+
+    /// Runs the two task steps over the whole meeting. Returns nil when the session answers no step-1 call, so the
+    /// reducer keeps its earlier task sources. A failed call for one window or one owner is skipped, never fatal.
+    static func findTasks(in turns: [AnalysisTurn], session: any MeetingAnalysisSession,
+                          participants: [String]) throws -> [TaskFinding]? {
+        let speakerNames = SpeakerNameInference.infer(turns: turns, participants: participants, speakerNames: [:])
+        let lines = TaskFindingPlanner.lines(turns)
+        guard !lines.isEmpty else { return [] }
+        var answered = false
+        var picked: [(index: Int, title: String)] = []
+        for window in TaskFindingPlanner.windows(lines, speakerNames: speakerNames) {
+            try Task.checkCancellation()
+            let prompts = lines[window].map { TaskFindingPlanner.promptText($0, speakerNames: speakerNames) }
+            let answer: [TaskLineSelection]?
+            do {
+                answer = try session.findTaskLines(prompts)
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                try Task.checkCancellation()
+                continue
+            }
+            guard let answer else { continue }
+            answered = true
+            picked += TaskFindingPlanner.selections(answer, window: window, lines: lines)
+        }
+        guard answered else { return nil }
+        let names = TaskFindingPlanner.candidateNames(turns: turns, participants: participants, speakerNames: speakerNames)
+        var findings: [TaskFinding] = []
+        for choice in picked.prefix(TaskFindingPlanner.maxFindings) {
+            try Task.checkCancellation()
+            var owner: String?
+            if !names.isEmpty {
+                let context = TaskFindingPlanner.ownerContext(lines, index: choice.index, speakerNames: speakerNames)
+                do {
+                    let answer = try session.chooseTaskOwner(title: choice.title, before: context.before,
+                                                             line: context.line, after: context.after, names: names)
+                    if case .person(let name) = answer { owner = TaskFindingPlanner.verifiedOwner(name, names: names) }
+                } catch is CancellationError {
+                    throw CancellationError()
+                } catch {
+                    try Task.checkCancellation()
+                }
+            }
+            let line = lines[choice.index]
+            findings.append(TaskFinding(turnID: line.turnID, sentence: line.sentence, title: choice.title, owner: owner))
+        }
+        return findings
     }
 
     /// Use the actual model tokenizer, including instructions and question, to

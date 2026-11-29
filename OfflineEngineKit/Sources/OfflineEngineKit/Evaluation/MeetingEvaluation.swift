@@ -115,6 +115,8 @@ public struct EvaluationResult: Codable, Sendable {
         public let cpuChunks: Int
         public let backgroundRetries: Int
         public let fallbackChunks: Int
+        /// Both task steps (find task lines, choose owners).
+        public let taskStepMs: Int
     }
 
     public struct StageMark: Codable, Sendable {
@@ -137,6 +139,8 @@ public struct EvaluationResult: Codable, Sendable {
     public let tasks: [Action]
     /// Reducer tasks before they are turned into minutes actions.
     public let rawTasks: [Action]
+    /// What the two model task steps returned before the reducer's checks; nil when they did not run.
+    public let taskFindings: [Action]?
     public let decisions: [String]
     public let openIssues: [String]
     public let summary: String
@@ -204,6 +208,9 @@ public enum MeetingEvaluation {
         let rawTasks = reduced.tasks.map {
             EvaluationResult.Action(title: $0.title, owner: $0.owner, deadlineText: $0.deadlineText, dueDate: nil)
         }
+        let findings = checkpoint.taskFindings?.map {
+            EvaluationResult.Action(title: $0.title, owner: $0.owner, deadlineText: nil, dueDate: nil)
+        }
         let resolutionTexts = minutes.resolutions.map { $0.text }
         let decisions = resolutionTexts.isEmpty ? reduced.decisions.map { $0.text } : resolutionTexts
         let issueTexts = minutes.openIssues.map { $0.text }
@@ -215,14 +222,14 @@ public enum MeetingEvaluation {
             osVersion: ProcessInfo.processInfo.operatingSystemVersionString,
             model: model.rawValue, promptVersion: OfflineAnalysisContract.promptVersion,
             audioSeconds: duration.isFinite ? duration : 0, languageHint: languageCode,
-            turns: turns, tasks: actions, rawTasks: rawTasks, decisions: decisions, openIssues: openIssues,
+            turns: turns, tasks: actions, rawTasks: rawTasks, taskFindings: findings, decisions: decisions, openIssues: openIssues,
             summary: overview, speakerWarning: warning,
             timings: EvaluationResult.Timings(
                 totalMs: totalMs, transcribeMs: timings.transcriptionMs, speakersMs: timings.speakersMs,
                 minutesMs: timings.minutesMs, modelLoadMs: timings.modelLoadMs, modelLoads: timings.modelLoads,
                 chunks: timings.chunkMs.count, chunkAvgMs: chunkAverage, chunkMaxMs: timings.chunkMs.max() ?? 0,
                 cpuChunks: timings.cpuChunks, backgroundRetries: timings.backgroundRetries,
-                fallbackChunks: fallbackChunks),
+                fallbackChunks: fallbackChunks, taskStepMs: timings.taskStepMs),
             stageMarks: stages.snapshot(), peakFootprintMB: Int(peakBytes / 1_048_576),
             thermalStateEnd: ProcessInfo.processInfo.thermalState.rawValue)
     }

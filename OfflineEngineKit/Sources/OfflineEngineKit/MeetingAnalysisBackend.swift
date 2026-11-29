@@ -17,11 +17,20 @@ protocol MeetingAnalysisSession {
                          participants: [String], agenda: String?) throws -> Int
     func analyze(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?,
                  participants: [String], agenda: String?) throws -> LocalAnalysisResult
+    /// Task step 1: the lines (zero-based) that ask, assign or promise future work, each with a short
+    /// English title. nil means the session cannot answer and the step is skipped.
+    func findTaskLines(_ lines: [String]) throws -> [TaskLineSelection]?
+    /// Task step 2: who must do the work in `line`, chosen only from `names`.
+    func chooseTaskOwner(title: String, before: [String], line: String, after: [String],
+                         names: [String]) throws -> TaskOwnerChoice
 }
 
 extension MeetingAnalysisSession {
     func rankOverviewFacts(_ facts: [String]) throws -> [Int] { [] }
     func reviewCaptionContext(_ contexts: [[String: String]]) throws -> [Int]? { nil }
+    func findTaskLines(_ lines: [String]) throws -> [TaskLineSelection]? { nil }
+    func chooseTaskOwner(title: String, before: [String], line: String, after: [String],
+                         names: [String]) throws -> TaskOwnerChoice { .unsupported }
 
     var placement: ComputePlacement { .independent }
 
