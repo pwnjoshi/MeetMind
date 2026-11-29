@@ -158,6 +158,7 @@ enum LocalSpeech {
             _ = try? await engine.loadTokenizerIfNeeded()
             var run = SpeechDecodeStats()
             run.runs = 1
+            _ = phraseTally.take()
             let turns: [AnalysisTurn]
             if let fixed = languageCode, !fixed.isEmpty {
                 turns = try await transcribeWholeFile(engine: engine, audio: audio, fixedLanguage: fixed,
@@ -169,6 +170,9 @@ enum LocalSpeech {
                 turns = try await transcribeWholeFile(engine: engine, audio: audio, fixedLanguage: nil,
                                                       vocabulary: vocabulary, memory: memory, stats: &run)
             }
+            let tally = phraseTally.take()
+            run.segments = tally.segments
+            run.unsplitSegments = tally.unsplit
             SpeechDiagnostics.record(run)
             log.info("\(run.description, privacy: .public)")
             try Task.checkCancellation()
@@ -492,6 +496,25 @@ enum LocalSpeech {
         }
         return (turns, results.first?.language)
     }
+    /// Counts segments, and segments kept whole because word timestamps were unusable, for SpeechDecodeStats.
+    final class PhraseTally: @unchecked Sendable {
+        private let lock = NSLock()
+        private var segments = 0
+        private var unsplit = 0
+        func count(segment: Bool, unsplit isUnsplit: Bool) {
+            lock.lock()
+            if segment { segments += 1 }
+            if isUnsplit { unsplit += 1 }
+            lock.unlock()
+        }
+        func take() -> (segments: Int, unsplit: Int) {
+            lock.lock()
+            defer { segments = 0; unsplit = 0; lock.unlock() }
+            return (segments, unsplit)
+        }
+    }
+    static let phraseTally = PhraseTally()
+
     /// Keep short replies and pauses independently timestamped for speaker matching.
     /// Fall back to the original segment if alignment omits or changes any words.
     private static func phraseTurns(_ segment: TranscriptionSegment, firstIndex: Int) -> [AnalysisTurn] {
@@ -501,9 +524,14 @@ enum LocalSpeech {
         }
         let original = segment.text.trimmingCharacters(in: .whitespacesAndNewlines)
         let fallback = [turn(original, start: segment.start, end: segment.end, offset: 0)]
+        let multiWord = original.split(whereSeparator: \.isWhitespace).count > 1
+        phraseTally.count(segment: true, unsplit: false)
         guard let words = segment.words, words.count > 1,
               words.map(\.word).joined().split(whereSeparator: \.isWhitespace)
-                == original.split(whereSeparator: \.isWhitespace) else { return fallback }
+                == original.split(whereSeparator: \.isWhitespace) else {
+            if multiWord { phraseTally.count(segment: false, unsplit: true) }
+            return fallback
+        }
         var result: [AnalysisTurn] = []
         var group = Array(words.prefix(0))
         func flush() {
