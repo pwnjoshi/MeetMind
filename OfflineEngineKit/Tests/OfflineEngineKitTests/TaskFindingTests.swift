@@ -56,10 +56,12 @@ final class TaskFindingTests: XCTestCase {
             turn("t2", "And for Selin, I would love if you can redo the pricing page.", at: 5),
             turn("t3", "We checked the Figma site and the Figma plugin today.", at: 10),
             turn("t4", "okay so selin will be doing the vendor review and marco takes the design.", at: 15),
-            turn("t5", "Our budget is tight, and for our team that is fine.", at: 20)
+            turn("t5", "Our budget is tight, and for our team that is fine.", at: 20),
+            turn("t6", "One was too slow. The third one was the best fit.", at: 25)
         ]
         let names = TaskFindingPlanner.candidateNames(turns: turns, participants: [], speakerNames: [:])
         XCTAssertFalse(names.contains("Our"), "a capitalised everyday word is not a person: \(names)")
+        XCTAssertFalse(names.contains("One"), "a number word is not a person: \(names)")
         XCTAssertTrue(names.contains("Marco"), "\(names)")
         XCTAssertTrue(names.contains("Selin"), "\(names)")
         XCTAssertFalse(names.contains("Figma"), "a product named twice but never as a person: \(names)")
@@ -270,6 +272,8 @@ final class TaskFindingTests: XCTestCase {
                       turn("t4", "Where the second warehouse keeps its spare parts for the vans.", at: 15)]
         XCTAssertTrue(MinutesBuilder.isSpokenFragment("Tell me what you all finished this sprint, I need it for the report.", turns: spoken))
         XCTAssertTrue(MinutesBuilder.isSpokenFragment("Where the second warehouse keeps its spare parts for the vans.", turns: spoken))
+        let verbFirst = [turn("t5", "Was the cheapest supplier for the spare parts order.", at: 20)]
+        XCTAssertTrue(MinutesBuilder.isSpokenFragment("Was the cheapest supplier for the spare parts order.", turns: verbFirst))
     }
 
     // MARK: Pipeline with a scripted model
