@@ -123,7 +123,8 @@ public enum MeetingAnalysisReducer {
             : []
         let openMatters = openSubjectSets(openIssues)
         var modelTasks: [SuggestedTask] = []
-        for generated in generatedTasks {
+        // With the two task steps available, their findings replace the per-chunk model tasks.
+        for generated in checkpoint.taskFindings == nil ? generatedTasks : [] {
             guard let cleaned = cleanedTask(generated) else { continue }
             let focused = focus(for: cleaned.title, evidence: cleaned.evidence, grounding)
             let citedIDs = Set(cleaned.evidence.map(\.turnID))
@@ -150,10 +151,35 @@ public enum MeetingAnalysisReducer {
             guard !isNonActionTask(candidate, grounding, openMatters) else { continue }
             modelTasks.append(englishTask(candidate))
         }
-        var tasks = deduplicateTasks(modelTasks, order: turnOrder)
-        tasks = mergeTasks(tasks, with: floorTasks, order: turnOrder)
+        var tasks: [SuggestedTask]
+        if let findings = checkpoint.taskFindings {
+            let owners = TaskFindingPlanner.candidateNames(turns: verifiedTurns, participants: participants,
+                                                           speakerNames: speakerNames)
+            let found = tasksFromFindings(findings, turns: verifiedTurns, floor: floorTasks, owners: owners)
+            // A rule task on a sentence the model steps already handled is the same task; the checked finding wins.
+            let handled = sentenceKeys(found.flatMap { $0.evidence.prefix(1) }, grounding)
+            let remaining = floorTasks.filter { sentenceKeys(Array($0.evidence.prefix(1)), grounding).isDisjoint(with: handled) }
+            tasks = mergeTasks(deduplicateTasks(found, order: turnOrder), with: remaining, order: turnOrder)
+            tasks = tasks.map { task in
+                SuggestedTask(title: tidyTaskTitle(task.title), category: task.category, owner: task.owner,
+                              deadlineText: task.deadlineText, priority: task.priority, evidence: task.evidence)
+            }
+        } else {
+            tasks = deduplicateTasks(modelTasks, order: turnOrder)
+            tasks = mergeTasks(tasks, with: floorTasks, order: turnOrder)
+        }
+        tasks = supersedeReassignedTasks(tasks, order: turnOrder)
         tasks = Array(applyLaterTaskUpdates(reconcileExplicitTransfers(tasks, order: turnOrder),
                                       turns: verifiedTurns, order: turnOrder).prefix(24))
+        if checkpoint.taskFindings != nil {
+            // A request the model steps turned into a task ("if you can find a lighter model ...") is not also an
+            // open question.
+            let taskSentences = sentenceKeys(tasks.flatMap { $0.evidence.prefix(1) }, grounding)
+            openIssues.removeAll { issue in
+                let keys = sentenceKeys(issue.evidence, grounding)
+                return !keys.isEmpty && keys.isSubset(of: taskSentences)
+            }
+        }
 
         let ranked = (checkpoint.rankedOverviewFacts ?? []).filter { fact in
             discussion.contains { candidate in
@@ -500,6 +526,102 @@ public enum MeetingAnalysisReducer {
             }
         }
         return updated.enumerated().compactMap { closed.contains($0.offset) ? nil : $0.element }
+    }
+
+    // MARK: - Tasks from the two model steps
+
+    /// Tasks from the model's task steps, after code checks: the sentence must be in the transcript, the request must
+    /// not have been refused or cancelled, the title's object words must come from the sentence, and the owner must
+    /// be one of the meeting's names. A rule owner is used when the model chose nobody, or when the rule's name is
+    /// spoken in the sentence itself ("Neha, you continue ...").
+    private static func tasksFromFindings(_ findings: [TaskFinding], turns: [AnalysisTurn], floor: [SuggestedTask],
+                                          owners: [String]) -> [SuggestedTask] {
+        let texts = Dictionary(turns.map { ($0.id, $0.text) }, uniquingKeysWith: { first, _ in first })
+        var result: [SuggestedTask] = []
+        for finding in findings {
+            let sentence = finding.sentence
+            guard !sentence.isEmpty, let text = texts[finding.turnID], text.contains(sentence) else { continue }
+            let evidence = [SourceEvidence(turnID: finding.turnID, quote: sentence)]
+            guard !ActionExtractor.isRefusedRequest(evidence: evidence, in: turns) else { continue }
+            let rule = floor.first { task in
+                guard let first = task.evidence.first, first.turnID == finding.turnID else { return false }
+                return first.quote.contains(sentence) || sentence.contains(first.quote)
+            }
+            guard let title = groundedTitle(finding.title, sentence: sentence) ?? rule?.title, isSubstantive(title) else { continue }
+            var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
+            if let ruleOwner = rule?.owner, owner == nil || namedIn(sentence, ruleOwner) { owner = ruleOwner }
+            let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
+            let support = rule.map { Array($0.evidence.dropFirst()) } ?? []
+            result.append(SuggestedTask(title: title, category: category(for: title), owner: owner,
+                                        deadlineText: deadline, priority: nil, evidence: uniqueEvidence(evidence + support)))
+        }
+        return result
+    }
+
+    /// The model's title when at least half of its object words come from the sentence; nil when it was invented.
+    private static func groundedTitle(_ raw: String, sentence: String) -> String? {
+        let english = HindiText.containsDevanagari(raw) ? HindiText.englishPhrase(raw) : raw
+        let title = tidyTaskTitle(polishedTask(english))
+        guard isSubstantive(title), TaskGrounding.claimDetailsMatch(title, cited: [sentence]) else { return nil }
+        let object = verbAndObject(title).object
+        guard !object.isEmpty else { return nil }
+        let source = stems(sentence).union(stems(HindiText.englishPhrase(sentence)))
+            .union(stems(HindiRomanizer.romanize(sentence)))
+        let supported = object.filter { source.contains($0) }.count
+        return Double(supported) / Double(object.count) >= 0.5 ? title : nil
+    }
+
+    private static func namedIn(_ sentence: String, _ name: String) -> Bool {
+        guard let first = normalize(name).split(separator: " ").first else { return false }
+        return normalize(sentence).split(separator: " ").contains(first)
+    }
+
+    /// Spoken filler left in a task title: repeated words, ", right,", a trailing "which ..." aside, "your",
+    /// and closers such as "as you said".
+    static func tidyTaskTitle(_ title: String) -> String {
+        var text = title
+        let steps: [(String, String)] = [
+            (#"(?i)\b([\p{L}']+)(?:\s+\1\b)+"#, "$1"),
+            (#"(?i),\s*(?:right|okay|ok|you know|i mean)\s*(?=,|$)"#, ""),
+            (#"(?i),\s*(?:which|because|since)\b.*$"#, ""),
+            (#"(?i)\byour(?:self)?\b\s*"#, ""),
+            (#"(?i)\s+(?:as\s+you\s+said|as\s+we\s+discussed|whatever\s+we\s+discussed.*|from\s+now\s+on)$"#, "")
+        ]
+        for (pattern, template) in steps {
+            text = text.replacingOccurrences(of: pattern, with: template, options: .regularExpression)
+        }
+        text = text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        let tidy = polishedTask(text)
+        return isSubstantive(tidy) ? tidy : title
+    }
+
+    /// A later swap ("you take the UI part, and Garima will do the model search") replaces the earlier owner of the
+    /// same work. It applies only when the earlier owner is given other work at that point, so two people asked to
+    /// do similar things both keep their tasks.
+    private static func supersedeReassignedTasks(_ tasks: [SuggestedTask], order: [String: Int]) -> [SuggestedTask] {
+        func position(_ task: SuggestedTask) -> Int { task.evidence.compactMap { order[$0.turnID] }.min() ?? Int.max }
+        func overlaps(_ lhs: Set<String>, _ rhs: Set<String>) -> Bool {
+            let shared = lhs.intersection(rhs).count
+            return shared > 0 && Double(shared) / Double(max(1, min(lhs.count, rhs.count))) >= 0.5
+        }
+        var dropped = Set<Int>()
+        for (index, earlier) in tasks.enumerated() {
+            guard let earlierOwner = earlier.owner, position(earlier) != Int.max else { continue }
+            let work = verbAndObject(earlier.title).object
+            guard !work.isEmpty else { continue }
+            let replaced = tasks.indices.contains { other in
+                let later = tasks[other]
+                guard other != index, let laterOwner = later.owner, normalize(laterOwner) != normalize(earlierOwner),
+                      position(later) != Int.max, position(later) > position(earlier),
+                      overlaps(work, verbAndObject(later.title).object) else { return false }
+                return tasks.indices.contains { next in
+                    next != index && tasks[next].owner.map(normalize) == normalize(earlierOwner)
+                        && position(tasks[next]) > position(earlier) && abs(position(tasks[next]) - position(later)) <= 2
+                }
+            }
+            if replaced { dropped.insert(index) }
+        }
+        return tasks.enumerated().compactMap { dropped.contains($0.offset) ? nil : $0.element }
     }
 
     private static func isHindiGrounded(_ task: SuggestedTask) -> Bool {

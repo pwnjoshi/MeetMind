@@ -444,7 +444,10 @@ enum ActionExtractor {
         return values
     }
 
-    private static let pronounObjects: Set<String> = Set<String>(["it", "that", "this", "them", "those", "these", "same", "one", "so"])
+    /// A first-person promise whose only object is one of these ("I'll do it", "I'll tell you") names no deliverable.
+    private static let pronounObjects: Set<String> = Set<String>([
+        "it", "that", "this", "them", "those", "these", "same", "one", "so", "you", "me", "us", "him", "her", "all"
+    ])
 
     private static func extract(_ sentence: String, turn: AnalysisTurn, rules: [Rule],
                                 context: ExtractionContext) -> SuggestedTask? {
