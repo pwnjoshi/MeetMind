@@ -556,7 +556,9 @@ public enum MeetingAnalysisReducer {
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
             if let ruleOwner = rule?.owner, owner == nil || namedIn(sentence, ruleOwner) { owner = ruleOwner }
             // A person named at the start of the line is the one being told ("Yusuf, can you ...", "Ben will ...").
-            if let addressed = openingName(sentence, names: owners) { owner = addressed }
+            if let addressed = openingName(sentence, names: owners) ?? soleNamedPerson(sentence, names: owners) {
+                owner = addressed
+            }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
             let support = rule.map { Array($0.evidence.dropFirst()) } ?? []
             result.append(SuggestedTask(title: title, category: category(for: title), owner: owner,
@@ -660,6 +662,18 @@ public enum MeetingAnalysisReducer {
             }
         }
         return nil
+    }
+
+    /// The one candidate the line itself names ("I would recommend that Maya looks at ..."), unless the name is only
+    /// the receiver ("share them with Maya", "send it to Maya"). Two or more names leave the model's choice alone.
+    static func soleNamedPerson(_ sentence: String, names: [String]) -> String? {
+        var found: [String] = []
+        for name in names where !name.isEmpty {
+            let escaped = NSRegularExpression.escapedPattern(for: name)
+            let pattern = #"(?i)(?<!\bwith )(?<!\bto )(?<!\bfrom )(?<!\babout )(?<!\bby )\b"# + escaped + #"\b"#
+            if sentence.range(of: pattern, options: .regularExpression) != nil { found.append(name) }
+        }
+        return found.count == 1 ? found[0] : nil
     }
 
     private static func namedIn(_ sentence: String, _ name: String) -> Bool {
