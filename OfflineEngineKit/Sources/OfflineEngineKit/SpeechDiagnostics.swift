@@ -18,6 +18,10 @@ public struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
     /// Time spent planning regions and decoding them.
     public var planSeconds = 0.0
     public var decodeSeconds = 0.0
+    /// Whisper segments produced, and those kept whole because word timestamps were missing or did not match the
+    /// text. Unsplit segments merge several speakers into one long turn.
+    public var segments = 0
+    public var unsplitSegments = 0
 
     public init() {}
 
@@ -31,13 +35,15 @@ public struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
         speechSeconds += other.speechSeconds
         planSeconds += other.planSeconds
         decodeSeconds += other.decodeSeconds
+        segments += other.segments
+        unsplitSegments += other.unsplitSegments
     }
 
     public var description: String {
         func rounded(_ value: Double) -> String { String(format: "%.1f", value) }
         return "speech runs=\(runs) wholeFile=\(wholeFileRuns) regions=\(regions) detections=\(detections) "
             + "redecodes=\(redecodes) audio=\(rounded(audioSeconds))s speech=\(rounded(speechSeconds))s "
-            + "plan=\(rounded(planSeconds))s decode=\(rounded(decodeSeconds))s"
+            + "plan=\(rounded(planSeconds))s decode=\(rounded(decodeSeconds))s segments=\(segments) unsplit=\(unsplitSegments)"
     }
 }
 

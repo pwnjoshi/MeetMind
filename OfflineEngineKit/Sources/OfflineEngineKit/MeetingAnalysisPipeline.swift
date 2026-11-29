@@ -248,8 +248,8 @@ public actor MeetingAnalysisPipeline {
             memory = SpeechLanguageMemory()
             languageMemories[meetingID] = memory
         }
-        return SpeechRequest(languageCode: languageCode,
-                             vocabulary: SpeechVocabulary.make(participants: participants, agenda: agenda), memory: memory)
+        let vocabulary = SpeechPromptSettings.apply(SpeechVocabulary.make(participants: participants, agenda: agenda))
+        return SpeechRequest(languageCode: languageCode, vocabulary: vocabulary, memory: memory)
     }
 
     private func preparedWindows(meetingID: UUID) throws -> [PreparedRecordingChunk] {

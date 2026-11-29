@@ -20,6 +20,8 @@ enum EvaluationRunner {
     struct LabelContext {
         var participants: [String] = []
         var agenda: String?
+        /// Optional "speechPrompt" ("mixed", "latin" or "off") to compare how attendee names are given to Whisper.
+        var speechPrompt: SpeechPromptMode?
     }
 
     static let audioExtensions = ["m4a", "wav", "caf", "mp3", "aac", "mp4"]
@@ -78,6 +80,7 @@ enum EvaluationRunner {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
         context.agenda = points.isEmpty ? nil : points.joined(separator: "\n")
+        context.speechPrompt = (object["speechPrompt"] as? String).flatMap(SpeechPromptMode.init(rawValue:))
         return context
     }
 
@@ -158,7 +161,8 @@ enum EvaluationRunner {
             do {
                 let result = try await MeetingEvaluation.run(
                     id: name, audio: audio, participants: context.participants, agenda: context.agenda,
-                    languageCode: options.language, commit: commit, device: device, scratchRoot: scratch)
+                    languageCode: options.language, commit: commit, device: device, scratchRoot: scratch,
+                    speechPrompt: context.speechPrompt)
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                 let data = try encoder.encode(result)

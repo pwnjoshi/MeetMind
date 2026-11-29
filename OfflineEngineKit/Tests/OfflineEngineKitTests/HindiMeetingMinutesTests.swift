@@ -224,4 +224,17 @@ final class HindiMeetingMinutesTests: XCTestCase {
         XCTAssertTrue(prompt.contains("Launch, date, Vendor, budget"))
         XCTAssertFalse((vocabulary?.promptText(languageCode: "en") ?? "").contains("\u{0928}\u{092E}\u{0938}\u{094D}\u{0924}\u{0947}"))
     }
+
+    func testEvaluationPromptOverrideSwitchesStyleOrTurnsThePromptOff() {
+        let vocabulary = SpeechVocabulary.make(participants: ["Neha", "Pawan"], agenda: nil)
+        defer { SpeechPromptSettings.evaluationOverride = nil }
+        SpeechPromptSettings.evaluationOverride = nil
+        XCTAssertEqual(SpeechPromptSettings.apply(vocabulary), vocabulary, "production keeps the shipped prompt")
+        SpeechPromptSettings.evaluationOverride = .latinOnly
+        let latin = SpeechPromptSettings.apply(vocabulary)?.promptText(languageCode: nil) ?? ""
+        XCTAssertEqual(latin, "Meeting with Neha, Pawan.")
+        SpeechPromptSettings.evaluationOverride = .off
+        XCTAssertNil(SpeechPromptSettings.apply(vocabulary))
+        XCTAssertEqual(Set(SpeechPromptMode.allCases.map(\.rawValue)), ["mixed", "latin", "off"])
+    }
 }

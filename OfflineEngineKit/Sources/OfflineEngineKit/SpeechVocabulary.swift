@@ -6,8 +6,16 @@ struct SpeechVocabulary: Sendable, Equatable {
     static let maxPromptTokens = 60
     static let maxTerms = 8
 
+    enum Style: Sendable, Equatable {
+        /// With Hindi or automatic language, a Devanagari greeting around Latin names (the shipped behaviour).
+        case mixedScript
+        /// Always the plain English sentence ("Meeting with A, B.").
+        case latinOnly
+    }
+
     var names: [String]
     var terms: [String]
+    var style: Style = .mixedScript
 
     /// Nil when the meeting has neither named attendees nor agenda words.
     static func make(participants: [String], agenda: String?) -> SpeechVocabulary? {
@@ -41,7 +49,7 @@ struct SpeechVocabulary: Sendable, Equatable {
     func promptText(languageCode: String?) -> String {
         let nameList = names.joined(separator: ", ")
         let termList = terms.joined(separator: ", ")
-        if languageCode == "en" {
+        if languageCode == "en" || style == .latinOnly {
             var parts: [String] = []
             if !nameList.isEmpty { parts.append("Meeting with " + nameList + ".") }
             if !termList.isEmpty { parts.append("Topics: " + termList + ".") }
@@ -71,6 +79,36 @@ final class SpeechLanguageMemory: @unchecked Sendable {
         lock.lock()
         stored = code
         lock.unlock()
+    }
+}
+
+/// How attendee names are given to Whisper. Set only by the offline evaluation, to compare prompt styles on the
+/// same build; production always uses the default (nil, the shipped mixed-script prompt).
+public enum SpeechPromptMode: String, Sendable, CaseIterable {
+    case mixedScript = "mixed"
+    case latinOnly = "latin"
+    case off = "off"
+}
+
+enum SpeechPromptSettings {
+    private static let lock = NSLock()
+    private static var stored: SpeechPromptMode?
+
+    static var evaluationOverride: SpeechPromptMode? {
+        get { lock.lock(); defer { lock.unlock() }; return stored }
+        set { lock.lock(); stored = newValue; lock.unlock() }
+    }
+
+    /// The vocabulary to prime Whisper with under the current override.
+    static func apply(_ vocabulary: SpeechVocabulary?) -> SpeechVocabulary? {
+        switch evaluationOverride {
+        case .off?: return nil
+        case .latinOnly?:
+            var latin = vocabulary
+            latin?.style = .latinOnly
+            return latin
+        case .mixedScript?, nil: return vocabulary
+        }
     }
 }
 

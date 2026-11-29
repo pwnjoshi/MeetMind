@@ -119,6 +119,18 @@ public struct EvaluationResult: Codable, Sendable {
         public let taskStepMs: Int
     }
 
+    /// Speech decoding counters (numbers only) and the attendee-name prompt style the run used.
+    public struct Speech: Codable, Sendable {
+        public let prompt: String
+        public let regions: Int
+        public let detections: Int
+        public let redecodes: Int
+        public let wholeFileRuns: Int
+        public let decodeSeconds: Double
+        public let segments: Int
+        public let unsplitSegments: Int
+    }
+
     public struct StageMark: Codable, Sendable {
         public let stage: String
         public let elapsedMs: Int
@@ -146,6 +158,7 @@ public struct EvaluationResult: Codable, Sendable {
     public let summary: String
     public let speakerWarning: String?
     public let timings: Timings
+    public let speech: Speech
     public let stageMarks: [StageMark]
     public let peakFootprintMB: Int
     public let thermalStateEnd: Int
@@ -164,7 +177,7 @@ public enum MeetingEvaluation {
     /// the host scorer needs. The checkpoint folder is created and removed inside `scratchRoot`.
     public static func run(id: String, audio: URL, participants: [String], agenda: String?,
                            languageCode: String?, commit: String, device: String,
-                           scratchRoot: URL) async throws -> EvaluationResult {
+                           scratchRoot: URL, speechPrompt: SpeechPromptMode? = nil) async throws -> EvaluationResult {
         let fileManager = FileManager.default
         let meetingID = UUID()
         let root = scratchRoot.appendingPathComponent("eval-" + meetingID.uuidString, isDirectory: true)
@@ -172,6 +185,9 @@ public enum MeetingEvaluation {
         defer { try? fileManager.removeItem(at: root) }
 
         let pipeline = MeetingAnalysisPipeline.makeEvaluationPipeline(checkpointRoot: root)
+        SpeechPromptSettings.evaluationOverride = speechPrompt
+        defer { SpeechPromptSettings.evaluationOverride = nil }
+        SpeechDiagnostics.reset()
         let model = VidurModel.selected
         let duration = try await AVURLAsset(url: audio).load(.duration).seconds
         let meetingDate = Date()
@@ -195,6 +211,7 @@ public enum MeetingEvaluation {
         let timings = await pipeline.lastStageTimings
         let fallbackChunks = await pipeline.lastAnalysisFallbackChunks
         let warning = await pipeline.lastSpeakerWarning
+        let speechStats = SpeechDiagnostics.totals()
 
         let reduced = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
                                                     meetingDate: meetingDate, timeZone: zone)
@@ -230,6 +247,11 @@ public enum MeetingEvaluation {
                 chunks: timings.chunkMs.count, chunkAvgMs: chunkAverage, chunkMaxMs: timings.chunkMs.max() ?? 0,
                 cpuChunks: timings.cpuChunks, backgroundRetries: timings.backgroundRetries,
                 fallbackChunks: fallbackChunks, taskStepMs: timings.taskStepMs),
+            speech: EvaluationResult.Speech(
+                prompt: participants.isEmpty && agenda == nil ? "none" : (speechPrompt ?? .mixedScript).rawValue,
+                regions: speechStats.regions, detections: speechStats.detections, redecodes: speechStats.redecodes,
+                wholeFileRuns: speechStats.wholeFileRuns, decodeSeconds: speechStats.decodeSeconds,
+                segments: speechStats.segments, unsplitSegments: speechStats.unsplitSegments),
             stageMarks: stages.snapshot(), peakFootprintMB: Int(peakBytes / 1_048_576),
             thermalStateEnd: ProcessInfo.processInfo.thermalState.rawValue)
     }
