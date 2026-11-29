@@ -185,6 +185,41 @@ final class TaskFindingTests: XCTestCase {
                        "Continue with the vendor shortlist")
     }
 
+    func testShortAcknowledgementIsNotASecondTask() {
+        let turns = [turn("t1", "Tara, could you handle the vendor contract?", at: 0),
+                     turn("t2", "Yes, I'll take it.", speaker: "S2", at: 5)]
+        let findings = [TaskFinding(turnID: "t1", sentence: turns[0].text, title: "Handle the vendor contract", owner: "Tara"),
+                        TaskFinding(turnID: "t2", sentence: turns[1].text, title: "Take the vendor contract", owner: "Tara")]
+        let reduced = reduce(turns, findings: findings, participants: ["Tara"])
+        XCTAssertEqual(reduced.tasks.count, 1, describe(reduced))
+        XCTAssertTrue(MeetingAnalysisReducer.isShortAcknowledgement("Haan, bhej dunga."))
+        XCTAssertFalse(MeetingAnalysisReducer.isShortAcknowledgement("Yes, please invite them."))
+        XCTAssertFalse(MeetingAnalysisReducer.isShortAcknowledgement("Okay, I'll send you the stack traces after lunch."))
+    }
+
+    func testOnlyRequestingQuestionsCanBeTasks() {
+        XCTAssertTrue(MeetingAnalysisReducer.isNonRequestQuestion("Did everyone see the email from the client?"))
+        XCTAssertTrue(MeetingAnalysisReducer.isNonRequestQuestion("Should we also translate the app into Tamil?"))
+        XCTAssertFalse(MeetingAnalysisReducer.isNonRequestQuestion("Yusuf, can you update the project plan?"))
+        XCTAssertFalse(MeetingAnalysisReducer.isNonRequestQuestion("And Nidhi, you continue with the bug fixes, right?"))
+        XCTAssertFalse(MeetingAnalysisReducer.isNonRequestQuestion("Please share the deck."))
+        let sentence = "Did everyone see the email from the client?"
+        let reduced = reduce([turn("t1", sentence, at: 0)],
+                             findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "See the email from the client", owner: nil)])
+        XCTAssertTrue(reduced.tasks.isEmpty, describe(reduced))
+    }
+
+    func testNameOpeningTheLineIsTheOwner() {
+        XCTAssertEqual(MeetingAnalysisReducer.openingName("Yusuf, can you update the plan?", names: ["Simran", "Yusuf"]), "Yusuf")
+        XCTAssertEqual(MeetingAnalysisReducer.openingName("And Ben will prepare the checklist.", names: ["Asha", "Ben"]), "Ben")
+        XCTAssertNil(MeetingAnalysisReducer.openingName("Share them with Ananya before the review.", names: ["Ananya", "Dev"]))
+        let sentence = "Ben, prepare the launch checklist by Wednesday."
+        let reduced = reduce([turn("t1", sentence, at: 0)],
+                             findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Prepare the launch checklist", owner: "Asha")],
+                             participants: ["Asha", "Ben"])
+        XCTAssertEqual(reduced.tasks.map(\.owner), ["Ben"], describe(reduced))
+    }
+
     func testTidyTitleRemovesSpokenFiller() {
         XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Continue focusing more on the models, right, which is more suitable"),
                        "Continue focusing more on the models")
