@@ -248,7 +248,7 @@ public enum MeetingEvaluation {
                 cpuChunks: timings.cpuChunks, backgroundRetries: timings.backgroundRetries,
                 fallbackChunks: fallbackChunks, taskStepMs: timings.taskStepMs),
             speech: EvaluationResult.Speech(
-                prompt: participants.isEmpty && agenda == nil ? "none" : (speechPrompt ?? .mixedScript).rawValue,
+                prompt: participants.isEmpty && agenda == nil ? "none" : (speechPrompt ?? .off).rawValue,
                 regions: speechStats.regions, detections: speechStats.detections, redecodes: speechStats.redecodes,
                 wholeFileRuns: speechStats.wholeFileRuns, decodeSeconds: speechStats.decodeSeconds,
                 segments: speechStats.segments, unsplitSegments: speechStats.unsplitSegments),

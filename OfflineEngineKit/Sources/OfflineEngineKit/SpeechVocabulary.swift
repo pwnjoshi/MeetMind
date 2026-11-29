@@ -82,8 +82,10 @@ final class SpeechLanguageMemory: @unchecked Sendable {
     }
 }
 
-/// How attendee names are given to Whisper. Set only by the offline evaluation, to compare prompt styles on the
-/// same build; production always uses the default (nil, the shipped mixed-script prompt).
+/// How attendee names are given to Whisper. Production sends no prompt: measured on an iPhone 15 with attendees
+/// entered, the mixed-script prompt overheated the phone, and even the Latin prompt made Whisper decode five times
+/// as many regions again in another language (twice the decode time) and merge speakers into half as many turns,
+/// while names were spelled correctly without it. The offline evaluation can still choose a style to re-test it.
 public enum SpeechPromptMode: String, Sendable, CaseIterable {
     case mixedScript = "mixed"
     case latinOnly = "latin"
@@ -99,15 +101,15 @@ enum SpeechPromptSettings {
         set { lock.lock(); stored = newValue; lock.unlock() }
     }
 
-    /// The vocabulary to prime Whisper with under the current override.
+    /// The vocabulary to prime Whisper with: none in production, or the style an evaluation asked for.
     static func apply(_ vocabulary: SpeechVocabulary?) -> SpeechVocabulary? {
         switch evaluationOverride {
-        case .off?: return nil
+        case .off?, nil: return nil
         case .latinOnly?:
             var latin = vocabulary
             latin?.style = .latinOnly
             return latin
-        case .mixedScript?, nil: return vocabulary
+        case .mixedScript?: return vocabulary
         }
     }
 }
