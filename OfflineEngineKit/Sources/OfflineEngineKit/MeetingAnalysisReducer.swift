@@ -543,6 +543,10 @@ public enum MeetingAnalysisReducer {
             guard !sentence.isEmpty, let text = texts[finding.turnID], text.contains(sentence) else { continue }
             let evidence = [SourceEvidence(turnID: finding.turnID, quote: sentence)]
             guard !ActionExtractor.isRefusedRequest(evidence: evidence, in: turns) else { continue }
+            // "Yes, I'll take it" accepts the request before it, which is already the task.
+            guard !isShortAcknowledgement(sentence) else { continue }
+            // "Did everyone see the email?" asks for information; only "can you ...?" style questions request work.
+            guard !isNonRequestQuestion(sentence) else { continue }
             let rule = floor.first { task in
                 guard let first = task.evidence.first, first.turnID == finding.turnID else { return false }
                 return first.quote.contains(sentence) || sentence.contains(first.quote)
@@ -551,6 +555,8 @@ public enum MeetingAnalysisReducer {
                   isSubstantive(title) else { continue }
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
             if let ruleOwner = rule?.owner, owner == nil || namedIn(sentence, ruleOwner) { owner = ruleOwner }
+            // A person named at the start of the line is the one being told ("Yusuf, can you ...", "Ben will ...").
+            if let addressed = openingName(sentence, names: owners) { owner = addressed }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
             let support = rule.map { Array($0.evidence.dropFirst()) } ?? []
             result.append(SuggestedTask(title: title, category: category(for: title), owner: owner,
@@ -617,6 +623,43 @@ public enum MeetingAnalysisReducer {
             return String(lower.dropLast())
         }
         return word
+    }
+
+    private static let acknowledgementOpeners: Set<String> = [
+        "yes", "yeah", "yep", "sure", "okay", "ok", "haan", "han", "haanji", "theek", "thik", "ji", "done", "fine",
+        "alright", "will", "absolutely", "definitely"
+    ]
+
+    /// A reply of up to six words that opens with "yes", "sure", "haan" and does not itself ask anyone for anything.
+    static func isShortAcknowledgement(_ sentence: String) -> Bool {
+        let words = normalize(sentence).split(separator: " ").map(String.init)
+        guard let first = words.first, words.count <= 6, acknowledgementOpeners.contains(first) else { return false }
+        return !words.contains("please") && !words.contains("you")
+    }
+
+    /// A question that asks for information. Tag endings ("..., right?", "na?") make an instruction, not a question,
+    /// and "can / could / will / would you ...?" or "please" questions do request work.
+    static func isNonRequestQuestion(_ sentence: String) -> Bool {
+        let trimmed = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        let untagged = trimmed.replacingOccurrences(
+            of: #"(?i)[,\s]+(?:right|okay|ok|na|no|theek hai|thik hai|yeah)\s*\?\s*$"#, with: ".", options: .regularExpression)
+        guard untagged.hasSuffix("?") else { return false }
+        return untagged.range(of: #"(?i)\b(?:can|could|will|would)\s+you\b|\bplease\b"#, options: .regularExpression) == nil
+    }
+
+    /// The candidate named at the very start of the line, as an address ("Ben, ...") or as the subject of an
+    /// assignment ("Ben will ...", "Ben should ...", "Ben to ...").
+    static func openingName(_ sentence: String, names: [String]) -> String? {
+        let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        for name in names where !name.isEmpty {
+            let escaped = NSRegularExpression.escapedPattern(for: name)
+            let lead = #"(?i)^(?:(?:and|so|okay|ok|now|then|also)[,\s]+)?"# + escaped
+            if text.range(of: lead + #"\s*,"#, options: .regularExpression) != nil
+                || text.range(of: lead + #"\s+(?:will|should|is\s+going\s+to|to)\b"#, options: .regularExpression) != nil {
+                return name
+            }
+        }
+        return nil
     }
 
     private static func namedIn(_ sentence: String, _ name: String) -> Bool {
