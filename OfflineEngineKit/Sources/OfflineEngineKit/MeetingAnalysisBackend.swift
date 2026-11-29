@@ -17,20 +17,19 @@ protocol MeetingAnalysisSession {
                          participants: [String], agenda: String?) throws -> Int
     func analyze(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?,
                  participants: [String], agenda: String?) throws -> LocalAnalysisResult
-    /// Task step 1: the lines (zero-based) that ask, assign or promise future work, each with a short
-    /// English title. nil means the session cannot answer and the step is skipped.
-    func findTaskLines(_ lines: [String]) throws -> [TaskLineSelection]?
-    /// Task step 2: who must do the work in `line`, chosen only from `names`.
-    func chooseTaskOwner(title: String, before: [String], line: String, after: [String],
-                         names: [String]) throws -> TaskOwnerChoice
+    /// Task step 1: for every line, in order, whether it asks, assigns or promises future work.
+    /// nil means the session cannot answer and the step is skipped.
+    func markTaskLines(_ lines: [String]) throws -> [Bool]?
+    /// Task step 2: what the marked line does, a short title, and its owner chosen only from `names`.
+    /// nil means no usable answer for this line.
+    func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview?
 }
 
 extension MeetingAnalysisSession {
     func rankOverviewFacts(_ facts: [String]) throws -> [Int] { [] }
     func reviewCaptionContext(_ contexts: [[String: String]]) throws -> [Int]? { nil }
-    func findTaskLines(_ lines: [String]) throws -> [TaskLineSelection]? { nil }
-    func chooseTaskOwner(title: String, before: [String], line: String, after: [String],
-                         names: [String]) throws -> TaskOwnerChoice { .unsupported }
+    func markTaskLines(_ lines: [String]) throws -> [Bool]? { nil }
+    func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview? { nil }
 
     var placement: ComputePlacement { .independent }
 

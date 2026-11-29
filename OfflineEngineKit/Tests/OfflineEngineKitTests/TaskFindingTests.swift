@@ -50,11 +50,22 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertFalse(names.contains { SpeakerNameInference.isGenericLabel($0) }, "\(names)")
     }
 
-    func testOwnerGrammarAllowsOnlySafeNamesAndNull() {
-        let grammar = TaskFindingPlanner.ownerGrammar(names: ["Arjun", "Bad\"Name"])
+    func testReviewGrammarAllowsOnlySafeNamesNullAndKnownKinds() {
+        let grammar = TaskFindingPlanner.reviewGrammar(names: ["Arjun", "Bad\"Name"])
         XCTAssertTrue(grammar.contains("\"\\\"Arjun\\\"\""), grammar)
         XCTAssertTrue(grammar.contains("\"null\""), grammar)
         XCTAssertFalse(grammar.contains("Bad"), grammar)
+        for kind in TaskLineKind.allCases { XCTAssertTrue(grammar.contains("\\\"\(kind.rawValue)\\\""), kind.rawValue) }
+        XCTAssertEqual(grammar.components(separatedBy: "\n").count, 6, "one rule per line, no stray newlines: \(grammar)")
+    }
+
+    func testLineVerdictGrammarForcesOneAnswerPerLineInOrder() {
+        let grammar = TaskFindingPlanner.lineVerdictGrammar(count: 3)
+        let root = grammar.components(separatedBy: "\n")[0]
+        XCTAssertTrue(root.contains("\"\\\"L1\\\":\" ws verdict \",\" ws \"\\\"L2\\\":\" ws verdict \",\" ws \"\\\"L3\\\":\" ws verdict"), root)
+        XCTAssertFalse(root.contains("L4"), root)
+        XCTAssertEqual(grammar.components(separatedBy: "\n").count, 3, grammar)
+        XCTAssertGreaterThanOrEqual(TaskFindingPlanner.lineVerdictTokens(count: 30), 30 * 8)
     }
 
     func testVerifiedOwnerAcceptsOnlyListedNames() {
@@ -63,13 +74,9 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertNil(TaskFindingPlanner.verifiedOwner(nil, names: ["Arjun"]))
     }
 
-    func testSelectionsDropOutOfRangeRepeatedAndEmptyAnswers() {
-        let lines = (0..<10).map { TaskFindingPlanner.Line(turnID: "t\($0)", sentence: "Line \($0) text", speaker: nil) }
-        let answers = [TaskLineSelection(line: 0, title: "Send the list"), TaskLineSelection(line: 7, title: "Outside"),
-                       TaskLineSelection(line: 0, title: "Again"), TaskLineSelection(line: 2, title: "  ")]
-        let picked = TaskFindingPlanner.selections(answers, window: 5..<10, lines: lines)
-        XCTAssertEqual(picked.map { $0.index }, [5])
-        XCTAssertEqual(picked.map { $0.title }, ["Send the list"])
+    func testMarkedIndicesNeedAnAnswerForEveryLine() {
+        XCTAssertEqual(TaskFindingPlanner.markedIndices([false, true, false, true], window: 5..<9), [6, 8])
+        XCTAssertNil(TaskFindingPlanner.markedIndices([true, false], window: 5..<9))
     }
 
     // MARK: Reducer checks on findings
@@ -162,6 +169,22 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertFalse(reduced.openIssues.contains { $0.evidence.contains { $0.turnID == "t2" } }, describe(reduced))
     }
 
+    func testTitleWithAnObjectWordNotInTheLineIsDropped() {
+        let sentence = "Out of which the second vendor was the best."
+        let reduced = reduce([turn("t1", sentence, at: 0)],
+                             findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Find the best model", owner: nil)])
+        XCTAssertTrue(reduced.tasks.isEmpty, describe(reduced))
+    }
+
+    func testNarratedTitleBecomesTheInstruction() {
+        XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Recommend that Maya goes further on the checkout flow", names: ["Maya"]),
+                       "Go further on the checkout flow")
+        XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Rahul will be handling the model evaluation", names: ["Rahul"]),
+                       "Handle the model evaluation")
+        XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Continue with the vendor shortlist", names: ["Neha"]),
+                       "Continue with the vendor shortlist")
+    }
+
     func testTidyTitleRemovesSpokenFiller() {
         XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Continue focusing more on the models, right, which is more suitable"),
                        "Continue focusing more on the models")
@@ -202,7 +225,7 @@ final class TaskFindingTests: XCTestCase {
             participants: ["Arjun", "Neha", "Ravi"], agenda: nil)
 
         let findings = try XCTUnwrap(checkpoint.taskFindings)
-        XCTAssertEqual(findings.map(\.turnID), ["t2", "t3"])
+        XCTAssertEqual(findings.map(\.turnID), ["t2", "t3"], "the report line was marked in step 1 but rejected in step 2")
         XCTAssertEqual(findings.first?.owner, "Arjun")
         XCTAssertNil(findings.last?.owner, "a name outside the list is never stored")
         let calls = backend.recorder.snapshot()
@@ -264,19 +287,17 @@ private struct TaskStepSession: MeetingAnalysisSession {
     func analyze(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?) throws -> LocalAnalysisResult {
         LocalAnalysisResult(discussion: [], decisions: [], tasks: [])
     }
-    func findTaskLines(_ lines: [String]) throws -> [TaskLineSelection]? {
+    func markTaskLines(_ lines: [String]) throws -> [Bool]? {
         guard backend.answers else { return nil }
         backend.recorder.record(lines: lines)
-        var picked: [TaskLineSelection] = []
-        for (index, line) in lines.enumerated() {
-            if line.contains("shortlist") { picked.append(TaskLineSelection(line: index, title: "Shortlist two vendors for the pilot")) }
-            if line.contains("onboarding") { picked.append(TaskLineSelection(line: index, title: "Draft the onboarding email")) }
-        }
-        return picked
+        return lines.map { $0.contains("shortlist") || $0.contains("onboarding") || $0.contains("compared") }
     }
-    func chooseTaskOwner(title: String, before: [String], line: String, after: [String],
-                         names: [String]) throws -> TaskOwnerChoice {
+    func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview? {
         backend.recorder.record(names: names)
-        return line.contains("shortlist") ? .person("Arjun") : .person("Mallory")
+        if line.contains("compared") { return TaskLineReview(kind: .report, title: "Compare three vendors", owner: nil) }
+        if line.contains("shortlist") {
+            return TaskLineReview(kind: .assignment, title: "Shortlist two vendors for the pilot", owner: "Arjun")
+        }
+        return TaskLineReview(kind: .assignment, title: "Draft the onboarding email", owner: "Mallory")
     }
 }

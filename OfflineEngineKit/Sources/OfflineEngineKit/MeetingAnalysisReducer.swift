@@ -547,7 +547,8 @@ public enum MeetingAnalysisReducer {
                 guard let first = task.evidence.first, first.turnID == finding.turnID else { return false }
                 return first.quote.contains(sentence) || sentence.contains(first.quote)
             }
-            guard let title = groundedTitle(finding.title, sentence: sentence) ?? rule?.title, isSubstantive(title) else { continue }
+            guard let title = groundedTitle(finding.title, sentence: sentence, names: owners) ?? rule?.title,
+                  isSubstantive(title) else { continue }
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
             if let ruleOwner = rule?.owner, owner == nil || namedIn(sentence, ruleOwner) { owner = ruleOwner }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
@@ -558,17 +559,64 @@ public enum MeetingAnalysisReducer {
         return result
     }
 
-    /// The model's title when at least half of its object words come from the sentence; nil when it was invented.
-    private static func groundedTitle(_ raw: String, sentence: String) -> String? {
+    /// The model's title when its object words come from the sentence (one may be missing in a long title); nil when
+    /// the model invented it ("Find the best model" from "out of which X was the best").
+    private static func groundedTitle(_ raw: String, sentence: String, names: [String] = []) -> String? {
         let english = HindiText.containsDevanagari(raw) ? HindiText.englishPhrase(raw) : raw
-        let title = tidyTaskTitle(polishedTask(english))
+        let title = tidyTaskTitle(cleanFindingTitle(polishedTask(english), names: names))
         guard isSubstantive(title), TaskGrounding.claimDetailsMatch(title, cited: [sentence]) else { return nil }
         let object = verbAndObject(title).object
         guard !object.isEmpty else { return nil }
         let source = stems(sentence).union(stems(HindiText.englishPhrase(sentence)))
             .union(stems(HindiRomanizer.romanize(sentence)))
         let supported = object.filter { source.contains($0) }.count
-        return Double(supported) / Double(object.count) >= 0.5 ? title : nil
+        let allowedMissing = object.count >= 4 ? 1 : 0
+        return supported >= object.count - allowedMissing ? title : nil
+    }
+
+    /// Turns a model title that narrates the assignment into the instruction itself: drops people's names and a
+    /// leading "recommend that", "assign", "will be", and puts the first verb in its base form.
+    /// "Recommend that Maya goes further on the checkout flow" -> "Go further on the checkout flow".
+    static func cleanFindingTitle(_ title: String, names: [String]) -> String {
+        var text = title
+        for name in names where !name.isEmpty {
+            let escaped = NSRegularExpression.escapedPattern(for: name)
+            text = text.replacingOccurrences(of: #"(?i)\b"# + escaped + #"\b(?:'s)?"#, with: "", options: .regularExpression)
+        }
+        let leads = [
+            #"(?i)^\s*(?:recommend|suggest|ask|tell|assign|request)(?:s|ed)?\s+(?:that\s+)?(?:to\s+)?"#,
+            #"(?i)^\s*(?:will\s+be|will|should\s+be|should|is\s+going\s+to|are\s+going\s+to|to)\s+"#
+        ]
+        for pattern in leads {
+            text = text.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
+        }
+        text = text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
+        var words = text.split(separator: " ").map(String.init)
+        if let first = words.first {
+            words[0] = baseVerb(first)
+        }
+        let cleaned = polishedTask(words.joined(separator: " "))
+        return isSubstantive(cleaned) ? cleaned : title
+    }
+
+    /// "goes" -> "go", "looks" -> "look", "doing" -> "do", "handling" -> "handle". Unknown words stay as they are.
+    private static func baseVerb(_ word: String) -> String {
+        let lower = word.lowercased()
+        let irregular = ["goes": "go", "does": "do", "has": "have", "doing": "do", "going": "go", "having": "have"]
+        if let base = irregular[lower] { return base }
+        if lower.hasSuffix("ing"), lower.count > 5 {
+            let stem = String(lower.dropLast(3))
+            if ActionExtractor.isVerbWord(stem) { return stem }
+            if ActionExtractor.isVerbWord(stem + "e") { return stem + "e" }
+            if let last = stem.last, stem.count >= 3, stem.dropLast().last == last,
+               ActionExtractor.isVerbWord(String(stem.dropLast())) { return String(stem.dropLast()) }
+        }
+        if lower.hasSuffix("es"), ActionExtractor.isVerbWord(String(lower.dropLast(2))) { return String(lower.dropLast(2)) }
+        if lower.hasSuffix("s"), !lower.hasSuffix("ss"), ActionExtractor.isVerbWord(String(lower.dropLast())) {
+            return String(lower.dropLast())
+        }
+        return word
     }
 
     private static func namedIn(_ sentence: String, _ name: String) -> Bool {

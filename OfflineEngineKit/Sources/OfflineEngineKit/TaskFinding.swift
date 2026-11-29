@@ -17,19 +17,19 @@ public struct TaskFinding: Codable, Sendable, Equatable {
     }
 }
 
-/// Step 1 answer for one numbered line.
-struct TaskLineSelection: Equatable, Sendable {
-    /// Zero-based index into the lines the session was given.
-    let line: Int
-    let title: String
+/// What a line does, as the model classifies it in step 2. Only assignments and promises become tasks.
+/// A small model is more reliable choosing a category than answering a bare yes/no.
+enum TaskLineKind: String, CaseIterable, Sendable {
+    case assignment, promise, report, question, summary, scheduling, other
+    var isTask: Bool { self == .assignment || self == .promise }
 }
 
-/// Step 2 answer.
-enum TaskOwnerChoice: Equatable, Sendable {
-    /// The session cannot answer (for example a test double); the step is skipped.
-    case unsupported
-    case unassigned
-    case person(String)
+/// Step 2 answer for one marked line.
+struct TaskLineReview: Equatable, Sendable {
+    let kind: TaskLineKind
+    let title: String
+    /// One of the names the session was given, or nil.
+    let owner: String?
 }
 
 /// Pure helpers for the two task steps. No model calls here, so every rule is unit tested.
@@ -44,7 +44,8 @@ enum TaskFindingPlanner {
     static let promptLineCharacters = 280
     /// Prompt bytes of lines per step-1 call. The compact model reads 1,280 input tokens including instructions.
     static let windowBytes = 1_700
-    static let maxLinesPerWindow = 60
+    /// Step 1 answers every line of a window, about 8 output tokens each, so a window stays short.
+    static let maxLinesPerWindow = 30
     /// Step-2 calls per meeting are bounded so a long meeting cannot add minutes of model time.
     static let maxFindings = 16
     static let maxNames = 12
@@ -130,13 +131,31 @@ enum TaskFindingPlanner {
             && name.unicodeScalars.contains { CharacterSet.letters.contains($0) }
     }
 
-    /// Grammar that lets the model write only one of `names` or null.
-    static func ownerGrammar(names: [String]) -> String {
-        let options = (names.filter(isGrammarSafe).map { "\"\\\"\($0)\\\"\"" } + ["\"null\""]).joined(separator: " | ")
+    /// Step 1 grammar: one "yes"/"no" for every line, in order. Listing lines freely made the model enumerate
+    /// all of them until it ran out of output; a forced verdict per line keeps it selective and always finishes.
+    static func lineVerdictGrammar(count: Int) -> String {
+        let items = (1...max(1, count)).map { "\"\\\"L\($0)\\\":\" ws verdict" }.joined(separator: " \",\" ws ")
         return """
-        root ::= "{" ws "\\"owner\\":" ws owner ws "}"
-        owner ::= \(options)
-        ws ::= [ \\t\\n\\r]*
+        root ::= "{" ws \(items) ws "}"
+        verdict ::= "\\"yes\\"" | "\\"no\\""
+        ws ::= [ \\t\\n\\r]?
+        """
+    }
+
+    /// Step 1 output budget: about 8 tokens per line plus the braces.
+    static func lineVerdictTokens(count: Int) -> Int { 12 * count + 24 }
+
+    /// Step 2 grammar: the line's kind, a short title, and an owner that can only be one of `names` or null.
+    static func reviewGrammar(names: [String]) -> String {
+        let owners = (names.filter(isGrammarSafe).map { "\"\\\"\($0)\\\"\"" } + ["\"null\""]).joined(separator: " | ")
+        let kinds = TaskLineKind.allCases.map { "\"\\\"\($0.rawValue)\\\"\"" }.joined(separator: " | ")
+        return """
+        root ::= "{" ws "\\"kind\\":" ws kind "," ws "\\"title\\":" ws title "," ws "\\"owner\\":" ws owner ws "}"
+        kind ::= \(kinds)
+        owner ::= \(owners)
+        title ::= "\\"" char{1,80} "\\""
+        char ::= [^"\\\\\\x00-\\x1F]
+        ws ::= [ \\t\\n\\r]?
         """
     }
 
@@ -155,16 +174,9 @@ enum TaskFindingPlanner {
         return (before, promptText(lines[index], speakerNames: speakerNames), after)
     }
 
-    /// Turns step-1 answers into findings without owners. Out-of-range lines, empty titles and repeats are dropped.
-    static func selections(_ answers: [TaskLineSelection], window: Range<Int>, lines: [Line]) -> [(index: Int, title: String)] {
-        var seen = Set<Int>()
-        var result: [(Int, String)] = []
-        for answer in answers {
-            let index = window.lowerBound + answer.line
-            let title = answer.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard window.contains(index), !title.isEmpty, seen.insert(index).inserted else { continue }
-            result.append((index, title))
-        }
-        return result.map { (index: $0.0, title: $0.1) }
+    /// Indices of the lines step 1 marked, or nil when the answer does not cover the window line for line.
+    static func markedIndices(_ marks: [Bool], window: Range<Int>) -> [Int]? {
+        guard marks.count == window.count else { return nil }
+        return zip(window, marks).compactMap { $0.1 ? $0.0 : nil }
     }
 }
