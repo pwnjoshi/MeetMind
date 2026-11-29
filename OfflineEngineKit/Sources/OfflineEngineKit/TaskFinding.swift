@@ -134,7 +134,9 @@ enum TaskFindingPlanner {
         "currently", "recently", "today", "tomorrow", "yesterday", "maybe", "please", "also", "even", "just", "only",
         "really", "very", "still", "already", "again", "never", "always", "sometimes", "usually", "probably",
         "everyone", "someone", "anyone", "nobody", "everything", "something", "anything", "nothing", "since", "until",
-        "though", "although", "unless", "whether", "either", "neither", "both", "few", "several", "here", "there"
+        "though", "although", "unless", "whether", "either", "neither", "both", "few", "several", "here", "there",
+        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "first", "second", "third",
+        "fourth", "fifth", "last", "next", "previous", "former", "latter", "half", "whole", "none", "lot", "lots"
     ]
 
     /// Names spoken without a direct address. Speech recognition often writes "for Neha" or "neha will", which
