@@ -686,7 +686,7 @@ public enum MeetingAnalysisReducer {
         return isSubstantive(tidy) ? tidy : title
     }
 
-    /// A later swap ("you take the UI part, and Garima will do the model search") replaces the earlier owner of the
+    /// A later swap ("you take the checkout screens, and Neha will do the vendor review") replaces the earlier owner of the
     /// same work. It applies only when the earlier owner is given other work at that point, so two people asked to
     /// do similar things both keep their tasks.
     private static func supersedeReassignedTasks(_ tasks: [SuggestedTask], order: [String: Int]) -> [SuggestedTask] {

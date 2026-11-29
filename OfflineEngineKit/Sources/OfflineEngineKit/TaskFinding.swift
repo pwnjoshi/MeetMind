@@ -83,7 +83,7 @@ enum TaskFindingPlanner {
         return ranges
     }
 
-    /// "[Aditya] text" or "[Speaker 2] text", romanized and bounded for the prompt.
+    /// "[Neha] text" or "[Speaker 2] text", romanized and bounded for the prompt.
     static func promptText(_ line: Line, speakerNames: [String: String]) -> String {
         let text = HindiRomanizer.romanize(line.sentence)
         let bounded = text.count > promptLineCharacters ? String(text.prefix(promptLineCharacters)) + "…" : text
@@ -119,7 +119,37 @@ enum TaskFindingPlanner {
             let latin = HindiText.containsDevanagari(mention.name) ? HindiRomanizer.romanize(mention.name) : mention.name
             add(latin.prefix(1).uppercased() + String(latin.dropFirst()))
         }
+        spokenPeople(turns).forEach(add)
         return Array(names.prefix(maxNames))
+    }
+
+    /// Words before or after a name that show it refers to a person: "for Neha", "Neha will", "Rahul is".
+    private static let personBefore: Set<String> = ["for", "with", "to", "and", "ask", "tell", "tells", "asked", "told", "thanks", "thank"]
+    private static let personAfter: Set<String> = ["will", "is", "was", "should", "can", "could", "would", "has", "you", "and", "ko", "ne"]
+
+    /// Names spoken without a direct address. Speech recognition often writes "for Neha" or "neha will", which
+    /// the vocative scan does not see. A capitalised word counts when it is a plausible name, occurs at least twice
+    /// (in any case), and stands at least once in a person position; "the Figma site" never does.
+    static func spokenPeople(_ turns: [AnalysisTurn]) -> [String] {
+        var display: [String: String] = [:]
+        var order: [String] = []
+        var count: [String: Int] = [:]
+        var personLike = Set<String>()
+        for turn in turns {
+            let tokens = HindiText.tokenize(turn.text).filter { !$0.isDevanagari }
+            for (index, token) in tokens.enumerated() {
+                let key = token.raw.lowercased()
+                count[key, default: 0] += 1
+                if display[key] == nil, NameMentions.isNameToken(token) {
+                    display[key] = NameMentions.displayName(token)
+                    order.append(key)
+                }
+                let before = index > 0 ? tokens[index - 1].raw.lowercased() : ""
+                let after = index + 1 < tokens.count ? tokens[index + 1].raw.lowercased() : ""
+                if personBefore.contains(before) || personAfter.contains(after) || token.commaAfter { personLike.insert(key) }
+            }
+        }
+        return order.filter { (count[$0] ?? 0) >= 2 && personLike.contains($0) }.compactMap { display[$0] }
     }
 
     /// Names go into a grammar string literal, so only letters (any script), marks, spaces, apostrophes,
