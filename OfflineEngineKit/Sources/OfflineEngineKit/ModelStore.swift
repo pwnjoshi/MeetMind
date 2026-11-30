@@ -250,7 +250,7 @@ public actor OfflineModelStore {
         return removed
     }
 
-    private static let retiredLog = os.Logger(subsystem: "OfflineEngineKit", category: "models")
+    private static let retiredLog = os.Logger(subsystem: EngineLog.subsystem, category: "models")
     private static let retiredCleanupKey = "Manent.retiredModelsRemoved.v1"
 
     /// One-time cleanup at first launch after the update: frees the space of the removed 4B model.

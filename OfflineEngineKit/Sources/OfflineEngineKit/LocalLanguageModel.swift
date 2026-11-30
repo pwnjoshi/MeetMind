@@ -24,6 +24,16 @@ final class LocalLanguageModel {
     /// A shared prefix shorter than this is cheaper to read again than to trim.
     private static let minimumReusablePrefix = 48
 
+    /// llama.cpp's backend and its silenced log hook are process-wide, so they are set up once.
+    private static let backendReady: Void = {
+        llama_backend_init()
+        llama_log_set({ _, _, _ in }, nil)
+    }()
+    /// Four threads as tuned on device, never more than the cores the process may use.
+    private static let threadCount = Int32(min(4, max(1, ProcessInfo.processInfo.activeProcessorCount)))
+    /// Bytes for one decoded token piece.
+    private static let pieceBufferSize = 256
+
     init(url: URL, configuration: LocalModelConfiguration = .standard,
          placement: ComputePlacement = ComputeEnvironment.preferredPlacement) throws {
         self.configuration = configuration
@@ -40,8 +50,7 @@ final class LocalLanguageModel {
         #endif
         try ModelMemoryAdmission.check(modelBytes: size.uint64Value, availableBytes: available, reserveBytes: configuration.reserveBytes)
         try ModelMemoryAdmission.checkCurrentFootprint()
-        llama_backend_init()
-        llama_log_set({ _, _, _ in }, nil)
+        _ = Self.backendReady
         var parameters = llama_model_default_params()
         parameters.progress_callback = { _, _ in
             !Task.isCancelled && ModelMemoryAdmission.footprint() < ModelMemoryAdmission.maximumBudget
@@ -70,8 +79,8 @@ final class LocalLanguageModel {
         options.n_ctx = configuration.contextTokens
         options.n_batch = configuration.batchTokens
         options.n_ubatch = configuration.microBatchTokens
-        options.n_threads = 4
-        options.n_threads_batch = 4
+        options.n_threads = Self.threadCount
+        options.n_threads_batch = Self.threadCount
         if placement != .gpu {
             // Keep the KV cache and prompt batches on the CPU too; otherwise llama.cpp
             // may still submit Metal work, which fails in the background.
@@ -290,6 +299,7 @@ final class LocalLanguageModel {
             let decodeMs = Int(Date().timeIntervalSince(decodeStarted) * 1_000)
             Self.log.notice("LLM chunk prompt_tokens=\(tokens.count, privacy: .public) reused_tokens=\(firstUnread, privacy: .public) prefill_ms=\(prefillMs, privacy: .public) output_tokens=\(generated, privacy: .public) decode_ms=\(decodeMs, privacy: .public) grammar_fallbacks=\(grammarFallbacks, privacy: .public) completed=\(completed, privacy: .public)")
         }
+        var bytes = [CChar](repeating: 0, count: Self.pieceBufferSize)
         for index in 0..<outputBudget {
             try Task.checkCancellation()
             let sampled = sampleConstrained(grammarSampler)
@@ -302,7 +312,6 @@ final class LocalLanguageModel {
                 remember(result, forKey: cacheKey)
                 return result
             }
-            var bytes = [CChar](repeating: 0, count: 256)
             let length = llama_token_to_piece(vocab, token, &bytes, Int32(bytes.count), 0, false)
             guard length >= 0 else { throw OfflineError.unavailable("Model token exceeded its output buffer.") }
             output.append(contentsOf: bytes.prefix(Int(length)).map { UInt8(bitPattern: $0) })
@@ -561,11 +570,11 @@ final class LocalLanguageModel {
         }
         defer { llama_sampler_free(grammarSampler) }
         var output = Data()
+        var bytes = [CChar](repeating: 0, count: Self.pieceBufferSize)
         for index in 0..<maxTokens {
             try Task.checkCancellation()
             let token = sampleConstrained(grammarSampler).token
             if llama_vocab_is_eog(vocab, token) { return (output, true) }
-            var bytes = [CChar](repeating: 0, count: 256)
             let length = llama_token_to_piece(vocab, token, &bytes, Int32(bytes.count), 0, false)
             guard length >= 0 else { throw OfflineError.unavailable("Model token exceeded its output buffer.") }
             output.append(contentsOf: bytes.prefix(Int(length)).map { UInt8(bitPattern: $0) })
@@ -577,7 +586,7 @@ final class LocalLanguageModel {
 
     // MARK: Constrained greedy sampling
 
-    private static let log = Logger(subsystem: "com.meetmind.app", category: "Analysis")
+    private static let log = Logger(subsystem: EngineLog.subsystem, category: "Analysis")
     /// Reused candidate buffer for the rare full grammar pass (one entry per vocabulary token).
     private var candidateBuffer: [llama_token_data] = []
 
@@ -734,5 +743,5 @@ extension LocalLanguageModel {
         return result
     }
 
-    private static let translationLog = Logger(subsystem: "com.meetmind.app", category: "Translation")
+    private static let translationLog = Logger(subsystem: EngineLog.subsystem, category: "Translation")
 }

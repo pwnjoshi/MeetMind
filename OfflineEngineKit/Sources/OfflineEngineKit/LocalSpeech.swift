@@ -125,7 +125,7 @@ private final class SpeechEngineCache: @unchecked Sendable {
 }
 
 enum LocalSpeech {
-    private static let log = os.Logger(subsystem: "OfflineEngineKit", category: "speech")
+    private static let log = os.Logger(subsystem: EngineLog.subsystem, category: "speech")
 
     /// Regions shorter than this many samples (0.2 s at 16 kHz) are skipped as noise.
     private static let minimumRegionSamples = 3_200
