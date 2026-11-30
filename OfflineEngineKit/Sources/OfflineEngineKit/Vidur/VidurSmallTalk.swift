@@ -20,7 +20,7 @@ public struct VidurSmallTalkReply: Sendable, Equatable {
 /// Warm, short, instant replies to "hi", "thanks", "who are you" and similar. No model is involved,
 /// so they are never slow and never invent anything. `seed` picks between wordings so Vidur does not
 /// repeat itself; the same seed always gives the same reply.
-public enum VidurSmallTalk {
+enum VidurSmallTalk {
     private static let namePattern = #"\bvi+d+h?(?:u|oo|a|o|e)+r\b"#
 
     static func normalise(_ text: String) -> String {
@@ -30,7 +30,7 @@ public enum VidurSmallTalk {
         return lowered.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
     }
 
-    public static func intent(of text: String) -> VidurSmallTalkIntent? {
+    static func intent(of text: String) -> VidurSmallTalkIntent? {
         let normalised = normalise(text)
         guard !normalised.isEmpty, normalised.split(separator: " ").count <= 8 else { return nil }
         // "hey vidur" and "hi there" are greetings once the name and filler words are gone.
@@ -72,7 +72,7 @@ public enum VidurSmallTalk {
         return nil
     }
 
-    public static func reply(to text: String, context: VidurAssistantContext, seed: Int = 0,
+    static func reply(to text: String, context: VidurAssistantContext, seed: Int = 0,
                              now: Date = Date(), calendar: Calendar = .current) -> VidurSmallTalkReply? {
         guard let intent = intent(of: text) else { return nil }
         let normalised = normalise(text)

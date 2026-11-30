@@ -4,15 +4,15 @@ import Foundation
 /// 1. it picks the transcript lines that ask, assign or promise future work and writes a short title;
 /// 2. for each line it chooses the responsible person from a fixed list of names (or nobody).
 /// Code checks both answers: the line is an exact transcript substring and the owner is on the list.
-public struct TaskFinding: Codable, Sendable, Equatable {
-    public let turnID: String
+struct TaskFinding: Codable, Sendable, Equatable {
+    let turnID: String
     /// Exact substring of the cited turn's text.
-    public let sentence: String
-    public let title: String
+    let sentence: String
+    let title: String
     /// One of the meeting's candidate names, or nil when nobody specific is responsible.
-    public let owner: String?
+    let owner: String?
 
-    public init(turnID: String, sentence: String, title: String, owner: String?) {
+    init(turnID: String, sentence: String, title: String, owner: String?) {
         self.turnID = turnID; self.sentence = sentence; self.title = title; self.owner = owner
     }
 }
@@ -33,25 +33,25 @@ struct TaskLineReview: Equatable, Sendable {
 }
 
 /// Counters for one run of the task steps. Numbers only, never text, so they are safe to log and report.
-public struct TaskStepCounts: Codable, Equatable, Sendable {
+struct TaskStepCounts: Codable, Equatable, Sendable {
     /// Step-1 calls, including the halves of a window that failed whole.
-    public var windows = 0
+    var windows = 0
     /// Step-1 calls that answered every line.
-    public var windowsAnswered = 0
+    var windowsAnswered = 0
     /// Lines that no step-1 call answered, so step 2 never saw them.
-    public var linesUnanswered = 0
-    public var lines = 0
-    public var marked = 0
+    var linesUnanswered = 0
+    var lines = 0
+    var marked = 0
     /// Step-2 calls made, and those that threw or returned no usable answer.
-    public var reviews = 0
-    public var reviewFailures = 0
+    var reviews = 0
+    var reviewFailures = 0
     /// Step-2 answers by kind (`TaskLineKind` raw values).
-    public var kinds: [String: Int] = [:]
-    public var findings = 0
+    var kinds: [String: Int] = [:]
+    var findings = 0
     /// Time the steps spent waiting for the phone to cool, in milliseconds. Nil when they never waited.
-    public var coolingWaitMs: Int? = nil
+    var coolingWaitMs: Int? = nil
 
-    public init() {}
+    init() {}
 }
 
 /// How the task steps wait out heat. At iOS thermal state "serious" the model refuses work. Skipping the steps then
@@ -76,20 +76,20 @@ struct TaskStepCooling: Sendable {
 }
 
 /// The counts of the most recent task-step run in this process.
-public enum TaskStepDiagnostics {
+enum TaskStepDiagnostics {
     private final class Store: @unchecked Sendable {
         let lock = NSLock()
         var latest: TaskStepCounts?
     }
     private static let store = Store()
 
-    public static func lastRun() -> TaskStepCounts? {
+    static func lastRun() -> TaskStepCounts? {
         store.lock.lock()
         defer { store.lock.unlock() }
         return store.latest
     }
 
-    public static func reset() {
+    static func reset() {
         store.lock.lock()
         store.latest = nil
         store.lock.unlock()

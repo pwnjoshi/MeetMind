@@ -2,17 +2,17 @@ import Foundation
 
 /// An English rendering of one transcript turn, stored next to the original. The transcript itself is never
 /// rewritten: `source` repeats the original text so a translation is only used while it still matches its turn.
-public struct TurnTranslation: Codable, Sendable, Equatable {
-    public let turnID: String
+struct TurnTranslation: Codable, Sendable, Equatable {
+    let turnID: String
     /// The original turn text this translation was made from.
-    public let source: String
-    public let english: String
+    let source: String
+    let english: String
     /// Source language code, "hi" for Hindi and Hinglish.
-    public let language: String
+    let language: String
     /// Id of the model profile that wrote the translation.
-    public let model: String
+    let model: String
 
-    public init(turnID: String, source: String, english: String, language: String = "hi", model: String) {
+    init(turnID: String, source: String, english: String, language: String = "hi", model: String) {
         self.turnID = turnID
         self.source = source
         self.english = english

@@ -79,17 +79,17 @@ public enum VidurCommand: Sendable, Equatable {
     case openScreen(VidurScreen)
 }
 
-public enum VidurCommandOutcome: Sendable, Equatable {
+enum VidurCommandOutcome: Sendable, Equatable {
     case command(VidurCommand)
     /// Looks like a request, but Vidur cannot do it (or needs more detail). The text is the reply.
     case reply(String)
     case none
 }
 
-public enum VidurCapabilities {
-    public static let summary = "I can schedule meetings, add and finish actions, open a meeting, start a recording and star a meeting."
+enum VidurCapabilities {
+    static let summary = "I can schedule meetings, add and finish actions, open a meeting, start a recording and star a meeting."
 
-    public static func cannot(_ verb: String) -> String {
+    static func cannot(_ verb: String) -> String {
         "I can\u{2019}t \(verb) things yet, so I won\u{2019}t pretend to. " + summary
             + " For this one, open the meeting and use its menu."
     }
@@ -99,8 +99,8 @@ public enum VidurCapabilities {
 
 /// Turns English and Hinglish requests into commands. Pure text parsing, no model.
 /// Questions ("what did we decide?") are never commands.
-public enum VidurCommandParser {
-    public static func parse(_ raw: String, now: Date = Date(), calendar: Calendar = .current) -> VidurCommandOutcome {
+enum VidurCommandParser {
+    static func parse(_ raw: String, now: Date = Date(), calendar: Calendar = .current) -> VidurCommandOutcome {
         var text = VidurRx.tidy(raw)
         guard !text.isEmpty, text.count <= 300 else { return .none }
         text = stripFiller(text)
@@ -769,9 +769,9 @@ public enum VidurTitleMatcher {
 
 // MARK: - Typed greeting
 
-public enum VidurAddressPrefix {
+enum VidurAddressPrefix {
     /// Removes a leading "hey Vidur" from typed text, so "hey vidur what did we decide" is just the question.
-    public static func stripLeading(_ text: String) -> String {
+    static func stripLeading(_ text: String) -> String {
         let pattern = #"^\s*(?:(?:hey|hi|hay|hello|ok|okay)\s+)?vi+d+h?(?:u|oo|a|o|e)+r\b[,\s]*"#
         return VidurRx.replacing(pattern, in: text, with: "").trimmingCharacters(in: .whitespacesAndNewlines)
     }

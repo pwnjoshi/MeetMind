@@ -7,10 +7,10 @@ import Foundation
 
 /// Rewrites ISO-8601 dates and timestamps ("2026-11-23T12:59:41Z") as natural dates.
 /// A date alone becomes "23 Nov". A date with a time becomes "Mon 23 Nov at 12:59 PM" in the calendar's time zone.
-public enum VidurNaturalDates {
+enum VidurNaturalDates {
     private static let pattern = #"\b(\d\d\d\d)-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d)(?::(\d\d)(?:[.,]\d+)?)?(?:\s?(Z\b|[+-]\d\d:?\d\d))?)?(?!\d)"#
 
-    public static func rewrite(_ text: String, calendar: Calendar = .current) -> String {
+    static func rewrite(_ text: String, calendar: Calendar = .current) -> String {
         guard text.contains("-"),
               let expression = RegexCache.regex(pattern, options: [.caseInsensitive]) else { return text }
         let nsText = text as NSString
@@ -81,7 +81,7 @@ public enum VidurNaturalDates {
 /// Speech recognition writes "20 November" as "20 number". The spoken words are never changed in stored data.
 /// When shown text says "<n> number" and the minutes of the same meeting say "<n> <month>", the minutes' wording is
 /// used. Otherwise the text stays as it was spoken.
-public enum VidurSpokenDates {
+enum VidurSpokenDates {
     private static let months = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Sept|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
 
     /// Minutes text of one meeting that may carry a written date.
@@ -99,7 +99,7 @@ public enum VidurSpokenDates {
         prefer(text, minutes: minutesTexts(of: record))
     }
 
-    public static func prefer(_ text: String, minutes: [String]) -> String {
+    static func prefer(_ text: String, minutes: [String]) -> String {
         guard !minutes.isEmpty, text.lowercased().contains("number"),
               let expression = VidurRx.regex(#"\b(\d\d?)\s+number\b"#) else { return text }
         let nsText = text as NSString
@@ -119,7 +119,7 @@ public enum VidurSpokenDates {
 // MARK: - Decision wording
 
 /// Cleans and screens the decisions that Vidur lists.
-public enum VidurDecisionText {
+enum VidurDecisionText {
     private static let prefixPattern = #"^\s*(?:(?:resolved|decided|decision|agreed)(?:\s+that)?\s*(?::|\s[\-\x{2013}\x{2014}]\s)|(?:resolved|decided)\s+that\b)\s*"#
 
     private static let functionWords: Set<String> = [
@@ -129,7 +129,7 @@ public enum VidurDecisionText {
     ]
 
     /// "Resolved: Resolved: The app should include charts." gives "The app should include charts."
-    public static func clean(_ raw: String) -> String {
+    static func clean(_ raw: String) -> String {
         var value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         var rounds = 0
         while rounds < 4, let expression = VidurRx.regex(prefixPattern) {
@@ -148,7 +148,7 @@ public enum VidurDecisionText {
 
     /// A listed decision needs at least three content words (a verb and something it acts on). "Let her come."
     /// has two and is left out of lists. The saved minutes are not changed.
-    public static func isSubstantial(_ text: String) -> Bool {
+    static func isSubstantial(_ text: String) -> Bool {
         let content = VidurScript.words(text).filter { !functionWords.contains($0) }
         return content.count >= 3
     }

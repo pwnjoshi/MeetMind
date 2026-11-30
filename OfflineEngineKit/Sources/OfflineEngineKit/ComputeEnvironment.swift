@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where a loaded model runs its work.
-public enum ComputePlacement: String, Sendable {
+enum ComputePlacement: String, Sendable {
     /// Metal. iOS rejects GPU command buffers from an iPhone app in the background.
     case gpu
     /// CPU (and the Neural Engine through Core ML). Allowed in the background.

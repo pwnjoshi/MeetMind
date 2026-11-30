@@ -56,10 +56,10 @@ public struct VidurRagSources: Sendable, Equatable {
     public let inferred: Bool
 }
 
-public enum VidurRagAnswerParser {
+enum VidurRagAnswerParser {
     /// The text of the "answer" string so far, with escapes decoded. Works on a half written JSON object, so
     /// the app can show words as the model produces them.
-    public static func partialAnswer(from partial: String) -> String {
+    static func partialAnswer(from partial: String) -> String {
         guard let marker = partial.range(of: "\"answer\":") else { return "" }
         var rest = Substring(partial[marker.upperBound...])
         rest = rest.drop { $0 == " " || $0 == "\n" || $0 == "\t" }
@@ -102,7 +102,7 @@ public enum VidurRagAnswerParser {
 
     /// Takes out block markers such as "[2]" or "[1, 3]" and markdown stars. With `streaming` it also cuts a
     /// marker that is still being written, so no "[" flashes on screen.
-    public static func clean(_ text: String, streaming: Bool = false) -> String {
+    static func clean(_ text: String, streaming: Bool = false) -> String {
         var value = VidurRx.replacing(#"\s*\[\s*\d{1,2}(?:\s*[,;]\s*\d{1,2})*\s*\]"#, in: text, with: "")
         if streaming { value = VidurRx.replacing(#"\s*\[[\d\s,;]*$"#, in: value, with: "") }
         value = value.replacingOccurrences(of: "**", with: "")
@@ -111,7 +111,7 @@ public enum VidurRagAnswerParser {
     }
 
     /// "c3" gives 3. Labels outside 1...blockCount, duplicates and malformed labels are dropped.
-    public static func citedBlocks(_ labels: [String], blockCount: Int) -> [Int] {
+    static func citedBlocks(_ labels: [String], blockCount: Int) -> [Int] {
         VidurGroundedParser.citedIndices(labels, snippetCount: blockCount).map { $0 + 1 }
     }
 }

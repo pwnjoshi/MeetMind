@@ -1,6 +1,6 @@
 import Foundation
 
-public enum VidurQuickTaskFilter: Sendable, Equatable { case all, open, done, due, overdue }
+enum VidurQuickTaskFilter: Sendable, Equatable { case all, open, done, due, overdue }
 
 /// What a question asks for. Built without a model from English, Hinglish and Devanagari words.
 struct VidurParsedQuestion {

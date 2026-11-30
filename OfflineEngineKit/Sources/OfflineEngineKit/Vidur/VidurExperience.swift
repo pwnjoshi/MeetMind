@@ -7,12 +7,12 @@ import Foundation
 
 // MARK: - Greeting
 
-public enum VidurDayPart: Sendable, Equatable {
+enum VidurDayPart: Sendable, Equatable {
     case morning, afternoon, evening, night
 }
 
 public enum VidurGreeting {
-    public static func dayPart(at now: Date, calendar: Calendar = .current) -> VidurDayPart {
+    static func dayPart(at now: Date, calendar: Calendar = .current) -> VidurDayPart {
         switch calendar.component(.hour, from: now) {
         case 5..<12: return .morning
         case 12..<17: return .afternoon
@@ -121,12 +121,12 @@ extension VidurProactive {
 // MARK: - Answer length
 
 /// How long an answer should be. A fact is one sentence. An overview ("how did it go", a summary) is a few.
-public enum VidurAnswerShape: Sendable, Equatable {
+enum VidurAnswerShape: Sendable, Equatable {
     case fact, overview
 
     private static let summaryCues = ["summarize", "summarise", "summary", "recap", "overview", "walk me through", "saransh"]
 
-    public static func of(_ question: String) -> VidurAnswerShape {
+    static func of(_ question: String) -> VidurAnswerShape {
         if VidurRagRouting.isOpenEnded(question) { return .overview }
         let lower = question.lowercased()
         return summaryCues.contains { lower.contains($0) } ? .overview : .fact

@@ -61,7 +61,7 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// Tasks from the two model steps (find task lines, then choose each owner from a fixed name list).
     /// nil when the steps did not run (older checkpoints, or the model could not answer); the reducer then
     /// uses the per-chunk model tasks and the transcript rules instead.
-    public var taskFindings: [TaskFinding]? = nil
+    var taskFindings: [TaskFinding]? = nil
     /// L2-normalised voice embedding per speaker label, from the diarization clustering. Used only to
     /// recognise known voices on this device. Absent in checkpoints saved by older versions.
     public var speakerEmbeddings: [String: [Float]]? = nil
@@ -71,7 +71,7 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// English renderings of Hindi turns, read only by the per-chunk minutes model and the overview pass. `turns`
     /// keeps the spoken words, and task finding and the reducer read those. Nil until the translation stage has
     /// run; absent in checkpoints saved by older versions.
-    public var translations: [TurnTranslation]? = nil
+    var translations: [TurnTranslation]? = nil
     /// Hindi turns whose translation was missing or failed validation. The minutes model reads their Hindi text.
     public var untranslatedTurnIDs: [String]? = nil
 

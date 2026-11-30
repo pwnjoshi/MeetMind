@@ -8,22 +8,22 @@ import AVFoundation
 // private checkpoint root, so it never reads or writes a user's meeting checkpoints.
 
 /// Process memory in use, as iOS accounts it for jetsam (`phys_footprint`).
-public enum EvaluationMemory {
-    public static func footprintBytes() -> UInt64 {
+enum EvaluationMemory {
+    static func footprintBytes() -> UInt64 {
         ModelMemoryAdmission.footprint()
     }
 }
 
 /// Samples the footprint on a timer and keeps the maximum. The sampling period (default
 /// 200 ms) bounds how short a spike can be missed, so the value is a lower bound of the true peak.
-public final class EvaluationPeakSampler: @unchecked Sendable {
+final class EvaluationPeakSampler: @unchecked Sendable {
     private let lock = NSLock()
     private var peak: UInt64
     private var sampler: Task<Void, Never>?
 
-    public init() { peak = EvaluationMemory.footprintBytes() }
+    init() { peak = EvaluationMemory.footprintBytes() }
 
-    public func start(intervalMilliseconds: UInt64 = 200) {
+    func start(intervalMilliseconds: UInt64 = 200) {
         lock.lock()
         defer { lock.unlock() }
         guard sampler == nil else { return }
@@ -35,7 +35,7 @@ public final class EvaluationPeakSampler: @unchecked Sendable {
         }
     }
 
-    public func record() {
+    func record() {
         let value = EvaluationMemory.footprintBytes()
         lock.lock()
         if value > peak { peak = value }
@@ -43,7 +43,7 @@ public final class EvaluationPeakSampler: @unchecked Sendable {
     }
 
     /// Stops sampling and returns the highest footprint seen, in bytes.
-    public func stop() -> UInt64 {
+    func stop() -> UInt64 {
         lock.lock()
         sampler?.cancel()
         sampler = nil
@@ -115,9 +115,9 @@ public struct EvaluationResult: Codable, Sendable {
     }
 
     /// The English text the minutes model read for one Hindi turn. `turns` keeps the spoken words.
-    public struct TranslatedTurn: Codable, Sendable {
-        public let id: String
-        public let english: String
+    struct TranslatedTurn: Codable, Sendable {
+        let id: String
+        let english: String
     }
 
     /// Speech decoding counters (numbers only) and the attendee-name prompt style the run used.
@@ -132,10 +132,10 @@ public struct EvaluationResult: Codable, Sendable {
         public let unsplitSegments: Int
     }
 
-    public struct StageMark: Codable, Sendable {
-        public let stage: String
-        public let elapsedMs: Int
-        public let footprintMB: Int
+    struct StageMark: Codable, Sendable {
+        let stage: String
+        let elapsedMs: Int
+        let footprintMB: Int
     }
 
     public let schema: Int
@@ -155,18 +155,18 @@ public struct EvaluationResult: Codable, Sendable {
     /// What the two model task steps returned before the reducer's checks; nil when they did not run.
     public let taskFindings: [Action]?
     /// Where lines went in the two task steps (numbers only); nil when they did not run.
-    public let taskSteps: TaskStepCounts?
+    let taskSteps: TaskStepCounts?
     public let decisions: [String]
     public let openIssues: [String]
     public let summary: String
     public let speakerWarning: String?
     public let timings: Timings
     public let speech: Speech
-    public let stageMarks: [StageMark]
+    let stageMarks: [StageMark]
     public let peakFootprintMB: Int
     public let thermalStateEnd: Int
     /// Hindi turns translated to English for the minutes model. Absent in results from older builds.
-    public let translatedTurns: [TranslatedTurn]?
+    let translatedTurns: [TranslatedTurn]?
     /// Hindi turns whose translation was missing or failed validation; the minutes model read their Hindi text.
     public let untranslatedTurnIDs: [String]?
     /// What the minutes tell the reader about machine translation.

@@ -47,27 +47,27 @@ public struct VidurChatTurn: Sendable, Equatable {
 }
 
 /// A piece of meeting text offered to the model. Snippets are numbered c1, c2, ... in the order given.
-public struct VidurSnippet: Sendable, Equatable {
-    public let text: String
+struct VidurSnippet: Sendable, Equatable {
+    let text: String
     /// Pinned snippets (for example the minutes summary) are the last to be dropped when the prompt is too long.
-    public let isPinned: Bool
-    public init(text: String, isPinned: Bool = false) {
+    let isPinned: Bool
+    init(text: String, isPinned: Bool = false) {
         self.text = text
         self.isPinned = isPinned
     }
 }
 
-public struct VidurGroundedRequest: Sendable, Equatable {
-    public let question: String
+struct VidurGroundedRequest: Sendable, Equatable {
+    let question: String
     /// Best first. Some may be dropped from the end to fit the model's input budget.
-    public let snippets: [VidurSnippet]
-    public let history: [VidurChatTurn]
+    let snippets: [VidurSnippet]
+    let history: [VidurChatTurn]
     /// Detected from the question when nil.
-    public let language: VidurAnswerLanguage?
-    public let maxTokens: Int
-    public let maxSentences: Int
+    let language: VidurAnswerLanguage?
+    let maxTokens: Int
+    let maxSentences: Int
 
-    public init(question: String, snippets: [VidurSnippet], history: [VidurChatTurn] = [],
+    init(question: String, snippets: [VidurSnippet], history: [VidurChatTurn] = [],
                 language: VidurAnswerLanguage? = nil, maxTokens: Int = 240, maxSentences: Int = 4) {
         self.question = question
         self.snippets = snippets

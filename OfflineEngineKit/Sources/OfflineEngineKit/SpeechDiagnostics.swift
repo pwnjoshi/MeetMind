@@ -2,30 +2,30 @@ import Foundation
 
 /// Counters for per-region speech decoding. They hold numbers only, never audio or text,
 /// so they are safe to log.
-public struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
+struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
     /// Transcription runs (one per audio file or live window).
-    public var runs = 0
+    var runs = 0
     /// Runs that decoded the whole file in one language instead of splitting it into regions.
-    public var wholeFileRuns = 0
+    var wholeFileRuns = 0
     /// Speech regions decoded.
-    public var regions = 0
+    var regions = 0
     /// Regions whose language was detected automatically (one encoder pass each).
-    public var detections = 0
+    var detections = 0
     /// Regions decoded a second time because the detected language was corrected.
-    public var redecodes = 0
-    public var audioSeconds = 0.0
-    public var speechSeconds = 0.0
+    var redecodes = 0
+    var audioSeconds = 0.0
+    var speechSeconds = 0.0
     /// Time spent planning regions and decoding them.
-    public var planSeconds = 0.0
-    public var decodeSeconds = 0.0
+    var planSeconds = 0.0
+    var decodeSeconds = 0.0
     /// Whisper segments produced, and those kept whole because word timestamps were missing or did not match the
     /// text. Unsplit segments merge several speakers into one long turn.
-    public var segments = 0
-    public var unsplitSegments = 0
+    var segments = 0
+    var unsplitSegments = 0
 
-    public init() {}
+    init() {}
 
-    public mutating func add(_ other: SpeechDecodeStats) {
+    mutating func add(_ other: SpeechDecodeStats) {
         runs += other.runs
         wholeFileRuns += other.wholeFileRuns
         regions += other.regions
@@ -39,7 +39,7 @@ public struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
         unsplitSegments += other.unsplitSegments
     }
 
-    public var description: String {
+    var description: String {
         func rounded(_ value: Double) -> String { String(format: "%.1f", value) }
         return "speech runs=\(runs) wholeFile=\(wholeFileRuns) regions=\(regions) detections=\(detections) "
             + "redecodes=\(redecodes) audio=\(rounded(audioSeconds))s speech=\(rounded(speechSeconds))s "
@@ -48,7 +48,7 @@ public struct SpeechDecodeStats: Equatable, Sendable, CustomStringConvertible {
 }
 
 /// Process-wide totals of `SpeechDecodeStats`, plus the most recent run.
-public enum SpeechDiagnostics {
+enum SpeechDiagnostics {
     private final class Store: @unchecked Sendable {
         private let lock = NSLock()
         private var total = SpeechDecodeStats()
@@ -78,12 +78,12 @@ public enum SpeechDiagnostics {
     private static let store = Store()
 
     /// Totals since launch or the last `reset()`.
-    public static func totals() -> SpeechDecodeStats { store.read().total }
+    static func totals() -> SpeechDecodeStats { store.read().total }
 
     /// The most recent transcription run.
-    public static func lastRun() -> SpeechDecodeStats { store.read().latest }
+    static func lastRun() -> SpeechDecodeStats { store.read().latest }
 
-    public static func reset() { store.clear() }
+    static func reset() { store.clear() }
 
     static func record(_ run: SpeechDecodeStats) { store.record(run) }
 }

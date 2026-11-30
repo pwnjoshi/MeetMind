@@ -148,8 +148,8 @@ public enum VidurBM25 {
 
 // MARK: - Retrieval windows
 
-public enum VidurRetriever {
-    public static func rankTurns(question: String, turns: [AnalysisTurn], limit: Int) -> [VidurRankedHit] {
+enum VidurRetriever {
+    static func rankTurns(question: String, turns: [AnalysisTurn], limit: Int) -> [VidurRankedHit] {
         VidurBM25.rank(queryTokens: VidurTokenizer.tokens(question),
                        documents: turns.map { VidurTokenizer.tokens($0.text) }, limit: limit)
     }
@@ -163,12 +163,12 @@ public enum VidurRetriever {
     /// The best-matching turn plus neighbours from the same meeting, at most `maxBytes` of text.
     /// A single oversized turn is cut at a word boundary; the cut text is still a substring of
     /// the original, so evidence quotes remain valid against the full turn.
-    public static func window(question: String, turns: [AnalysisTurn], maxBytes: Int = 900) -> [AnalysisTurn] {
+    static func window(question: String, turns: [AnalysisTurn], maxBytes: Int = 900) -> [AnalysisTurn] {
         guard let top = rankTurns(question: question, turns: turns, limit: 1).first else { return [] }
         return window(around: top.index, turns: turns, maxBytes: maxBytes)
     }
 
-    public static func window(around index: Int, turns: [AnalysisTurn], maxBytes: Int) -> [AnalysisTurn] {
+    static func window(around index: Int, turns: [AnalysisTurn], maxBytes: Int) -> [AnalysisTurn] {
         guard turns.indices.contains(index), maxBytes > 0 else { return [] }
         let key = meetingKey(turns[index].id)
         var chosen = [clipped(turns[index], maxBytes: maxBytes)]
@@ -341,7 +341,7 @@ public actor VidurAnswerEngine {
     ///
     /// The snippets are fitted to `groundedInputTokenBudget` using the model's own tokenizer. The
     /// model's citations are validated: ids that do not name a shown snippet are discarded.
-    public func answerGrounded(_ request: VidurGroundedRequest,
+    func answerGrounded(_ request: VidurGroundedRequest,
                                model: VidurModel = VidurModel.selected) async throws -> VidurGroundedResult {
         let question = request.question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !question.isEmpty, question.utf8.count <= Self.maximumQuestionBytes, !request.snippets.isEmpty else {

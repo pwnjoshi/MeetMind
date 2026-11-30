@@ -111,11 +111,11 @@ public struct MinutesNextMeeting: Codable, Sendable {
 }
 
 /// One overview sentence and the transcript excerpts that support it. JSON keys: text, evidence.
-public struct MinutesSummaryStatement: Codable, Sendable {
-    public let text: String
-    public let evidence: [SourceEvidence]
+struct MinutesSummaryStatement: Codable, Sendable {
+    let text: String
+    let evidence: [SourceEvidence]
 
-    public init(text: String, evidence: [SourceEvidence]) {
+    init(text: String, evidence: [SourceEvidence]) {
         self.text = text
         self.evidence = evidence
     }
@@ -126,7 +126,7 @@ public struct MinutesSummaryStatement: Codable, Sendable {
 public struct MinutesContent: Codable, Sendable {
     /// The overview sentence by sentence, each with its cited excerpts. `executiveSummary` is these texts joined.
     /// Empty in minutes saved before overview citations existed.
-    public let summaryStatements: [MinutesSummaryStatement]
+    let summaryStatements: [MinutesSummaryStatement]
     public let executiveSummary: String
     public let topics: [MinutesTopic]
     public let resolutions: [MinutesResolution]
@@ -138,7 +138,7 @@ public struct MinutesContent: Codable, Sendable {
     /// lines could not be. Absent when no translation stage ran.
     public var languageNote: String? = nil
 
-    public init(executiveSummary: String, topics: [MinutesTopic], resolutions: [MinutesResolution],
+    init(executiveSummary: String, topics: [MinutesTopic], resolutions: [MinutesResolution],
                 actions: [MinutesAction], openIssues: [MinutesOpenIssue],
                 suggestedAttendees: [SuggestedAttendee], nextMeeting: MinutesNextMeeting?,
                 summaryStatements: [MinutesSummaryStatement] = []) {
