@@ -1192,7 +1192,26 @@ public enum MeetingAnalysisReducer {
     /// Undecided, hypothetical or explicitly open ("not decided", "should we").
     static func isUndecidedSentence(_ sentence: String) -> Bool {
         let key = clauseKey(sentence)
-        return undecidedMarkers.contains { key.contains(" " + $0 + " ") }
+        let markers = undecidedMarkers.filter { key.contains(" " + $0 + " ") }
+        guard !markers.isEmpty else { return false }
+        // "I want you to find a lighter model, if we have one" asks someone to do work. A hedge inside a request
+        // ("if we", "maybe") doesn't leave a matter open; only an explicit phrase ("not decided") does.
+        if isWorkRequest(sentence) { return markers.contains { !hedgeMarkers.contains($0) } }
+        return true
+    }
+
+    /// Hedges that make a statement tentative without saying a decision is outstanding.
+    private static let hedgeMarkers: Set<String> = [
+        "should we", "shall we", "could we", "would we", "what if", "if we", "whether", "maybe", "perhaps", "might",
+        "shayad", "kya hum", "kya humein", "\u{0936}\u{093E}\u{092F}\u{0926}"
+    ]
+
+    /// True when the sentence asks a listener to do something ("I want you to …", "if you can …", "… would be
+    /// appreciated").
+    static func isWorkRequest(_ sentence: String) -> Bool {
+        MinutesRegex.firstMatch(
+            #"(?i)\b(?:i\s+(?:want|need|would\s+like|'d\s+like)\s+you\s+to|(?:can|could|would|will)\s+you|if\s+you\s+(?:can|could)|please|would\s+be\s+(?:really\s+|much\s+)?appreciated|i\s+would\s+love\s+(?:it\s+)?if\s+you)\b"#,
+            in: sentence.replacingOccurrences(of: "\u{2019}", with: "'")) != nil
     }
 
     /// True when a sentence cannot support a definite future commitment.

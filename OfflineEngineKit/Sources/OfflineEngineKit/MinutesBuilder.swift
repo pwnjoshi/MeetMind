@@ -693,8 +693,19 @@ enum MinutesBuilder {
             }
 
             let names = summaryNames()
-            append(MinutesComposer.executiveSummary(names: names, topics: coveredTopics.map(\.title),
-                decisionPhrases: [], tasks: [], openSubjects: []), evidence: coveredTopics.flatMap(\.evidence))
+            var topicTitles = coveredTopics.map(\.title)
+            var topicEvidence = coveredTopics.flatMap(\.evidence)
+            if topicTitles.isEmpty, !tasks.isEmpty {
+                // Nobody stated an agenda: name the subjects from the agreed work, so the overview still says
+                // what the meeting was about before it lists the next steps.
+                let work = Array(tasks.prefix(4))
+                topicTitles = MinutesComposer.workTopics(work.map {
+                    ActionExtractor.splitDeadline(MinutesComposer.actionTitle($0.title)).text
+                })
+                topicEvidence = work.flatMap(\.evidence)
+            }
+            append(MinutesComposer.executiveSummary(names: names, topics: topicTitles,
+                decisionPhrases: [], tasks: [], openSubjects: []), evidence: topicEvidence)
             append(MinutesComposer.executiveSummary(names: names, topics: [],
                 decisionPhrases: decisions.map { MinutesBuilder.shortPhrase($0.text) }, tasks: [], openSubjects: []),
                 evidence: decisions.flatMap(\.evidence))

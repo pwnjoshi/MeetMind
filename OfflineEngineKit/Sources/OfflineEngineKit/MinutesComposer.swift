@@ -142,6 +142,37 @@ enum MinutesComposer {
         return line
     }
 
+    /// Subjects named by the agreed work, for an overview when nobody stated an agenda: "Do the UI part" -> "UI",
+    /// "Go further on the user flow and look for designs" -> "user flow". The leading verbs, determiners and
+    /// words like "part" are dropped; a phrase still longer than four words is left out.
+    static func workTopics(_ titles: [String]) -> [String] {
+        let lead: Set<String> = [
+            "do", "complete", "continue", "go", "further", "focus", "focusing", "more", "on", "with", "look",
+            "looking", "for", "into", "at", "finish", "work", "working", "understand", "research", "narrow", "down",
+            "find", "handle", "take", "over", "keep", "start", "get", "make", "sure", "prepare", "review", "check",
+            "explore", "study", "improve", "send", "share", "write", "draft", "plan", "fix", "test", "update"
+        ]
+        let determiners: Set<String> = ["the", "a", "an", "some", "your", "our", "their", "his", "her", "this",
+                                        "that", "these", "those"]
+        let tail: Set<String> = ["part", "parts", "side", "bit", "piece", "work", "stuff", "thing", "things"]
+        var topics: [String] = []
+        var seen = Set<String>()
+        for title in titles {
+            for clause in title.components(separatedBy: " and ") {
+                var words = clause.split(separator: " ")
+                    .map { String($0).trimmingCharacters(in: .punctuationCharacters) }
+                    .filter { !$0.isEmpty }
+                while let first = words.first, lead.contains(first.lowercased()) { words.removeFirst() }
+                while let first = words.first, determiners.contains(first.lowercased()) { words.removeFirst() }
+                while let last = words.last, tail.contains(last.lowercased()) { words.removeLast() }
+                guard !words.isEmpty, words.count <= 4 else { continue }
+                let phrase = words.joined(separator: " ")
+                if seen.insert(phrase.lowercased()).inserted { topics.append(phrase) }
+            }
+        }
+        return Array(topics.prefix(4))
+    }
+
     static func executiveSummary(names: [String], topics: [String], decisionPhrases: [String],
                                  tasks: [SuggestedTask], openSubjects: [String]) -> String {
         var sentences: [String] = []

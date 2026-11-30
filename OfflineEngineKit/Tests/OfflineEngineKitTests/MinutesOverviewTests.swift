@@ -214,4 +214,43 @@ final class MinutesOverviewTests: XCTestCase {
         XCTAssertFalse(changed.executiveSummary.contains("50 schools"), changed.executiveSummary)
         XCTAssertFalse(changed.minutes.summaryStatements.contains { $0.text.contains("50 schools") })
     }
+
+    // MARK: Subjects without an agenda, and requests that hedge
+
+    func testWorkTopicsNameTheSubjectsOfTheWork() {
+        let topics = MinutesComposer.workTopics([
+            "Do the UI part",
+            "Go further on the checkout flow and look for some good designs of rival apps",
+            "Continue research and narrow down the buyer segment",
+            "Continue with the pilot"
+        ])
+        XCTAssertEqual(topics, ["UI", "checkout flow", "buyer segment", "pilot"])
+    }
+
+    func testSummaryNamesTheSubjectsWhenNoAgendaWasStated() {
+        let turns = [
+            turn("t0", "Kabir, please take the billing screen.", at: 0),
+            turn("t1", "Meera, you continue with the pilot.", at: 5)
+        ]
+        let reduced = MeetingAnalysisReducer.reduce(checkpoint(turns: turns, analysis: [LocalAnalysisResult(discussion: [], decisions: [], tasks: [])]),
+                                                    participants: ["Kabir", "Meera"])
+        XCTAssertTrue(reduced.executiveSummary.hasPrefix("Kabir and Meera discussed the billing screen and pilot."),
+                      reduced.executiveSummary)
+        XCTAssertFalse(reduced.executiveSummary.contains("by "), reduced.executiveSummary)
+    }
+
+    func testARequestWithAHedgeIsNotAnOpenIssue() {
+        XCTAssertFalse(MeetingAnalysisReducer.isUndecidedSentence("So I want you to find a lighter speech model, if we have one."))
+        XCTAssertFalse(MeetingAnalysisReducer.isUndecidedSentence("If you can find a faster parser, maybe for the import step, that would be really appreciated."))
+        XCTAssertTrue(MeetingAnalysisReducer.isUndecidedSentence("Should we move the launch to March?"))
+        XCTAssertTrue(MeetingAnalysisReducer.isUndecidedSentence("Can you check the venue, since the date is not decided yet?"))
+
+        let turns = [
+            turn("t0", "So I want you to find a lighter speech model, if we have one that keeps the accuracy.", at: 0),
+            turn("t1", "Whether we ship offline sync this month is not decided.", at: 5)
+        ]
+        let reduced = MeetingAnalysisReducer.reduce(checkpoint(turns: turns, analysis: [LocalAnalysisResult(discussion: [], decisions: [], tasks: [])]))
+        XCTAssertFalse(reduced.openIssues.contains { $0.evidence.contains { $0.turnID == "t0" } }, "\(reduced.openIssues.map(\.text))")
+        XCTAssertTrue(reduced.openIssues.contains { $0.evidence.contains { $0.turnID == "t1" } }, "\(reduced.openIssues.map(\.text))")
+    }
 }
