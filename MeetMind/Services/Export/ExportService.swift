@@ -121,8 +121,8 @@ public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = [
             kCGPDFContextTitle as String: snapshot.title,
-            kCGPDFContextAuthor as String: "Manent",
-            kCGPDFContextCreator as String: "Manent iOS"
+            kCGPDFContextAuthor as String: Brand.appName,
+            kCGPDFContextCreator as String: "\(Brand.appName) iOS"
         ]
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect, format: format)
         return renderer.pdfData { context in
@@ -132,7 +132,7 @@ public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
             func startNewPage() {
                 context.beginPage()
                 currentY = margin
-                let footer = "Manent  |  \(snapshot.title)  |  Page \(pageIndex)"
+                let footer = "\(Brand.appName)  |  \(snapshot.title)  |  Page \(pageIndex)"
                 footer.draw(in: CGRect(x: margin, y: pageRect.height - 28, width: contentWidth, height: 12),
                             withAttributes: [.font: UIFont.systemFont(ofSize: 9), .foregroundColor: UIColor.systemGray])
                 pageIndex += 1

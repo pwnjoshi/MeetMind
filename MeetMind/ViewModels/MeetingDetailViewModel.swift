@@ -55,9 +55,7 @@ public struct AICitation: Identifiable, Sendable, Equatable {
         self.id = id
         self.timestamp = timestamp
         self.snippet = snippet.isEmpty ? segmentText : snippet
-        let min = Int(timestamp) / 60
-        let sec = Int(timestamp) % 60
-        self.formattedTimecode = formattedTimecode ?? String(format: "%02d:%02d", min, sec)
+        self.formattedTimecode = formattedTimecode ?? Formatters.timecode(timestamp)
     }
 }
 
@@ -498,7 +496,7 @@ public final class MeetingDetailViewModel {
         isSyncingReminders = true
         defer { isSyncingReminders = false }
         let service = remindersService ?? SystemRemindersSyncService()
-        let ids = try await service.syncActionItems(items, toList: "MeetMind")
+        let ids = try await service.syncActionItems(items, toList: Brand.remindersListName)
         guard ids.count == items.count else {
             throw OfflineError.unavailable("Some confirmed tasks could not be synced. Please retry.")
         }
@@ -735,15 +733,7 @@ public final class MeetingDetailViewModel {
     }
     
     public func formatTimestamp(_ time: TimeInterval) -> String {
-        let total = Int(max(0, time))
-        let hours = total / 3600
-        let minutes = (total % 3600) / 60
-        let seconds = total % 60
-        if hours > 0 || totalDuration >= 3600 {
-            return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
-        } else {
-            return String(format: "%02d:%02d", minutes, seconds)
-        }
+        Formatters.clock(time, padHours: true, alwaysShowHours: totalDuration >= 3600)
     }
     
     public func simulateNilSummary() {
@@ -765,7 +755,7 @@ public final class MeetingDetailViewModel {
     
     public func generateEmailDraft() -> EmailDraft {
         let title = meeting?.title ?? "Meeting"
-        let subject = "[MeetMind Minutes] \(title)"
+        let subject = "[\(Brand.appName) Minutes] \(title)"
         var body = "Hi Team,\n\nHere are the minutes from \(title):\n\n"
         if let content = minutesContent {
             body += Self.formattedMinutes(content) + "\n"

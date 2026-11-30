@@ -110,8 +110,5 @@ public struct StickyAudioPlayerBar: View {
         }
     }
 
-    private func formatTime(_ interval: TimeInterval) -> String {
-        let total = max(0, Int(interval))
-        return String(format: "%d:%02d", total / 60, total % 60)
-    }
+    private func formatTime(_ interval: TimeInterval) -> String { Formatters.timecode(interval, padMinutes: false) }
 }

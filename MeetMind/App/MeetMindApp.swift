@@ -67,9 +67,8 @@ struct MeetMindApp: App {
         do {
             initializedContainer = try ModelContainerFactory.createProductionContainer()
         } catch {
-            Logger(subsystem: "com.meetmind.app", category: "Persistence").error("Store initialization failed: \(String(describing: error), privacy: .public)")
             initializedContainer = nil
-            initializationError = error.localizedDescription
+            initializationError = Self.startupFailureReference(error)
         }
         _container = State(initialValue: initializedContainer)
         _startupError = State(initialValue: initializationError)
@@ -130,14 +129,16 @@ struct MeetMindApp: App {
                             .font(.largeTitle)
                         Text("Unable to open your meetings").font(.title2)
                         Text("Your saved data has been kept. Retry opening it, or share the error below for support.")
-                        Text(startupError ?? "Unknown storage error")
-                            .font(.caption).textSelection(.enabled)
+                        if let startupError {
+                            Text("Reference: \(startupError)")
+                                .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                        }
                         Button("Retry") {
                             do {
                                 container = try ModelContainerFactory.createProductionContainer()
                                 startupError = nil
                             } catch {
-                                startupError = error.localizedDescription
+                                startupError = Self.startupFailureReference(error)
                             }
                         }
                         .buttonStyle(.borderedProminent)
@@ -201,6 +202,15 @@ struct MeetMindApp: App {
                 break
             }
         }
+    }
+
+    /// Logs why the store could not open (error domain and code only, never content) and returns the
+    /// same short reference for the person to quote to support.
+    private static func startupFailureReference(_ error: Error) -> String {
+        let nsError = error as NSError
+        Logger(subsystem: AppLog.subsystem, category: "Persistence")
+            .error("Store initialization failed domain=\(nsError.domain, privacy: .public) code=\(nsError.code, privacy: .public)")
+        return "\(nsError.domain) \(nsError.code)"
     }
 
     @MainActor

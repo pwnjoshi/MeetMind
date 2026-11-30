@@ -435,9 +435,7 @@ public struct SettingsView: View {
         return LocalRecordingStorage.formatted(bytes: total)
     }
 
-    private var appVersion: String {
-        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.0"
-    }
+    private var appVersion: String { AppInfo.version }
 
     private var calendarAccess: String {
         switch EKEventStore.authorizationStatus(for: .event) {
@@ -629,9 +627,7 @@ struct OfflineAnalysisModelsView: View {
         }
     }
 
-    private func formattedBytes(_ bytes: Int64) -> String {
-        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
-    }
+    private func formattedBytes(_ bytes: Int64) -> String { Formatters.bytes(bytes) }
 
     private func statusText(_ profile: ModelProfile) -> String {
         if activeModelID == profile.id { return "Downloading"
@@ -731,7 +727,7 @@ struct OfflineAnalysisModelsView: View {
                 }
                 message = "Model verified and ready."
             } catch is CancellationError {
-                message = "Paused. Verified download chunks are saved; tap Resume while MeetMind is open."
+                message = "Paused. Verified download chunks are saved; tap Resume while Manent is open."
             } catch {
                 message = connectivity.snapshot.kind == .offline
                     ? "Connect to the internet, then tap Retry. Partial downloads are saved."

@@ -293,8 +293,8 @@ public struct MeetingProcessingView: View {
 
     private var downloadDetailText: String {
         guard downloading, let progress = downloadProgress else { return "Audio and text stay on this iPhone." }
-        let downloaded = ByteCountFormatter.string(fromByteCount: progress.downloadedBytes, countStyle: .file)
-        let total = ByteCountFormatter.string(fromByteCount: progress.totalBytes, countStyle: .file)
+        let downloaded = Formatters.bytes(progress.downloadedBytes)
+        let total = Formatters.bytes(progress.totalBytes)
         return "\(downloaded) of \(total) \u{00B7} \(Int((progress.fraction * 100).rounded()))%"
     }
 
@@ -360,7 +360,7 @@ public struct MeetingProcessingView: View {
                     HStack {
                         Text(ModelDownloadProgressAccumulator.friendlyName(for: status.profile.id))
                         Spacer()
-                        Text(ByteCountFormatter.string(fromByteCount: status.profile.downloadBytes, countStyle: .file))
+                        Text(Formatters.bytes(status.profile.downloadBytes))
                             .foregroundStyle(.secondary)
                     }
                     if case .corrupt(let reason) = status.readiness {
@@ -461,7 +461,7 @@ public struct MeetingProcessingView: View {
             .accessibilityLabel("Progress")
             .accessibilityValue("\(Int((runningProgress * 100).rounded())) percent")
         if downloading {
-            Text("You can leave this screen while MeetMind stays open. If iOS pauses the foreground download, verified chunks resume when you tap Resume.")
+            Text("You can leave this screen while Manent stays open. If iOS pauses the foreground download, verified chunks resume when you tap Resume.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         } else {
@@ -646,9 +646,7 @@ public struct MeetingProcessingView: View {
 
     private var missingModelSize: String { formattedBytes(missingModelBytes) }
 
-    private func formattedBytes(_ bytes: Int64) -> String {
-        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
-    }
+    private func formattedBytes(_ bytes: Int64) -> String { Formatters.bytes(bytes) }
 
     @ViewBuilder
     private func recoveryButton(for failure: AnalysisFailure) -> some View {
@@ -886,7 +884,7 @@ struct OfflinePipelineSmokeView: View {
         VStack(spacing: 16) {
             Text("Synthetic integration test").font(.title2)
             Text(status)
-            Text("Keep MeetMind open. This uses a public test clip and does not change your saved meetings.")
+            Text("Keep Manent open. This uses a public test clip and does not change your saved meetings.")
                 .font(.footnote).foregroundStyle(.secondary)
         }.padding()
         .onAppear {
@@ -964,7 +962,7 @@ struct OfflinePipelineSmokeView: View {
                     print("MEETMIND_PIPELINE completed transcript=\(meeting.transcriptSegments.count) accepted=1 duplicate=0")
                     fflush(stdout)
                 } catch is CancellationError {
-                    status = "Paused. Restart the synthetic check while MeetMind stays open."
+                    status = "Paused. Restart the synthetic check while Manent stays open."
                     print("MEETMIND_PIPELINE cancelled"); fflush(stdout)
                 } catch {
                     status = error.localizedDescription

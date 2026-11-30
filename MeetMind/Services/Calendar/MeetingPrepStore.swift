@@ -26,7 +26,7 @@ public final class MeetingPrepStore {
     private var cache: [String: MeetingPrepRecord]
     private var loadFailure: String?
 
-    public init(defaults: UserDefaults = .standard, key: String = "manent.meetingPrep.v1") {
+    public init(defaults: UserDefaults = .standard, key: String = PersistenceKeys.meetingPrep) {
         self.defaults = defaults
         self.key = key
         if let data = defaults.data(forKey: key) {

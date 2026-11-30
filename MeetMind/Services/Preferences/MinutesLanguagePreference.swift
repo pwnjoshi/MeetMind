@@ -18,7 +18,7 @@ public enum MinutesLanguage: String, CaseIterable, Identifiable, Sendable {
 }
 
 public enum MinutesLanguagePreference {
-    public static let key = "Manent_MinutesLanguage"
+    public static let key = PersistenceKeys.minutesLanguage
 
     public static func current(defaults: UserDefaults = .standard) -> MinutesLanguage {
         defaults.string(forKey: key).flatMap(MinutesLanguage.init(rawValue:)) ?? .english

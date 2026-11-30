@@ -59,7 +59,7 @@ public final class RecordingRecoveryCoordinator {
     private let context: ModelContext
     public let store: RecordingTakeJournalStore
     private let fileManager: FileManager
-    private let logger = Logger(subsystem: "com.meetmind.app", category: "RecordingRecovery")
+    private let logger = Logger(subsystem: AppLog.subsystem, category: "RecordingRecovery")
 
     public init(
         modelContext: ModelContext,

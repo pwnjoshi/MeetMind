@@ -46,8 +46,7 @@ public final class VoiceProfileStore: @unchecked Sendable {
     }
 
     public static func defaultFileURL() -> URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            .map { storeURL(applicationSupportRoot: $0) }
+        storeURL(applicationSupportRoot: URL.applicationSupportDirectory)
     }
 
     /// Pass `nil` for an in-memory store (used by tests).

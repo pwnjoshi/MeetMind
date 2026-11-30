@@ -48,7 +48,7 @@ public struct OnboardingContainerView: View {
         .onAppear {
             viewModel.onCompletion = { profile in
                 if let data = try? JSONEncoder().encode(profile) {
-                    UserDefaults.standard.set(data, forKey: "MeetMind_UserProfile")
+                    UserDefaults.standard.set(data, forKey: PersistenceKeys.userProfile)
                 }
                 appState.completeOnboarding()
             }

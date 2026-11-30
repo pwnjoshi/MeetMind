@@ -10,8 +10,8 @@ import OSLog
 @MainActor
 enum OfflineAnalysisBackgroundScheduler {
     static let taskIdentifier = "com.meetmind.app.offline-analysis"
-    private static let legacyPendingMeetingIDsKey = "MeetMind.pendingOfflineAnalysisIDs"
-    private static let legacyImportKey = "MeetMind.pendingOfflineAnalysisIDs.imported-v2"
+    private static let legacyPendingMeetingIDsKey = PersistenceKeys.legacyPendingOfflineAnalysisIDs
+    private static let legacyImportKey = PersistenceKeys.legacyPendingOfflineAnalysisImport
     private static var activeMeetingID: UUID?
     private static var activeStage: MeetingAnalysisStage?
     private static var applicationContainer: ModelContainer?
@@ -254,7 +254,7 @@ enum OfflineAnalysisBackgroundScheduler {
             cachedJobs = Dictionary(uniqueKeysWithValues: records.map { ($0.meetingID, $0) })
         } catch {
             cachedJobs = [:]
-            Logger(subsystem: "com.meetmind.app", category: "Analysis")
+            Logger(subsystem: AppLog.subsystem, category: "Analysis")
                 .error("Analysis job store could not be read; code=jobStoreCorrupt")
         }
     }

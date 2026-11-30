@@ -3,7 +3,7 @@ import OfflineEngineKit
 
 /// User choice in Settings, Vidur, "Deep answers". On by default. Off means instant answers only, no model.
 public enum VidurDeepAnswerSetting {
-    public static let key = "Manent_Vidur_DeepAnswers"
+    public static let key = PersistenceKeys.vidurDeepAnswers
 
     public static var isEnabled: Bool {
         get { UserDefaults.standard.object(forKey: key) as? Bool ?? true }

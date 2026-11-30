@@ -55,7 +55,7 @@ public final class AppState {
     
     public var hasCompletedOnboarding: Bool {
         didSet {
-            userDefaults.set(hasCompletedOnboarding, forKey: "MeetMind_IsOnboardingCompleted")
+            userDefaults.set(hasCompletedOnboarding, forKey: PersistenceKeys.onboardingCompleted)
         }
     }
     
@@ -81,7 +81,7 @@ public final class AppState {
     
     public init(userDefaults: UserDefaults = .standard) {
         self.userDefaults = userDefaults
-        self.hasCompletedOnboarding = userDefaults.bool(forKey: "MeetMind_IsOnboardingCompleted")
+        self.hasCompletedOnboarding = userDefaults.bool(forKey: PersistenceKeys.onboardingCompleted)
     }
     
     public func completeOnboarding() {

@@ -62,7 +62,7 @@ final class CaptionLanguageHub: @unchecked Sendable {
     private var tickScheduled = false
 
     // Content-free operational metrics. Never include recognized text in this logger.
-    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "MeetMind", category: "LiveCaptions")
+    private let logger = Logger(subsystem: AppLog.subsystem, category: "LiveCaptions")
     private var committedPhraseCount = 0
     private var languageSwitchCount = 0
     private var ignoredLateAlternateCount = 0

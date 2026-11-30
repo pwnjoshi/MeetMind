@@ -31,12 +31,7 @@ public final class Note: Identifiable {
         self.meeting = meeting
     }
     
-    public var formattedTimestamp: String {
-        let totalSeconds = Int(timestamp)
-        let minutes = totalSeconds / 60
-        let seconds = totalSeconds % 60
-        return String(format: "%02d:%02d", minutes, seconds)
-    }
+    public var formattedTimestamp: String { Formatters.timecode(timestamp) }
     
     public var hasImage: Bool {
         imageAttachmentPath != nil

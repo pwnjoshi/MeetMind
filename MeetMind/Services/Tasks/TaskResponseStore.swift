@@ -55,10 +55,7 @@ public final class TaskResponseStore {
     }
 
     nonisolated public static func defaultFileURL() -> URL? {
-        guard let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
-            return nil
-        }
-        return base
+        URL.applicationSupportDirectory
             .appendingPathComponent("MeetMind", isDirectory: true)
             .appendingPathComponent("TaskResponses.json", isDirectory: false)
     }

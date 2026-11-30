@@ -14,7 +14,7 @@ public enum SpeakerVoiceNaming {
     private static let unchangedSimilarity: Float = 0.98
     private static let enrollmentsPerRun = 3
     private static var enrollmentAttempted = Set<UUID>()
-    private static let userProfileKey = "MeetMind_UserProfile"
+    private static let userProfileKey = PersistenceKeys.userProfile
 
     /// Matches the checkpoint's voices to known people, remembers the result for the Name Speakers
     /// screen, and records automatic matches as voice assignments so the transcript uses the names.

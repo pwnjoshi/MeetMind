@@ -116,15 +116,15 @@ public struct ApprovalMinutesInput: Equatable, Sendable {
 }
 
 public enum MinutesApprovalText {
+    private static let defaultDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .long
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
     public static func build(_ input: ApprovalMinutesInput, dateFormatter: DateFormatter? = nil) -> String {
-        let formatter: DateFormatter
-        if let dateFormatter {
-            formatter = dateFormatter
-        } else {
-            formatter = DateFormatter()
-            formatter.dateStyle = .long
-            formatter.timeStyle = .short
-        }
+        let formatter = dateFormatter ?? defaultDateFormatter
         var lines: [String] = ["Minutes: \(input.title)", formatter.string(from: input.date), ""]
         if !input.attendees.isEmpty {
             lines.append("Attendees: " + input.attendees.joined(separator: ", "))
@@ -149,7 +149,7 @@ public enum MinutesApprovalText {
             })
             lines.append("")
         }
-        lines.append("Sent from Manent. These minutes are not approved until the reviewer replies.")
+        lines.append("Sent from \(Brand.appName). These minutes are not approved until the reviewer replies.")
         return lines.joined(separator: "\n")
     }
 
@@ -215,8 +215,7 @@ public final class MinutesApprovalStore {
     }
 
     private static func defaultURL() -> URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
+        let base = URL.applicationSupportDirectory
         return base.appendingPathComponent("Manent", isDirectory: true)
             .appendingPathComponent("MinutesApprovals.json")
     }

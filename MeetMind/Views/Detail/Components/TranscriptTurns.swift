@@ -11,8 +11,7 @@ struct TranscriptTurn: Identifiable {
     let segments: [TranscriptSegment]
 
     var timestampText: String {
-        let total = max(0, Int(startTime))
-        return String(format: "%d:%02d", total / 60, total % 60)
+        Formatters.timecode(startTime, padMinutes: false)
     }
 }
 

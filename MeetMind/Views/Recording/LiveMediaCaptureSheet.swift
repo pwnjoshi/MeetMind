@@ -149,10 +149,7 @@ public struct LiveMediaCaptureSheet: View {
         isCameraPresented = true
     }
 
-    private func formattedTimecode(_ time: TimeInterval) -> String {
-        let total = max(0, Int(time.isFinite ? time : 0))
-        return String(format: "%02d:%02d", total / 60, total % 60)
-    }
+    private func formattedTimecode(_ time: TimeInterval) -> String { Formatters.timecode(time) }
 }
 
 private struct MeetingCameraPicker: UIViewControllerRepresentable {

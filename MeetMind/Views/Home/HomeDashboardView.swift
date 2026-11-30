@@ -20,7 +20,7 @@ public struct HomeDashboardView: View {
     @State private var showsVidur = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var waveformPhase = 0
-    @AppStorage("Manent.dismissedFirstMeetingTip") private var dismissedFirstMeetingTip = false
+    @AppStorage(PersistenceKeys.dismissedFirstMeetingTip) private var dismissedFirstMeetingTip = false
     
     public init(viewModel: HomeViewModel = HomeViewModel()) { _viewModel = State(initialValue: viewModel) }
     public init(modelContext: ModelContext? = nil) { _viewModel = State(initialValue: HomeViewModel(modelContext: modelContext)) }

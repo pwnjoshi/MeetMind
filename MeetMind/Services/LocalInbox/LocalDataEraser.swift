@@ -51,14 +51,14 @@ public struct UserContentInventory: Sendable {
     }
 
     public static let privateDefaultsKeys = [
-        "MeetMind_UserProfile", "Manent.workspaceName", "MeetMind_IsOnboardingCompleted",
-        "Manent_LocalInbox_ReadIDs", "manent.meetingPrep.v1", "manent.calendar.connected",
-        "Manent_Vidur_AnswerLength", "Manent_Vidur_SearchScope", "Manent_Vidur_ShowSources",
-        "Manent_Vidur_History", "MeetMind.pendingOfflineAnalysisIDs",
-        "MeetMind.pendingOfflineAnalysisIDs.imported-v2", "Manent.dismissedFirstMeetingTip",
-        "MeetMind_OnDeviceSpeechOnly", "MeetMind_ThemeMode", "MeetMind_AudioBitrate",
-        "MeetMind_NoiseSuppression", "MeetMind_SpeechLocale", "MeetMind_SavedRecordingLanguage",
-        "MeetMind_APIKey"
+        PersistenceKeys.userProfile, PersistenceKeys.workspaceName, PersistenceKeys.onboardingCompleted,
+        PersistenceKeys.localInboxReadIDs, PersistenceKeys.meetingPrep, PersistenceKeys.calendarConnected,
+        PersistenceKeys.vidurAnswerLength, PersistenceKeys.vidurSearchScope, PersistenceKeys.vidurShowSources,
+        PersistenceKeys.vidurHistory, PersistenceKeys.legacyPendingOfflineAnalysisIDs,
+        PersistenceKeys.legacyPendingOfflineAnalysisImport, PersistenceKeys.dismissedFirstMeetingTip,
+        PersistenceKeys.onDeviceSpeechOnly, PersistenceKeys.themeMode, PersistenceKeys.audioBitrate,
+        PersistenceKeys.noiseSuppression, PersistenceKeys.speechLocale, PersistenceKeys.savedRecordingLanguage,
+        PersistenceKeys.legacyAPIKey
     ]
 
     var modelsRoot: URL {
@@ -278,7 +278,7 @@ public final class DeletionCoordinator {
             files.append(contentsOf: inventory.eraseAllFiles)
             directories.append(contentsOf: inventory.eraseAllDirectories)
             files.append(contentsOf: try enumeratedLoosePrivateFiles())
-            if let data = defaults.data(forKey: "MeetMind_UserProfile"),
+            if let data = defaults.data(forKey: PersistenceKeys.userProfile),
                let profile = try? JSONDecoder().decode(UserProfile.self, from: data),
                let voice = profile.voiceProfileURL { files.append(voice) }
         }
@@ -371,7 +371,7 @@ public final class DeletionCoordinator {
         OrganizationProfileStore().eraseAll(defaults: defaults)
             do { try await jobs.eraseAll() }
             catch { failures.append(DeletionFailure(artifact: "analysis jobs", reason: error.localizedDescription)) }
-            for key in UserContentInventory.privateDefaultsKeys where key != "Manent.vidurModel" {
+            for key in UserContentInventory.privateDefaultsKeys where key != VidurModel.preferenceKey {
                 defaults.removeObject(forKey: key)
             }
             if clearsSystemNotifications {

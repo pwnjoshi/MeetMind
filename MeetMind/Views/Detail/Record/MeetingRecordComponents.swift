@@ -84,10 +84,7 @@ struct EvidenceMoment {
 /// Finds the quotes behind discussion points, decisions and open issues in the saved analysis.
 /// Nothing is guessed: a point with no matching evidence simply has no quote.
 enum MeetingEvidence {
-    static func clock(_ time: TimeInterval) -> String {
-        let seconds = max(0, Int(time))
-        return String(format: "%02d:%02d", seconds / 60, seconds % 60)
-    }
+    static func clock(_ time: TimeInterval) -> String { Formatters.timecode(time) }
 
     static func normalized(_ text: String) -> String {
         text.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()

@@ -85,11 +85,22 @@ public enum VidurSnippetBuilder {
         return flat.count > limit ? String(flat.prefix(limit - 1)) + "\u{2026}" : flat
     }
 
-    static func dateText(_ date: Date, style: DateFormatter.Style = .medium) -> String {
+    private static let mediumDateFormatter = dateFormatter(.medium)
+    private static let longDateFormatter = dateFormatter(.long)
+
+    private static func dateFormatter(_ style: DateFormatter.Style) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.dateStyle = style
         formatter.timeStyle = .none
-        return formatter.string(from: date)
+        return formatter
+    }
+
+    static func dateText(_ date: Date, style: DateFormatter.Style = .medium) -> String {
+        switch style {
+        case .medium: return mediumDateFormatter.string(from: date)
+        case .long: return longDateFormatter.string(from: date)
+        default: return dateFormatter(style).string(from: date)
+        }
     }
 
     /// Everything the saved minutes say about one meeting, one snippet per item.
@@ -125,13 +136,10 @@ public enum VidurSnippetBuilder {
             if let stamp = decision.timestamp { text += " [\(VidurTimecode.string(stamp))]" }
             add(.decision, text, timestamp: decision.timestamp, quote: decision.text, speaker: decision.speaker)
         }
-        let due = DateFormatter()
-        due.dateStyle = .medium
-        due.timeStyle = .none
         for task in facts.tasks {
             var parts = ["Action: " + task.title]
             if let owner = task.owner, !owner.isEmpty { parts.append("owner: \(owner)") } else { parts.append("owner: not set") }
-            if let date = task.dueDate { parts.append("due: \(due.string(from: date))") }
+            if let date = task.dueDate { parts.append("due: \(dateText(date))") }
             else if let text = task.dueText, !text.isEmpty { parts.append("due: \(text)") }
             else { parts.append("due: not set") }
             parts.append(task.isCompleted ? "status: done" : "status: open")

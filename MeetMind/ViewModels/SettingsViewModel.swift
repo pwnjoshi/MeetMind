@@ -167,7 +167,7 @@ public final class SettingsViewModel {
     public var savedRecordingLanguage: SavedRecordingLanguage = .hinglish
     public var isOnDeviceRecognitionOnly: Bool {
         get { true }
-        set { userDefaults.set(true, forKey: "MeetMind_OnDeviceSpeechOnly") }
+        set { userDefaults.set(true, forKey: PersistenceKeys.onDeviceSpeechOnly) }
     }
     public var mustUseOnDeviceRecognition: Bool = true
     public var isOnlineRecognitionDisabled: Bool = true
@@ -221,10 +221,10 @@ public final class SettingsViewModel {
     }
     
     private func loadSavedPreferences() {
-        if let onDeviceOnly = userDefaults.object(forKey: "MeetMind_OnDeviceSpeechOnly") as? Bool {
+        if let onDeviceOnly = userDefaults.object(forKey: PersistenceKeys.onDeviceSpeechOnly) as? Bool {
             isOnDeviceRecognitionOnly = onDeviceOnly
         }
-        if let modeRaw = userDefaults.string(forKey: "MeetMind_ThemeMode"),
+        if let modeRaw = userDefaults.string(forKey: PersistenceKeys.themeMode),
            let mode = ThemeMode(rawValue: modeRaw) {
             self.themeMode = mode
             self.preferredColorScheme = (mode == .system) ? nil : (mode == .dark ? .dark : .light)
@@ -233,7 +233,7 @@ public final class SettingsViewModel {
             self.preferredColorScheme = nil
         }
         
-        if let bitrate = userDefaults.object(forKey: "MeetMind_AudioBitrate") as? Int {
+        if let bitrate = userDefaults.object(forKey: PersistenceKeys.audioBitrate) as? Int {
             if bitrate == 64 {
                 self.audioQuality = .standard
             } else {
@@ -241,16 +241,16 @@ public final class SettingsViewModel {
             }
         }
         
-        if let noiseSuppression = userDefaults.object(forKey: "MeetMind_NoiseSuppression") as? Bool {
+        if let noiseSuppression = userDefaults.object(forKey: PersistenceKeys.noiseSuppression) as? Bool {
             self.isNoiseSuppressionEnabled = noiseSuppression
         }
         
-        if let savedLocale = userDefaults.string(forKey: "MeetMind_SpeechLocale") {
+        if let savedLocale = userDefaults.string(forKey: PersistenceKeys.speechLocale) {
             if availableLanguages.contains(where: { $0.code == savedLocale }) {
                 self.speechLanguageLocale = savedLocale
             }
         }
-        if let savedLanguage = userDefaults.string(forKey: "MeetMind_SavedRecordingLanguage"),
+        if let savedLanguage = userDefaults.string(forKey: PersistenceKeys.savedRecordingLanguage),
            let language = SavedRecordingLanguage(rawValue: savedLanguage) {
             savedRecordingLanguage = language
         }
@@ -266,7 +266,7 @@ public final class SettingsViewModel {
         case .dark:
             preferredColorScheme = .dark
         }
-        userDefaults.set(mode.rawValue, forKey: "MeetMind_ThemeMode")
+        userDefaults.set(mode.rawValue, forKey: PersistenceKeys.themeMode)
         onColorSchemeChanged?(preferredColorScheme)
     }
     
@@ -280,28 +280,28 @@ public final class SettingsViewModel {
             return false
         }
         self.audioQuality = quality
-        userDefaults.set(quality.bitRate / 1000, forKey: "MeetMind_AudioBitrate")
+        userDefaults.set(quality.bitRate / 1000, forKey: PersistenceKeys.audioBitrate)
         return true
     }
     
     public func toggleNoiseSuppression() {
         isNoiseSuppressionEnabled.toggle()
-        userDefaults.set(isNoiseSuppressionEnabled, forKey: "MeetMind_NoiseSuppression")
+        userDefaults.set(isNoiseSuppressionEnabled, forKey: PersistenceKeys.noiseSuppression)
     }
     
     public func setSpeechLanguageLocale(_ locale: String) {
         if availableLanguages.contains(where: { $0.code == locale }) {
             self.speechLanguageLocale = locale
-            userDefaults.set(locale, forKey: "MeetMind_SpeechLocale")
+            userDefaults.set(locale, forKey: PersistenceKeys.speechLocale)
         } else {
             self.speechLanguageLocale = "hi-IN"
-            userDefaults.set("hi-IN", forKey: "MeetMind_SpeechLocale")
+            userDefaults.set("hi-IN", forKey: PersistenceKeys.speechLocale)
         }
     }
 
     public func setSavedRecordingLanguage(_ language: SavedRecordingLanguage) {
         savedRecordingLanguage = language
-        userDefaults.set(language.rawValue, forKey: "MeetMind_SavedRecordingLanguage")
+        userDefaults.set(language.rawValue, forKey: PersistenceKeys.savedRecordingLanguage)
     }
     
     public func toggleOnDeviceRecognition() {
@@ -432,7 +432,7 @@ public final class SettingsViewModel {
     }
 
     private func loadUserProfile() {
-        guard let data = userDefaults.data(forKey: "MeetMind_UserProfile"),
+        guard let data = userDefaults.data(forKey: PersistenceKeys.userProfile),
               var profile = try? JSONDecoder().decode(UserProfile.self, from: data) else {
             _userProfile = .defaultProfile
             return
@@ -448,7 +448,7 @@ public final class SettingsViewModel {
     public func saveUserProfile(_ profile: UserProfile) {
         _userProfile = profile
         if let data = try? JSONEncoder().encode(profile) {
-            userDefaults.set(data, forKey: "MeetMind_UserProfile")
+            userDefaults.set(data, forKey: PersistenceKeys.userProfile)
         }
     }
     

@@ -306,7 +306,7 @@ enum MoMDocumentBuilder {
 
         let signer = chairName ?? "Chairperson"
         let status: MoMStatusKind = sidecar.isSigned ? .signed : (isFinalized ? .finalized : .draft)
-        let recordedBy = "Recorded by \(sidecar.minutesBy ?? userName ?? "the note taker") with Manent on this iPhone."
+        let recordedBy = "Recorded by \(sidecar.minutesBy ?? userName ?? "the note taker") with \(Brand.appName) on this iPhone."
 
         return MoMDocumentModel(
             reference: reference,

@@ -13,8 +13,7 @@ public struct SignatureStore: Sendable {
 
     private var directory: URL {
         if let directoryOverride { return directoryOverride }
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
+        let base = URL.applicationSupportDirectory
         return base.appendingPathComponent("Signature", isDirectory: true)
     }
 

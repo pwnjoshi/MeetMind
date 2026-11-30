@@ -278,9 +278,9 @@ public final class AnalysisCoordinator {
             let transcriptReuse = TranscriptReuseRegistry.shared.summary(for: meetingID)
             let stages = await pipeline.stageTimings()
             let backgrounded = !ComputeEnvironment.gpuAvailable
-            Logger(subsystem: "com.meetmind.app", category: "Analysis").notice(
+            Logger(subsystem: AppLog.subsystem, category: "Analysis").notice(
                 "Analysis stages \(stages.logDescription, privacy: .public) ended_in_background=\(backgrounded, privacy: .public)")
-            Logger(subsystem: "com.meetmind.app", category: "Analysis").notice(
+            Logger(subsystem: AppLog.subsystem, category: "Analysis").notice(
                 "Analysis timing total_ms=\(Int(Date().timeIntervalSince(runStarted) * 1_000), privacy: .public) audio_s=\(Int(transcriptReuse?.totalSeconds ?? 0), privacy: .public) transcript_reused_s=\(Int(transcriptReuse?.reusedSeconds ?? 0), privacy: .public) minutes_chunks_reused=\(reuse.reused, privacy: .public) minutes_chunks_analyzed=\(reuse.analyzed, privacy: .public) fallback_chunks=\(fallback.chunks, privacy: .public) fallback_reason=\(fallback.reason ?? "none", privacy: .public)")
             try await jobs.complete(lease, warning: warning)
             return try await requiredSnapshot(meetingID)
@@ -298,7 +298,7 @@ public final class AnalysisCoordinator {
             try? await jobs.fail(lease, failure: failure)
             // OfflineError text is authored by the engine (no transcript content).
             let engineReason = (error as? OfflineError)?.errorDescription ?? String(describing: type(of: error))
-            Logger(subsystem: "com.meetmind.app", category: "Analysis")
+            Logger(subsystem: AppLog.subsystem, category: "Analysis")
                 .error("Meeting analysis failed with code \(failure.code.rawValue, privacy: .public) reason=\(engineReason, privacy: .public)")
             throw AnalysisCoordinatorError.failed(failure)
         }
@@ -336,7 +336,7 @@ public final class AnalysisCoordinator {
     public static var needsPromptExampleRepair: Bool {
         !UserDefaults.standard.bool(forKey: promptExampleRepairKey)
     }
-    private static let promptExampleRepairKey = "MeetMind.promptExampleRepair.v1"
+    private static let promptExampleRepairKey = PersistenceKeys.promptExampleRepair
 
     /// Earlier prompt versions let the model copy an example decision ("The Pune vendor is
     /// engaged") into real minutes. Re-sanitizes each saved chunk result against its own

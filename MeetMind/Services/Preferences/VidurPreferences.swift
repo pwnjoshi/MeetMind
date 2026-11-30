@@ -60,10 +60,10 @@ public final class VidurPreferences {
     public static let shared = VidurPreferences()
 
     private enum Key {
-        static let answerLength = "Manent_Vidur_AnswerLength"
-        static let searchScope = "Manent_Vidur_SearchScope"
-        static let showSources = "Manent_Vidur_ShowSources"
-        static let history = "Manent_Vidur_History"
+        static let answerLength = PersistenceKeys.vidurAnswerLength
+        static let searchScope = PersistenceKeys.vidurSearchScope
+        static let showSources = PersistenceKeys.vidurShowSources
+        static let history = PersistenceKeys.vidurHistory
     }
 
     private let defaults: UserDefaults
@@ -82,7 +82,7 @@ public final class VidurPreferences {
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         // Voice mode was removed. Drop its two old switches so no stale setting stays behind.
-        for legacyKey in ["Manent_Vidur_VoiceReplies", "Manent_Vidur_HeyVidur"] {
+        for legacyKey in PersistenceKeys.legacyVidurKeys {
             defaults.removeObject(forKey: legacyKey)
         }
         answerLength = defaults.string(forKey: Key.answerLength).flatMap(VidurAnswerLength.init) ?? .standard

@@ -13,7 +13,7 @@ final class MoMSidecarStore {
     private var records: [String: MoMSidecar] = [:]
 
     nonisolated static func defaultFileURL() -> URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+        URL.applicationSupportDirectory
             .appendingPathComponent("Manent/MinutesOfMeeting.json")
     }
 

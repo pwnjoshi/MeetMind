@@ -43,19 +43,9 @@ public final class TranscriptSegment: Identifiable {
         max(0, endTime - startTime)
     }
     
-    public var formattedStartTime: String {
-        let totalSeconds = Int(startTime)
-        let minutes = totalSeconds / 60
-        let seconds = totalSeconds % 60
-        return String(format: "%02d:%02d", minutes, seconds)
-    }
-    
-    public var formattedEndTime: String {
-        let totalSeconds = Int(endTime)
-        let minutes = totalSeconds / 60
-        let seconds = totalSeconds % 60
-        return String(format: "%02d:%02d", minutes, seconds)
-    }
+    public var formattedStartTime: String { Formatters.timecode(startTime) }
+
+    public var formattedEndTime: String { Formatters.timecode(endTime) }
     
     public var formattedTimeRange: String {
         "\(formattedStartTime) - \(formattedEndTime)"

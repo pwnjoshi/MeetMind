@@ -143,17 +143,7 @@ public final class LiveRecordingViewModel {
     public var isRecording: Bool { recordingState == .recording }
     public var isPaused: Bool { recordingState == .paused }
     
-    public var formattedDuration: String {
-        let total = Int(elapsedDuration)
-        let hours = total / 3600
-        let minutes = (total % 3600) / 60
-        let seconds = total % 60
-        if hours > 0 {
-            return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
-        } else {
-            return String(format: "%02d:%02d", minutes, seconds)
-        }
-    }
+    public var formattedDuration: String { Formatters.clock(elapsedDuration, padHours: true) }
     
     public var activeAudioRoute: String = "Built-In Microphone"
     public var audioRouteBadgeTitle: String = "Built-In Mic"
@@ -339,7 +329,7 @@ public final class LiveRecordingViewModel {
         recordingState = .preparing
         sessionTask = Task {
             do {
-                let dest = destinationAudioURL ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                let dest = destinationAudioURL ?? URL.documentsDirectory
                     .appendingPathComponent("Recordings", isDirectory: true)
                     .appendingPathComponent("recording_\(meetingId.uuidString)_\(UUID().uuidString).m4a")
                 try FileManager.default.createDirectory(
@@ -761,7 +751,7 @@ public final class LiveRecordingViewModel {
     public func captureWhiteboardPhoto(data: Data, caption: String = "") {
         let filename = "whiteboard_\(UUID().uuidString).jpg"
         do {
-            let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            let directory = URL.documentsDirectory
                 .appendingPathComponent("Attachments", isDirectory: true)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let url = directory.appendingPathComponent(filename)

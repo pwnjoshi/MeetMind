@@ -230,13 +230,13 @@ struct ExportAllMinutesView: View {
             guard let data = combined.dataRepresentation(), combined.pageCount > 0 else {
                 throw ExportError.pdfGenerationFailed("No pages were produced.")
             }
-            return try write(data, name: "Manent Minutes \(stamp).pdf")
+            return try write(data, name: "\(Brand.appName) Minutes \(stamp).pdf")
         case .combinedText:
             let text = snapshots
                 .map { service.generatePlainText(snapshot: $0) }
                 .joined(separator: "\n\n----------------------------------------\n\n")
             guard let data = text.data(using: .utf8) else { throw ExportError.emptyMeetingData }
-            return try write(data, name: "Manent Minutes \(stamp).txt")
+            return try write(data, name: "\(Brand.appName) Minutes \(stamp).txt")
         }
     }
 

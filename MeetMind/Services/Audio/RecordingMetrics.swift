@@ -23,7 +23,7 @@ public struct RecordingMetrics: Sendable, Equatable {
 public final class RecordingMetricsCollector: @unchecked Sendable {
     private let lock = NSLock()
     private var value = RecordingMetrics()
-    private let logger = Logger(subsystem: "com.meetmind.app", category: "Recording")
+    private let logger = Logger(subsystem: AppLog.subsystem, category: "Recording")
 
     public init() {}
 

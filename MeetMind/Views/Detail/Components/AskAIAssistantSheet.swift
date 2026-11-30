@@ -307,13 +307,11 @@ public struct AskAIAssistantSheet: View {
             entries = entries.filter { $0.meetingID == meeting.id }
         }
         var seen = Set<String>()
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .full
         var result: [VidurEmptyState.Recent] = []
         for entry in entries where seen.insert(entry.question).inserted {
             result.append(VidurEmptyState.Recent(
                 question: entry.question,
-                when: formatter.localizedString(for: entry.askedAt, relativeTo: Date())))
+                when: entry.askedAt.formatted(.relative(presentation: .numeric, unitsStyle: .wide))))
             if result.count == 3 { break }
         }
         return result

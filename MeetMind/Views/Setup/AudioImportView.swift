@@ -109,7 +109,7 @@ public struct AudioImportView: View {
         }
         parts.append(url.pathExtension.uppercased())
         if let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize {
-            parts.append(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file))
+            parts.append(Formatters.bytes(Int64(size)))
         }
         if !Task.isCancelled, selectedURL == url { fileDetails = parts.joined(separator: " \u{00B7} ") }
     }

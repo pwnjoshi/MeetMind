@@ -53,8 +53,7 @@ struct MoMTopic: Codable, Equatable, Identifiable, Sendable {
     /// "Maya · 12:10", or nil when there is no evidence time.
     var sourceChipText: String? {
         guard let timestamp else { return nil }
-        let total = max(0, Int(timestamp))
-        let clock = String(format: "%d:%02d", total / 60, total % 60)
+        let clock = Formatters.timecode(timestamp, padMinutes: false)
         var name = speaker?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if MoMTopic.isGenericSpeakerLabel(name) { name = "" }
         return name.isEmpty ? clock : "\(MeetingRecordFormatting.firstName(name)) \u{00B7} \(clock)"

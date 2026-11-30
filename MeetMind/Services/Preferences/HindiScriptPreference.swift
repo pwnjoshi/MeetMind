@@ -26,7 +26,7 @@ public enum HindiScriptStyle: String, CaseIterable, Identifiable, Sendable {
 
 /// UserDefaults-backed choice of `HindiScriptStyle`, shared by the transcript and live caption views.
 public enum HindiScriptPreference {
-    public static let key = "Manent_HindiScript"
+    public static let key = PersistenceKeys.hindiScript
 
     public static func current(defaults: UserDefaults = .standard) -> HindiScriptStyle {
         defaults.string(forKey: key).flatMap(HindiScriptStyle.init(rawValue:)) ?? .devanagari

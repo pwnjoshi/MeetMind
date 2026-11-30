@@ -22,13 +22,9 @@ struct AboutAndLicensesView: View {
         Component(name: "Qwen3 1.7B (GGUF Q4_K_M by bartowski)", role: "Writes minutes and answers Vidur questions", license: "Apache 2.0"),
     ]
 
-    private var version: String {
-        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.0.0"
-    }
+    private var version: String { AppInfo.version }
 
-    private var build: String {
-        (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
-    }
+    private var build: String { AppInfo.build }
 
     var body: some View {
         List {

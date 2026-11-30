@@ -178,7 +178,7 @@ public actor AnalysisJobStore {
         if let fileURL {
             self.fileURL = fileURL
         } else {
-            let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            let support = URL.applicationSupportDirectory
             self.fileURL = support.appendingPathComponent("OfflineIntelligence/AnalysisJobs/jobs-v1.json")
         }
         self.now = now

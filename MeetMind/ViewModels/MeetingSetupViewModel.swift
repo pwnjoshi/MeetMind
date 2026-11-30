@@ -695,10 +695,7 @@ public final class MeetingSetupViewModel {
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveTitle: String
         if trimmedTitle.isEmpty {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .short
-            effectiveTitle = "Scheduled Meeting - \(formatter.string(from: startDate))"
+            effectiveTitle = "Scheduled Meeting - \(startDate.formatted(date: .abbreviated, time: .shortened))"
         } else {
             effectiveTitle = trimmedTitle
         }
@@ -842,7 +839,7 @@ public final class MeetingSetupViewModel {
         }
         
         // Copy audio file to app sandbox directory for persistence
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first ?? temporaryDirectory
+        let docs = URL.documentsDirectory
         let targetURL = docs.appendingPathComponent("\(UUID().uuidString).\(ext)")
         try FileManager.default.createDirectory(at: docs, withIntermediateDirectories: true)
         try FileManager.default.copyItem(at: url, to: targetURL)

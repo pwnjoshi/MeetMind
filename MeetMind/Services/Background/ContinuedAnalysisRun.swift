@@ -32,7 +32,7 @@ final class ContinuedAnalysisRun {
     private var active: Active?
     private var ticker: Task<Void, Never>?
     private var graceTask: UIBackgroundTaskIdentifier = .invalid
-    private let log = Logger(subsystem: "com.meetmind.app", category: "Analysis")
+    private let log = Logger(subsystem: AppLog.subsystem, category: "Analysis")
 
     private init() {
         let center = NotificationCenter.default

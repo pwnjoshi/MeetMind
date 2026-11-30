@@ -29,7 +29,7 @@ extension ModelContext {
 }
 
 enum PersistenceLog {
-    static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "MeetMind", category: "Persistence")
+    static let logger = Logger(subsystem: AppLog.subsystem, category: "Persistence")
 
     static func saveFailed(_ operation: StaticString, _ error: Error) {
         let nsError = error as NSError

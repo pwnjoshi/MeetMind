@@ -17,10 +17,7 @@ public struct LiveNoteComposeBar: View {
     }
 
     public static func placeholder(for timestamp: TimeInterval) -> String {
-        let total = max(0, Int(timestamp.isFinite ? timestamp : 0))
-        let formatted = total >= 3600
-            ? String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60)
-            : String(format: "%02d:%02d", total / 60, total % 60)
+        let formatted = Formatters.clock(timestamp)
         return "Note at \(formatted)"
     }
 

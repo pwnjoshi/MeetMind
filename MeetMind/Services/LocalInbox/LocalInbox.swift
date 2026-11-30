@@ -144,7 +144,7 @@ public enum LocalInboxBuilder {
 /// Stores which inbox entries the user has opened. Local UserDefaults only.
 @MainActor
 public final class LocalInboxReadStore {
-    public static let defaultsKey = "Manent_LocalInbox_ReadIDs"
+    public static let defaultsKey = PersistenceKeys.localInboxReadIDs
     private let defaults: UserDefaults
 
     public init(defaults: UserDefaults = .standard) {

@@ -56,7 +56,7 @@ enum MinutesFormat: String, Codable, CaseIterable, Sendable, Identifiable {
     var id: String { rawValue }
 
     /// Profile > MoM Format. Absent means "Automatic" (each template's own default).
-    static let preferenceKey = "Manent.defaultMinutesFormat"
+    static let preferenceKey = PersistenceKeys.defaultMinutesFormat
 
     static func preferred(defaults: UserDefaults = .standard) -> MinutesFormat? {
         guard let raw = defaults.string(forKey: preferenceKey) else { return nil }

@@ -24,8 +24,8 @@ struct OfflineBenchmarkView: View {
     @State private var turns = OfflineBenchmarkRunner.syntheticTurns
     @State private var output = ""
     @State private var lastResult: BenchmarkResult?
-    @AppStorage("NemotronCaptionLabModelPath") private var nemotronModelPath = ""
-    @AppStorage("UseNemotronLiveCaptions") private var useNemotronLiveCaptions = false
+    @AppStorage(PersistenceKeys.nemotronCaptionLabModelPath) private var nemotronModelPath = ""
+    @AppStorage(PersistenceKeys.useNemotronLiveCaptions) private var useNemotronLiveCaptions = false
     @State private var nemotronTranscript: String?
     @State private var appleTranscript: String?
     @State private var appleReplayError: String?
@@ -35,7 +35,7 @@ struct OfflineBenchmarkView: View {
     @State private var referenceTranscript = ""
     @State private var appleFirstCaption: Double?
     @State private var nemotronFirstCaption: Double?
-    @AppStorage("PinnedCaptionBenchmarkRecording") private var pinnedRecording = ""
+    @AppStorage(PersistenceKeys.pinnedCaptionBenchmarkRecording) private var pinnedRecording = ""
     @State private var selectedRecording: Meeting?
     private let runner = OfflineBenchmarkRunner()
 
@@ -55,7 +55,7 @@ struct OfflineBenchmarkView: View {
                 ForEach(profiles) { profile in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(profile.name).font(.subheadline)
-                        Text(ByteCountFormatter.string(fromByteCount: profile.downloadBytes, countStyle: .file))
+                        Text(Formatters.bytes(profile.downloadBytes))
                             .font(.caption).foregroundStyle(.secondary)
                         HStack {
                             Button(installed.contains(profile.id) ? "Verify / download again" : "Download") {
@@ -125,7 +125,7 @@ struct OfflineBenchmarkView: View {
             .disabled(busy)
             Section("Local input") {
                 if !savedMeetings.filter({ $0.audioFileURL != nil }).isEmpty {
-                    Menu("Use a saved MeetMind recording") {
+                    Menu("Use a saved Manent recording") {
                         ForEach(savedMeetings.filter { $0.audioFileURL != nil }) { meeting in
                             Button(meeting.title) { selectRecording(meeting) }
                         }
@@ -382,7 +382,7 @@ struct OfflineBenchmarkView: View {
 
         var memoryText: String {
             guard peakBytes > 0 else { return "unavailable" }
-            return ByteCountFormatter.string(fromByteCount: Int64(clamping: peakBytes), countStyle: .memory)
+            return Formatters.bytes(Int64(clamping: peakBytes), countStyle: .memory)
         }
     }
 
@@ -489,7 +489,7 @@ private struct OfflineBenchmarkResultsView: View {
     var body: some View {
         Group {
             Section("Benchmark result") {
-                Text("\(Int(result.elapsedSeconds)) seconds · \(ByteCountFormatter.string(fromByteCount: Int64(clamping: result.sampledPeakFootprintBytes), countStyle: .memory)) sampled peak")
+                Text("\(Int(result.elapsedSeconds)) seconds · \(Formatters.bytes(Int64(clamping: result.sampledPeakFootprintBytes), countStyle: .memory)) sampled peak")
                     .font(.footnote)
                 Text("Review accuracy below. These results do not create active tasks.")
                     .font(.footnote).foregroundStyle(.secondary)

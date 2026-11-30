@@ -157,11 +157,5 @@ struct LiveTranscriptFeedView: View {
         }
     }
 
-    private static func timecode(_ seconds: TimeInterval) -> String {
-        let total = max(0, Int(seconds.isFinite ? seconds : 0))
-        if total >= 3600 {
-            return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60)
-        }
-        return String(format: "%02d:%02d", total / 60, total % 60)
-    }
+    private static func timecode(_ seconds: TimeInterval) -> String { Formatters.clock(seconds) }
 }

@@ -36,7 +36,7 @@ enum PlannedAgenda {
         }
     }
 
-    private static let repairKey = "MeetMind.copiedAgendaRepair.v1"
+    private static let repairKey = PersistenceKeys.copiedAgendaRepair
 
     /// One-time clean-up of agendas that earlier versions copied from a processed
     /// meeting's minutes into later meetings of the same series. An unrecorded meeting

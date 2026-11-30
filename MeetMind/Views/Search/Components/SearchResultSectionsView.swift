@@ -137,8 +137,5 @@ public struct SearchResultSectionsView: View {
         }
     }
 
-    static func clock(_ interval: TimeInterval) -> String {
-        let total = max(0, Int(interval))
-        return String(format: "%02d:%02d", total / 60, total % 60)
-    }
+    static func clock(_ interval: TimeInterval) -> String { Formatters.timecode(interval) }
 }

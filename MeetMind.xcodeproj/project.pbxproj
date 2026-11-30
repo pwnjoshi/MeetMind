@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0CA2CEE000100000001 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CB2CEE000100000001 /* AppInfo.swift */; };
+		1A00C0CC2CEE000100000001 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CD2CEE000100000001 /* Formatters.swift */; };
+		1A00C0CE2CEE000100000001 /* PersistenceKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */; };
+		1A00C0D02CEE000100000001 /* FormattersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D12CEE000100000001 /* FormattersTests.swift */; };
 		1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CA2CEE000100000001 /* TypographyTests.swift */; };
 		1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */; };
 		1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */; };
@@ -350,6 +354,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0CB2CEE000100000001 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/AppInfo.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0CD2CEE000100000001 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/Formatters.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/PersistenceKeys.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D12CEE000100000001 /* FormattersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/FormattersTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CA2CEE000100000001 /* TypographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Views/TypographyTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
@@ -716,6 +724,9 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0CB2CEE000100000001 /* AppInfo.swift */,
+				1B00C0CD2CEE000100000001 /* Formatters.swift */,
+				1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */,
 				1B00C0662CEE000100000001 /* NavigationTypes.swift */,
 				1B00C0B62CEE000100000001 /* ModelContextSaving.swift */,
 				1B00C00E2CEE000100000001 /* ConnectivityMonitor.swift */,
@@ -1007,6 +1018,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0D12CEE000100000001 /* FormattersTests.swift */,
 				1B00C0CA2CEE000100000001 /* TypographyTests.swift */,
 				1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */,
 				1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */,
@@ -1359,6 +1371,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0CA2CEE000100000001 /* AppInfo.swift in Sources */,
+				1A00C0CC2CEE000100000001 /* Formatters.swift in Sources */,
+				1A00C0CE2CEE000100000001 /* PersistenceKeys.swift in Sources */,
 				1A00C0652CEE000100000001 /* NavigationTypes.swift in Sources */,
 				1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */,
 				1A00C00D2CEE000100000001 /* ConnectivityMonitor.swift in Sources */,
@@ -1616,6 +1631,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0D02CEE000100000001 /* FormattersTests.swift in Sources */,
 				1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */,
 				1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
 				1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */,

@@ -123,17 +123,21 @@ enum MinutesDocumentBuilder {
         return lines
     }
 
-    static func dateLine(_ date: Date) -> String {
+    private static let dateLineFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMMM yyyy · h:mm a"
-        return formatter.string(from: date)
-    }
+        return formatter
+    }()
 
-    static func shortDate(_ date: Date) -> String {
+    private static let shortDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMM yyyy"
-        return formatter.string(from: date)
-    }
+        return formatter
+    }()
+
+    static func dateLine(_ date: Date) -> String { dateLineFormatter.string(from: date) }
+
+    static func shortDate(_ date: Date) -> String { shortDateFormatter.string(from: date) }
 
     static func build(
         snapshot: MinutesMeetingSnapshot,

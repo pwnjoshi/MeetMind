@@ -51,7 +51,7 @@ public final class ReviewStateStore: MeetingSidecarStore {
     private var records: [String: ReviewStateRecord] = [:]
 
     public nonisolated static func defaultFileURL() -> URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+        URL.applicationSupportDirectory
             .appendingPathComponent("Manent/Review/review-v1.json")
     }
 

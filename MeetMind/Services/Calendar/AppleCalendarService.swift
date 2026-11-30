@@ -49,7 +49,7 @@ public protocol CalendarServicing: AnyObject {
 public final class AppleCalendarService: CalendarServicing {
     public static let shared = AppleCalendarService()
 
-    private static let connectedKey = "manent.calendar.connected"
+    private static let connectedKey = PersistenceKeys.calendarConnected
     private let defaults: UserDefaults
     private lazy var store = EKEventStore()
 

@@ -89,8 +89,8 @@ public final class SpeechTranscriptionService: SpeechTranscriptionServiceProtoco
             preferredLocaleIdentifier: preferredLocaleIdentifier,
             contextualStrings: contextualStrings,
             nemotronModelPath: usesExperimentalCaptionEngine &&
-                userDefaults.bool(forKey: "UseNemotronLiveCaptions")
-                ? userDefaults.string(forKey: "NemotronCaptionLabModelPath") : nil
+                userDefaults.bool(forKey: PersistenceKeys.useNemotronLiveCaptions)
+                ? userDefaults.string(forKey: PersistenceKeys.nemotronCaptionLabModelPath) : nil
         )
         let source = CaptionAudioSource(stream: audioBufferStream)
 

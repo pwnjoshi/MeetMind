@@ -35,6 +35,6 @@ final class VidurLatencyProbe: @unchecked Sendable {
         lock.unlock()
         guard shouldLog else { return }
         let line = VidurLatency.line(tier: Self.tierName(update.tier), firstTokenMs: first, totalMs: elapsedMs())
-        Logger(subsystem: "com.meetmind.app", category: "Vidur").notice("\(line, privacy: .public)")
+        Logger(subsystem: AppLog.subsystem, category: "Vidur").notice("\(line, privacy: .public)")
     }
 }

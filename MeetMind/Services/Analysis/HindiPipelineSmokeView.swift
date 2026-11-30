@@ -45,7 +45,7 @@ struct HindiPipelineSmokeView: View {
         VStack(spacing: 16) {
             Text("Synthetic Hindi test").font(.title2)
             Text(status)
-            Text("Keep MeetMind open. This speaks a public scripted dialogue with the system Hindi voices and does not change your saved meetings.")
+            Text("Keep Manent open. This speaks a public scripted dialogue with the system Hindi voices and does not change your saved meetings.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding()
@@ -93,7 +93,7 @@ struct HindiPipelineSmokeView: View {
                 status = passed ? "PASS" : "FAIL: see the MEETMIND_HINDI output"
                 print("MEETMIND_HINDI completed result=\(passed ? "PASS" : "FAIL")"); fflush(stdout)
             } catch is CancellationError {
-                status = "Paused. Restart the Hindi check while MeetMind stays open."
+                status = "Paused. Restart the Hindi check while Manent stays open."
                 print("MEETMIND_HINDI cancelled"); fflush(stdout)
             } catch {
                 status = error.localizedDescription
@@ -117,7 +117,7 @@ enum HindiSmokeReport {
         print("MEETMIND_HINDI " + text)
         // The USB console stream can drop at the end of a long run; the system log keeps the
         // report. It only contains the scripted synthetic dialogue, never a user's meeting.
-        Logger(subsystem: "com.meetmind.app", category: "HindiSmoke").notice("MEETMIND_HINDI \(text, privacy: .public)")
+        Logger(subsystem: AppLog.subsystem, category: "HindiSmoke").notice("MEETMIND_HINDI \(text, privacy: .public)")
     }
 
     private static func hasDevanagari(_ text: String) -> Bool {

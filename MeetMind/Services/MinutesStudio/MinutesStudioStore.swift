@@ -39,8 +39,7 @@ final class MinutesStudioStore {
         if let directory {
             base = directory
         } else {
-            let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-                ?? FileManager.default.temporaryDirectory
+            let support = URL.applicationSupportDirectory
             base = support.appendingPathComponent("MinutesStudio", isDirectory: true)
         }
         self.directory = base

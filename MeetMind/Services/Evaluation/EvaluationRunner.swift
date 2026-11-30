@@ -49,7 +49,7 @@ enum EvaluationRunner {
     }
 
     static func evaluationRoot() -> URL {
-        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let documents = URL.documentsDirectory
         return documents.appendingPathComponent("Evaluation", isDirectory: true)
     }
 

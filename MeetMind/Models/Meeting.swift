@@ -321,17 +321,7 @@ public final class Meeting: Identifiable {
     }
     
     // Helper Methods & Computed Properties
-    public var formattedDuration: String {
-        let totalSeconds = Int(duration)
-        let hours = totalSeconds / 3600
-        let minutes = (totalSeconds % 3600) / 60
-        let seconds = totalSeconds % 60
-        if hours > 0 {
-            return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
-        } else {
-            return String(format: "%02d:%02d", minutes, seconds)
-        }
-    }
+    public var formattedDuration: String { Formatters.clock(duration, padHours: true) }
     
     private static let cachedDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -432,7 +422,7 @@ public final class Meeting: Identifiable {
     public var resolvedAudioFileURL: URL? {
         guard let stored = audioFileURL, stored.isFileURL else { return nil }
         if FileManager.default.fileExists(atPath: stored.path) { return stored }
-        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let documents = URL.documentsDirectory
         func relocated(_ relative: String) -> URL? {
             guard !relative.hasPrefix("/"), !relative.split(separator: "/").contains("..") else { return nil }
             let root = documents.standardizedFileURL.resolvingSymlinksInPath()
@@ -458,7 +448,7 @@ public final class Meeting: Identifiable {
 
     private static func relativeAudioPath(for url: URL?) -> String? {
         guard let url, url.isFileURL else { return nil }
-        let root = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let root = URL.documentsDirectory
             .standardizedFileURL.resolvingSymlinksInPath().path + "/"
         let path = url.standardizedFileURL.resolvingSymlinksInPath().path
         guard path.hasPrefix(root) else { return nil }

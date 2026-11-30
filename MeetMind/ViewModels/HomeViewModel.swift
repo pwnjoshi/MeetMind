@@ -381,7 +381,7 @@ public final class HomeViewModel {
     }
     
     public func generateSharePayload(for meeting: Meeting) -> String {
-        var payload = "MeetMind Meeting Minutes: \(meeting.title)\nDate: \(meeting.formattedDate)\nDuration: \(meeting.formattedDuration)\n\n"
+        var payload = "\(Brand.appName) Meeting Minutes: \(meeting.title)\nDate: \(meeting.formattedDate)\nDuration: \(meeting.formattedDuration)\n\n"
         if let summary = meeting.summary {
             payload += "Executive Summary:\n\(summary.executiveSummary)\n\n"
         }

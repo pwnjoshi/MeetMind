@@ -48,8 +48,8 @@ public final class ModelContainerFactory {
     public static func createProductionContainer() throws -> ModelContainer {
         // Exclude both current and newly created local meeting files from device
         // backups. Explicit user exports remain separate actions.
-        for location in [FileManager.SearchPathDirectory.documentDirectory, .applicationSupportDirectory] {
-            var directory = FileManager.default.urls(for: location, in: .userDomainMask)[0]
+        for location in [URL.documentsDirectory, URL.applicationSupportDirectory] {
+            var directory = location
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                 attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
             try FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: directory.path)

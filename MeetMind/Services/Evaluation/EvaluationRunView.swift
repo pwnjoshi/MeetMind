@@ -14,7 +14,7 @@ struct EvaluationRunView: View {
         VStack(spacing: 16) {
             Text("Evaluation run").font(.title2)
             Text(status)
-            Text("Keep MeetMind open and the screen on. This analyses only the recordings pushed for evaluation and does not change your saved meetings.")
+            Text("Keep Manent open and the screen on. This analyses only the recordings pushed for evaluation and does not change your saved meetings.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding()

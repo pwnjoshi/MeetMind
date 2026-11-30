@@ -58,10 +58,5 @@ public struct LiveNoteTakingSheet: View {
         .presentationDetents([.medium])
     }
     
-    private func formattedTimecode(_ time: TimeInterval) -> String {
-        let total = Int(time)
-        let minutes = (total % 3600) / 60
-        let seconds = total % 60
-        return String(format: "%02d:%02d", minutes, seconds)
-    }
+    private func formattedTimecode(_ time: TimeInterval) -> String { Formatters.clock(time) }
 }

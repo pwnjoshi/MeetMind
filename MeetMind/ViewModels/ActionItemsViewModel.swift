@@ -298,9 +298,7 @@ public final class ActionItemsViewModel {
     
     public func formatDueDate(_ date: Date?) -> String {
         guard let date = date else { return "" }
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        return formatter.string(from: date)
+        return date.formatted(date: .abbreviated, time: .omitted)
     }
     
     public func isOverdue(_ item: ActionItem) -> Bool {
@@ -500,7 +498,7 @@ public final class ActionItemsViewModel {
         defer { isSyncingReminders = false }
         
         let pending = allActionItems.filter { !$0.isCompleted }
-        let ids = try await remindersService.syncActionItems(pending, toList: "MeetMind")
+        let ids = try await remindersService.syncActionItems(pending, toList: Brand.remindersListName)
         guard ids.count == pending.count else {
             throw NSError(domain: "MeetMind.Reminders", code: 4,
                           userInfo: [NSLocalizedDescriptionKey: String(localized: "Some tasks could not be synced. Please retry.")])

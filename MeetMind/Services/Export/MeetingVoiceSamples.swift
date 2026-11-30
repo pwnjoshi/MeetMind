@@ -10,8 +10,7 @@ public struct MeetingVoiceSample: Identifiable, Equatable, Sendable {
     public var duration: TimeInterval { max(0, endTime - startTime) }
 
     public var timestampText: String {
-        let total = max(0, Int(startTime))
-        return String(format: "%d:%02d", total / 60, total % 60)
+        Formatters.timecode(startTime, padMinutes: false)
     }
 }
 

@@ -18,8 +18,8 @@ public struct OrganizationDetails: Codable, Equatable, Sendable {
 
 /// Small Codable store for `OrganizationDetails`. Wire `eraseAll()` into the erase-all coordinator.
 public struct OrganizationProfileStore: Sendable {
-    public static let defaultsKey = "Manent.organizationDetails"
-    public static let nameKey = "Manent.workspaceName"
+    public static let defaultsKey = PersistenceKeys.organizationDetails
+    public static let nameKey = PersistenceKeys.workspaceName
 
     public init() {}
 

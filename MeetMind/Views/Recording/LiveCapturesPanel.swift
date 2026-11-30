@@ -153,13 +153,7 @@ struct LiveCapturesPanel: View {
     }
 }
 private enum LiveCaptureTime {
-    static func format(_ time: TimeInterval) -> String {
-        let total = max(0, Int(time.isFinite ? time : 0))
-        if total >= 3600 {
-            return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60)
-        }
-        return String(format: "%02d:%02d", total / 60, total % 60)
-    }
+    static func format(_ time: TimeInterval) -> String { Formatters.clock(time) }
 }
 
 private enum LiveCaptureImageLoader {

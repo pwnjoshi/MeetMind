@@ -44,9 +44,6 @@ public final class Summary: Identifiable {
     }
     
     public var formattedGeneratedDate: String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return formatter.string(from: generatedAt)
+        generatedAt.formatted(date: .abbreviated, time: .shortened)
     }
 }

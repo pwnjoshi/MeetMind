@@ -10,7 +10,7 @@ public enum LiveCaptionLanguage: String, Sendable, CaseIterable, Equatable {
     case english
     case automatic
 
-    public static let defaultsKey = "MeetMind_SavedRecordingLanguage"
+    public static let defaultsKey = PersistenceKeys.savedRecordingLanguage
 
     /// Reads the stored recording language. Unknown or missing values mean Hinglish,
     /// the app default.

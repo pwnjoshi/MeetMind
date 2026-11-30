@@ -138,7 +138,7 @@ public final class MeetingRecordStore {
     private var records: [String: MeetingRecordData] = [:]
 
     public nonisolated static func defaultFileURL() -> URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+        URL.applicationSupportDirectory
             .appendingPathComponent("MeetingRecords.json")
     }
 

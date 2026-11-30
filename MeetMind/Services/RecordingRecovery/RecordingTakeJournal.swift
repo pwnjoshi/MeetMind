@@ -73,7 +73,7 @@ public final class RecordingTakeJournalStore {
 
     private let fileManager: FileManager
     private let now: () -> Date
-    private let logger = Logger(subsystem: "com.meetmind.app", category: "RecordingRecovery")
+    private let logger = Logger(subsystem: AppLog.subsystem, category: "RecordingRecovery")
 
     public init(
         documentsRoot: URL,
