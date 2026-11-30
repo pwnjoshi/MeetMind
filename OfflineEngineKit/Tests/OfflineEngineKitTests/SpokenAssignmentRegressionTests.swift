@@ -216,12 +216,39 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
     // MARK: 5. Hindi second-person future requests
 
     func testDevanagariSecondPersonFutureRequestIsATask() {
-        knownGap("second-person future forms (समझोगी, बताओगी) are not request cues") {
-            let reduced = reduce([
-                turn("t1", "नेहा, तुम कल पेमेंट फ्लो को ध्यान से समझोगी और फिर हमें बताओगी, ठीक है?", speaker: "S1", at: 0)
-            ])
-            XCTAssertFalse(reduced.tasks.isEmpty, describe(reduced))
-            XCTAssertNotNil(reduced.tasks.first?.owner, describe(reduced))
-        }
+        let reduced = reduce([
+            turn("t1", "नेहा, तुम कल पेमेंट फ्लो को ध्यान से समझोगी और फिर हमें बताओगी, ठीक है?", speaker: "S1", at: 0)
+        ])
+        assertTask(owner: "Neha", about: ["payment", "flow"], in: reduced)
+        XCTAssertEqual(reduced.tasks.count, 1, describe(reduced))
+    }
+
+    /// The name is heard without its last syllable, sits before "भी तुम" with no comma, and the clause runs on
+    /// after the verb.
+    func testFutureRequestToClippedNameBeforeYouToo() {
+        let reduced = reduce([
+            turn("t1", "सरन भी तुम क्लाइंट फीडबैक के बारे में लिखोगी और फिर शाम को मिलते हैं", speaker: "S1", at: 0)
+        ], participants: ["Saranya", "Imran"])
+        assertTask(owner: "Saranya", about: ["client", "feedback"], in: reduced)
+        XCTAssertEqual(reduced.tasks.count, 1, describe(reduced))
+    }
+
+    func testRomanizedFutureRequestIsATask() {
+        let reduced = reduce([turn("t1", "Imran bhi tum vendor invoice ke baare mein padhoge", speaker: "S1", at: 0)],
+                             participants: ["Saranya", "Imran"])
+        assertTask(owner: "Imran", about: ["vendor", "invoice"], in: reduced)
+    }
+
+    /// Only listed verbs count: "you will go" is not a piece of work.
+    func testFutureOfAnUnlistedVerbIsNotATask() {
+        let reduced = reduce([turn("t1", "इमरान भी तुम कल ऑफिस जाओगे", speaker: "S1", at: 0)],
+                             participants: ["Saranya", "Imran"])
+        XCTAssertTrue(reduced.tasks.isEmpty, describe(reduced))
+    }
+
+    func testClippedNameMatchesOnlyAUniqueAttendee() {
+        XCTAssertEqual(HindiText.matchParticipant("सरन", participants: ["Imran", "Saranya"]), "Saranya")
+        XCTAssertNil(HindiText.matchParticipant("सरन", participants: ["Saranya", "Sarnav"]))
+        XCTAssertNil(HindiText.matchParticipant("इम", participants: ["Imran"]))
     }
 }

@@ -350,6 +350,14 @@ enum HindiText {
     लोन=loan
     प्रेस=press
     दोस्त=dost
+    यूजर,युजर,यूसर=user
+    सेगमेंट,सेग्मेंट,सिगमेंट=segment
+    रिसर्च=research
+    जाके,जाकर=jaake
+    अच्छे=acche
+    ध्यान=dhyan
+    पेमेन्ट=payment
+    फ्लो=flow
     """
 
     static let lexicon: [String: String] = {
@@ -995,13 +1003,26 @@ enum HindiText {
     /// The attendee a spoken name refers to, matching across scripts ("पवन" -> "Pawan").
     static func matchParticipant(_ spoken: String, participants: [String]) -> String? {
         var matches: [String] = []
+        var clipped: [String] = []
         for person in participants {
             let words = person.split(separator: " ").map(String.init)
             var hit = namesMatch(spoken, person)
             if !hit, let first = words.first { hit = namesMatch(spoken, first) }
             if hit { matches.append(person) }
+            if !hit, let first = words.first, isClipped(spoken, of: first) { clipped.append(person) }
         }
-        return matches.first
+        if let match = matches.first { return match }
+        // Whisper often drops a long name's last syllable in Hindi speech. Accept that only when it points
+        // to exactly one attendee.
+        return clipped.count == 1 ? clipped[0] : nil
+    }
+
+    /// True when `spoken` is `name` without its last consonant sound, for example a four-consonant name heard
+    /// as its first three.
+    static func isClipped(_ spoken: String, of name: String) -> Bool {
+        let heard = skeleton(spoken)
+        let full = skeleton(name)
+        return heard.count >= 3 && full.count == heard.count + 1 && full.hasPrefix(heard)
     }
 
     /// Display name for a spoken name that is not a known attendee.
