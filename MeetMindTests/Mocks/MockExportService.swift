@@ -1,4 +1,5 @@
 import Foundation
+@testable import MeetMind
 
 public final class MockExportService: ExportServiceProtocol, @unchecked Sendable {
     public var mockPDFData: Data

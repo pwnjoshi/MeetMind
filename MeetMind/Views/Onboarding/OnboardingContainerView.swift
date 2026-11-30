@@ -69,7 +69,9 @@ private extension OnboardingContainerView {
     }
 }
 
+#if DEBUG
 #Preview {
     OnboardingContainerView(permissionsService: MockPermissionsService())
         .environment(AppState())
 }
+#endif

@@ -105,7 +105,6 @@ public struct LiveRecordingView: View {
             }
         }
         .onChange(of: viewModel.recordingState) { _, state in
-            updateLiveActivity(state)
             updateIdleTimer(for: state)
         }
         .toolbar(.hidden, for: .tabBar)
@@ -409,21 +408,6 @@ public struct LiveRecordingView: View {
         }
         .buttonStyle(.plain)
         .padding(20)
-    }
-
-    private func updateLiveActivity(_ state: RecordingState) {
-        let controller = RecordingLiveActivityController.shared
-        switch state {
-        case .recording:
-            controller.start(title: viewModel.meetingTitle, elapsed: viewModel.elapsedDuration)
-            controller.update(isPaused: false, elapsed: viewModel.elapsedDuration)
-        case .paused, .interrupted:
-            controller.update(isPaused: true, elapsed: viewModel.elapsedDuration)
-        case .stopping, .stopped, .stoppedUnsaved, .saveFailed, .saved, .idle:
-            controller.end()
-        case .preparing:
-            break
-        }
     }
 
     /// The screen may sleep again as soon as the recording is no longer running.

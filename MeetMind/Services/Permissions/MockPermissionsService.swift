@@ -1,6 +1,7 @@
 import Foundation
 
-/// Deterministic mock implementation of PermissionsServiceProtocol for tests and previews
+#if DEBUG
+/// Deterministic permissions for tests and previews. Debug builds only; never compiled into a Release build.
 public final class MockPermissionsService: PermissionsServiceProtocol, @unchecked Sendable {
     public var statuses: [PermissionType: PermissionStatus] = [:]
     public var requestedPermissions: [PermissionType] = []
@@ -40,3 +41,4 @@ public final class MockPermissionsService: PermissionsServiceProtocol, @unchecke
         statuses[permission] = status
     }
 }
+#endif

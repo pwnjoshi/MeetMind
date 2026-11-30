@@ -173,16 +173,6 @@ public final class SettingsViewModel {
     public var isOnlineRecognitionDisabled: Bool = true
     
     public var summaryStyle: SummaryStyle = .executive
-    public var apiKey: String = ""
-    public var hasCustomAPIKey: Bool { !apiKey.isEmpty }
-    
-    public var maskedAPIKey: String {
-        guard apiKey.count > 8 else { return apiKey }
-        let prefix = String(apiKey.prefix(3))
-        let suffix = String(apiKey.suffix(4))
-        return "\(prefix)...\(suffix)"
-    }
-    
     public var availableLanguages: [LanguageOption] = [
         LanguageOption(code: "en-US", name: "English (United States)"),
         LanguageOption(code: "en-GB", name: "English (United Kingdom)"),
@@ -264,10 +254,6 @@ public final class SettingsViewModel {
            let language = SavedRecordingLanguage(rawValue: savedLanguage) {
             savedRecordingLanguage = language
         }
-        
-        if let savedKey = userDefaults.string(forKey: "MeetMind_APIKey") {
-            self.apiKey = savedKey
-        }
     }
     
     public func setThemeMode(_ mode: ThemeMode) {
@@ -326,12 +312,6 @@ public final class SettingsViewModel {
         self.summaryStyle = style
     }
     
-    public func setAPIKey(_ key: String) {
-        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.apiKey = trimmed
-        userDefaults.set(trimmed, forKey: "MeetMind_APIKey")
-    }
-    
     public func recalculateStorageUsage() {
         simulatedCacheSizeBytes = nil
         guard FileManager.default.fileExists(atPath: cacheDirectoryURL.path) else {
@@ -377,7 +357,6 @@ public final class SettingsViewModel {
         isNoiseSuppressionEnabled = true
         setSpeechLanguageLocale("hi-IN")
         setThemeMode(.system)
-        setAPIKey("")
         setSummaryStyle(.executive)
         isOnDeviceRecognitionOnly = true
         isiCloudSyncEnabled = false

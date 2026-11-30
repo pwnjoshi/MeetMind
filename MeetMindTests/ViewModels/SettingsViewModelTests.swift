@@ -167,17 +167,6 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertEqual(sut.summaryStyle, .executive)
     }
     
-    /// Tier 1: Feature 15 - Validates custom AI API key entry, masking, and secure storage.
-    func test_tier1_feature15_apiKeyStorageAndSecurePersistence() throws {
-        XCTAssertEqual(sut.apiKey, "")
-        XCTAssertFalse(sut.hasCustomAPIKey)
-        
-        sut.setAPIKey("sk-test-meetmind-secret-key-12345")
-        XCTAssertEqual(sut.apiKey, "sk-test-meetmind-secret-key-12345")
-        XCTAssertTrue(sut.hasCustomAPIKey)
-        XCTAssertEqual(sut.maskedAPIKey, "sk-...2345")
-    }
-    
     /// Tier 1: Feature 15 - Validates list of supported language locales is non-empty.
     func test_tier1_feature15_availableLanguagesListNonEmpty() throws {
         let languages = sut.availableLanguages
@@ -258,7 +247,6 @@ final class SettingsViewModelTests: XCTestCase {
         sut.toggleNoiseSuppression()
         sut.setSpeechLanguageLocale("ja-JP")
         sut.setThemeMode(.dark)
-        sut.setAPIKey("custom_key")
         
         sut.resetToDefaults()
         
@@ -266,7 +254,6 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertTrue(sut.isNoiseSuppressionEnabled)
         XCTAssertEqual(sut.speechLanguageLocale, "hi-IN")
         XCTAssertEqual(sut.themeMode, .system)
-        XCTAssertEqual(sut.apiKey, "")
         XCTAssertEqual(sut.summaryStyle, .executive)
     }
     
@@ -323,22 +310,6 @@ final class SettingsViewModelTests: XCTestCase {
         sut.setSpeechLanguageLocale("xx-YY")
         XCTAssertEqual(sut.speechLanguageLocale, "hi-IN")
         XCTAssertEqual(mockUserDefaults.string(forKey: "MeetMind_SpeechLocale"), "hi-IN")
-    }
-    
-    /// Tier 2: Feature 15 - Validates submitting empty or whitespace-only API key clears key.
-    func test_tier2_feature15_emptyAPIKeySubmissionTreatedAsNil() throws {
-        sut.setAPIKey("initial-key")
-        XCTAssertTrue(sut.hasCustomAPIKey)
-        
-        sut.setAPIKey("   \t  ")
-        XCTAssertEqual(sut.apiKey, "")
-        XCTAssertFalse(sut.hasCustomAPIKey)
-    }
-    
-    /// Tier 2: Feature 15 - Validates API key leading/trailing whitespace trimming.
-    func test_tier2_feature15_apiKeyWithWhitespaceTrimming() throws {
-        sut.setAPIKey("   sk-1234567890   \n")
-        XCTAssertEqual(sut.apiKey, "sk-1234567890")
     }
     
     /// Tier 2: Feature 15 - Validates on-device toggle enforcement under offline simulation.

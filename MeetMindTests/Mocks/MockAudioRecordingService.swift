@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+@testable import MeetMind
 
 public final class MockAudioRecordingService: AudioRecordingServiceProtocol, @unchecked Sendable {
     private let lock = NSLock()

@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */; };
+		1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */; };
+		1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C32CEE000100000001 /* MockExportService.swift */; };
+		1A00C0C42CEE000100000001 /* MockRemindersSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */; };
+		1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */; };
+		1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C92CEE000100000001 /* MockSummarizationService.swift */; };
+		1A00C0652CEE000100000001 /* NavigationTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0662CEE000100000001 /* NavigationTypes.swift */; };
 		1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */; };
 		1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B62CEE000100000001 /* ModelContextSaving.swift */; };
 		1A00C0B32CEE000100000001 /* RecordingRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */; };
@@ -87,7 +94,6 @@
 		1A00C07F2CEE000100000001 /* MoMComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0802CEE000100000001 /* MoMComponents.swift */; };
 		1A00C0812CEE000100000001 /* MoMSignatureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0822CEE000100000001 /* MoMSignatureSheet.swift */; };
 		1A00C0632CEE000100000001 /* MinutesLanguagePreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0642CEE000100000001 /* MinutesLanguagePreference.swift */; };
-		1A00C0652CEE000100000001 /* RecordingLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0662CEE000100000001 /* RecordingLiveActivity.swift */; };
 		1A00C0672CEE000100000001 /* SignatureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0682CEE000100000001 /* SignatureStore.swift */; };
 		1A00C0692CEE000100000001 /* MicrophonePermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C06A2CEE000100000001 /* MicrophonePermissionView.swift */; };
 		1A00C06B2CEE000100000001 /* MinutesLanguageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C06C2CEE000100000001 /* MinutesLanguageView.swift */; };
@@ -218,25 +224,18 @@
 		1A00000F2CEE000100000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00000F2CEE000100000001 /* Tag.swift */; };
 		1A0000102CEE000100000001 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000102CEE000100000001 /* Folder.swift */; };
 		1A0000112CEE000100000001 /* FilterOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000112CEE000100000001 /* FilterOptions.swift */; };
-		1A0000122CEE000100000001 /* SampleDataGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000122CEE000100000001 /* SampleDataGenerator.swift */; };
 		1A0000132CEE000100000001 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000132CEE000100000001 /* ModelContainerFactory.swift */; };
 		1A0000142CEE000100000001 /* AudioRecordingServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000142CEE000100000001 /* AudioRecordingServiceProtocol.swift */; };
 		1A0000152CEE000100000001 /* AudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000152CEE000100000001 /* AudioRecordingService.swift */; };
 		1A0000162CEE000100000001 /* AudioPlaybackServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000162CEE000100000001 /* AudioPlaybackServiceProtocol.swift */; };
 		1A0000172CEE000100000001 /* AudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000172CEE000100000001 /* AudioPlaybackService.swift */; };
-		1A0000182CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000182CEE000100000001 /* MockAudioRecordingService.swift */; };
-		1A0000192CEE000100000001 /* MockAudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000192CEE000100000001 /* MockAudioPlaybackService.swift */; };
 		1A00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift */; };
 		1A00001B2CEE000100000001 /* SpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001B2CEE000100000001 /* SpeechTranscriptionService.swift */; };
-		1A00001C2CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001C2CEE000100000001 /* MockSpeechTranscriptionService.swift */; };
 		1A00001D2CEE000100000001 /* SummarizationServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */; };
 		1A00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */; };
-		1A0000202CEE000100000001 /* MockSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000202CEE000100000001 /* MockSummarizationService.swift */; };
 		1A0000212CEE000100000001 /* ExportServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000212CEE000100000001 /* ExportServiceProtocol.swift */; };
 		1A0000222CEE000100000001 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000222CEE000100000001 /* ExportService.swift */; };
-		1A0000232CEE000100000001 /* MockExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000232CEE000100000001 /* MockExportService.swift */; };
 		1A0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift */; };
-		1A0000312CEE000100000001 /* MockRemindersSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000312CEE000100000001 /* MockRemindersSyncService.swift */; };
 		1A0000322CEE000100000001 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000322CEE000100000001 /* HomeViewModel.swift */; };
 		1A0000332CEE000100000001 /* MeetingSetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000332CEE000100000001 /* MeetingSetupViewModel.swift */; };
 		1A0000342CEE000100000001 /* LiveRecordingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000342CEE000100000001 /* LiveRecordingViewModel.swift */; };
@@ -245,7 +244,6 @@
 		1A0000372CEE000100000001 /* ActionItemsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000372CEE000100000001 /* ActionItemsViewModel.swift */; };
 		1A0000382CEE000100000001 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000382CEE000100000001 /* SearchViewModel.swift */; };
 		1A0000392CEE000100000001 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000392CEE000100000001 /* SettingsViewModel.swift */; };
-		1A00003A2CEE000100000001 /* AppNavigationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00003A2CEE000100000001 /* AppNavigationViewModel.swift */; };
 		1A00003B2CEE000100000001 /* ActionItemModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00003B2CEE000100000001 /* ActionItemModelTests.swift */; };
 		1A00003C2CEE000100000001 /* MeetingModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00003C2CEE000100000001 /* MeetingModelTests.swift */; };
 		1A00003D2CEE000100000001 /* SpeakerAndNotesModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00003D2CEE000100000001 /* SpeakerAndNotesModelTests.swift */; };
@@ -255,7 +253,6 @@
 		1A0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift */; };
 		1A0000422CEE000100000001 /* SummarizationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000422CEE000100000001 /* SummarizationServiceTests.swift */; };
 		1A0000432CEE000100000001 /* ActionItemsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000432CEE000100000001 /* ActionItemsViewModelTests.swift */; };
-		1A0000442CEE000100000001 /* AppNavigationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000442CEE000100000001 /* AppNavigationViewModelTests.swift */; };
 		1A0000452CEE000100000001 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000452CEE000100000001 /* HomeViewModelTests.swift */; };
 		1A0000462CEE000100000001 /* LiveRecordingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000462CEE000100000001 /* LiveRecordingViewModelTests.swift */; };
 		1A0000472CEE000100000001 /* MeetingDetailViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000472CEE000100000001 /* MeetingDetailViewModelTests.swift */; };
@@ -352,6 +349,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0C32CEE000100000001 /* MockExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockExportService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockRemindersSyncService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0C92CEE000100000001 /* MockSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0662CEE000100000001 /* NavigationTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/NavigationTypes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Persistence/SchemaVersioningTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B62CEE000100000001 /* ModelContextSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/ModelContextSaving.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/RecordingRecoveryTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -432,7 +436,6 @@
 		1B00C0802CEE000100000001 /* MoMComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/MoM/MoMComponents.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0822CEE000100000001 /* MoMSignatureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/MoM/MoMSignatureSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0642CEE000100000001 /* MinutesLanguagePreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Preferences/MinutesLanguagePreference.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0662CEE000100000001 /* RecordingLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Preferences/RecordingLiveActivity.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0682CEE000100000001 /* SignatureStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Preferences/SignatureStore.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C06A2CEE000100000001 /* MicrophonePermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/MicrophonePermissionView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C06C2CEE000100000001 /* MinutesLanguageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/MinutesLanguageView.swift"; sourceTree = SOURCE_ROOT; };
@@ -565,26 +568,19 @@
 		1B00000F2CEE000100000001 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/Tag.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000102CEE000100000001 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/Folder.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000112CEE000100000001 /* FilterOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/FilterOptions.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000122CEE000100000001 /* SampleDataGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/SampleDataGenerator.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000132CEE000100000001 /* ModelContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/ModelContainerFactory.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000142CEE000100000001 /* AudioRecordingServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/AudioRecordingServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000152CEE000100000001 /* AudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/AudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000162CEE000100000001 /* AudioPlaybackServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/AudioPlaybackServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000172CEE000100000001 /* AudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/AudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000182CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000192CEE000100000001 /* MockAudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/MockAudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechTranscriptionServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001B2CEE000100000001 /* SpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
-		1B00001C2CEE000100000001 /* MockSpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/MockSpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Intelligence/SummarizationServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Intelligence/NaturalLanguageSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000202CEE000100000001 /* MockSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Intelligence/MockSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000212CEE000100000001 /* ExportServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000222CEE000100000001 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportService.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000232CEE000100000001 /* MockExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/MockExportService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000242CEE000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Resources/Info.plist"; sourceTree = SOURCE_ROOT; };
 		1B0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Integration/RemindersSyncServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000312CEE000100000001 /* MockRemindersSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Integration/MockRemindersSyncService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000322CEE000100000001 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/HomeViewModel.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000332CEE000100000001 /* MeetingSetupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingSetupViewModel.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000342CEE000100000001 /* LiveRecordingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecordingViewModel.swift"; sourceTree = SOURCE_ROOT; };
@@ -593,7 +589,6 @@
 		1B0000372CEE000100000001 /* ActionItemsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/ActionItemsViewModel.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000382CEE000100000001 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/SearchViewModel.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000392CEE000100000001 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/SettingsViewModel.swift"; sourceTree = SOURCE_ROOT; };
-		1B00003A2CEE000100000001 /* AppNavigationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/AppNavigationViewModel.swift"; sourceTree = SOURCE_ROOT; };
 		1B00003B2CEE000100000001 /* ActionItemModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Models/ActionItemModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00003C2CEE000100000001 /* MeetingModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Models/MeetingModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00003D2CEE000100000001 /* SpeakerAndNotesModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Models/SpeakerAndNotesModelTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -603,7 +598,6 @@
 		1B0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/SpeechTranscriptionServiceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000422CEE000100000001 /* SummarizationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/SummarizationServiceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000432CEE000100000001 /* ActionItemsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/ActionItemsViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000442CEE000100000001 /* AppNavigationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/AppNavigationViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000452CEE000100000001 /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/HomeViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000462CEE000100000001 /* LiveRecordingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/LiveRecordingViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000472CEE000100000001 /* MeetingDetailViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/MeetingDetailViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -720,6 +714,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0662CEE000100000001 /* NavigationTypes.swift */,
 				1B00C0B62CEE000100000001 /* ModelContextSaving.swift */,
 				1B00C00E2CEE000100000001 /* ConnectivityMonitor.swift */,
 				1B00C0102CEE000100000001 /* RecordingRecoveryCoordinator.swift */,
@@ -786,7 +781,6 @@
 				1B00C0802CEE000100000001 /* MoMComponents.swift */,
 				1B00C0822CEE000100000001 /* MoMSignatureSheet.swift */,
 				1B00C0642CEE000100000001 /* MinutesLanguagePreference.swift */,
-				1B00C0662CEE000100000001 /* RecordingLiveActivity.swift */,
 				1B00C0682CEE000100000001 /* SignatureStore.swift */,
 				1B00C06A2CEE000100000001 /* MicrophonePermissionView.swift */,
 				1B00C06C2CEE000100000001 /* MinutesLanguageView.swift */,
@@ -922,7 +916,6 @@
 				1B00000F2CEE000100000001 /* Tag.swift */,
 				1B0000102CEE000100000001 /* Folder.swift */,
 				1B0000112CEE000100000001 /* FilterOptions.swift */,
-				1B0000122CEE000100000001 /* SampleDataGenerator.swift */,
 				1B0000602CEE000100000001 /* UserProfile.swift */,
 			);
 			path = Models;
@@ -958,8 +951,6 @@
 				1B0000152CEE000100000001 /* AudioRecordingService.swift */,
 				1B0000162CEE000100000001 /* AudioPlaybackServiceProtocol.swift */,
 				1B0000172CEE000100000001 /* AudioPlaybackService.swift */,
-				1B0000182CEE000100000001 /* MockAudioRecordingService.swift */,
-				1B0000192CEE000100000001 /* MockAudioPlaybackService.swift */,
 				1B0000F22CEE000100000001 /* RollingAudioChunkWriter.swift */,
 			);
 			path = Audio;
@@ -970,7 +961,6 @@
 			children = (
 				1B00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift */,
 				1B00001B2CEE000100000001 /* SpeechTranscriptionService.swift */,
-				1B00001C2CEE000100000001 /* MockSpeechTranscriptionService.swift */,
 			);
 			path = Transcription;
 			sourceTree = "<group>";
@@ -980,7 +970,6 @@
 			children = (
 				1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */,
 				1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */,
-				1B0000202CEE000100000001 /* MockSummarizationService.swift */,
 			);
 			path = Intelligence;
 			sourceTree = "<group>";
@@ -990,7 +979,6 @@
 			children = (
 				1B0000212CEE000100000001 /* ExportServiceProtocol.swift */,
 				1B0000222CEE000100000001 /* ExportService.swift */,
-				1B0000232CEE000100000001 /* MockExportService.swift */,
 			);
 			path = Export;
 			sourceTree = "<group>";
@@ -1016,6 +1004,12 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */,
+				1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */,
+				1B00C0C32CEE000100000001 /* MockExportService.swift */,
+				1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */,
+				1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */,
+				1B00C0C92CEE000100000001 /* MockSummarizationService.swift */,
 				1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */,
 				1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */,
 				1B00C05F2CEE000100000001 /* ModelDownloadUXTests.swift */,
@@ -1076,7 +1070,6 @@
 			isa = PBXGroup;
 			children = (
 				1B0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift */,
-				1B0000312CEE000100000001 /* MockRemindersSyncService.swift */,
 			);
 			path = Integration;
 			sourceTree = "<group>";
@@ -1092,7 +1085,6 @@
 				1B0000372CEE000100000001 /* ActionItemsViewModel.swift */,
 				1B0000382CEE000100000001 /* SearchViewModel.swift */,
 				1B0000392CEE000100000001 /* SettingsViewModel.swift */,
-				1B00003A2CEE000100000001 /* AppNavigationViewModel.swift */,
 				1B00006E2CEE000100000001 /* OnboardingViewModel.swift */,
 			);
 			path = ViewModels;
@@ -1124,7 +1116,6 @@
 			isa = PBXGroup;
 			children = (
 				1B0000432CEE000100000001 /* ActionItemsViewModelTests.swift */,
-				1B0000442CEE000100000001 /* AppNavigationViewModelTests.swift */,
 				1B0000452CEE000100000001 /* HomeViewModelTests.swift */,
 				1B0000462CEE000100000001 /* LiveRecordingViewModelTests.swift */,
 				1B0000472CEE000100000001 /* MeetingDetailViewModelTests.swift */,
@@ -1364,6 +1355,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0652CEE000100000001 /* NavigationTypes.swift in Sources */,
 				1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */,
 				1A00C00D2CEE000100000001 /* ConnectivityMonitor.swift in Sources */,
 				1A00C00F2CEE000100000001 /* RecordingRecoveryCoordinator.swift in Sources */,
@@ -1430,7 +1422,6 @@
 				1A00C07F2CEE000100000001 /* MoMComponents.swift in Sources */,
 				1A00C0812CEE000100000001 /* MoMSignatureSheet.swift in Sources */,
 				1A00C0632CEE000100000001 /* MinutesLanguagePreference.swift in Sources */,
-				1A00C0652CEE000100000001 /* RecordingLiveActivity.swift in Sources */,
 				1A00C0672CEE000100000001 /* SignatureStore.swift in Sources */,
 				1A00C0692CEE000100000001 /* MicrophonePermissionView.swift in Sources */,
 				1A00C06B2CEE000100000001 /* MinutesLanguageView.swift in Sources */,
@@ -1523,7 +1514,6 @@
 				1A00C0702CEE000100000001 /* SeriesComparisonView.swift in Sources */,
 				A80000000000000000000003 /* OfflineBenchmarkView.swift in Sources */,
 				1A0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift in Sources */,
-				1A0000312CEE000100000001 /* MockRemindersSyncService.swift in Sources */,
 				1A0000322CEE000100000001 /* HomeViewModel.swift in Sources */,
 				1A0000332CEE000100000001 /* MeetingSetupViewModel.swift in Sources */,
 				1A0000342CEE000100000001 /* LiveRecordingViewModel.swift in Sources */,
@@ -1532,7 +1522,6 @@
 				1A0000372CEE000100000001 /* ActionItemsViewModel.swift in Sources */,
 				1A0000382CEE000100000001 /* SearchViewModel.swift in Sources */,
 				1A0000392CEE000100000001 /* SettingsViewModel.swift in Sources */,
-				1A00003A2CEE000100000001 /* AppNavigationViewModel.swift in Sources */,
 				1A0000012CEE000100000001 /* Theme.swift in Sources */,
 				1A0000022CEE000100000001 /* Typography.swift in Sources */,
 				1A0000032CEE000100000001 /* Spacing.swift in Sources */,
@@ -1549,23 +1538,17 @@
 				1A00000F2CEE000100000001 /* Tag.swift in Sources */,
 				1A0000102CEE000100000001 /* Folder.swift in Sources */,
 				1A0000112CEE000100000001 /* FilterOptions.swift in Sources */,
-				1A0000122CEE000100000001 /* SampleDataGenerator.swift in Sources */,
 				1A0000132CEE000100000001 /* ModelContainerFactory.swift in Sources */,
 				1A0000142CEE000100000001 /* AudioRecordingServiceProtocol.swift in Sources */,
 				1A0000152CEE000100000001 /* AudioRecordingService.swift in Sources */,
 				1A0000162CEE000100000001 /* AudioPlaybackServiceProtocol.swift in Sources */,
 				1A0000172CEE000100000001 /* AudioPlaybackService.swift in Sources */,
-				1A0000182CEE000100000001 /* MockAudioRecordingService.swift in Sources */,
-				1A0000192CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
 				1A00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift in Sources */,
 				1A00001B2CEE000100000001 /* SpeechTranscriptionService.swift in Sources */,
-				1A00001C2CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */,
 				1A00001D2CEE000100000001 /* SummarizationServiceProtocol.swift in Sources */,
 				1A00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift in Sources */,
-				1A0000202CEE000100000001 /* MockSummarizationService.swift in Sources */,
 				1A0000212CEE000100000001 /* ExportServiceProtocol.swift in Sources */,
 				1A0000222CEE000100000001 /* ExportService.swift in Sources */,
-				1A0000232CEE000100000001 /* MockExportService.swift in Sources */,
 				1A0000602CEE000100000001 /* UserProfile.swift in Sources */,
 				1A0000612CEE000100000001 /* PermissionsServiceProtocol.swift in Sources */,
 				1A0000622CEE000100000001 /* SystemPermissionsService.swift in Sources */,
@@ -1629,6 +1612,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
+				1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */,
+				1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */,
+				1A00C0C42CEE000100000001 /* MockRemindersSyncService.swift in Sources */,
+				1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */,
+				1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */,
 				1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */,
 				1A00C0B32CEE000100000001 /* RecordingRecoveryTests.swift in Sources */,
 				1A00C05E2CEE000100000001 /* ModelDownloadUXTests.swift in Sources */,
@@ -1676,7 +1665,6 @@
 				1A0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift in Sources */,
 				1A0000422CEE000100000001 /* SummarizationServiceTests.swift in Sources */,
 				1A0000432CEE000100000001 /* ActionItemsViewModelTests.swift in Sources */,
-				1A0000442CEE000100000001 /* AppNavigationViewModelTests.swift in Sources */,
 				1A0000452CEE000100000001 /* HomeViewModelTests.swift in Sources */,
 				1A0000462CEE000100000001 /* LiveRecordingViewModelTests.swift in Sources */,
 				1A0000472CEE000100000001 /* MeetingDetailViewModelTests.swift in Sources */,

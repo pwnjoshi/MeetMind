@@ -609,3 +609,15 @@ public final class AnalysisCoordinator {
         return texts.filter { seen.insert($0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()).inserted }
     }
 }
+
+/// The part of `AnalysisCoordinator` that the processing screen drives. Tests substitute a fake runner,
+/// so Debug and Release builds run the same view-model path.
+@MainActor
+public protocol MeetingAnalysisRunning: AnyObject {
+    func run(meetingID: UUID, languageCode: String?, model: VidurModel, owner: AnalysisExecutionOwner,
+             stopAfterSpeakers: Bool,
+             progress: (@MainActor @Sendable (MeetingAnalysisStage) -> Void)?) async throws -> AnalysisJobRecord
+    func snapshot(meetingID: UUID) async throws -> AnalysisJobRecord?
+}
+
+extension AnalysisCoordinator: MeetingAnalysisRunning {}

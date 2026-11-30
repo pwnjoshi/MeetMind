@@ -221,3 +221,26 @@ public final class OnboardingViewModel {
         onCompletion?(currentUserProfile)
     }
 }
+
+/// Stage within the onboarding sequence
+public enum OnboardingStage: String, Sendable {
+    case carousel = "carousel"
+    case verifyEmail = "verifyEmail"
+    case profileSetup = "profileSetup"
+    case permissionsPrimer = "permissionsPrimer"
+}
+
+/// Slide content model for onboarding carousel
+public struct OnboardingSlide: Identifiable, Sendable, Equatable {
+    public let id: Int
+    public let title: String
+    public let subtitle: String
+    public let imageName: String
+
+    public init(id: Int, title: String, subtitle: String, imageName: String = "sparkles") {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.imageName = imageName
+    }
+}

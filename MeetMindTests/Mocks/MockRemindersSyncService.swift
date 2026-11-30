@@ -1,4 +1,5 @@
 import Foundation
+@testable import MeetMind
 
 /// Thread-safe mock implementation of RemindersSyncServiceProtocol for testing and previews
 public final class MockRemindersSyncService: RemindersSyncServiceProtocol, @unchecked Sendable {

@@ -1,4 +1,5 @@
 import Foundation
+@testable import MeetMind
 
 public final class MockAudioPlaybackService: AudioPlaybackServiceProtocol, @unchecked Sendable {
     private let lock = NSRecursiveLock()

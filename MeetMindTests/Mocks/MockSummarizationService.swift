@@ -1,4 +1,5 @@
 import Foundation
+@testable import MeetMind
 
 public final class MockSummarizationService: SummarizationServiceProtocol, @unchecked Sendable {
     public var mockResponse: MeetingSummaryResponse

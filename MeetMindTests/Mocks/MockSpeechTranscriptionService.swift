@@ -1,6 +1,7 @@
 import Foundation
 import Speech
 import AVFoundation
+@testable import MeetMind
 
 public final class MockSpeechTranscriptionService: SpeechTranscriptionServiceProtocol, @unchecked Sendable {
     public var isAvailable: Bool = true
