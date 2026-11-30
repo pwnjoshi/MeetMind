@@ -35,7 +35,10 @@ public enum MeetingAnalysisReducer {
         let speakerNames = SpeakerNameInference.infer(turns: verifiedTurns, participants: participants,
                                                       speakerNames: speakerNames)
         let context = ExtractionContext(participants: participants, speakerNames: speakerNames)
-        let grounding = Grounding(turns: verifiedTurns)
+        // Every check reads the spoken words. Where a Hindi turn has a checked English translation, the model's
+        // English discussion and decisions may also be matched against that translation (`glossed`); task checks
+        // never are, so translation cannot change which tasks are found.
+        let grounding = Grounding(turns: verifiedTurns, translations: checkpoint.translations)
         let hindi = HindiMeetingExtractor.analyze(verifiedTurns, context: context)
         let verifiedAnalysis = checkpoint.analysis.map { $0.sanitized(against: verifiedTurns) }
         let generatedDiscussion = verifiedAnalysis.flatMap(\.discussion)
@@ -46,7 +49,7 @@ public enum MeetingAnalysisReducer {
         // A decision needs evidence of an actual resolution. Prefer the
         // transcript extractor's wording when it found the same decision.
         var openCandidates = generatedOpenIssues.compactMap(cleanedPoint).filter {
-            hasRelevantEvidence($0, grounding) && isUndecidedPoint($0, grounding)
+            hasRelevantEvidence($0, grounding, glossed: true) && isUndecidedPoint($0, grounding)
         }
         let deterministicDecisions = explicitDecisions(in: verifiedTurns, hindi: hindi) + hindiDecisionPoints(hindi)
         let decisionSources = deterministicDecisions.flatMap(\.evidence)
@@ -63,18 +66,21 @@ public enum MeetingAnalysisReducer {
                                   !sentenceKeys([source], grounding).isDisjoint(with: sentenceKeys([citation], grounding))
                           }
                       }),
-                      focus(for: point.text, evidence: point.evidence, grounding).sentences.contains(where: DecisionExtractor.isDecision),
-                      hasRelevantEvidence(point, grounding) {
+                      (focus(for: point.text, evidence: point.evidence, grounding, glossed: true).sentences
+                        + grounding.glossSentences(for: point.evidence)).contains(where: DecisionExtractor.isDecision),
+                      hasRelevantEvidence(point, grounding, glossed: true) {
                 decisionCandidates.append(englishPoint(point))
             }
         }
         var discussionCandidates: [SupportedPoint] = []
         for point in generatedDiscussion.compactMap(cleanedPoint) {
-            guard hasRelevantEvidence(point, grounding) else { continue }
-            let cited = focus(for: point.text, evidence: point.evidence, grounding).sentences
-            if DecisionExtractor.isDecision(point.text), !cited.contains(where: DecisionExtractor.isDecision) { continue }
+            guard hasRelevantEvidence(point, grounding, glossed: true) else { continue }
+            let cited = focus(for: point.text, evidence: point.evidence, grounding, glossed: true).sentences
+            let gloss = grounding.glossSentences(for: point.evidence)
+            if DecisionExtractor.isDecision(point.text), !(cited + gloss).contains(where: DecisionExtractor.isDecision) { continue }
             let clauses = point.text.components(separatedBy: " and ")
             let sourceWords = Set(cited.flatMap { stems($0).union(stems(HindiText.englishPhrase($0))) })
+                .union(gloss.flatMap { stems($0) })
             guard clauses.allSatisfy({ !stems($0).isDisjoint(with: sourceWords) }) else { continue }
             if isUndecidedPoint(point, grounding) { openCandidates.append(point) } else { discussionCandidates.append(point) }
         }
@@ -203,11 +209,14 @@ public enum MeetingAnalysisReducer {
         }
         let overviewDiscussion = overviewFacts.isEmpty ? discussion : overviewFacts
         var executiveSummary = composeExecutiveSummary(discussion: overviewDiscussion, decisions: decisions)
-        let minutes = MinutesBuilder.build(MinutesBuilder.Input(
+        var minutes = MinutesBuilder.build(MinutesBuilder.Input(
             turns: verifiedTurns, hindi: hindi, decisions: decisions, discussion: discussion, rankedDiscussion: overviewFacts,
             openIssues: openIssues, tasks: tasks,
             participants: participants, speakerNames: speakerNames, meetingDate: meetingDate, timeZone: timeZone))
         if !minutes.executiveSummary.isEmpty { executiveSummary = minutes.executiveSummary }
+        // Captions that were never resolved were not sent for translation, so they are not counted as failures.
+        minutes.languageNote = TranscriptTranslation.languageNote(turns: verifiedTurns,
+                                                                  translations: checkpoint.translations)
         // The deterministic path is primary whenever it found structure, for any script. Model discussion
         // that copies the transcript, or is not English, never reaches Discussion or the summary.
         if hindi.isActive {
@@ -1205,9 +1214,34 @@ public enum MeetingAnalysisReducer {
     /// that governs a fragment lives in the surrounding sentence.
     private struct Grounding {
         let turns: [String: AnalysisTurn]
+        /// Checked English text of translated turns, by turn ID. Only used where a check asks for it.
+        let english: [String: String]
 
-        init(turns: [AnalysisTurn]) {
+        init(turns: [AnalysisTurn], translations: [TurnTranslation]? = nil) {
             self.turns = Dictionary(turns.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            var english: [String: String] = [:]
+            for item in translations ?? [] where english[item.turnID] == nil {
+                guard let turn = self.turns[item.turnID], turn.text == item.source, !item.english.isEmpty else { continue }
+                english[item.turnID] = item.english
+            }
+            self.english = english
+        }
+
+        /// Sentences of the English translation of every cited turn that has one.
+        func glossSentences(for evidence: [SourceEvidence]) -> [String] {
+            guard !english.isEmpty else { return [] }
+            var seen = Set<String>()
+            return evidence.compactMap { item in seen.insert(item.turnID).inserted ? english[item.turnID] : nil }
+                .flatMap { MeetingAnalysisReducer.sentences(in: $0) }
+        }
+
+        /// The English translation of the turn that holds `sentence`, among the cited turns.
+        func gloss(of sentence: String, in evidence: [SourceEvidence]) -> String? {
+            guard !english.isEmpty else { return nil }
+            return evidence.lazy.compactMap { item -> String? in
+                guard let text = english[item.turnID], self.turns[item.turnID]?.text.contains(sentence) == true else { return nil }
+                return text
+            }.first
         }
 
         func sentences(for evidence: [SourceEvidence]) -> [String] {
@@ -1239,10 +1273,17 @@ public enum MeetingAnalysisReducer {
         let all: [String]
     }
 
-    private static func focus(for text: String, evidence: [SourceEvidence], _ grounding: Grounding) -> Focus {
+    /// - Parameter glossed: also score each cited sentence by the English translation of its turn, for model
+    ///   points written from the English processing transcript. Off for tasks.
+    private static func focus(for text: String, evidence: [SourceEvidence], _ grounding: Grounding,
+                              glossed: Bool = false) -> Focus {
         let target = stems(text)
         let all = grounding.sentences(for: evidence)
-        let scores = all.map { target.intersection(stems($0).union(stems(HindiText.englishPhrase($0)))).count }
+        let scores = all.map { sentence -> Int in
+            var words = stems(sentence).union(stems(HindiText.englishPhrase(sentence)))
+            if glossed, let gloss = grounding.gloss(of: sentence, in: evidence) { words.formUnion(stems(gloss)) }
+            return target.intersection(words).count
+        }
         let best = scores.max() ?? 0
         guard best > 0 else { return Focus(sentences: all, matched: false, all: all) }
         var supporting: [String] = []
@@ -1250,9 +1291,12 @@ public enum MeetingAnalysisReducer {
         return Focus(sentences: supporting, matched: true, all: all)
     }
 
-    private static func hasRelevantEvidence(_ point: SupportedPoint, _ grounding: Grounding) -> Bool {
-        let found = focus(for: point.text, evidence: point.evidence, grounding)
-        return found.matched && TaskGrounding.claimDetailsMatch(point.text, cited: found.sentences)
+    private static func hasRelevantEvidence(_ point: SupportedPoint, _ grounding: Grounding,
+                                            glossed: Bool = false) -> Bool {
+        let found = focus(for: point.text, evidence: point.evidence, grounding, glossed: glossed)
+        // A checked translation keeps every number of its source, so its digits may support the claim's.
+        let gloss = glossed ? grounding.glossSentences(for: point.evidence) : []
+        return found.matched && TaskGrounding.claimDetailsMatch(point.text, cited: found.sentences + gloss)
     }
 
     private static func isUndecidedPoint(_ point: SupportedPoint, _ grounding: Grounding) -> Bool {

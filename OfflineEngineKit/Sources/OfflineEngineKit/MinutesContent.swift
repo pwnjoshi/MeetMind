@@ -122,7 +122,7 @@ public struct MinutesSummaryStatement: Codable, Sendable {
 }
 
 /// The MoM content model. JSON keys: executiveSummary, topics, resolutions, actions, openIssues,
-/// suggestedAttendees, nextMeeting, summaryStatements.
+/// suggestedAttendees, nextMeeting, summaryStatements, languageNote.
 public struct MinutesContent: Codable, Sendable {
     /// The overview sentence by sentence, each with its cited excerpts. `executiveSummary` is these texts joined.
     /// Empty in minutes saved before overview citations existed.
@@ -134,6 +134,9 @@ public struct MinutesContent: Codable, Sendable {
     public let openIssues: [MinutesOpenIssue]
     public let suggestedAttendees: [SuggestedAttendee]
     public let nextMeeting: MinutesNextMeeting?
+    /// Says how much of the transcript was machine-translated from Hindi to write these minutes, and how many Hindi
+    /// lines could not be. Absent when no translation stage ran.
+    public var languageNote: String? = nil
 
     public init(executiveSummary: String, topics: [MinutesTopic], resolutions: [MinutesResolution],
                 actions: [MinutesAction], openIssues: [MinutesOpenIssue],
@@ -150,6 +153,7 @@ public struct MinutesContent: Codable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case executiveSummary, topics, resolutions, actions, openIssues, suggestedAttendees, nextMeeting, summaryStatements
+        case languageNote
     }
 
     public init(from decoder: Decoder) throws {
@@ -162,6 +166,7 @@ public struct MinutesContent: Codable, Sendable {
         openIssues = try container.decodeIfPresent([MinutesOpenIssue].self, forKey: .openIssues) ?? []
         suggestedAttendees = try container.decodeIfPresent([SuggestedAttendee].self, forKey: .suggestedAttendees) ?? []
         nextMeeting = try container.decodeIfPresent(MinutesNextMeeting.self, forKey: .nextMeeting)
+        languageNote = try container.decodeIfPresent(String.self, forKey: .languageNote)
     }
 
     /// Agenda text derived from topic titles, one per line.
