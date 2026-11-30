@@ -234,7 +234,7 @@ enum VidurActions {
     private static func schedule(_ draft: VidurScheduleDraft, modelContext: ModelContext) -> VidurActionResult {
         let title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard draft.durationMinutes > 0 else {
-            return VidurActionResult(message: "The meeting needs a length longer than zero minutes.", succeeded: false)
+            return VidurActionResult(message: String(localized: "The meeting needs a length longer than zero minutes."), succeeded: false)
         }
         let setup = MeetingSetupViewModel(modelContext: modelContext)
         setup.title = title.isEmpty ? "Meeting" : title
@@ -258,7 +258,7 @@ enum VidurActions {
             if let note = setup.calendarSyncMessage { message += " " + note }
             return VidurActionResult(message: message, succeeded: true, meetingID: meeting.id, meetingTitle: meeting.title)
         } catch {
-            return VidurActionResult(message: "I couldn\u{2019}t schedule that: \(error.localizedDescription)", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t schedule that: \(error.localizedDescription)"), succeeded: false)
         }
     }
 
@@ -269,7 +269,7 @@ enum VidurActions {
 
     private static func addAction(_ draft: VidurActionDraft, meetingID: UUID, modelContext: ModelContext) -> VidurActionResult {
         guard let meeting = fetchMeeting(meetingID, in: modelContext) else {
-            return VidurActionResult(message: "That meeting is no longer there, so I didn\u{2019}t add the action.", succeeded: false)
+            return VidurActionResult(message: String(localized: "That meeting is no longer there, so I didn\u{2019}t add the action."), succeeded: false)
         }
         let speakers = (try? modelContext.fetch(FetchDescriptor<Speaker>())) ?? []
         var owner: Speaker?
@@ -292,27 +292,27 @@ enum VidurActions {
             return VidurActionResult(message: message, succeeded: true, meetingID: meeting.id, meetingTitle: meeting.title,
                                      opensActions: false)
         } catch {
-            return VidurActionResult(message: "I couldn\u{2019}t add that action: \(error.localizedDescription)", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t add that action: \(error.localizedDescription)"), succeeded: false)
         }
     }
 
     private static func complete(actionID: UUID, modelContext: ModelContext) -> VidurActionResult {
         let descriptor = FetchDescriptor<ActionItem>(predicate: #Predicate { $0.id == actionID })
         guard let item = (try? modelContext.fetch(descriptor))?.first else {
-            return VidurActionResult(message: "I couldn\u{2019}t find that action any more, so nothing changed.", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t find that action any more, so nothing changed."), succeeded: false)
         }
         do {
             try MeetingRecordEditor.setCompleted(item, true, context: modelContext)
-            return VidurActionResult(message: "Marked \u{201C}\(item.title)\u{201D} as done.", succeeded: true,
+            return VidurActionResult(message: String(localized: "Marked \u{201C}\(item.title)\u{201D} as done."), succeeded: true,
                                      meetingID: item.meeting?.id, meetingTitle: item.meeting?.title)
         } catch {
-            return VidurActionResult(message: "I couldn\u{2019}t mark that as done: \(error.localizedDescription)", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t mark that as done: \(error.localizedDescription)"), succeeded: false)
         }
     }
 
     private static func setImportant(meetingID: UUID, important: Bool, modelContext: ModelContext) -> VidurActionResult {
         guard let meeting = fetchMeeting(meetingID, in: modelContext) else {
-            return VidurActionResult(message: "I couldn\u{2019}t find that meeting any more, so nothing changed.", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t find that meeting any more, so nothing changed."), succeeded: false)
         }
         let previous = meeting.isFavorite
         meeting.isFavorite = important
@@ -324,7 +324,7 @@ enum VidurActions {
         } catch {
             modelContext.rollback()
             meeting.isFavorite = previous
-            return VidurActionResult(message: "I couldn\u{2019}t save that change: \(error.localizedDescription)", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t save that change: \(error.localizedDescription)"), succeeded: false)
         }
     }
 
@@ -334,11 +334,11 @@ enum VidurActions {
         modelContext.insert(meeting)
         do {
             try modelContext.save()
-            return VidurActionResult(message: "Starting a quick recording.", succeeded: true,
+            return VidurActionResult(message: String(localized: "Starting a quick recording."), succeeded: true,
                                      meetingID: meeting.id, meetingTitle: meeting.title, recordingMeetingID: meeting.id)
         } catch {
             modelContext.rollback()
-            return VidurActionResult(message: "I couldn\u{2019}t start the recording: \(error.localizedDescription)", succeeded: false)
+            return VidurActionResult(message: String(localized: "I couldn\u{2019}t start the recording: \(error.localizedDescription)"), succeeded: false)
         }
     }
 }

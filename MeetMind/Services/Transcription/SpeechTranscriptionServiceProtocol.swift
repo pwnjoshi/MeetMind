@@ -45,15 +45,15 @@ public enum SpeechTranscriptionError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .authorizationDenied:
-            return "Speech recognition authorization was denied."
+            return String(localized: "Speech recognition authorization was denied.")
         case .recognizerUnavailable:
-            return "SFSpeechRecognizer is unavailable on this device or locale."
+            return String(localized: "SFSpeechRecognizer is unavailable on this device or locale.")
         case .onDeviceRecognitionUnavailable:
-            return "On-device speech recognition is not supported on this device."
+            return String(localized: "On-device speech recognition is not supported on this device.")
         case .recognitionRequestFailed(let reason):
-            return "Speech recognition request failed: \(reason)"
+            return String(localized: "Speech recognition request failed: \(reason)")
         case .audioFileReadFailed(let reason):
-            return "Failed to read audio file for transcription: \(reason)"
+            return String(localized: "Failed to read audio file for transcription: \(reason)")
         }
     }
 }

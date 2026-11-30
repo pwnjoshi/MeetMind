@@ -551,7 +551,7 @@ public struct AskAIAssistantSheet: View {
               let pending = localItems[index].pending, localItems[index].pendingState == .awaiting else { return }
         if case .startRecording = pending.kind, isRecordingActive {
             localItems[index].result = VidurActionResult(
-                message: "A recording is already running, so I didn\u{2019}t start another one.", succeeded: false)
+                message: String(localized: "A recording is already running, so I didn\u{2019}t start another one."), succeeded: false)
             localItems[index].pendingState = .done
             return
         }

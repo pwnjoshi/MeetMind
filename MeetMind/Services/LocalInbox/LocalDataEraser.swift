@@ -117,10 +117,10 @@ public enum DeletionCoordinatorError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .journalCorrupt:
-            return "The pending deletion record is unreadable. Private data was not reported as erased."
+            return String(localized: "The pending deletion record is unreadable. Private data was not reported as erased.")
         case .incomplete(let failures):
             let detail = failures.map { "\($0.artifact): \($0.reason)" }.joined(separator: "\n")
-            return "Some local data could not be erased. Manent will retry on next launch.\n\(detail)"
+            return String(localized: "Some local data could not be erased. Manent will retry on next launch.\n\(detail)")
         }
     }
 }

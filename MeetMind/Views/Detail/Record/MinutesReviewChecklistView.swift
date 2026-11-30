@@ -190,7 +190,7 @@ public struct MinutesReviewChecklistView: View {
             content: currentContent,
             acknowledgements: state.acknowledgements(validFor: currentContent.fingerprint)
         ).canFinalize else {
-            errorMessage = "Complete every review item before finalizing."
+            errorMessage = String(localized: "Complete every review item before finalizing.")
             return
         }
         do {

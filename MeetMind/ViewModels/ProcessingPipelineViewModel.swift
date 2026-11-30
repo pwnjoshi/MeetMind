@@ -141,10 +141,10 @@ public struct ProcessingStage: Identifiable, Sendable, Equatable {
 @MainActor
 public final class ProcessingPipelineViewModel {
     public var stages: [ProcessingStage] = [
-        ProcessingStage(id: 0, name: "Audio Finalization", description: "Encoding and flushing audio buffers to disk", iconName: "waveform"),
-        ProcessingStage(id: 1, name: "Speech Diarization", description: "Transcribing speech and identifying speakers", iconName: "person.2.wave.2"),
-        ProcessingStage(id: 2, name: "Executive Summarization", description: "Extracting executive summary and key decisions", iconName: "sparkles"),
-        ProcessingStage(id: 3, name: "Action Item Extraction", description: "Detecting action items, assignees, and due dates", iconName: "checklist")
+        ProcessingStage(id: 0, name: String(localized: "Audio Finalization"), description: String(localized: "Encoding and flushing audio buffers to disk"), iconName: "waveform"),
+        ProcessingStage(id: 1, name: String(localized: "Speech Diarization"), description: String(localized: "Transcribing speech and identifying speakers"), iconName: "person.2.wave.2"),
+        ProcessingStage(id: 2, name: String(localized: "Executive Summarization"), description: String(localized: "Extracting executive summary and key decisions"), iconName: "sparkles"),
+        ProcessingStage(id: 3, name: String(localized: "Action Item Extraction"), description: String(localized: "Detecting action items, assignees, and due dates"), iconName: "checklist")
     ]
     
     public var currentStageIndex: Int = 0
@@ -168,11 +168,11 @@ public final class ProcessingPipelineViewModel {
         let remaining = max(0.0, 1.0 - overallProgress)
         let seconds = Int(remaining * 60)
         if seconds <= 0 {
-            return "Complete"
+            return String(localized: "Complete")
         } else if seconds >= 60 {
-            return "~1 min remaining"
+            return String(localized: "~1 min remaining")
         } else {
-            return "~\(seconds) sec remaining"
+            return String(localized: "~\(seconds) sec remaining")
         }
     }
     
@@ -370,7 +370,7 @@ public final class ProcessingPipelineViewModel {
             onNavigateToDetail?(meetingID)
         } catch is CancellationError {
             pipelineStatus = .cancelled
-            errorMessage = "Analysis paused. Your recording and completed steps are saved."
+            errorMessage = String(localized: "Analysis paused. Your recording and completed steps are saved.")
             jobSnapshot = try? await runner.snapshot(meetingID: meetingID)
             throw CancellationError()
         } catch {

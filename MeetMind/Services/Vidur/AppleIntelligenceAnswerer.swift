@@ -10,7 +10,7 @@ import FoundationModels
 enum AppleIntelligenceAnswerer {
     enum AnswerError: LocalizedError {
         case unavailable
-        var errorDescription: String? { "Apple Intelligence is not available on this iPhone." }
+        var errorDescription: String? { String(localized: "Apple Intelligence is not available on this iPhone.") }
     }
 
     static let instructions = """

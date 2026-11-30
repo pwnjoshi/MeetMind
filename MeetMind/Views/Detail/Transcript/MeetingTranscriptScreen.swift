@@ -464,7 +464,7 @@ public struct MeetingTranscriptScreen: View {
         do {
             try modelContext.save()
         } catch {
-            errorMessage = "Your change could not be saved. Please try again."
+            errorMessage = String(localized: "Your change could not be saved. Please try again.")
         }
         revision += 1
     }

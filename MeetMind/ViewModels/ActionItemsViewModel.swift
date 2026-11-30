@@ -494,7 +494,7 @@ public final class ActionItemsViewModel {
     public func syncToAppleReminders() async throws {
         guard let remindersService = remindersService else {
             throw NSError(domain: "MeetMind.Reminders", code: 3,
-                          userInfo: [NSLocalizedDescriptionKey: "Reminders sync is unavailable."])
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "Reminders sync is unavailable.")])
         }
         isSyncingReminders = true
         defer { isSyncingReminders = false }
@@ -503,7 +503,7 @@ public final class ActionItemsViewModel {
         let ids = try await remindersService.syncActionItems(pending, toList: "MeetMind")
         guard ids.count == pending.count else {
             throw NSError(domain: "MeetMind.Reminders", code: 4,
-                          userInfo: [NSLocalizedDescriptionKey: "Some tasks could not be synced. Please retry."])
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "Some tasks could not be synced. Please retry.")])
         }
         for (index, item) in pending.enumerated() {
             if index < ids.count {

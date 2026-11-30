@@ -96,6 +96,7 @@ REQUIRED_FILES = [
     "docs/TESTING.md",
     "MeetMind.xcodeproj/project.pbxproj",
     "MeetMind/Resources/Info.plist",
+    "MeetMind/Resources/Localizable.xcstrings",
     # Design System
     "MeetMind/DesignSystem/Theme.swift",
     "MeetMind/DesignSystem/Typography.swift",

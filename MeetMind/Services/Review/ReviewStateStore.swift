@@ -27,9 +27,9 @@ public enum ReviewStateStoreError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .corrupt:
-            return "The saved minutes review state is unreadable. It was preserved instead of being overwritten."
+            return String(localized: "The saved minutes review state is unreadable. It was preserved instead of being overwritten.")
         case .unsupportedVersion(let version):
-            return "Minutes review state version \(version) is not supported by this version of Manent."
+            return String(localized: "Minutes review state version \(version) is not supported by this version of Manent.")
         }
     }
 }

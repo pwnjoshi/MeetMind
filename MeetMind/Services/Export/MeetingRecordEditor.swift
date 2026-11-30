@@ -11,11 +11,11 @@ public enum MeetingRecordEditError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .emptyText: return "Enter some text."
-        case .duplicateDecision: return "That decision is already recorded."
-        case .missingMinutes: return "Decisions can be added once the minutes are ready."
-        case .missingDecision: return "That decision no longer exists."
-        case .emptyTitle: return "Enter a title for the action."
+        case .emptyText: return String(localized: "Enter some text.")
+        case .duplicateDecision: return String(localized: "That decision is already recorded.")
+        case .missingMinutes: return String(localized: "Decisions can be added once the minutes are ready.")
+        case .missingDecision: return String(localized: "That decision no longer exists.")
+        case .emptyTitle: return String(localized: "Enter a title for the action.")
         }
     }
 }

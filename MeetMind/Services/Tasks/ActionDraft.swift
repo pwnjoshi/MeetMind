@@ -51,8 +51,8 @@ public enum ActionDraftError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .emptyTitle: return "Enter a title for the action."
-        case .storeUnavailable: return "Actions cannot be saved right now."
+        case .emptyTitle: return String(localized: "Enter a title for the action.")
+        case .storeUnavailable: return String(localized: "Actions cannot be saved right now.")
         }
     }
 }

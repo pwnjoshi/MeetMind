@@ -215,8 +215,8 @@ enum MinutesShareFormatError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notAPDF: return "The generated file is not a PDF document."
-        case .unavailable: return "The formal minutes are not available for this meeting."
+        case .notAPDF: return String(localized: "The generated file is not a PDF document.")
+        case .unavailable: return String(localized: "The formal minutes are not available for this meeting.")
         }
     }
 }

@@ -29,7 +29,7 @@ final class VoiceSamplePlayer {
             let start = max(0, min(sample.startTime, max(0, audio.duration - 0.05)))
             audio.currentTime = start
             guard audio.play() else {
-                errorMessage = "This clip could not be played."
+                errorMessage = String(localized: "This clip could not be played.")
                 return
             }
             playingSampleID = sample.id

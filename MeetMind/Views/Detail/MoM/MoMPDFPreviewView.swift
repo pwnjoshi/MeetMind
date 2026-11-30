@@ -66,7 +66,7 @@ struct MoMPDFPreviewView: View {
 
     private func printPDF() {
         guard let pdfURL, UIPrintInteractionController.canPrint(pdfURL) else {
-            errorMessage = "This PDF cannot be printed."
+            errorMessage = String(localized: "This PDF cannot be printed.")
             return
         }
         let controller = UIPrintInteractionController.shared

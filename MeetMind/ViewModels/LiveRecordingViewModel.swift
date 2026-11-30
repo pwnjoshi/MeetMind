@@ -121,7 +121,7 @@ public enum RecordingSaveError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .persistenceFailed(let reason):
-            return "The audio is safe on this iPhone, but the meeting could not be saved: \(reason)"
+            return String(localized: "The audio is safe on this iPhone, but the meeting could not be saved: \(reason)")
         }
     }
 }
@@ -333,7 +333,7 @@ public final class LiveRecordingViewModel {
         metricsCollector = RecordingMetricsCollector()
         recordingMetrics = RecordingMetrics()
         guard let recordingService else {
-            errorMessage = "Audio recording is unavailable. Please reopen this meeting."
+            errorMessage = String(localized: "Audio recording is unavailable. Please reopen this meeting.")
             return
         }
         recordingState = .preparing
@@ -564,7 +564,7 @@ public final class LiveRecordingViewModel {
         catch {
             meetingTitle = previousTitle
             meeting?.title = previousTitle
-            errorMessage = "The meeting title could not be saved. Your recording continues."
+            errorMessage = String(localized: "The meeting title could not be saved. Your recording continues.")
         }
     }
     

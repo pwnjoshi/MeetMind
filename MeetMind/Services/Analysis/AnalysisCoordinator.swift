@@ -79,7 +79,7 @@ public enum AnalysisCoordinatorError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .failed(let failure): return failure.message
-        case .modelsRequired: return "Required on-device models must be downloaded or repaired before processing can continue."
+        case .modelsRequired: return String(localized: "Required on-device models must be downloaded or repaired before processing can continue.")
         }
     }
 }

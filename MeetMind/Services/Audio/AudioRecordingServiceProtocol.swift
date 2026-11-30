@@ -46,21 +46,21 @@ public enum AudioRecordingError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .permissionDenied:
-            return "Microphone permission was denied by the user."
+            return String(localized: "Microphone permission was denied by the user.")
         case .audioSessionSetupFailed(let reason):
-            return "Failed to configure audio session: \(reason)"
+            return String(localized: "Failed to configure audio session: \(reason)")
         case .engineStartFailed(let reason):
-            return "AVAudioEngine failed to start: \(reason)"
+            return String(localized: "AVAudioEngine failed to start: \(reason)")
         case .inputNodeUnavailable:
-            return "Audio input node is not available on this device."
+            return String(localized: "Audio input node is not available on this device.")
         case .fileCreationFailed(let reason):
-            return "Could not create destination audio file: \(reason)"
+            return String(localized: "Could not create destination audio file: \(reason)")
         case .recoveryRequired:
-            return "An earlier recording is still safe on this iPhone and must be recovered before recording again."
+            return String(localized: "An earlier recording is still safe on this iPhone and must be recovered before recording again.")
         case .invalidState(let reason):
-            return "Invalid recording state operation: \(reason)"
+            return String(localized: "Invalid recording state operation: \(reason)")
         case .recordingFailed(let reason):
-            return "Recording session encountered an error: \(reason)"
+            return String(localized: "Recording session encountered an error: \(reason)")
         }
     }
 }

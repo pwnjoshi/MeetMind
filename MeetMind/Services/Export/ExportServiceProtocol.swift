@@ -9,11 +9,11 @@ public enum ExportError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .pdfGenerationFailed(let reason):
-            return "Failed to render PDF report: \(reason)"
+            return String(localized: "Failed to render PDF report: \(reason)")
         case .emptyMeetingData:
-            return "Meeting does not contain sufficient data to export."
+            return String(localized: "Meeting does not contain sufficient data to export.")
         case .fileWriteFailed(let reason):
-            return "Failed to write exported file: \(reason)"
+            return String(localized: "Failed to write exported file: \(reason)")
         }
     }
 }

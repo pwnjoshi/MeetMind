@@ -17,8 +17,8 @@ public enum VidurGroundingError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .uncited: return "Vidur could not tie its answer to the meeting."
-        case .timedOut: return "Vidur took too long."
+        case .uncited: return String(localized: "Vidur could not tie its answer to the meeting.")
+        case .timedOut: return String(localized: "Vidur took too long.")
         }
     }
 }

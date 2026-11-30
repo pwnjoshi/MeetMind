@@ -58,7 +58,7 @@ struct MinutesSentState: Equatable {
         case .shared:
             return MinutesSentState(
                 title: "Minutes Shared",
-                message: "You shared the minutes from this iPhone. Manent cannot see where they went.",
+                message: String(localized: "You shared the minutes from this iPhone. Manent cannot see where they went."),
                 recipients: []
             )
         case .mailSaved, .cancelled, .failed:

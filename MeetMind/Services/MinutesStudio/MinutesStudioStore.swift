@@ -9,10 +9,10 @@ enum MinutesStudioError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .emptyName: return "Enter a name first."
-        case .notAPDF: return "The selected file is not a PDF."
-        case .unreadableFile: return "The selected file could not be read."
-        case .storageFailed: return "The file could not be saved on this iPhone."
+        case .emptyName: return String(localized: "Enter a name first.")
+        case .notAPDF: return String(localized: "The selected file is not a PDF.")
+        case .unreadableFile: return String(localized: "The selected file could not be read.")
+        case .storageFailed: return String(localized: "The file could not be saved on this iPhone.")
         }
     }
 }

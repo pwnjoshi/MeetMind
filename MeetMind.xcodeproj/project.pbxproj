@@ -333,6 +333,7 @@
 		1A0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift */; };
 		1A0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift */; };
 		1A00D0012CEE000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1B00D0012CEE000100000001 /* PrivacyInfo.xcprivacy */; };
+		1A00D0022CEE000100000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1B00D0022CEE000100000001 /* Localizable.xcstrings */; };
 		260B8F0C0D404602B56F39FD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8336B9012144485AB6650445 /* Assets.xcassets */; };
 		A80000000000000000000001 /* OfflineEngineKit in Frameworks */ = {isa = PBXBuildFile; productRef = A80000000000000000000002 /* OfflineEngineKit */; };
 		A80000000000000000000003 /* OfflineBenchmarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80000000000000000000004; };
@@ -678,6 +679,7 @@
 		1B0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsStorageAndCacheSection.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsThemeAndAppearanceSection.swift"; sourceTree = SOURCE_ROOT; };
 		1B00D0012CEE000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "MeetMind/Resources/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		1B00D0022CEE000100000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "MeetMind/Resources/Localizable.xcstrings"; sourceTree = SOURCE_ROOT; };
 		8336B9012144485AB6650445 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A80000000000000000000004 /* OfflineBenchmarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OfflineBenchmarkView.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -996,6 +998,7 @@
 			children = (
 				1B0000242CEE000100000001 /* Info.plist */,
 				1B00D0012CEE000100000001 /* PrivacyInfo.xcprivacy */,
+				1B00D0022CEE000100000001 /* Localizable.xcstrings */,
 				8336B9012144485AB6650445 /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -1337,6 +1340,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A00D0012CEE000100000001 /* PrivacyInfo.xcprivacy in Resources */,
+				1A00D0022CEE000100000001 /* Localizable.xcstrings in Resources */,
 				260B8F0C0D404602B56F39FD /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

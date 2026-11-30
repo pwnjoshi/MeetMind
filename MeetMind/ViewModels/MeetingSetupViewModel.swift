@@ -87,15 +87,15 @@ public enum AudioImportError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .unsupportedFormat:
-            return "The selected audio format is not supported. Please use .m4a, .mp3, or .wav files."
+            return String(localized: "The selected audio format is not supported. Please use .m4a, .mp3, or .wav files.")
         case .emptyFile:
-            return "The audio file is empty (0 bytes)."
+            return String(localized: "The audio file is empty (0 bytes).")
         case .corruptedFile:
-            return "Selected audio file is corrupt or unreadable."
+            return String(localized: "Selected audio file is corrupt or unreadable.")
         case .readFailed(let reason):
-            return "Failed to read audio file: \(reason)"
+            return String(localized: "Failed to read audio file: \(reason)")
         case .invalidDuration:
-            return "The audio file duration is invalid or zero."
+            return String(localized: "The audio file duration is invalid or zero.")
         }
     }
 }
@@ -108,9 +108,9 @@ public enum MeetingValidationError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .invalidTitle:
-            return "Meeting title cannot be empty."
+            return String(localized: "Meeting title cannot be empty.")
         case .invalidDateRange(let reason):
-            return "Invalid date range: \(reason)"
+            return String(localized: "Invalid date range: \(reason)")
         }
     }
 }
@@ -152,13 +152,13 @@ public enum MeetingSetupError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .invalidTitle:
-            return "Meeting title cannot be empty."
+            return String(localized: "Meeting title cannot be empty.")
         case .invalidDateRange(let reason):
-            return "Invalid meeting dates: \(reason)"
+            return String(localized: "Invalid meeting dates: \(reason)")
         case .fileNotFound(let url):
-            return "Audio file not found at: \(url.path)"
+            return String(localized: "Audio file not found at: \(url.path)")
         case .contextUnavailable:
-            return "Persistent storage context is unavailable."
+            return String(localized: "Persistent storage context is unavailable.")
         }
     }
 }

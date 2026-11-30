@@ -53,15 +53,15 @@ public enum RecordingRecoveryError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .unsafeAudioLocation:
-            return "The recording location is outside Manent's protected recording folder."
+            return String(localized: "The recording location is outside Manent's protected recording folder.")
         case .corruptJournal:
-            return "A recording recovery record is unreadable. It was preserved for support."
+            return String(localized: "A recording recovery record is unreadable. It was preserved for support.")
         case .unsupportedJournalVersion:
-            return "A recording recovery record was written by an unsupported app version."
+            return String(localized: "A recording recovery record was written by an unsupported app version.")
         case .invalidStateTransition(let from, let to):
-            return "The recording recovery state cannot move from \(from.rawValue) to \(to.rawValue)."
+            return String(localized: "The recording recovery state cannot move from \(from.rawValue) to \(to.rawValue).")
         case .recoveryRequired:
-            return "An interrupted recording needs attention before another recording can start."
+            return String(localized: "An interrupted recording needs attention before another recording can start.")
         }
     }
 }

@@ -173,7 +173,7 @@ struct RecordingPlayerView: View {
             if let url = meeting.resolvedAudioFileURL {
                 model.load(url: url)
             } else {
-                model.errorMessage = "The audio file for this meeting is no longer on this iPhone."
+                model.errorMessage = String(localized: "The audio file for this meeting is no longer on this iPhone.")
             }
             while !Task.isCancelled {
                 model.sync()

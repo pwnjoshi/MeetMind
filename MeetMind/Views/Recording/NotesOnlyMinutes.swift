@@ -61,7 +61,7 @@ public enum NotesOnlyMinutesError: LocalizedError, Equatable, Sendable {
     public var errorDescription: String? {
         switch self {
         case .emptyNotes:
-            return "Write a discussion note, a decision or an action before reviewing the minutes."
+            return String(localized: "Write a discussion note, a decision or an action before reviewing the minutes.")
         }
     }
 }

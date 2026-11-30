@@ -68,7 +68,7 @@ enum MoMEditError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .emptySignature: return "Draw your signature first."
+        case .emptySignature: return String(localized: "Draw your signature first.")
         }
     }
 }

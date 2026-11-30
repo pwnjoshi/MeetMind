@@ -97,7 +97,7 @@ struct SignatureSettingsView: View {
             }
         }
         guard let png = image.pngData() else {
-            errorMessage = "The signature could not be saved."
+            errorMessage = String(localized: "The signature could not be saved.")
             return
         }
         do {

@@ -20,13 +20,13 @@ public enum CanonicalRecordingValidationError: LocalizedError, Sendable, Equatab
     public var errorDescription: String? {
         switch self {
         case .fileMissing:
-            return "The recording stopped, but the audio file is missing. The meeting was not marked as saved."
+            return String(localized: "The recording stopped, but the audio file is missing. The meeting was not marked as saved.")
         case .unreadableAudio:
-            return "The recording stopped, but the audio file could not be opened. The file was preserved for recovery."
+            return String(localized: "The recording stopped, but the audio file could not be opened. The file was preserved for recovery.")
         case .emptyAudio:
-            return "The recording stopped, but the audio file contains no frames. The file was preserved for recovery."
+            return String(localized: "The recording stopped, but the audio file contains no frames. The file was preserved for recovery.")
         case .invalidDuration:
-            return "The recording stopped, but its audio duration is invalid. The file was preserved for recovery."
+            return String(localized: "The recording stopped, but its audio duration is invalid. The file was preserved for recovery.")
         }
     }
 }

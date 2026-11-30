@@ -164,13 +164,13 @@ public enum MeetingError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .invalidStateTransition(let from, let to):
-            return "Cannot transition meeting status from \(from.displayName) to \(to.displayName)."
+            return String(localized: "Cannot transition meeting status from \(from.displayName) to \(to.displayName).")
         case .meetingNotFound:
-            return "Meeting not found."
+            return String(localized: "Meeting not found.")
         case .emptyTitle:
-            return "Meeting title cannot be empty."
+            return String(localized: "Meeting title cannot be empty.")
         case .invalidDuration:
-            return "Meeting duration must be positive."
+            return String(localized: "Meeting duration must be positive.")
         }
     }
 }

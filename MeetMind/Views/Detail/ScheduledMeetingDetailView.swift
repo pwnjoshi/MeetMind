@@ -606,9 +606,9 @@ public struct ScheduledMeetingDetailView: View {
             let identifier = try vm.calendarService.upsertEvent(for: meeting, existingIdentifier: existing)
             vm.prepStore.update(meeting.id) { $0.calendarEventID = identifier }
             calendarEventID = identifier.isEmpty ? nil : identifier
-            notice = PageNotice(title: "Apple Calendar", message: "The meeting was added to your calendar.")
+            notice = PageNotice(title: "Apple Calendar", message: String(localized: "The meeting was added to your calendar."))
         } catch {
-            notice = PageNotice(title: "Apple Calendar", message: "The meeting could not be added to your calendar.")
+            notice = PageNotice(title: "Apple Calendar", message: String(localized: "The meeting could not be added to your calendar."))
         }
     }
 
@@ -645,7 +645,7 @@ public struct ScheduledMeetingDetailView: View {
         do {
             try context.save()
             let when = newStart.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
-            notice = PageNotice(title: "Meeting Duplicated", message: "A copy was scheduled for \(when).")
+            notice = PageNotice(title: "Meeting Duplicated", message: String(localized: "A copy was scheduled for \(when)."))
         } catch {
             context.delete(copy)
             showsSaveFailed = true

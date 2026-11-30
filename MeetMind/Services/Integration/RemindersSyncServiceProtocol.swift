@@ -64,7 +64,7 @@ public final class SystemRemindersSyncService: RemindersSyncServiceProtocol, @un
     public func syncActionItems(_ items: [ActionItem], toList title: String) async throws -> [String] {
         guard try await requestAuthorization() else {
             throw NSError(domain: "MeetMind.Reminders", code: 1,
-                          userInfo: [NSLocalizedDescriptionKey: "Enable Reminders access for MeetMind in Settings to sync tasks."])
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "Enable Reminders access for MeetMind in Settings to sync tasks.")])
         }
         return try await MainActor.run {
             let calendar: EKCalendar
@@ -75,7 +75,7 @@ public final class SystemRemindersSyncService: RemindersSyncServiceProtocol, @un
             } else {
                 guard let source = store.sources.first(where: { $0.sourceType == .local }) else {
                     throw NSError(domain: "MeetMind.Reminders", code: 2,
-                                  userInfo: [NSLocalizedDescriptionKey: "No on-device Reminders account is available. Keep tasks in MeetMind or enable an On My iPhone Reminders account. Cloud lists are excluded to keep meeting content on this iPhone."])
+                                  userInfo: [NSLocalizedDescriptionKey: String(localized: "No on-device Reminders account is available. Keep tasks in MeetMind or enable an On My iPhone Reminders account. Cloud lists are excluded to keep meeting content on this iPhone.")])
                 }
                 calendar = EKCalendar(for: .reminder, eventStore: store)
                 calendar.title = title

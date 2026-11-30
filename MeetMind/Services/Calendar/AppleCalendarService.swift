@@ -28,8 +28,8 @@ public enum CalendarServiceError: LocalizedError, Sendable {
 
     public var errorDescription: String? {
         switch self {
-        case .notAuthorized: return "Calendar access is not allowed."
-        case .noWritableCalendar: return "No calendar is available for new events."
+        case .notAuthorized: return String(localized: "Calendar access is not allowed.")
+        case .noWritableCalendar: return String(localized: "No calendar is available for new events.")
         }
     }
 }

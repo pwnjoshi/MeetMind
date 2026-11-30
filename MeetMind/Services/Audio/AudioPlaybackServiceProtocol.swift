@@ -20,13 +20,13 @@ public enum AudioPlaybackError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .fileNotFound(let url):
-            return "Audio file not found at path: \(url.path)"
+            return String(localized: "Audio file not found at path: \(url.path)")
         case .playerInitializationFailed(let reason):
-            return "Failed to initialize AVAudioPlayer: \(reason)"
+            return String(localized: "Failed to initialize AVAudioPlayer: \(reason)")
         case .invalidState(let reason):
-            return "Invalid playback state operation: \(reason)"
+            return String(localized: "Invalid playback state operation: \(reason)")
         case .seekFailed(let reason):
-            return "Seek operation failed: \(reason)"
+            return String(localized: "Seek operation failed: \(reason)")
         }
     }
 }

@@ -57,15 +57,15 @@ public enum SummarizationError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .emptyTranscript:
-            return "Cannot generate summary from an empty transcript."
+            return String(localized: "Cannot generate summary from an empty transcript.")
         case .networkError(let reason):
-            return "Network request failed: \(reason)"
+            return String(localized: "Network request failed: \(reason)")
         case .invalidResponse(let reason):
-            return "Invalid summarization service response: \(reason)"
+            return String(localized: "Invalid summarization service response: \(reason)")
         case .decodingFailed(let reason):
-            return "Failed to decode summary JSON payload: \(reason)"
+            return String(localized: "Failed to decode summary JSON payload: \(reason)")
         case .serviceUnavailable:
-            return "Summarization service is currently unavailable."
+            return String(localized: "Summarization service is currently unavailable.")
         }
     }
 }

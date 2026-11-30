@@ -61,32 +61,32 @@ public struct AnalysisFailure: Codable, Sendable, Equatable {
     public static func stable(_ code: AnalysisFailureCode, modelName: String? = nil) -> Self {
         switch code {
         case .jobStoreCorrupt:
-            return Self(code: code, message: "Analysis status could not be read. Your recording and existing meeting data are preserved.", recoveryAction: .returnToMeetings, retryable: false)
+            return Self(code: code, message: String(localized: "Analysis status could not be read. Your recording and existing meeting data are preserved."), recoveryAction: .returnToMeetings, retryable: false)
         case .sourceUnavailable:
-            return Self(code: code, message: "The saved recording is unavailable. Return to Meetings and choose another recording.", recoveryAction: .returnToMeetings, retryable: false)
+            return Self(code: code, message: String(localized: "The saved recording is unavailable. Return to Meetings and choose another recording."), recoveryAction: .returnToMeetings, retryable: false)
         case .sourceChanged:
-            return Self(code: code, message: "The saved recording changed after analysis began. Retry to start a new checkpoint.", recoveryAction: .retry, retryable: true)
+            return Self(code: code, message: String(localized: "The saved recording changed after analysis began. Retry to start a new checkpoint."), recoveryAction: .retry, retryable: true)
         case .audioUnreadable:
-            return Self(code: code, message: "This recording contains no readable audio. The original file has been preserved.", recoveryAction: .returnToMeetings, retryable: false)
+            return Self(code: code, message: String(localized: "This recording contains no readable audio. The original file has been preserved."), recoveryAction: .returnToMeetings, retryable: false)
         case .noSpeech:
-            return Self(code: code, message: "No speech was recognized. Your recording is preserved. Retry or change the recording language.", recoveryAction: .changeLanguage, retryable: true)
+            return Self(code: code, message: String(localized: "No speech was recognized. Your recording is preserved. Retry or change the recording language."), recoveryAction: .changeLanguage, retryable: true)
         case .modelAbsent:
-            return Self(code: code, message: "Required on-device models are not installed.", recoveryAction: .repairModels, retryable: true)
+            return Self(code: code, message: String(localized: "Required on-device models are not installed."), recoveryAction: .repairModels, retryable: true)
         case .modelCorrupt:
             let name = modelName ?? "A required model"
             return Self(code: code, message: "\(name) is damaged and must be repaired before processing can continue.", recoveryAction: .repairModels, retryable: true)
         case .resourceConstrained:
-            return Self(code: code, message: "This iPhone cannot safely run analysis right now. Close other apps, let the phone cool, and retry.", recoveryAction: .retry, retryable: true)
+            return Self(code: code, message: String(localized: "This iPhone cannot safely run analysis right now. Close other apps, let the phone cool, and retry."), recoveryAction: .retry, retryable: true)
         case .checkpointCorrupt:
-            return Self(code: code, message: "The saved analysis checkpoint is invalid. Retry from the preserved recording or open the saved transcript.", recoveryAction: .openTranscript, retryable: true)
+            return Self(code: code, message: String(localized: "The saved analysis checkpoint is invalid. Retry from the preserved recording or open the saved transcript."), recoveryAction: .openTranscript, retryable: true)
         case .persistenceFailed:
-            return Self(code: code, message: "Completed analysis could not be saved. Your recording and transcript are preserved.", recoveryAction: .retry, retryable: true)
+            return Self(code: code, message: String(localized: "Completed analysis could not be saved. Your recording and transcript are preserved."), recoveryAction: .retry, retryable: true)
         case .processingFailed:
-            return Self(code: code, message: "On-device analysis stopped before minutes were finished. Your recording and completed transcript are preserved.", recoveryAction: .retry, retryable: true)
+            return Self(code: code, message: String(localized: "On-device analysis stopped before minutes were finished. Your recording and completed transcript are preserved."), recoveryAction: .retry, retryable: true)
         case .leaseConflict:
-            return Self(code: code, message: "This meeting is already being processed. Wait for it to finish or pause it before retrying.", recoveryAction: .processNow, retryable: true)
+            return Self(code: code, message: String(localized: "This meeting is already being processed. Wait for it to finish or pause it before retrying."), recoveryAction: .processNow, retryable: true)
         case .schedulingFailed:
-            return Self(code: code, message: "Background processing could not be scheduled. Open this meeting and tap Resume Processing.", recoveryAction: .processNow, retryable: true)
+            return Self(code: code, message: String(localized: "Background processing could not be scheduled. Open this meeting and tap Resume Processing."), recoveryAction: .processNow, retryable: true)
         }
     }
 }
@@ -156,8 +156,8 @@ public enum AnalysisJobStoreError: LocalizedError, Equatable {
         switch self {
         case .corrupt: return AnalysisFailure.stable(.jobStoreCorrupt).message
         case .leaseConflict: return AnalysisFailure.stable(.leaseConflict).message
-        case .leaseLost: return "The analysis execution lease expired. The saved job can be retried."
-        case .missingJob: return "The saved analysis job could not be found."
+        case .leaseLost: return String(localized: "The analysis execution lease expired. The saved job can be retried.")
+        case .missingJob: return String(localized: "The saved analysis job could not be found.")
         }
     }
 }

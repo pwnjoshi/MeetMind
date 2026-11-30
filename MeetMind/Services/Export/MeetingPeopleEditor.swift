@@ -20,8 +20,8 @@ public enum MeetingPeopleError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .emptyName: return "Enter a name."
-        case .missingTarget: return "That voice is no longer in this meeting."
+        case .emptyName: return String(localized: "Enter a name.")
+        case .missingTarget: return String(localized: "That voice is no longer in this meeting.")
         case .duplicate(let name): return "\(name) is already in this meeting."
         case .spokeInMeeting(let name):
             return "\(name) spoke in this meeting. Mark them absent, or move their voice to someone else first."
