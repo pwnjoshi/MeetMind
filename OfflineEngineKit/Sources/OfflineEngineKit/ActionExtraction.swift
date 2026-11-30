@@ -82,7 +82,7 @@ enum ActionExtractor {
         guard !HindiText.containsDevanagari(piece),
               piece.rangeOfCharacter(from: CharacterSet(charactersIn: ".!?,;:")) == nil,
               piece.split(whereSeparator: { $0.isWhitespace }).count >= 10,
-              let regex = try? NSRegularExpression(pattern: runOnPattern) else { return [piece] }
+              let regex = RegexCache.regex(runOnPattern) else { return [piece] }
         let range = NSRange(piece.startIndex..<piece.endIndex, in: piece)
         var result: [String] = []
         var start = piece.startIndex
@@ -229,7 +229,7 @@ enum ActionExtractor {
 
     private static func replace(_ pattern: String, in text: String, with template: String = "",
                                 options: NSRegularExpression.Options = [.caseInsensitive]) -> String {
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: options) else { return text }
+        guard let regex = RegexCache.regex(pattern, options: options) else { return text }
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         return regex.stringByReplacingMatches(in: text, options: [], range: range, withTemplate: template)
     }
@@ -375,7 +375,7 @@ enum ActionExtractor {
 
     // MARK: - Deadlines
 
-    private static let deadlinePattern: String = {
+    static let deadlinePattern: String = {
         let days = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
         let hdays = "somwar|somvar|mangalwar|mangalvar|budhwar|budhvar|guruwar|guruvar|shukrawar|shukravar|shanivar|shaniwar|ravivar|raviwar"
         let months = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
@@ -407,7 +407,7 @@ enum ActionExtractor {
 
     /// Separates the first deadline phrase (verbatim) from the rest of a text.
     static func splitDeadline(_ text: String) -> (text: String, deadline: String?) {
-        guard let regex = try? NSRegularExpression(pattern: deadlinePattern) else { return (text, nil) }
+        guard let regex = RegexCache.regex(deadlinePattern) else { return (text, nil) }
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         guard let match = regex.firstMatch(in: text, options: [], range: range),
               let found = Range(match.range, in: text) else { return (text, nil) }
@@ -421,7 +421,7 @@ enum ActionExtractor {
     private enum RuleKind { case ownerAction, actionOwner, ownerObject, objectOwner, selfAction }
     private struct Rule { let regex: NSRegularExpression; let kind: RuleKind }
 
-    private static func englishRules() -> [Rule] {
+    private static func englishRuleSpecs() -> [(String, RuleKind)] {
         let name: String = #"([\p{Lu}][\p{L}'\u2019\-]{1,24}|[\u0900-\u0963\u0966-\u097F]{2,24})"#
         let nameTwo: String = #"([\p{Lu}][\p{L}'\u2019\-]{1,24}(?:\s+[\p{Lu}][\p{L}'\u2019\-]{1,24})?|[\u0900-\u0963\u0966-\u097F]{2,24})"#
         let asks: String = #"(?i:(?:can|could|would|will)\s+you\s+(?:please\s+|kindly\s+)?)"#
@@ -461,11 +461,20 @@ enum ActionExtractor {
         add([#"^(?i:i'll|i\s+will|i'm\s+going\s+to|i\s+am\s+going\s+to|let\s+me)\s+(.+)$"#], .selfAction)
         // "Maya, send the deck by Friday"
         add(["^", name, #",\s+(.+)$"#], .ownerAction)
+        return specs
+    }
+
+    private static func englishRules() -> [Rule] {
         var rules: [Rule] = []
-        for spec in specs {
-            if let regex = try? NSRegularExpression(pattern: spec.0) { rules.append(Rule(regex: regex, kind: spec.1)) }
+        for spec in englishRuleSpecs() {
+            if let regex = RegexCache.regex(spec.0) { rules.append(Rule(regex: regex, kind: spec.1)) }
         }
         return rules
+    }
+
+    /// Assembled rule patterns that do not compile. Always empty; `RegexPatternTests` checks it.
+    static var uncompilableEnglishRulePatterns: [String] {
+        englishRuleSpecs().map { $0.0 }.filter { RegexCache.regex($0) == nil }
     }
 
     private static func captures(_ regex: NSRegularExpression, in text: String) -> [String]? {

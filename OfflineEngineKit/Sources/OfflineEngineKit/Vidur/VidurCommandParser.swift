@@ -390,7 +390,7 @@ public enum VidurCommandParser {
 
 enum VidurRx {
     static func regex(_ pattern: String) -> NSRegularExpression? {
-        try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
+        RegexCache.regex(pattern, options: [.caseInsensitive])
     }
 
     /// Captures of the first match. Index 0 is the whole match. Unmatched groups are empty strings.

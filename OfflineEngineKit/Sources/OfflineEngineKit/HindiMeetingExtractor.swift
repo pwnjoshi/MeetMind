@@ -452,7 +452,7 @@ enum HindiMeetingExtractor {
             let banned: Set<String> = ["it", "this", "that", "them", "tomorrow", "later", "today", "next", "again", "more", "now"]
             let matchText = piece.replacingOccurrences(of: "\u{2019}", with: "'")
             for pattern in patterns {
-                guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+                guard let regex = RegexCache.regex(pattern) else { continue }
                 let range = NSRange(matchText.startIndex..<matchText.endIndex, in: matchText)
                 guard let match = regex.firstMatch(in: matchText, options: [], range: range), match.numberOfRanges > 1,
                       let found = Range(match.range(at: 1), in: matchText) else { continue }

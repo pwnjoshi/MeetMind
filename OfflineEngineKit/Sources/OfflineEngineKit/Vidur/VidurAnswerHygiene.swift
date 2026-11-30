@@ -12,7 +12,7 @@ public enum VidurNaturalDates {
 
     public static func rewrite(_ text: String, calendar: Calendar = .current) -> String {
         guard text.contains("-"),
-              let expression = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return text }
+              let expression = RegexCache.regex(pattern, options: [.caseInsensitive]) else { return text }
         let nsText = text as NSString
         let matches = expression.matches(in: text, options: [], range: NSRange(location: 0, length: nsText.length))
         guard !matches.isEmpty else { return text }

@@ -1447,7 +1447,7 @@ public enum MeetingAnalysisReducer {
     /// Someone is asked or promises to do it ("can you", "please", "I'll", "needs to").
     private static func hasExplicitRequest(_ sentences: [String]) -> Bool {
         let pattern = #"(?i)\b(?:(?:can|could|would|will)\s+you|please|i'll|i\s+will|you'll|you\s+will|(?:needs?|has|have)\s+to|must|action\s+item)\b"#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return false }
+        guard let regex = RegexCache.regex(pattern) else { return false }
         for raw in sentences {
             let sentence = raw.replacingOccurrences(of: "\u{2019}", with: "'")
             let range = NSRange(sentence.startIndex..<sentence.endIndex, in: sentence)

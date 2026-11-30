@@ -52,7 +52,7 @@ enum MinutesBuilder {
         for value in participants + Array(speakerNames.values) where !SpeakerNameInference.isGenericLabel(value) {
             names.explicit.formUnion(nameParts(value))
         }
-        let vocative = try? NSRegularExpression(pattern: #"(?:^|[.!?]\s+)([A-Z][a-z]{2,}),\s"#)
+        let vocative = RegexCache.regex(#"(?:^|[.!?]\s+)([A-Z][a-z]{2,}),\s"#)
         for turn in turns {
             if let label = turn.speaker, !SpeakerNameInference.isGenericLabel(label) {
                 names.explicit.formUnion(nameParts(label))

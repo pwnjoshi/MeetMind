@@ -1,15 +1,15 @@
 import Foundation
 
-/// Small regex helpers shared by the minutes builder.
+/// Small regex helpers shared by the minutes builder. Patterns compile once, through `RegexCache`.
 enum MinutesRegex {
     static func replace(_ pattern: String, in text: String, with template: String = "") -> String {
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return text }
+        guard let regex = RegexCache.regex(pattern) else { return text }
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         return regex.stringByReplacingMatches(in: text, options: [], range: range, withTemplate: template)
     }
 
     static func firstMatch(_ pattern: String, in text: String, group: Int = 0) -> String? {
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return nil }
+        guard let regex = RegexCache.regex(pattern) else { return nil }
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         guard let match = regex.firstMatch(in: text, options: [], range: range), group < match.numberOfRanges,
               let found = Range(match.range(at: group), in: text) else { return nil }
