@@ -27,7 +27,7 @@ extension HindiMeetingExtractor.Runner {
             if let index = (1..<end).first(where: { HindiMeetingExtractor.futureRequestLemma(rest[$0]) != nil }) {
                 verbAt = index
                 futureLemma = HindiMeetingExtractor.futureRequestLemma(rest[index])
-                found = Inflection(person: .second, aux: false, stem: nil, modal: false, obligation: false)
+                found = HindiMeetingExtractor.Inflection(person: .second, aux: false, stem: nil, modal: false, obligation: false)
             }
         }
         guard let inflection = found else { return false }
@@ -147,7 +147,7 @@ extension HindiMeetingExtractor.Runner {
             return mergePromise(title: title, owner: owner, deadline: deadline, evidence: evidence,
                                 objectKeys: objectKeys, turn: turn, turnIndex: turnIndex, pieceIndex: pieceIndex)
         }
-        drafts.append(Draft(title: title, owner: owner, deadline: deadline, evidence: [evidence], promiseEvidence: [],
+        drafts.append(HindiMeetingExtractor.Draft(title: title, owner: owner, deadline: deadline, evidence: [evidence], promiseEvidence: [],
                             objectKeys: objectKeys, turn: turnIndex, piece: pieceIndex, speaker: turn.speaker,
                             isRequest: true, isQuestion: quote.hasSuffix("?"), confirmed: false))
         return true
@@ -170,7 +170,7 @@ extension HindiMeetingExtractor.Runner {
         if resolved == nil {
             resolved = drafts.last(where: { turnIndex - $0.turn == 1 && $0.owner != nil })?.owner
         }
-        drafts.append(Draft(title: title, owner: resolved, deadline: deadline, evidence: [evidence], promiseEvidence: [],
+        drafts.append(HindiMeetingExtractor.Draft(title: title, owner: resolved, deadline: deadline, evidence: [evidence], promiseEvidence: [],
                             objectKeys: objectKeys, turn: turnIndex, piece: pieceIndex, speaker: turn.speaker,
                             isRequest: false, isQuestion: false, confirmed: false))
         return true

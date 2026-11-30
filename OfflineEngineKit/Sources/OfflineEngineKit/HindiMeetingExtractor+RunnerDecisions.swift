@@ -183,7 +183,7 @@ extension HindiMeetingExtractor.Runner {
         }
         guard let result = phrase(before, forFinal: false) else { return false }
         let proposalKeys = Set(before.map { $0.key }.filter { !HindiMeetingExtractor.phraseNoise.contains($0) })
-        lastProposal = Proposal(text: result.text, detail: result.detail, evidence: evidence,
+        lastProposal = HindiMeetingExtractor.Proposal(text: result.text, detail: result.detail, evidence: evidence,
                                 turnIndex: turnIndex, keys: proposalKeys)
         return true
     }
