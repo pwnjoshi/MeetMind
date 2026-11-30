@@ -97,6 +97,15 @@ enum MinutesBuilder {
 
     // MARK: - Phrase helpers
 
+    /// A copied line spoken in the first or second person ("Tell me what you all finished ...") is speech, not an
+    /// overview sentence.
+    private static let firstSecondPersonWords: Set<String> = ["i", "i'm", "i've", "i'll", "you", "your", "we", "we're", "our", "me", "my"]
+
+    private static let spokenFillerOpenings: Set<String> = ["so", "and", "but", "or", "as", "like", "it's", "its", "okay", "ok", "um",
+        "uh", "yeah", "basically", "actually", "where", "which", "when", "while",
+        "because", "whether", "if", "what", "meet", "was", "were", "is", "are",
+        "has", "have", "had", "will", "would", "could", "should", "out", "of"]
+
     /// A discussion point that trails off ("So, X is so...") or repeats a transcript sentence that starts like
     /// spoken filler ("And everything or ...", "It's like ...") says nothing an overview needs. A well-formed
     /// sentence the model kept verbatim ("The prototype now opens offline.") stays.
@@ -108,14 +117,7 @@ enum MinutesBuilder {
         }
         let own = words(trimmed)
         guard own.count >= 4 else { return true }
-        let fillerOpenings: Set<String> = ["so", "and", "but", "or", "as", "like", "it's", "its", "okay", "ok", "um",
-                                           "uh", "yeah", "basically", "actually", "where", "which", "when", "while",
-                                           "because", "whether", "if", "what", "meet", "was", "were", "is", "are",
-                                           "has", "have", "had", "will", "would", "could", "should", "out", "of"]
-        // A copied line spoken in the first or second person ("Tell me what you all finished ...") is speech, not an
-        // overview sentence.
-        let speakerWords: Set<String> = ["i", "i'm", "i've", "i'll", "you", "your", "we", "we're", "our", "me", "my"]
-        guard let first = own.first, fillerOpenings.contains(first) || !speakerWords.isDisjoint(with: own) else { return false }
+        guard let first = own.first, spokenFillerOpenings.contains(first) || !firstSecondPersonWords.isDisjoint(with: own) else { return false }
         let ownSet = Set(own)
         for turn in turns {
             let spoken = Set(words(turn.text))
@@ -244,6 +246,8 @@ enum MinutesBuilder {
         return formal
     }
 
+    private static let subjectPronouns: Set<String> = ["we", "i", "they", "it", "that", "this", "there", "you", "he", "she", "what", "which"]
+
     /// Subject of an English "X is not decided" sentence, or nil.
     static func englishSubject(_ text: String) -> String? {
         var value = text.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
@@ -255,8 +259,7 @@ enum MinutesBuilder {
         var subject = MinutesRegex.replace(#"(?i)\s+(?:also|still|again|too)$"#, in: found).trimmingCharacters(in: .whitespaces)
         let words = subject.split(separator: " ").map(String.init)
         guard !words.isEmpty, words.count <= 5 else { return nil }
-        let pronouns: Set<String> = ["we", "i", "they", "it", "that", "this", "there", "you", "he", "she", "what", "which"]
-        if pronouns.contains(words[0].lowercased()) { return nil }
+        if subjectPronouns.contains(words[0].lowercased()) { return nil }
         subject = HindiText.capitalizeFirst(subject)
         return subject
     }

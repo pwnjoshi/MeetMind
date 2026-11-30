@@ -300,13 +300,14 @@ public enum MeetingAnalysisReducer {
         return false
     }
 
+    private static let decisionFillerWords: Set<String> = ["final", "decided", "agreed", "finalized", "finalised", "approved", "settled", "done",
+        "confirmed", "okay", "ok", "yes", "fine", "good", "hai", "hain", "ho", "gaya", "hua", "tay",
+        "yahi", "yehi", "ye", "yeh", "yah"]
+
     /// "That is final." says a decision was settled but not which one.
     private static func isContentlessDecision(_ text: String) -> Bool {
-        let filler: Set<String> = ["final", "decided", "agreed", "finalized", "finalised", "approved", "settled", "done",
-                                   "confirmed", "okay", "ok", "yes", "fine", "good", "hai", "hain", "ho", "gaya", "hua", "tay",
-                                   "yahi", "yehi", "ye", "yeh", "yah"]
         let tokens = meaningfulTokens(text)
-        return tokens.isEmpty || tokens.isSubset(of: filler)
+        return tokens.isEmpty || tokens.isSubset(of: decisionFillerWords)
     }
 
     private static func hindiDecisionPoints(_ hindi: HindiAnalysis) -> [SupportedPoint] {
@@ -402,6 +403,8 @@ public enum MeetingAnalysisReducer {
         return sentences.isEmpty ? "No substantive meeting outcomes were identified." : sentences.joined(separator: " ")
     }
 
+    private static let contextFillers: Set<String> = ["basically", "actually", "um", "uh"]
+
     /// Checks the overview model's copy edit of one fact. It is kept only when it is short, English, states no
     /// detail the fact does not, and keeps every word of the fact in the same order (dropping "basically",
     /// "actually", "um" and "uh" is allowed), so names, numbers, negations and qualifiers survive. With `turns`
@@ -414,13 +417,14 @@ public enum MeetingAnalysisReducer {
               TaskGrounding.claimDetailsMatch(text, cited: [source.text]) else { return nil }
         if let turns = turns, let names = names,
            !MinutesBuilder.isUsableOverviewSentence(text, turns: turns, names: names) { return nil }
-        let fillers: Set<String> = ["basically", "actually", "um", "uh"]
         func words(_ value: String) -> [String] {
-            clauseKey(value).split(separator: " ").map(String.init).filter { !fillers.contains($0) }
+            clauseKey(value).split(separator: " ").map(String.init).filter { !contextFillers.contains($0) }
         }
         guard words(text) == words(source.text) else { return nil }
         return SupportedPoint(text: text, evidence: source.evidence)
     }
+
+    private static let summaryAcknowledgements: Set<String> = ["yes", "yes i have been", "okay", "sure", "oh yeah"]
 
     static func isSummaryContext(_ text: String) -> Bool {
         let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -437,8 +441,7 @@ public enum MeetingAnalysisReducer {
         // A clipped turn that opens with filler and an isolated activity or a vague reference has no clear subject.
         let fragment = #"(?i)^(?:(?:basically|just)\s+[a-z]+ing\b|(?:so\s+)?(?:that|it)(?:['\x{2019}]ll|\s+will)\b)"#
         guard MinutesRegex.firstMatch(fragment, in: cleaned) == nil else { return false }
-        let acknowledgements: Set<String> = ["yes", "yes i have been", "okay", "sure", "oh yeah"]
-        return !opening.contains { key.hasPrefix($0) } && !acknowledgements.contains(normalize(cleaned))
+        return !opening.contains { key.hasPrefix($0) } && !summaryAcknowledgements.contains(normalize(cleaned))
     }
 
     private static func deduplicatePoints(_ values: [SupportedPoint]) -> [SupportedPoint] {
@@ -541,6 +544,9 @@ public enum MeetingAnalysisReducer {
         return result
     }
 
+    private static let completionVerbs = ["sent": "send", "shared": "share", "submitted": "submit",
+        "delivered": "deliver", "published": "publish", "booked": "book"]
+
     /// Apply updates to an unambiguous named deliverable after its latest assignment.
     private static func applyLaterTaskUpdates(
         _ tasks: [SuggestedTask], turns: [AnalysisTurn], order: [String: Int]
@@ -548,8 +554,6 @@ public enum MeetingAnalysisReducer {
         var updated = tasks
         var closed = Set<Int>()
         let deadlineChange = #"(?i)^(.+?) (?:is now due|has been moved to|is due instead on) (.+)$"#
-        let completionVerbs = ["sent": "send", "shared": "share", "submitted": "submit",
-                               "delivered": "deliver", "published": "publish", "booked": "book"]
         for (turn, pieces) in zip(turns, ActionExtractor.sentencePieces(turns)) {
             guard let position = order[turn.id] else { continue }
             for sentence in pieces {
@@ -677,11 +681,12 @@ public enum MeetingAnalysisReducer {
         return isSubstantive(cleaned) ? cleaned : title
     }
 
+    private static let irregularVerbs = ["goes": "go", "does": "do", "has": "have", "doing": "do", "going": "go", "having": "have"]
+
     /// "goes" -> "go", "looks" -> "look", "doing" -> "do", "handling" -> "handle". Unknown words stay as they are.
     private static func baseVerb(_ word: String) -> String {
         let lower = word.lowercased()
-        let irregular = ["goes": "go", "does": "do", "has": "have", "doing": "do", "going": "go", "having": "have"]
-        if let base = irregular[lower] { return base }
+        if let base = irregularVerbs[lower] { return base }
         if lower.hasSuffix("ing"), lower.count > 5 {
             let stem = String(lower.dropLast(3))
             if ActionExtractor.isVerbWord(stem) { return stem }
@@ -891,13 +896,14 @@ public enum MeetingAnalysisReducer {
         }
     }
 
+    private static let unresolvedMarkers = ["not decided", "no decision", "remains open", "still open", "pending approval",
+        "not yet agreed", "deferred until", "needs further discussion"]
+
     private static func unresolvedOutcomes(in turns: [AnalysisTurn], hindi: HindiAnalysis) -> [SupportedPoint] {
-        let markers = ["not decided", "no decision", "remains open", "still open", "pending approval",
-                       "not yet agreed", "deferred until", "needs further discussion"]
         return groundedSentences(in: turns) { sentence in
             if hindi.isClaimed(sentence) { return false }
             let lower = sentence.lowercased()
-            return markers.contains(where: lower.contains) || isUndecidedSentence(sentence)
+            return unresolvedMarkers.contains(where: lower.contains) || isUndecidedSentence(sentence)
         }
     }
 
@@ -1121,23 +1127,25 @@ public enum MeetingAnalysisReducer {
         return (sameTurn, sameQuote)
     }
 
+    private static let tokenStopwords = Set(["the", "a", "an", "and", "or", "to", "of", "for", "in", "on", "at", "is", "was",
+        "were", "be", "been", "that", "this", "it", "with", "as", "by", "will", "would",
+        "meeting", "team", "discussed", "discussion"])
+
     private static func meaningfulTokens(_ text: String) -> Set<String> {
-        let stop = Set(["the", "a", "an", "and", "or", "to", "of", "for", "in", "on", "at", "is", "was",
-                        "were", "be", "been", "that", "this", "it", "with", "as", "by", "will", "would",
-                        "meeting", "team", "discussed", "discussion"])
-        return Set(normalize(text).split(separator: " ").map(String.init).filter { $0.count > 1 && !stop.contains($0) })
+        return Set(normalize(text).split(separator: " ").map(String.init).filter { $0.count > 1 && !tokenStopwords.contains($0) })
     }
 
     private static func normalize(_ value: String) -> String {
-        value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+        value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
             .lowercased().unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character(String($0)) : " " }
             .reduce(into: "") { $0.append($1) }
             .split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
+    private static let emptyPhrases = ["", "okay", "ok", "yes", "no", "thanks", "thank you", "hello", "hi", "good morning"]
+
     static func isSubstantive(_ text: String) -> Bool {
         let normalized = normalize(text)
-        let emptyPhrases = ["", "okay", "ok", "yes", "no", "thanks", "thank you", "hello", "hi", "good morning"]
         return text.count >= 8 && !emptyPhrases.contains(normalized)
     }
 
@@ -1352,6 +1360,8 @@ public enum MeetingAnalysisReducer {
         return result
     }
 
+    private static let decideVerbs = Set(["decide", "determine", "choose", "settle", "resolve", "tay"])
+
     /// A task needs a definite commitment behind it. It is rejected when the
     /// sentence that best supports it is negated, undecided, hypothetical or
     /// cancelled, and a "decide ..." task is never created from an undecided point.
@@ -1366,7 +1376,6 @@ public enum MeetingAnalysisReducer {
             return false
         }
         let first = normalize(task.title).split(separator: " ").first.map(String.init) ?? ""
-        let decideVerbs = Set(["decide", "determine", "choose", "settle", "resolve", "tay"])
         if decideVerbs.contains(first) {
             if !found.matched || found.all.contains(where: isUndecidedSentence) { return false }
         }
@@ -1410,14 +1419,16 @@ public enum MeetingAnalysisReducer {
         return lhs.isSubset(of: rhs) || rhs.isSubset(of: lhs)
     }
 
+    private static let outcomeClaims = ["agreed", "decided", "resolved", "approved", "adopted", "finaliz", "go with", "going with",
+        "selected", "chosen", "settled", "confirmed", "will be"]
+
+    private static let outcomeNegations = ["not ", "no decision", "n't", "undecided", "pending", "yet to", "unresolved", "open"]
+
     /// A positive statement that something was agreed, decided or adopted.
     private static func assertsOutcome(_ text: String) -> Bool {
         let lower = text.lowercased()
-        let negations = ["not ", "no decision", "n't", "undecided", "pending", "yet to", "unresolved", "open"]
-        for marker in negations where lower.contains(marker) { return false }
-        let claims = ["agreed", "decided", "resolved", "approved", "adopted", "finaliz", "go with", "going with",
-                      "selected", "chosen", "settled", "confirmed", "will be"]
-        for marker in claims where lower.contains(marker) { return true }
+        for marker in outcomeNegations where lower.contains(marker) { return false }
+        for marker in outcomeClaims where lower.contains(marker) { return true }
         return false
     }
 
@@ -1445,14 +1456,15 @@ public enum MeetingAnalysisReducer {
     ]
     private static let outcomeVerbs: Set<String> = ["handle", "finalize", "finalise", "settle", "resolve", "decide", "set", "fix"]
 
+    private static let titleLeadWords: Set<String> = ["to", "please", "also", "then"]
+
     private static func titleWords(_ title: String) -> [String] {
         var words: [String] = []
         for piece in title.split(whereSeparator: { $0.isWhitespace }) {
             let word = String(piece).lowercased().trimmingCharacters(in: CharacterSet.punctuationCharacters)
             if !word.isEmpty { words.append(word) }
         }
-        let lead: Set<String> = ["to", "please", "also", "then"]
-        while words.count > 1, let first = words.first, lead.contains(first) { words.removeFirst() }
+        while words.count > 1, let first = words.first, titleLeadWords.contains(first) { words.removeFirst() }
         return words
     }
 
@@ -1497,18 +1509,19 @@ public enum MeetingAnalysisReducer {
         return !hasExplicitRequest(cited) && !hasHindiRequestOrPromise(cited)
     }
 
+    private static let hindiRequestCues = ["\u{0938}\u{0915}\u{0924}\u{0947} \u{0939}\u{094B}", "\u{0938}\u{0915}\u{0924}\u{0940} \u{0939}\u{094B}",
+        "\u{0926}\u{094B}\u{0917}\u{0947}", "\u{0926}\u{094B}\u{0917}\u{0940}",
+        "\u{0926}\u{0942}\u{0902}\u{0917}\u{093E}", "\u{0926}\u{0942}\u{0902}\u{0917}\u{0940}",
+        "\u{0926}\u{0942}\u{0901}\u{0917}\u{093E}", "\u{0926}\u{0942}\u{0901}\u{0917}\u{0940}",
+        "\u{0915}\u{0930}\u{094B}\u{0917}\u{0947}", "\u{0915}\u{0930}\u{094B}\u{0917}\u{0940}",
+        "\u{092D}\u{0947}\u{091C} \u{0926}\u{094B}",
+        "sakte ho", "sakti ho", "doge", "dogi", "dunga", "dungi", "karoge", "karogi", "bhej do", "kar do"]
+
     /// Hindi and Hinglish requests and promises ("kya tum ... kar sakte ho", "main bhej dunga", "bhej do").
     private static func hasHindiRequestOrPromise(_ sentences: [String]) -> Bool {
-        let cues = ["\u{0938}\u{0915}\u{0924}\u{0947} \u{0939}\u{094B}", "\u{0938}\u{0915}\u{0924}\u{0940} \u{0939}\u{094B}",
-                    "\u{0926}\u{094B}\u{0917}\u{0947}", "\u{0926}\u{094B}\u{0917}\u{0940}",
-                    "\u{0926}\u{0942}\u{0902}\u{0917}\u{093E}", "\u{0926}\u{0942}\u{0902}\u{0917}\u{0940}",
-                    "\u{0926}\u{0942}\u{0901}\u{0917}\u{093E}", "\u{0926}\u{0942}\u{0901}\u{0917}\u{0940}",
-                    "\u{0915}\u{0930}\u{094B}\u{0917}\u{0947}", "\u{0915}\u{0930}\u{094B}\u{0917}\u{0940}",
-                    "\u{092D}\u{0947}\u{091C} \u{0926}\u{094B}",
-                    "sakte ho", "sakti ho", "doge", "dogi", "dunga", "dungi", "karoge", "karogi", "bhej do", "kar do"]
         for sentence in sentences {
             let lower = sentence.lowercased()
-            if cues.contains(where: { lower.contains($0) }) { return true }
+            if hindiRequestCues.contains(where: { lower.contains($0) }) { return true }
         }
         return false
     }
