@@ -1,0 +1,601 @@
+{
+ "about": "Synthetic meetings for tuning the task steps. Invented names and wording; no recorded meeting text. Each line: [speaker, text, label]. label null = not a task; a name = task owned by that person; \"?\" = a task with no specific owner. \"~Name\" = a request line that was later refused, cancelled or reassigned (step 1 may mark it; the final tasks must not keep it). \"A|B\" = either owner is acceptable; \"A+B\" = the line assigns work to both.",
+ "meetings": [
+  {
+   "id": "standup-direct",
+   "names": [
+    "Neha",
+    "Rahul",
+    "Imran"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Good morning everyone, let's start.",
+     null
+    ],
+    [
+     "S1",
+     "Rahul, what did you finish yesterday?",
+     null
+    ],
+    [
+     "S2",
+     "I fixed the login crash and merged the payment patch.",
+     null
+    ],
+    [
+     "S1",
+     "Great work.",
+     null
+    ],
+    [
+     "S1",
+     "Rahul, can you write the release notes by Friday?",
+     "Rahul"
+    ],
+    [
+     "S2",
+     "Sure, I'll do that.",
+     null
+    ],
+    [
+     "S1",
+     "Neha, please review the onboarding screens today.",
+     "Neha"
+    ],
+    [
+     "S3",
+     "I have been testing the onboarding flow on older phones.",
+     null
+    ],
+    [
+     "S3",
+     "It crashes on the second screen sometimes.",
+     null
+    ],
+    [
+     "S1",
+     "Imran will check the crash logs this afternoon.",
+     "Imran"
+    ],
+    [
+     "S4",
+     "Okay, I'll send you the stack traces after lunch.",
+     "Imran|?"
+    ],
+    [
+     "S1",
+     "Let's meet again on Thursday at ten.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "review-polite",
+   "names": [
+    "Priya",
+    "Arjun",
+    "Meera"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Thanks Arjun for the update on the vendors.",
+     null
+    ],
+    [
+     "S2",
+     "Yes, I compared four vendors last week and two look good.",
+     null
+    ],
+    [
+     "S1",
+     "So I want you to shortlist the best two and send me the prices.",
+     "Arjun"
+    ],
+    [
+     "S1",
+     "And if you can also check their delivery times, that would be really helpful.",
+     "Arjun"
+    ],
+    [
+     "S1",
+     "For Priya, I would love if you can redo the pricing page.",
+     "Priya"
+    ],
+    [
+     "S3",
+     "I already started a draft of the pricing page yesterday.",
+     null
+    ],
+    [
+     "S1",
+     "However, I would recommend that Meera looks at the competitor pages first.",
+     "Meera"
+    ],
+    [
+     "S1",
+     "Meera has been doing the market research, right?",
+     null
+    ],
+    [
+     "S4",
+     "Yes, I have been collecting competitor screenshots.",
+     null
+    ],
+    [
+     "S1",
+     "Good, so that covers who is doing what.",
+     null
+    ],
+    [
+     "S1",
+     "What do you all think about a budget of fifty thousand for this?",
+     null
+    ],
+    [
+     "S2",
+     "Let's discuss the budget next week.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "swap",
+   "names": [
+    "Kavya",
+    "Rohan"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Kavya, I want you to build the new dashboard.",
+     "~Kavya"
+    ],
+    [
+     "S1",
+     "And Rohan, you handle the data import.",
+     "~Rohan"
+    ],
+    [
+     "S2",
+     "Actually I would prefer the import work, I did the last dashboard.",
+     null
+    ],
+    [
+     "S3",
+     "And I am happy to take the dashboard instead.",
+     "~Rohan"
+    ],
+    [
+     "S1",
+     "Alright, that works.",
+     null
+    ],
+    [
+     "S1",
+     "Rohan, you take the dashboard, and Kavya will do the data import.",
+     "Rohan+Kavya"
+    ],
+    [
+     "S1",
+     "Please share a first version by Monday.",
+     "?|Rohan|Kavya"
+    ],
+    [
+     "S2",
+     "Will do.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "fragments",
+   "names": [
+    "Ananya",
+    "Dev"
+   ],
+   "lines": [
+    [
+     "S1",
+     "So Dev, I wanted to understand",
+     null
+    ],
+    [
+     "S1",
+     "what you have been working on this week and",
+     null
+    ],
+    [
+     "S2",
+     "This week I have been cleaning the",
+     null
+    ],
+    [
+     "S2",
+     "survey data and building the first charts.",
+     null
+    ],
+    [
+     "S1",
+     "okay that is good",
+     null
+    ],
+    [
+     "S1",
+     "can you finish the remaining charts and",
+     "Dev"
+    ],
+    [
+     "S1",
+     "share them with Ananya before the review.",
+     "Dev"
+    ],
+    [
+     "S1",
+     "Ananya, you continue with the interview notes, right?",
+     "Ananya"
+    ],
+    [
+     "S3",
+     "Yes, I'm on it.",
+     null
+    ],
+    [
+     "S1",
+     "and the",
+     null
+    ],
+    [
+     "S1",
+     "the thing about the slides",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "hinglish",
+   "names": [
+    "Pooja",
+    "Vikram",
+    "Sana"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Chalo meeting shuru karte hain.",
+     null
+    ],
+    [
+     "S1",
+     "Vikram, kal tak report bhej dena.",
+     "Vikram"
+    ],
+    [
+     "S2",
+     "Haan, bhej dunga.",
+     null
+    ],
+    [
+     "S1",
+     "Pooja, tum client se baat karke timeline confirm karo.",
+     "Pooja"
+    ],
+    [
+     "S3",
+     "Maine kal client ko mail kiya tha, abhi reply nahi aaya.",
+     null
+    ],
+    [
+     "S1",
+     "Sana design ka draft banayegi Friday tak.",
+     "Sana"
+    ],
+    [
+     "S4",
+     "Theek hai, main bana dungi.",
+     null
+    ],
+    [
+     "S1",
+     "Budget ka abhi decide nahi hua, next meeting mein dekhenge.",
+     null
+    ],
+    [
+     "S1",
+     "Aur venue ka kya hua?",
+     null
+    ],
+    [
+     "S2",
+     "Venue maine book kar diya hai.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "promises-refusals",
+   "names": [
+    "Leena",
+    "Omar",
+    "Tara"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Omar, can you take over the vendor contract?",
+     "~Omar"
+    ],
+    [
+     "S2",
+     "Sorry, I can't, I'm on leave next week.",
+     null
+    ],
+    [
+     "S1",
+     "Okay, Tara, could you handle the vendor contract then?",
+     "Tara"
+    ],
+    [
+     "S3",
+     "Yes, I'll take it.",
+     null
+    ],
+    [
+     "S2",
+     "I will update the shared calendar tonight.",
+     "Omar"
+    ],
+    [
+     "S1",
+     "Leena, please book the meeting room for the workshop.",
+     "~Leena"
+    ],
+    [
+     "S1",
+     "Actually never mind, the room is already booked.",
+     null
+    ],
+    [
+     "S4",
+     "I finished the workshop agenda yesterday.",
+     null
+    ],
+    [
+     "S4",
+     "I'll print twenty copies before Monday.",
+     "Leena"
+    ],
+    [
+     "S1",
+     "Thanks everyone, that's all for today.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "status-heavy",
+   "names": [
+    "Farhan",
+    "Isha",
+    "Karan",
+    "Nidhi"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Can I get a quick update from everyone?",
+     null
+    ],
+    [
+     "S2",
+     "I'm working on the search feature and it is almost done.",
+     null
+    ],
+    [
+     "S3",
+     "I have been reviewing the security report with the team.",
+     null
+    ],
+    [
+     "S4",
+     "I spent the week on customer interviews.",
+     null
+    ],
+    [
+     "S5",
+     "I was mostly fixing small bugs in the app.",
+     null
+    ],
+    [
+     "S1",
+     "So Farhan and Isha are both on the backend right now.",
+     null
+    ],
+    [
+     "S1",
+     "Isha, you can focus more on the security fixes, which are urgent.",
+     "Isha"
+    ],
+    [
+     "S1",
+     "Karan, keep going with the interviews and summarise the main problems.",
+     "Karan"
+    ],
+    [
+     "S1",
+     "And Nidhi, you continue with the bug fixes, right?",
+     "Nidhi"
+    ],
+    [
+     "S1",
+     "We all know our actions, so let's meet tomorrow at eleven.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "decisions-not-tasks",
+   "names": [
+    "Asha",
+    "Ben"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Let's go with the blue design for the launch.",
+     null
+    ],
+    [
+     "S2",
+     "Agreed, the blue one tested better.",
+     null
+    ],
+    [
+     "S1",
+     "We decided to launch on the twentieth.",
+     null
+    ],
+    [
+     "S1",
+     "Should we also translate the app into Tamil?",
+     null
+    ],
+    [
+     "S2",
+     "Maybe later, it depends on the budget.",
+     null
+    ],
+    [
+     "S1",
+     "Ben, prepare the launch checklist by Wednesday.",
+     "Ben"
+    ],
+    [
+     "S1",
+     "Asha will inform the support team about the date.",
+     "Asha"
+    ],
+    [
+     "S2",
+     "The last launch went really smoothly.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "you-from-context",
+   "names": [
+    "Gaurav",
+    "Ritu"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Gaurav, how is the model testing going?",
+     null
+    ],
+    [
+     "S2",
+     "I tested three speech models and the second one was the most accurate.",
+     null
+    ],
+    [
+     "S2",
+     "But it is slow on older phones.",
+     null
+    ],
+    [
+     "S1",
+     "Okay, will you be able to find a faster model with similar accuracy?",
+     "Gaurav"
+    ],
+    [
+     "S2",
+     "I can try.",
+     null
+    ],
+    [
+     "S1",
+     "Ritu, how are the designs coming along?",
+     null
+    ],
+    [
+     "S3",
+     "I finished the home screen and started on settings.",
+     null
+    ],
+    [
+     "S1",
+     "Nice, then please complete the settings screen next.",
+     "Ritu"
+    ],
+    [
+     "S1",
+     "And make sure you test it in dark mode.",
+     "Ritu"
+    ]
+   ]
+  },
+  {
+   "id": "mixed-chatter",
+   "names": [
+    "Simran",
+    "Yusuf"
+   ],
+   "lines": [
+    [
+     "S1",
+     "Sorry I'm late, the traffic was terrible.",
+     null
+    ],
+    [
+     "S2",
+     "No problem, we just started.",
+     null
+    ],
+    [
+     "S1",
+     "Did everyone see the email from the client?",
+     null
+    ],
+    [
+     "S2",
+     "Yes, they want the demo moved to next month.",
+     null
+    ],
+    [
+     "S1",
+     "Yusuf, can you update the project plan with the new demo date?",
+     "Yusuf"
+    ],
+    [
+     "S1",
+     "I think the demo will go fine.",
+     null
+    ],
+    [
+     "S3",
+     "I'm worried about the data import though.",
+     null
+    ],
+    [
+     "S1",
+     "Simran, I'd like you to write a short risk note about the import.",
+     "Simran"
+    ],
+    [
+     "S2",
+     "Should I invite the client to the next call?",
+     null
+    ],
+    [
+     "S1",
+     "Yes, please invite them.",
+     "Yusuf"
+    ]
+   ]
+  }
+ ]
+}
