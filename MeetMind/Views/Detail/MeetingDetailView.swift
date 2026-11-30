@@ -47,6 +47,10 @@ public struct MeetingDetailView: View {
     @State private var showDetails = false
     @State private var showsMoM = false
     @State private var showNameSpeakers = false
+    /// Presentations waiting for the sheet or page in front of them to finish closing.
+    @State private var opensClassicEditorAfterMinutesEditor = false
+    @State private var sharesAfterLeavingFormalMinutes = false
+    @State private var externalShareAfterExportSheet: MinutesShareRequest?
     @Query(sort: \Meeting.createdAt) private var allMeetings: [Meeting]
 
     public init(viewModel: MeetingDetailViewModel) {
@@ -118,6 +122,12 @@ public struct MeetingDetailView: View {
                     onOpenStudio: { showsStudio = true }
                 )
                 .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+                .onDisappear {
+                    // Runs once the pop to the record page has finished, so the share sheet opens over it.
+                    guard sharesAfterLeavingFormalMinutes else { return }
+                    sharesAfterLeavingFormalMinutes = false
+                    startSharing = true
+                }
                 .navigationTitle("Formal Minutes")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -221,13 +231,15 @@ public struct MeetingDetailView: View {
                     .presentationDragIndicator(.visible)
             }
         }
-        .sheet(isPresented: $showMinutesEditor) {
+        .sheet(isPresented: $showMinutesEditor, onDismiss: {
+            guard opensClassicEditorAfterMinutesEditor else { return }
+            opensClassicEditorAfterMinutesEditor = false
+            showClassicEditor = true
+        }) {
             if let meeting = viewModel.meeting, let document = momDocument() {
                 MoMEditMinutesSheet(meeting: meeting, document: document) {
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(400))
-                        showClassicEditor = true
-                    }
+                    // The sheet dismisses itself; the classic editor opens from onDismiss.
+                    opensClassicEditorAfterMinutesEditor = true
                 }
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
@@ -254,8 +266,13 @@ public struct MeetingDetailView: View {
             renameText: $renameText,
             onRenameError: { deletionError = $0.localizedDescription },
             onShareFile: { url in
+                externalShareAfterExportSheet = MinutesShareRequest(fileURL: url, text: viewModel.exportPlainText())
                 showExportSheet = false
-                startExternalShare(url, text: viewModel.exportPlainText())
+            },
+            onExportSheetDismissed: {
+                guard let request = externalShareAfterExportSheet else { return }
+                externalShareAfterExportSheet = nil
+                externalShare = request
             }
         ))
         .sheet(isPresented: $showNoteSheet) {
@@ -378,18 +395,12 @@ public struct MeetingDetailView: View {
 
     /// Share from the formal minutes page: go back to the record first so the sheet opens over it.
     private func shareFromFormalMinutes() {
+        sharesAfterLeavingFormalMinutes = true
         showsMoM = false
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
-            startSharing = true
-        }
     }
 
     private func startExternalShare(_ url: URL, text: String) {
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
-            externalShare = MinutesShareRequest(fileURL: url, text: text)
-        }
+        externalShare = MinutesShareRequest(fileURL: url, text: text)
     }
 
     private func momDocument() -> MoMDocumentModel? {

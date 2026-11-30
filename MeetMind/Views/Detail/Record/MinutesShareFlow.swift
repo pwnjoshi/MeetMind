@@ -17,7 +17,7 @@ struct MinutesShareRequest: Identifiable, Equatable {
 /// success screen only when the system reports completion. The success screen is presented with `fullScreenCover`,
 /// not with a push, because the Meetings tab uses a path-bound NavigationStack and a pushed `isPresented`
 /// destination is dropped when the path is rewritten. The cover is shown from the dismissal callback of the Send
-/// sheet, with a timed fallback, because UIKit may report completion before or after SwiftUI sees the sheet go away.
+/// sheet, or at once when UIKit reports completion after SwiftUI has already finished dismissing the sheet.
 /// Cancelled, saved and failed Mail results never leave the Send sheet and never show success.
 @MainActor
 struct MinutesShareFlowModifier: ViewModifier {
@@ -38,6 +38,8 @@ struct MinutesShareFlowModifier: ViewModifier {
     @State private var showActivity = false
     @State private var showSent = false
     @State private var pendingSent = false
+    /// True from the moment the send or share sheet appears until SwiftUI reports it fully dismissed.
+    @State private var shareSheetOnScreen = false
     @State private var subject = ""
     @State private var bodyText = ""
     @State private var activityFile: URL?
@@ -64,7 +66,7 @@ struct MinutesShareFlowModifier: ViewModifier {
                 externalRequest = nil
                 beginExternal(request)
             }
-            .sheet(isPresented: $showSend, onDismiss: presentSentIfPending) {
+            .sheet(isPresented: $showSend, onDismiss: shareSheetDidDismiss) {
                 MinutesSendSheet(candidates: candidates, meeting: meeting, formats: formats, subject: subject,
                                  prepare: { format in try makePackage(format: format) },
                                  onCompleted: { outcome, people, package in
@@ -72,13 +74,15 @@ struct MinutesShareFlowModifier: ViewModifier {
                 })
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+                .onAppear { shareSheetOnScreen = true }
             }
-            .sheet(isPresented: $showActivity, onDismiss: presentSentIfPending) {
+            .sheet(isPresented: $showActivity, onDismiss: shareSheetDidDismiss) {
                 RecordActivitySheet(text: bodyText, fileURL: activityFile) { completed in
                     showActivity = false
                     handle(MinutesShareOutcome.fromActivity(completed: completed))
                 }
                 .presentationDetents([.medium, .large])
+                .onAppear { shareSheetOnScreen = true }
             }
             .fullScreenCover(isPresented: $showSent, onDismiss: { sentState = nil }) {
                 NavigationStack {
@@ -158,16 +162,18 @@ struct MinutesShareFlowModifier: ViewModifier {
         }
         sentState = MinutesSentState.make(outcome: outcome, recipients: recipients)
         pendingSent = sentState != nil
-        // The sheet's dismissal callback normally presents the cover. This covers the case where the
-        // completion callback arrives after SwiftUI already finished dismissing the sheet.
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(700))
-            presentSentIfPending()
-        }
+        // Normally the sheet is still closing and its onDismiss presents the cover. When the completion
+        // arrives after the sheet has already gone, present it now.
+        presentSentIfPending()
+    }
+
+    private func shareSheetDidDismiss() {
+        shareSheetOnScreen = false
+        presentSentIfPending()
     }
 
     private func presentSentIfPending() {
-        guard pendingSent, sentState != nil, !showSend, !showActivity else { return }
+        guard pendingSent, sentState != nil, !shareSheetOnScreen, !showSend, !showActivity else { return }
         pendingSent = false
         showSent = true
     }

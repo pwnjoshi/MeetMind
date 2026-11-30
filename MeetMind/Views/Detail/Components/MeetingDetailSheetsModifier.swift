@@ -11,10 +11,12 @@ public struct MeetingDetailSheetsModifier: ViewModifier {
     @Binding public var renameText: String
     var onRenameError: (Error) -> Void
     var onShareFile: ((URL) -> Void)? = nil
+    /// Called once the export sheet has finished closing, so a follow-up sheet can open.
+    var onExportSheetDismissed: (() -> Void)? = nil
     
     public func body(content: Content) -> some View {
         content
-            .sheet(isPresented: $showExportSheet) {
+            .sheet(isPresented: $showExportSheet, onDismiss: onExportSheetDismissed) {
                 MeetingExportSheet(
                     onExportPDF: { try viewModel.exportPDF() },
                     onExportMarkdown: { viewModel.exportMarkdown() },
