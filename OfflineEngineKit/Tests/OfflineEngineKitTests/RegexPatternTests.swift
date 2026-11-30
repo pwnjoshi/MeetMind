@@ -12,7 +12,8 @@ final class RegexPatternTests: XCTestCase {
     /// another string with `+` is a fragment of a larger pattern and is checked through the
     /// assembled pattern below instead. Interpolations (`\#(days)`) become a plain word.
     private func rawLiterals() throws -> [(location: String, pattern: String)] {
-        let literal = try NSRegularExpression(pattern: ##"#"((?:[^"]|"(?!#))*)"#"##)
+        // \x22 is a double quote, spelled out so the project's delimiter check sees one plain string.
+        let literal = try NSRegularExpression(pattern: #"#\x22((?:[^\x22]|\x22(?!#))*)\x22#"#)
         let interpolation = try NSRegularExpression(pattern: ##"\\#\([^)]*\)"##)
         let files = FileManager.default.enumerator(at: Self.sourcesDirectory, includingPropertiesForKeys: nil)?
             .compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" } ?? []
