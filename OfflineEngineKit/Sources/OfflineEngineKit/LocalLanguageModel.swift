@@ -252,7 +252,7 @@ final class LocalLanguageModel {
         func decode(_ input: [llama_token], offset: Int) throws {
             try Task.checkCancellation()
             try ModelMemoryAdmission.checkCurrentFootprint()
-            guard ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else {
+            guard !DeviceConditions.isTooWarm else {
                 throw OfflineError.unavailable("iPhone is too warm. Let it cool down and retry.")
             }
             llama_batch_ext_clear(batch)
@@ -537,7 +537,7 @@ final class LocalLanguageModel {
         func decode(_ input: [llama_token], offset: Int) throws {
             try Task.checkCancellation()
             try ModelMemoryAdmission.checkCurrentFootprint()
-            guard ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else {
+            guard !DeviceConditions.isTooWarm else {
                 throw OfflineError.unavailable("iPhone is too warm. Let it cool down and retry.")
             }
             llama_batch_ext_clear(batch)

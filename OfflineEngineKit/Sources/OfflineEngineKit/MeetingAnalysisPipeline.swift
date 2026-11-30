@@ -152,7 +152,7 @@ public actor MeetingAnalysisPipeline {
     static let preAnalysisExtraReserveBytes: UInt64 = 750_000_000
 
     public static func defaultResourceGate() -> Bool {
-        ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue
+        !DeviceConditions.isTooWarm
             && !ProcessInfo.processInfo.isLowPowerModeEnabled
     }
 
@@ -1196,7 +1196,7 @@ public actor MeetingAnalysisPipeline {
 
     private func checkConditions() throws {
         try Task.checkCancellation()
-        guard ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else {
+        guard !DeviceConditions.isTooWarm else {
             throw OfflineError.unavailable("iPhone is too warm. Let it cool down, then resume analysis.")
         }
     }

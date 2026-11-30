@@ -1141,11 +1141,6 @@ public enum MeetingAnalysisReducer {
         return text.count >= 8 && !emptyPhrases.contains(normalized)
     }
 
-    private static func containsNegation(_ text: String) -> Bool {
-        ["not decided", "did not decide", "not agreed", "was not approved", "wasn't approved",
-         "not rejected", "no decision"].contains(where: text.contains)
-    }
-
     // MARK: - Certainty of a sentence
 
     /// Lowercased, punctuation-free form padded with single spaces so a marker
@@ -1508,14 +1503,6 @@ public enum MeetingAnalysisReducer {
             return String(word.dropLast(suffix.count))
         }
         return word
-    }
-
-    private static func actionHasVerb(_ text: String) -> Bool {
-        let verbs = ["send", "share", "prepare", "create", "update", "review", "approve", "confirm", "schedule",
-                     "contact", "research", "check", "provide", "complete", "submit", "draft", "follow", "call",
-                     "email", "deliver", "finalize", "investigate", "resolve", "book", "organize", "arrange"]
-        let words = meaningfulTokens(text)
-        return verbs.contains { verb in words.contains(verb) || words.contains(verb + "s") || words.contains(verb + "ing") }
     }
 
     static func category(for title: String) -> String {

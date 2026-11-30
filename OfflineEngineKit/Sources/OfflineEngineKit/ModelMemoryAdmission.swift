@@ -36,6 +36,8 @@ enum ModelMemoryAdmission {
         }
     }
 
+    /// Process memory in use, as iOS accounts it for jetsam (`phys_footprint`).
+    /// The single implementation; the benchmark and evaluation helpers call this.
     static func footprint() -> UInt64 {
         var info = task_vm_info_data_t()
         var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
@@ -53,5 +55,13 @@ enum ModelMemoryAdmission {
         guard bytes < maximumBudget else {
             throw OfflineError.memoryBudget(requiredEstimate: bytes, budget: maximumBudget)
         }
+    }
+}
+
+/// Device conditions checked before and during heavy model work.
+enum DeviceConditions {
+    /// True at `.serious` or `.critical` thermal state, when model work must not start or continue.
+    static var isTooWarm: Bool {
+        ProcessInfo.processInfo.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue
     }
 }
