@@ -30,6 +30,17 @@ struct ResumableModelDownloader: Sendable {
     var chunkBytes: Int64 = 33_554_432
     var retryDelayNanoseconds: UInt64 = 1_000_000_000
 
+    /// A client error (403 forbidden, 404 not found, ...) will not change on retry. Timeouts (408),
+    /// too-early (425) and rate limiting (429) are transient, like network loss and 5xx responses.
+    static func isPermanentFailure(statusCode: Int) -> Bool {
+        (400..<500).contains(statusCode) && ![408, 425, 429].contains(statusCode)
+    }
+
+    /// Carries an error out of the retry loop without further attempts.
+    private struct NonRetryable: Error {
+        let error: Error
+    }
+
     func download(_ asset: ModelAsset, to partial: URL,
                   progress: @Sendable (Int64) -> Void) async throws {
         guard chunkBytes > 0, asset.bytes > 0 else { throw OfflineError.unavailable("Invalid model download size.") }
@@ -67,7 +78,9 @@ struct ResumableModelDownloader: Sendable {
                     let validWhole = response.statusCode == 200 && offset == 0 && end == asset.bytes - 1
                     let size = (try FileManager.default.attributesOfItem(atPath: temporary.path)[.size] as? NSNumber)?.int64Value
                     guard (validPartial || validWhole), size == end - offset + 1 else {
-                        throw OfflineError.unavailable("Model server returned an incomplete or unexpected byte range. Retry the download.")
+                        let error = OfflineError.unavailable("Model server returned an incomplete or unexpected byte range. Retry the download.")
+                        if Self.isPermanentFailure(statusCode: response.statusCode) { throw NonRetryable(error: error) }
+                        throw error
                     }
                     try Task.checkCancellation()
                     let input = try FileHandle(forReadingFrom: temporary)
@@ -89,6 +102,7 @@ struct ResumableModelDownloader: Sendable {
                     succeeded = true
                     break
                 } catch is CancellationError { throw CancellationError() }
+                catch let failure as NonRetryable { throw failure.error }
                 catch {
                     lastError = error
                     if attempt < 2 { try await Task.sleep(nanoseconds: retryDelayNanoseconds * UInt64(attempt + 1)) }
