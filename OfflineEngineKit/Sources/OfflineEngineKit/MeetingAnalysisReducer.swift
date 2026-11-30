@@ -712,11 +712,12 @@ public enum MeetingAnalysisReducer {
             return shared > 0 && Double(shared) / Double(max(1, min(lhs.count, rhs.count))) >= 0.5
         }
         var dropped = Set<Int>()
+        var reassignments = Set<Int>()
         for (index, earlier) in tasks.enumerated() {
             guard let earlierOwner = earlier.owner, position(earlier) != Int.max else { continue }
             let work = workTopic(earlier.title)
             guard !work.isEmpty else { continue }
-            let replaced = tasks.indices.contains { other in
+            let replacing = tasks.indices.filter { other in
                 let later = tasks[other]
                 guard other != index, let laterOwner = later.owner, normalize(laterOwner) != normalize(earlierOwner),
                       position(later) != Int.max, position(later) > position(earlier),
@@ -726,7 +727,22 @@ public enum MeetingAnalysisReducer {
                         && position(tasks[next]) > position(earlier) && abs(position(tasks[next]) - position(later)) <= 2
                 }
             }
-            if replaced { dropped.insert(index) }
+            if !replacing.isEmpty {
+                dropped.insert(index)
+                reassignments.formUnion(replacing)
+            }
+        }
+        // The swap is the final word on that work: an earlier task on the same work that already names the new
+        // owner (the model can attach a pre-swap line to either person) is a restatement of the swapped task.
+        for (index, earlier) in tasks.enumerated() where !dropped.contains(index) && !reassignments.contains(index) {
+            guard let owner = earlier.owner, position(earlier) != Int.max else { continue }
+            let work = workTopic(earlier.title)
+            guard !work.isEmpty else { continue }
+            let restated = reassignments.contains { later in
+                tasks[later].owner.map(normalize) == normalize(owner) && position(tasks[later]) > position(earlier)
+                    && overlaps(work, workTopic(tasks[later].title))
+            }
+            if restated { dropped.insert(index) }
         }
         return tasks.enumerated().compactMap { dropped.contains($0.offset) ? nil : $0.element }
     }

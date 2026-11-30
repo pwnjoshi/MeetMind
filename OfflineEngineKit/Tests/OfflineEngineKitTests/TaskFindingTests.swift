@@ -189,6 +189,34 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("engine") }, describe(reduced))
     }
 
+    /// The model can attach a pre-swap line to the person who gets that work after the swap. That task restates
+    /// the swapped one; the same person's unrelated earlier task stays.
+    func testEarlierTaskOnSwappedWorkForTheNewOwnerIsARestatement() {
+        let turns = [
+            turn("t0", "Kabir, please book the venue for the demo.", at: 0),
+            turn("t1", "Kabir, please look into a lighter speech engine for the app.", at: 5),
+            turn("t2", "Meera, please rebuild the settings screens from scratch.", at: 10),
+            turn("t3", "And make the settings screens feel lighter too.", at: 15),
+            turn("t4", "Honestly I am happier with layouts than with engines.", speaker: "S2", at: 20),
+            turn("t5", "Fine, Kabir, you take over the settings screens then.", at: 25),
+            turn("t6", "And Meera, you handle the engine search instead.", at: 30)
+        ]
+        let findings = [
+            TaskFinding(turnID: "t0", sentence: turns[0].text, title: "Book the venue for the demo", owner: "Kabir"),
+            TaskFinding(turnID: "t1", sentence: turns[1].text, title: "Look into a lighter speech engine", owner: "Kabir"),
+            TaskFinding(turnID: "t2", sentence: turns[2].text, title: "Rebuild the settings screens from scratch", owner: "Meera"),
+            TaskFinding(turnID: "t3", sentence: turns[3].text, title: "Make the settings screens feel lighter", owner: "Kabir"),
+            TaskFinding(turnID: "t5", sentence: turns[5].text, title: "Take over the settings screens", owner: "Kabir"),
+            TaskFinding(turnID: "t6", sentence: turns[6].text, title: "Handle the engine search", owner: "Meera")
+        ]
+        let reduced = reduce(turns, findings: findings, participants: ["Kabir", "Meera"])
+        XCTAssertEqual(reduced.tasks.count, 3, describe(reduced))
+        XCTAssertEqual(reduced.tasks.filter { $0.title.lowercased().contains("settings") }.count, 1, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Kabir" && $0.title.lowercased().contains("settings") }, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Kabir" && $0.title.lowercased().contains("venue") }, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("engine") }, describe(reduced))
+    }
+
     func testWorkTopicIgnoresTheVerbAndGenericWorkWords() {
         XCTAssertEqual(MeetingAnalysisReducer.workTopic("Polish the checkout page fully"),
                        MeetingAnalysisReducer.workTopic("Do the checkout page bit"))
