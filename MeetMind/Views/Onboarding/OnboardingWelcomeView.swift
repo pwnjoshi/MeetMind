@@ -63,7 +63,7 @@ public struct OnboardingWelcomeView: View {
                 viewModel.skipCarousel()
             } label: {
                 Text("Skip")
-                    .font(.system(size: 17))
+                    .scaledFont(size: 17)
                     .foregroundStyle(OnboardingPalette.brand)
                     .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
                     .contentShape(Rectangle())
@@ -92,12 +92,12 @@ public struct OnboardingWelcomeView: View {
         ZStack(alignment: .top) {
             VStack(spacing: 12) {
                 Text(slide.title)
-                    .font(.system(size: 30, weight: .bold))
+                    .scaledFont(size: 30, weight: .bold)
                     .foregroundStyle(.black)
                     .frame(maxWidth: 340)
                     .accessibilityAddTraits(.isHeader)
                 Text(slide.subtitle)
-                    .font(.system(size: 17))
+                    .scaledFont(size: 17)
                     .foregroundStyle(OnboardingPalette.secondaryText)
                     .frame(maxWidth: 320)
             }
@@ -117,7 +117,7 @@ public struct OnboardingWelcomeView: View {
             advance()
         } label: {
             Text(isLastSlide ? "Get Started" : "Continue")
-                .font(.system(size: 17))
+                .scaledFont(size: 17)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, minHeight: 50)
                 .background(OnboardingPalette.brand, in: Capsule())

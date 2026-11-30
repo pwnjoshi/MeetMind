@@ -26,9 +26,9 @@ public struct MeetingTemplatePicker: View {
                     } label: {
                         HStack(spacing: Spacing.xs) {
                             Image(systemName: template.iconName)
-                                .font(.system(size: 13, weight: .semibold))
+                                .scaledFont(size: 13, weight: .semibold)
                             Text(template.name)
-                                .font(Typography.footnote)
+                                .typography(Typography.footnote)
                         }
                         .padding(.horizontal, Spacing.md)
                         .padding(.vertical, Spacing.xs)

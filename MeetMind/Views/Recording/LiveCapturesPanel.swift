@@ -135,7 +135,7 @@ struct LiveCapturesPanel: View {
                 Button("Delete", systemImage: "trash", role: .destructive) { onDelete(item.id) }
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 15, weight: .semibold))
+                    .scaledFont(size: 15, weight: .semibold, maximumScale: 1.3)
                     .foregroundStyle(.white.opacity(0.6))
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
@@ -235,7 +235,7 @@ private struct LiveCapturePhotoViewer: View {
             }
             Button { dismiss() } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 17, weight: .semibold))
+                    .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
                     .background(Color.white.opacity(0.16), in: Circle())

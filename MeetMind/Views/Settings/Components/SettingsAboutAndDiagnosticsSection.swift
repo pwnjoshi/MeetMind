@@ -30,7 +30,7 @@ public struct SettingsAboutAndDiagnosticsSection: View {
                 Spacer()
                 Text("Clean Arch + SwiftData")
                     .foregroundStyle(Theme.Colors.textSecondary)
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
             }
             
             Button("Reset to Factory Defaults", role: .destructive) {

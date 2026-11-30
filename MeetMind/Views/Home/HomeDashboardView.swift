@@ -115,7 +115,7 @@ public struct HomeDashboardView: View {
     private var vidurButton: some View {
         Button { showsVidur = true } label: {
             Image(systemName: "sparkles")
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                 .foregroundStyle(Theme.Colors.manentAccent)
                 .headerCircle()
         }
@@ -276,7 +276,7 @@ public struct HomeDashboardView: View {
                     .resizable()
                     .frame(width: 44, height: 44)
                     .overlay {
-                        Image(systemName: "mic").font(.system(size: 17)).foregroundStyle(.white)
+                        Image(systemName: "mic").scaledFont(size: 17, maximumScale: 1.2).foregroundStyle(.white)
                     }
                     .position(x: 164, y: 124)
             }
@@ -376,9 +376,9 @@ private struct MeetingDateTile: View {
     var body: some View {
         VStack(spacing: 0) {
             Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                .font(.system(size: 10, weight: .bold)).foregroundStyle(.red)
+                .scaledFont(size: 10, weight: .bold, maximumScale: 1.2).foregroundStyle(.red)
             Text(date.formatted(.dateTime.day()))
-                .font(.system(size: 20, weight: .semibold)).foregroundStyle(.primary)
+                .scaledFont(size: 20, weight: .semibold, maximumScale: 1.2).foregroundStyle(.primary)
         }
         .frame(width: 40, height: 40)
         .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 11, style: .continuous))

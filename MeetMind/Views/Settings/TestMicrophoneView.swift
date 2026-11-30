@@ -143,7 +143,7 @@ struct TestMicrophoneView: View {
     var body: some View {
         VStack(spacing: 20) {
             Image(systemName: "mic.fill")
-                .font(.system(size: 40))
+                .scaledFont(size: 40, maximumScale: 1.3)
                 .foregroundStyle(Theme.Colors.manentAccent)
                 .frame(width: 88, height: 88)
                 .background(Theme.Colors.manentAccent.opacity(0.22), in: Circle())

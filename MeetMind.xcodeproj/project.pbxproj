@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CA2CEE000100000001 /* TypographyTests.swift */; };
 		1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */; };
 		1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */; };
 		1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C32CEE000100000001 /* MockExportService.swift */; };
@@ -348,6 +349,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0CA2CEE000100000001 /* TypographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Views/TypographyTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C32CEE000100000001 /* MockExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockExportService.swift"; sourceTree = SOURCE_ROOT; };
@@ -1002,6 +1004,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0CA2CEE000100000001 /* TypographyTests.swift */,
 				1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */,
 				1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */,
 				1B00C0C32CEE000100000001 /* MockExportService.swift */,
@@ -1609,6 +1612,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */,
 				1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
 				1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */,
 				1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */,

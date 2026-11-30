@@ -25,7 +25,7 @@ public struct ColorPresetChip: View {
                         .frame(width: 32, height: 32)
                     
                     Image(systemName: "checkmark")
-                        .font(.system(size: 14, weight: .bold))
+                        .scaledFont(size: 14, weight: .bold, maximumScale: 1.2)
                         .foregroundStyle(Color.white)
                 }
             }

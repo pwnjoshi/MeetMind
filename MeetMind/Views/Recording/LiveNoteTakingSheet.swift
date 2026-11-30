@@ -20,7 +20,7 @@ public struct LiveNoteTakingSheet: View {
                     Image(systemName: "clock.fill")
                         .foregroundStyle(Theme.Colors.liveBlue)
                     Text("Pinned to \(formattedTimecode(timestamp))")
-                        .font(Typography.timecode)
+                        .typography(Typography.timecode)
                         .foregroundStyle(Theme.Colors.liveBlue)
                 }
                 .padding(.horizontal, 10)
@@ -29,7 +29,7 @@ public struct LiveNoteTakingSheet: View {
                 .clipShape(Capsule())
                 
                 TextEditor(text: $noteText)
-                    .font(Typography.body)
+                    .typography(Typography.body)
                     .frame(minHeight: 140)
                     .padding(8)
                     .background(Theme.Colors.cardBackground)

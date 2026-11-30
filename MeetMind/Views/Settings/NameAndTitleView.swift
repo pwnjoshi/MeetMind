@@ -43,7 +43,7 @@ struct NameAndTitleView: View {
                     SettingsProfileAvatar(profile: draftProfile, size: 80)
                         .overlay(alignment: .bottomTrailing) {
                             Image(systemName: "camera.fill")
-                                .font(.system(size: 12, weight: .semibold))
+                                .scaledFont(size: 12, weight: .semibold, maximumScale: 1.2)
                                 .foregroundStyle(.white)
                                 .frame(width: 28, height: 28)
                                 .background(ProfilePalette.accent, in: Circle())

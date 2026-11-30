@@ -150,7 +150,7 @@ public struct MeetingTranscriptScreen: View {
     private func circleButton(systemName: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .frame(width: 44, height: 44)
                 .background(.ultraThinMaterial, in: Circle())
@@ -315,7 +315,7 @@ public struct MeetingTranscriptScreen: View {
         VStack(spacing: Spacing.md) {
             Spacer(minLength: Spacing.xl)
             Image(systemName: icon)
-                .font(.system(size: 40))
+                .scaledFont(size: 40, maximumScale: 1.5)
                 .foregroundStyle(Theme.Colors.textTertiary)
                 .accessibilityHidden(true)
             Text(title)
@@ -490,7 +490,7 @@ private struct TranscriptCardView: View {
                     .frame(width: 28, height: 28)
                     .overlay(
                         Text(card.initials)
-                            .font(.system(size: 10, weight: .bold))
+                            .scaledFont(size: 10, weight: .bold, maximumScale: 1.2)
                             .foregroundStyle(.white)
                             .minimumScaleFactor(0.6)
                     )

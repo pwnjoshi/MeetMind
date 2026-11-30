@@ -109,7 +109,7 @@ public struct SettingsView: View {
                 SettingsProfileAvatar(profile: profile, size: 76)
                     .overlay(alignment: .bottomTrailing) {
                         Image(systemName: "camera.fill")
-                            .font(.system(size: 12, weight: .semibold))
+                            .scaledFont(size: 12, weight: .semibold, maximumScale: 1.2)
                             .foregroundStyle(ProfilePalette.accent)
                             .frame(width: 27, height: 27)
                             .background(ProfilePalette.cardBackground, in: Circle())

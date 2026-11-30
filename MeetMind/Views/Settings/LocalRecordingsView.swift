@@ -126,7 +126,7 @@ public struct LocalRecordingsView: View {
     private func dateTile(_ date: Date) -> some View {
         VStack(spacing: 0) {
             Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                .font(.system(size: 9, weight: .bold))
+                .scaledFont(size: 9, weight: .bold, maximumScale: 1.2)
                 .foregroundStyle(.red)
             Text(date.formatted(.dateTime.day()))
                 .font(.subheadline.weight(.semibold))

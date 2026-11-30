@@ -270,7 +270,7 @@ struct ActionFormCards: View {
             if initials.isEmpty {
                 Image(systemName: "person.fill").font(.caption).foregroundStyle(.white)
             } else {
-                Text(initials).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+                Text(initials).scaledFont(size: 11, weight: .semibold, maximumScale: 1.2).foregroundStyle(.white)
             }
         }
         .frame(width: 28, height: 28)

@@ -77,7 +77,7 @@ struct PrepareGlassIcon: View {
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: 17, weight: .semibold))
+            .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
             .foregroundStyle(tint)
             .frame(width: 44, height: 44)
             .background(.regularMaterial, in: Circle())

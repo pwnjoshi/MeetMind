@@ -353,7 +353,7 @@ public struct ScheduledMeetingDetailView: View {
         return HStack(spacing: 12) {
             Button { toggle(item) } label: {
                 Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 24))
+                    .scaledFont(size: 24, maximumScale: 1.3)
                     .foregroundStyle(item.isCompleted ? Theme.Colors.manentAccent : Color(uiColor: .systemGray3))
                     .frame(width: 32, height: 44)
                     .contentShape(Rectangle())

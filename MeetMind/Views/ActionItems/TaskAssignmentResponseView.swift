@@ -122,7 +122,7 @@ struct TaskAssignmentResponseView: View {
             Spacer()
             VStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 56))
+                    .scaledFont(size: 56, maximumScale: 1.5)
                     .foregroundStyle(.green)
                     .accessibilityHidden(true)
                 Text("Response Recorded")

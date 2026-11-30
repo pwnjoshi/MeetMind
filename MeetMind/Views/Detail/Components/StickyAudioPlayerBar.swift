@@ -96,7 +96,7 @@ public struct StickyAudioPlayerBar: View {
             .accessibilityLabel("Back 15 seconds")
             Button(action: onTogglePlayPause) {
                 Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                    .font(.system(size: 42)).foregroundStyle(Theme.Colors.manentAccent)
+                    .scaledFont(size: 42, maximumScale: 1.15).foregroundStyle(Theme.Colors.manentAccent)
                     .frame(width: 48, height: 48)
             }
             .accessibilityLabel(isPlaying ? "Pause" : "Play")

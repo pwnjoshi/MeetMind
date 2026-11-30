@@ -51,7 +51,7 @@ struct ActionsListRow: View {
         HStack(spacing: 12) {
             Button(action: onToggle) {
                 Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22, maximumScale: 1.3)
                     .foregroundStyle(item.isCompleted ? Theme.Colors.manentAccent : Color.secondary)
                     .frame(width: 28, height: 44)
             }

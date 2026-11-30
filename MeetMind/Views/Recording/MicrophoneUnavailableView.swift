@@ -27,7 +27,7 @@ public struct MicrophoneUnavailableView: View {
         VStack(alignment: .leading, spacing: 0) {
             Button(action: onBack) {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(size: 16, weight: .semibold, maximumScale: 1.3)
                     .foregroundStyle(.primary)
                     .frame(width: 44, height: 44)
                     .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
@@ -37,7 +37,7 @@ public struct MicrophoneUnavailableView: View {
 
             VStack(spacing: 12) {
                 Image(systemName: "mic.slash")
-                    .font(.system(size: 44, weight: .regular))
+                    .scaledFont(size: 44, weight: .regular, maximumScale: 1.5)
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
                 Text("Microphone Unavailable")
@@ -50,7 +50,7 @@ public struct MicrophoneUnavailableView: View {
             .padding(.top, 28)
 
             Text("Other Options")
-                .font(.system(size: 15))
+                .scaledFont(size: 15)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
                 .padding(.top, 56)

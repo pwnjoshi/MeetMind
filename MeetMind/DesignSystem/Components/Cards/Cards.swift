@@ -51,19 +51,19 @@ public struct MeetingCard: View {
                         ImportantBadge()
                     }
                     Text(data.dateString)
-                        .font(Typography.footnote)
+                        .typography(Typography.footnote)
                         .foregroundStyle(Theme.Colors.textSecondary)
                 }
                 
                 Text(data.title)
-                    .font(Typography.headline)
+                    .typography(Typography.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                 
                 if !data.summarySnippet.isEmpty {
                     Text(data.summarySnippet)
-                        .font(Typography.subheadline)
+                        .typography(Typography.subheadline)
                         .foregroundStyle(Theme.Colors.textSecondary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
@@ -71,18 +71,18 @@ public struct MeetingCard: View {
                 
                 HStack(spacing: Spacing.md) {
                     Label(data.durationString, systemImage: "clock")
-                        .font(Typography.caption)
+                        .typography(Typography.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                     
                     if data.actionItemCount > 0 {
                         Label("\(data.actionItemCount) tasks", systemImage: "checklist")
-                            .font(Typography.caption)
+                            .typography(Typography.caption)
                             .foregroundStyle(Theme.Colors.aiPurple)
                     }
                     
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(size: 12, weight: .semibold)
                         .foregroundStyle(Theme.Colors.textTertiary)
                 }
                 .padding(.top, Spacing.xs)
@@ -140,14 +140,14 @@ public struct ActionCard: View {
         HStack(alignment: .top, spacing: Spacing.md) {
             Button(action: onToggle) {
                 Image(systemName: data.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22, maximumScale: 1.3)
                     .foregroundStyle(data.isCompleted ? Theme.Colors.mintGreen : Theme.Colors.textTertiary)
             }
             .buttonStyle(.plain)
             
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(data.title)
-                    .font(Typography.body)
+                    .typography(Typography.body)
                     .foregroundStyle(data.isCompleted ? Theme.Colors.textSecondary : Theme.Colors.textPrimary)
                     .strikethrough(data.isCompleted, color: Theme.Colors.textSecondary)
                 
@@ -156,13 +156,13 @@ public struct ActionCard: View {
                     
                     if let dueDate = data.dueDateString {
                         Label(dueDate, systemImage: "calendar")
-                            .font(Typography.caption)
+                            .typography(Typography.caption)
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }
                     
                     if let assignee = data.assigneeName {
                         Label(assignee, systemImage: "person.circle")
-                            .font(Typography.caption)
+                            .typography(Typography.caption)
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }
                 }
@@ -195,27 +195,27 @@ public struct SummaryCard: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack {
                 Label("Executive Summary", systemImage: "sparkles")
-                    .font(Typography.headline)
+                    .typography(Typography.headline)
                     .foregroundStyle(Theme.Colors.aiPurpleDark)
                 Spacer()
                 if let onCopy {
                     Button(action: onCopy) {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 14))
+                            .scaledFont(size: 14, maximumScale: 1.3)
                             .foregroundStyle(Theme.Colors.aiPurpleDark)
                     }
                 }
             }
             
             Text(executiveSummary)
-                .font(Typography.body)
+                .typography(Typography.body)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .lineSpacing(4)
             
             if !keyPoints.isEmpty {
                 Divider()
                 Text("Key Discussion Points")
-                    .font(Typography.callout)
+                    .typography(Typography.callout)
                     .bold()
                     .foregroundStyle(Theme.Colors.textPrimary)
                 
@@ -225,7 +225,7 @@ public struct SummaryCard: View {
                             .bold()
                             .foregroundStyle(Theme.Colors.aiPurple)
                         Text(point)
-                            .font(Typography.subheadline)
+                            .typography(Typography.subheadline)
                             .foregroundStyle(Theme.Colors.textPrimary)
                     }
                 }

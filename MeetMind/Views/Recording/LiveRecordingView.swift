@@ -38,7 +38,7 @@ public struct LiveRecordingView: View {
             VStack(spacing: 0) {
                 recordingTopBar
                 Text(viewModel.meetingTitle)
-                    .font(.system(size: 32, weight: .bold))
+                    .scaledFont(size: 32, weight: .bold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -197,7 +197,7 @@ public struct LiveRecordingView: View {
         HStack(spacing: 12) {
             Button(action: viewModel.requestDiscard) {
                 Image(systemName: "xmark")
-                    .font(.system(size: 23, weight: .regular))
+                    .scaledFont(size: 23, weight: .regular, maximumScale: 1.3)
                     .foregroundStyle(.white)
                     .frame(width: 50, height: 50)
                     .background(Color.white.opacity(0.12), in: Circle())
@@ -332,7 +332,7 @@ public struct LiveRecordingView: View {
         HStack(spacing: 36) {
             Button { viewModel.addBookmark() } label: {
                 Image(systemName: viewModel.isBookmarkButtonHighlighted ? "flag.fill" : "flag")
-                    .font(.system(size: 22, weight: .medium))
+                    .scaledFont(size: 22, weight: .medium, maximumScale: 1.3)
                     .foregroundStyle(viewModel.isBookmarkButtonHighlighted ? Theme.Colors.warmAmber : .white)
                     .frame(width: 56, height: 56)
                     .background(Color.white.opacity(0.16), in: Circle())
@@ -344,7 +344,7 @@ public struct LiveRecordingView: View {
 
             Button { viewModel.isPaused ? viewModel.resume() : viewModel.pause() } label: {
                 Image(systemName: viewModel.isPaused ? "play.fill" : "pause.fill")
-                    .font(.system(size: 27, weight: .bold))
+                    .scaledFont(size: 27, weight: .bold, maximumScale: 1.3)
                     .foregroundStyle(.black)
                     .frame(width: 70, height: 70)
                     .background(.white, in: Circle())
@@ -354,7 +354,7 @@ public struct LiveRecordingView: View {
 
             Button(action: handleStop) {
                 Image(systemName: "stop.fill")
-                    .font(.system(size: 18, weight: .bold))
+                    .scaledFont(size: 18, weight: .bold, maximumScale: 1.3)
                     .foregroundStyle(.white)
                     .frame(width: 56, height: 56)
                     .background(Theme.Colors.coralRed, in: Circle())
@@ -368,7 +368,7 @@ public struct LiveRecordingView: View {
     private func captureTool(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 18, weight: .semibold))
+                .scaledFont(size: 18, weight: .semibold, maximumScale: 1.3)
                 .foregroundStyle(Color(hex: "#A9A2FF"))
                 .frame(width: 46, height: 48)
         }

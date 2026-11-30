@@ -57,7 +57,7 @@ struct MoMAvatar: View {
 
     var body: some View {
         Text(initials)
-            .font(.system(size: size * 0.36, weight: .bold))
+            .scaledFont(size: size * 0.36, weight: .bold, maximumScale: 1.2)
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(Color(hex: colorHex), in: Circle())

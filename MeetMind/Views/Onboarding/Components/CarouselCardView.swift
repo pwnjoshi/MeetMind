@@ -149,7 +149,7 @@ private struct RecordingWaveformIllustration: View {
                 Circle().fill(OnboardingPalette.badgeRing).frame(width: badge + 8, height: badge + 8)
                 Circle().fill(OnboardingPalette.recordRed).frame(width: badge, height: badge)
                 Image(systemName: "mic.fill")
-                    .font(.system(size: 17))
+                    .scaledFont(size: 17, maximumScale: 1.0)
                     .foregroundStyle(.white)
             }
             .position(x: 164, y: 124)
@@ -204,7 +204,7 @@ private struct MinutesDocumentIllustration: View {
                 Circle().fill(OnboardingPalette.badgeRing).frame(width: 46, height: 46)
                 Circle().fill(OnboardingPalette.brand).frame(width: 40, height: 40)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 18))
+                    .scaledFont(size: 18, maximumScale: 1.0)
                     .foregroundStyle(.white)
             }
             .scaleEffect(current.badgeDiameter / 40)
@@ -257,7 +257,7 @@ private struct VidurConversationIllustration: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Text("Was the budget approved?")
-                .font(.system(size: 16))
+                .scaledFont(size: 16, maximumScale: 1.2)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -268,12 +268,12 @@ private struct VidurConversationIllustration: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 4) {
-                    Image(systemName: "sparkles").font(.system(size: 12))
-                    Text("Vidur").font(.system(size: 13, weight: .semibold))
+                    Image(systemName: "sparkles").scaledFont(size: 12, maximumScale: 1.2)
+                    Text("Vidur").scaledFont(size: 13, weight: .semibold, maximumScale: 1.2)
                 }
                 .foregroundStyle(OnboardingPalette.brand)
                 Text("Not yet. It’s waiting for the Finance estimate.")
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16, maximumScale: 1.2)
                     .foregroundStyle(.black)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -286,10 +286,10 @@ private struct VidurConversationIllustration: View {
 
             HStack(spacing: 6) {
                 Image(systemName: "doc.text")
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13, maximumScale: 1.2)
                     .foregroundStyle(OnboardingPalette.chipIcon)
                 Text("Stays on this iPhone")
-                    .font(.system(size: 13, weight: .semibold))
+                    .scaledFont(size: 13, weight: .semibold, maximumScale: 1.2)
                     .foregroundStyle(OnboardingPalette.chipText)
             }
             .padding(.leading, 12)

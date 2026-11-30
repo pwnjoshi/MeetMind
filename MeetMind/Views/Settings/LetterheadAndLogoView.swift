@@ -120,7 +120,7 @@ struct LetterheadAndLogoView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         } else {
             Image(systemName: "building.2")
-                .font(.system(size: size * 0.45))
+                .scaledFont(size: size * 0.45, maximumScale: 1.2)
                 .foregroundStyle(.white)
                 .frame(width: size, height: size)
                 .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))

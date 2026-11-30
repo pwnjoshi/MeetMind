@@ -175,7 +175,7 @@ public struct SearchConsoleView: View {
     private var emptyResultsView: some View {
         VStack(spacing: Spacing.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 40))
+                .scaledFont(size: 40, maximumScale: 1.5)
                 .foregroundStyle(Theme.Colors.textTertiary)
             Text("No Results for “\(viewModel.searchQuery)”")
                 .font(.title3.bold())

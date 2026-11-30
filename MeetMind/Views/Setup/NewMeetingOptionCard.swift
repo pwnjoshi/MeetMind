@@ -33,16 +33,16 @@ public struct NewMeetingOptionCard: View {
                     .frame(width: 48, height: 48)
                     .overlay(
                         Image(systemName: iconName)
-                            .font(.system(size: 22, weight: .semibold))
+                            .scaledFont(size: 22, weight: .semibold, maximumScale: 1.3)
                             .foregroundStyle(tintColor)
                     )
                 
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
-                        .font(Typography.headline)
+                        .typography(Typography.headline)
                         .foregroundStyle(Theme.Colors.textPrimary)
                     Text(subtitle)
-                        .font(Typography.caption)
+                        .typography(Typography.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)

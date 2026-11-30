@@ -159,7 +159,7 @@ struct ProfileAvatarView: View {
             ZStack {
                 Theme.Colors.manentAccent
                 Text(profile.initials)
-                    .font(.system(size: size * 0.38, weight: .semibold))
+                    .scaledFont(size: size * 0.38, weight: .semibold, maximumScale: 1.2)
                     .foregroundStyle(.white)
             }
         } else {

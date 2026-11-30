@@ -21,9 +21,9 @@ public struct NewMeetingSheet: View {
         NavigationStack {
             VStack(spacing: Spacing.xl) {
                 VStack(spacing: Spacing.xs) {
-                    Text("Start a Meeting").font(Typography.title2).foregroundStyle(Theme.Colors.textPrimary)
+                    Text("Start a Meeting").typography(Typography.title2).foregroundStyle(Theme.Colors.textPrimary)
                     Text("Choose how you would like to capture or organize your meeting.")
-                        .font(Typography.subheadline).foregroundStyle(Theme.Colors.textSecondary).multilineTextAlignment(.center)
+                        .typography(Typography.subheadline).foregroundStyle(Theme.Colors.textSecondary).multilineTextAlignment(.center)
                 }
                 .padding(.top, Spacing.lg)
                 

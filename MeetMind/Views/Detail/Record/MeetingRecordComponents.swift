@@ -22,7 +22,7 @@ struct RecordAvatar: View {
 
     var body: some View {
         Text(initials)
-            .font(.system(size: size * 0.38, weight: .bold))
+            .scaledFont(size: size * 0.38, weight: .bold, maximumScale: 1.2)
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(Color(hex: colorHex), in: Circle())

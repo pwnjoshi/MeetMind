@@ -41,7 +41,7 @@ struct PrepConfirmButton: View {
     var body: some View {
         styled(Button(action: action) {
             Image(systemName: "checkmark")
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
         })
         .disabled(!isEnabled)
         .accessibilityLabel("Done")
@@ -70,7 +70,7 @@ struct PrepCloseButton: View {
     var body: some View {
         styled(Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
         })
         .accessibilityLabel(systemName == "xmark" ? "Close" : "Back")
     }
@@ -97,7 +97,7 @@ struct PrepAvatar: View {
 
     var body: some View {
         Text(initials)
-            .font(.system(size: 12, weight: .semibold))
+            .scaledFont(size: 12, weight: .semibold, maximumScale: 1.2)
             .foregroundStyle(.white)
             .frame(width: 32, height: 32)
             .background(Color(hex: colorHex), in: Circle())

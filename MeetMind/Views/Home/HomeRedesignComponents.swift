@@ -40,7 +40,7 @@ struct UpNextMeetingCard: View {
                     if meeting.isFavorite { ImportantBadge(style: .onDark) }
                 }
                 Text(meeting.title)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .scaledFont(size: 30, weight: .bold, design: .rounded)
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.78)
@@ -220,10 +220,10 @@ struct HomeDateTile: View {
     var body: some View {
         VStack(spacing: -1) {
             Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                .font(.system(size: 10, weight: .semibold))
+                .scaledFont(size: 10, weight: .semibold, maximumScale: 1.2)
                 .foregroundStyle(.red)
             Text(date.formatted(.dateTime.day()))
-                .font(.system(size: 19, weight: .medium, design: .rounded))
+                .scaledFont(size: 19, weight: .medium, design: .rounded, maximumScale: 1.2)
         }
         .frame(width: 44, height: 44)
         .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -304,7 +304,7 @@ struct CreateMenuLabel: View {
                 .frame(width: 30, height: 30)
         } else {
             Image(systemName: "plus")
-                .font(.system(size: 25, weight: .medium))
+                .scaledFont(size: 25, weight: .medium, maximumScale: 1.3)
                 .foregroundStyle(.white)
                 .frame(width: 54, height: 54)
                 .background(Theme.Colors.manentAccent, in: Circle())

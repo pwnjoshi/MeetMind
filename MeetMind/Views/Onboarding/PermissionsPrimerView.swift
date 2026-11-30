@@ -40,11 +40,11 @@ public struct PermissionsPrimerView: View {
     private var headerView: some View {
         VStack(spacing: Spacing.xs) {
             Text("Permissions & Capabilities")
-                .font(Typography.title1)
+                .typography(Typography.title1)
                 .fontWeight(.bold)
                 .foregroundStyle(Theme.Colors.textPrimary)
             Text("Manent needs access to on-device capabilities to record, transcribe, and organize meetings.")
-                .font(Typography.subheadline)
+                .typography(Typography.subheadline)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
         }

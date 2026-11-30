@@ -33,9 +33,9 @@ public struct StatusBadge: View {
     public var body: some View {
         HStack(spacing: Spacing.xxs) {
             Image(systemName: badgeColor.icon)
-                .font(.system(size: 10, weight: .bold))
+                .scaledFont(size: 10, weight: .bold)
             Text(statusText.capitalized)
-                .font(Typography.caption)
+                .typography(Typography.caption)
         }
         .foregroundStyle(badgeColor.fg)
         .padding(.horizontal, Spacing.sm)
@@ -70,7 +70,7 @@ public struct PriorityBadge: View {
     
     public var body: some View {
         Text(priorityText.uppercased())
-            .font(Typography.caption2)
+            .typography(Typography.caption2)
             .bold()
             .foregroundStyle(tintColor)
             .padding(.horizontal, Spacing.xs)

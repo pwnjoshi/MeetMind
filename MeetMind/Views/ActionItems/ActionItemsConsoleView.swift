@@ -153,7 +153,7 @@ public struct ActionItemsConsoleView: View {
             .disabled(viewModel.isSyncingReminders)
         } label: {
             Image(systemName: "slider.horizontal.3")
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                 .foregroundStyle(.primary)
                 .headerCircle()
         }
@@ -172,7 +172,7 @@ public struct ActionItemsConsoleView: View {
     private var vidurButton: some View {
         Button { showsVidur = true } label: {
             Image(systemName: "sparkles")
-                .font(.system(size: 17, weight: .semibold))
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                 .foregroundStyle(Theme.Colors.manentAccent)
                 .headerCircle()
         }

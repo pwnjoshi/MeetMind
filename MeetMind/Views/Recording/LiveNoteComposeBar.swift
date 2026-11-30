@@ -32,7 +32,7 @@ public struct LiveNoteComposeBar: View {
         HStack(spacing: 10) {
             Button(action: onCancel) {
                 Image(systemName: "xmark")
-                    .font(.system(size: 17, weight: .semibold))
+                    .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
                     .background(Color.white.opacity(0.16), in: Circle())
@@ -52,7 +52,7 @@ public struct LiveNoteComposeBar: View {
 
             Button(action: save) {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 17, weight: .semibold))
+                    .scaledFont(size: 17, weight: .semibold, maximumScale: 1.3)
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
                     .background(Color(hex: "#8B85FF").opacity(canSave ? 1 : 0.45), in: Circle())

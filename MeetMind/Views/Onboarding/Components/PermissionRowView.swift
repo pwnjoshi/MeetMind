@@ -39,18 +39,18 @@ public struct PermissionRowView: View {
                     .frame(width: 44, height: 44)
                 
                 Image(systemName: iconName)
-                    .font(.system(size: 20))
+                    .scaledFont(size: 20, maximumScale: 1.3)
                     .foregroundStyle(iconColor)
             }
             .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(Typography.headline)
+                    .typography(Typography.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                 
                 Text(description)
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .lineLimit(2)
             }
@@ -72,7 +72,7 @@ public struct PermissionRowView: View {
             StatusBadge(statusText: "Allowed", statusColor: Theme.Colors.mintGreen)
         case .denied, .restricted:
             Button("Settings") { onOpenSettings() }
-                .font(Typography.caption)
+                .typography(Typography.caption)
                 .fontWeight(.semibold)
                 .foregroundStyle(Theme.Colors.coralRed)
                 .padding(.horizontal, Spacing.sm)
@@ -81,7 +81,7 @@ public struct PermissionRowView: View {
                 .clipShape(Capsule())
         case .notDetermined:
             Button("Allow") { onRequest() }
-                .font(Typography.subheadline)
+                .typography(Typography.subheadline)
                 .fontWeight(.medium)
                 .foregroundStyle(Theme.Colors.primarySlate)
                 .padding(.horizontal, Spacing.md)

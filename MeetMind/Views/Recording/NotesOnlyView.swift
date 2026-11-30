@@ -50,7 +50,7 @@ public struct NotesOnlyView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left")
-                        .font(.system(size: 16, weight: .semibold))
+                        .scaledFont(size: 16, weight: .semibold, maximumScale: 1.3)
                         .foregroundStyle(.primary)
                         .frame(width: 44, height: 44)
                         .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
@@ -60,7 +60,7 @@ public struct NotesOnlyView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Notes").font(.largeTitle.bold())
                     Text("\(displayTitle) \u{00B7} No audio")
-                        .font(.system(size: 15))
+                        .scaledFont(size: 15)
                         .foregroundStyle(.secondary)
                 }
 
@@ -164,7 +164,7 @@ public struct NotesOnlyView: View {
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.system(size: 15))
+                .scaledFont(size: 15)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
             VStack(alignment: .leading, spacing: 8) {

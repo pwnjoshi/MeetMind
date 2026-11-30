@@ -96,7 +96,7 @@ struct SettingsIconTile: View {
 
     private var tile: some View {
         Image(systemName: systemImage)
-            .font(.system(size: 16, weight: .regular))
+            .scaledFont(size: 16, weight: .regular, maximumScale: 1.3)
             .foregroundStyle(.white)
             .frame(width: ProfilePalette.iconTileSize, height: ProfilePalette.iconTileSize)
             .background(
@@ -364,7 +364,7 @@ struct SettingsProfileAvatar: View {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
                 Text(profile.initials)
-                    .font(.system(size: size * 0.36, weight: .semibold))
+                    .scaledFont(size: size * 0.36, weight: .semibold, maximumScale: 1.2)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(ProfilePalette.avatar)

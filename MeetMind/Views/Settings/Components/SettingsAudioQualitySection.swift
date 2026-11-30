@@ -24,7 +24,7 @@ public struct SettingsAudioQualitySection: View {
                 Spacer()
                 Text(viewModel.audioQuality.storageEstimatePerHour)
                     .foregroundStyle(Theme.Colors.textSecondary)
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
             }
             
             Toggle("Background Noise Suppression", isOn: $viewModel.isNoiseSuppressionEnabled)
@@ -36,7 +36,7 @@ public struct SettingsAudioQualitySection: View {
                     Image(systemName: "lock.fill")
                         .foregroundStyle(Theme.Colors.warmAmber)
                     Text("Audio settings locked during active recording")
-                        .font(Typography.caption)
+                        .typography(Typography.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                 }
             }

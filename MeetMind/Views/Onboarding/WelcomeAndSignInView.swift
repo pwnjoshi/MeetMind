@@ -29,11 +29,11 @@ public struct WelcomeAndSignInView: View {
                         }
                         .accessibilityHidden(true)
                     Text("Manent")
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .scaledFont(size: 44, weight: .bold, design: .rounded, maximumScale: 1.5)
                         .foregroundStyle(Color(hex: "#1E1B4B"))
                         .padding(.top, 34)
                     Text("Words fly. Manent stays.")
-                        .font(.system(size: 19))
+                        .scaledFont(size: 19)
                         .foregroundStyle(Color.secondary)
                         .padding(.top, 6)
                     Spacer()

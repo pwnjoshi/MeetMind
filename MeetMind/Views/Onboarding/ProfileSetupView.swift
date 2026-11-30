@@ -24,11 +24,11 @@ public struct ProfileSetupView: View {
     private var headerView: some View {
         VStack(spacing: Spacing.xs) {
             Text("Set Up Your Profile")
-                .font(Typography.title1)
+                .typography(Typography.title1)
                 .fontWeight(.bold)
                 .foregroundStyle(Theme.Colors.textPrimary)
             Text("Personalize your meeting summaries and participant attribution.")
-                .font(Typography.subheadline)
+                .typography(Typography.subheadline)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
         }
@@ -39,7 +39,7 @@ public struct ProfileSetupView: View {
         VStack(spacing: Spacing.md) {
             ZStack {
                 Circle().fill(Color(hex: viewModel.selectedAvatarColorHex)).frame(width: 88, height: 88)
-                Text(viewModel.currentUserProfile.initials).font(.system(size: 32, weight: .bold)).foregroundStyle(.white)
+                Text(viewModel.currentUserProfile.initials).scaledFont(size: 32, weight: .bold, maximumScale: 1.2).foregroundStyle(.white)
             }
             HStack(spacing: Spacing.sm) {
                 ForEach(viewModel.avatarColorPresets, id: \.self) { colorHex in
@@ -65,10 +65,10 @@ public struct ProfileSetupView: View {
         Toggle(isOn: $viewModel.isCalendarSyncEnabled) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Calendar Integration")
-                    .font(Typography.headline)
+                    .typography(Typography.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                 Text("Automatically link meetings with scheduled calendar events")
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
         }

@@ -31,10 +31,10 @@ public struct PrimaryButton: View {
                 } else {
                     if let icon {
                         Image(systemName: icon)
-                            .font(.system(size: 16, weight: .semibold))
+                            .scaledFont(size: 16, weight: .semibold)
                     }
                     Text(title)
-                        .font(Typography.headline)
+                        .typography(Typography.headline)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -76,7 +76,7 @@ public struct GhostButton: View {
                 }
                 Text(title)
             }
-            .font(Typography.callout)
+            .typography(Typography.callout)
             .foregroundStyle(color)
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xs)

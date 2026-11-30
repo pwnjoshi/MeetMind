@@ -37,7 +37,7 @@ public struct SettingsSpeechAndAISection: View {
                     Image(systemName: "wifi.slash")
                         .foregroundStyle(Theme.Colors.warmAmber)
                     Text("Cloud speech recognition is disabled")
-                        .font(Typography.caption)
+                        .typography(Typography.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                 }
             }

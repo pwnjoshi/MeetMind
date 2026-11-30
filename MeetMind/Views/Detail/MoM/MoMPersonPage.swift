@@ -193,7 +193,7 @@ struct MoMPersonPage: View {
                         let date = item.scheduledStartTime ?? item.createdAt
                         VStack(spacing: 0) {
                             Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                                .font(.system(size: 9, weight: .bold)).foregroundStyle(.red)
+                                .scaledFont(size: 9, weight: .bold, maximumScale: 1.2).foregroundStyle(.red)
                             Text(date.formatted(.dateTime.day())).font(.headline)
                         }
                         .frame(width: 40, height: 40)

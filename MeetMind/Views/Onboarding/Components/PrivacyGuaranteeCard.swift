@@ -7,16 +7,16 @@ public struct PrivacyGuaranteeCard: View {
     public var body: some View {
         HStack(alignment: .top, spacing: Spacing.md) {
             Image(systemName: "lock.shield.fill")
-                .font(.system(size: 28))
+                .scaledFont(size: 28, maximumScale: 1.5)
                 .foregroundStyle(Theme.Colors.mintGreen)
             
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("Your meetings stay with you")
-                    .font(Typography.headline)
+                    .typography(Typography.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                 
                 Text("Recordings, transcripts, and analysis stay on your iPhone. Public model files require a one-time download; meeting analysis then runs offline without an account.")
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .lineSpacing(2)
             }

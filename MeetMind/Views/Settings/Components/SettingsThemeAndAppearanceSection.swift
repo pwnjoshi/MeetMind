@@ -25,7 +25,7 @@ public struct SettingsThemeAndAppearanceSection: View {
             
             HStack(spacing: Spacing.sm) {
                 Text("Active Swatches")
-                    .font(Typography.caption)
+                    .typography(Typography.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                 Spacer()
                 Circle().fill(Theme.Colors.primarySlate).frame(width: 16, height: 16)
