@@ -70,6 +70,12 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// Revision of the diarization model that produced `speakerEmbeddings`. Embeddings from different
     /// revisions are not comparable.
     public var speakerEmbeddingModel: String? = nil
+    /// English renderings of Hindi turns, read only by the per-chunk minutes model and the overview pass. `turns`
+    /// keeps the spoken words, and task finding and the reducer read those. Nil until the translation stage has
+    /// run; absent in checkpoints saved by older versions.
+    public var translations: [TurnTranslation]? = nil
+    /// Hindi turns whose translation was missing or failed validation. The minutes model reads their Hindi text.
+    public var untranslatedTurnIDs: [String]? = nil
 
     func excludingUnresolvedCaptions(from turns: [AnalysisTurn]) -> [AnalysisTurn] {
         let unresolved = (transcriptCorrections ?? []).filter { $0.replacement == nil }
@@ -839,12 +845,33 @@ public actor MeetingAnalysisPipeline {
             }
         }
 
+        // Hindi turns are translated to English once, before the chunks are planned. Only the per-chunk minutes
+        // model and the overview pass read the English; `checkpoint.turns` keeps the spoken words for task finding,
+        // the Hindi phrase rules and the reducer. A resumed run never translates again, and a run whose chunks were
+        // already planned without translations stays without them so saved chunk results keep matching their text.
+        if checkpoint.translations == nil, checkpoint.chunkTurnIDs == nil {
+            let candidates = checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns)
+                .filter(TranscriptTranslation.needsTranslation)
+            if !candidates.isEmpty {
+                try translate(candidates, into: &checkpoint, profile: profile, participants: participants,
+                              session: currentSession)
+                try save(checkpoint)
+            }
+        }
+
         if checkpoint.chunkTurnIDs == nil {
-            let fitted = try Self.fittedAnalysisChunks(checkpoint.turns, model: try currentSession(),
+            // Fit the text the model reads. A turn that fitting splits is split in the original text at the same
+            // proportions, so `checkpoint.turns` always holds exactly what was spoken.
+            let processing = TranscriptTranslation.processingTurns(checkpoint.turns, translations: checkpoint.translations)
+            let fitted = try Self.fittedAnalysisChunks(processing, model: try currentSession(),
                 meetingDate: meetingDate, timezone: timezone, maxJSONBytes: Self.analysisChunkBytes,
                 participants: participants, agenda: agenda)
             var seen = Set<String>()
-            checkpoint.turns = fitted.flatMap { $0 }.filter { seen.insert($0.id).inserted }
+            let fittedTurns = fitted.flatMap { $0 }.filter { seen.insert($0.id).inserted }
+            let reconciled = TranscriptTranslation.reconcile(original: checkpoint.turns, fitted: fittedTurns,
+                translations: checkpoint.translations, model: profile.id)
+            checkpoint.turns = reconciled.turns
+            checkpoint.translations = reconciled.translations
             checkpoint.chunkTurnIDs = fitted.map { $0.map(\.id) }
             try save(checkpoint)
         }
@@ -866,10 +893,14 @@ public actor MeetingAnalysisPipeline {
               Set(chunks.flatMap { $0.map(\.id) }) == Set(checkpoint.turns.map(\.id)) else {
             throw OfflineError.unavailable("Analysis checkpoint is invalid. Preserve the recording and restart analysis.")
         }
+        let evidenceMapper = EvidenceMapper(turns: checkpoint.turns, translations: checkpoint.translations)
         for index in checkpoint.analyzedChunks..<chunks.count {
             try checkConditions()
             if discardActiveCheckpoint { throw CancellationError() }
-            let chunk = checkpoint.excludingUnresolvedCaptions(from: chunks[index])
+            let spoken = checkpoint.excludingUnresolvedCaptions(from: chunks[index])
+            // The model reads English where a checked translation exists. Its evidence is mapped back to the spoken
+            // words and checked against them before it is stored, so the reducer only ever sees original quotes.
+            let chunk = TranscriptTranslation.processingTurns(spoken, translations: checkpoint.translations)
             let result: LocalAnalysisResult
             if chunk.allSatisfy({ $0.text.isEmpty }) {
                 result = LocalAnalysisResult(discussion: [], decisions: [], tasks: [])
@@ -899,7 +930,7 @@ public actor MeetingAnalysisPipeline {
                     lastAnalysisFallbackReason = (error as? LocalizedError)?.errorDescription ?? "model output unusable"
                 }
             }
-            checkpoint.analysis.append(result)
+            checkpoint.analysis.append(evidenceMapper.original(result).sanitized(against: spoken))
             checkpoint.analyzedChunks = index + 1
             try save(checkpoint)
         }
@@ -942,6 +973,11 @@ public actor MeetingAnalysisPipeline {
                 meetingDate: meetingDate, timeZone: TimeZone(identifier: timezone) ?? .current)
             // The model only picks and lightly edits sentences that already pass the overview rules.
             let overviewTurns = checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns)
+            // The overview model reads the transcript and the quotes in English; a picked fact is stored with its
+            // spoken-word evidence.
+            let overviewMapper = EvidenceMapper(turns: checkpoint.turns, translations: checkpoint.translations)
+            let overviewTranscript = TranscriptTranslation.processingTurns(overviewTurns,
+                                                                           translations: checkpoint.translations)
             let overviewNames = MinutesBuilder.overviewNames(turns: overviewTurns, participants: participants,
                                                              speakerNames: [:], tasks: reduced.tasks)
             let facts = Array(reduced.discussion.filter {
@@ -953,9 +989,15 @@ public actor MeetingAnalysisPipeline {
                     let outcomes = reduced.decisions + reduced.tasks.map {
                         SupportedPoint(text: MinutesComposer.taskLine($0), evidence: $0.evidence)
                     }
+                    let modelFacts = facts.map {
+                        SupportedPoint(text: $0.text, evidence: overviewMapper.processing($0.evidence))
+                    }
+                    let modelOutcomes = outcomes.prefix(8).map {
+                        SupportedPoint(text: $0.text, evidence: overviewMapper.processing($0.evidence))
+                    }
                     let started = Date()
-                    if let draft = try session.draftOverviewContext(facts, transcript: overviewTurns,
-                                                                    outcomes: Array(outcomes.prefix(8))) {
+                    if let draft = try session.draftOverviewContext(modelFacts, transcript: overviewTranscript,
+                                                                    outcomes: modelOutcomes) {
                         var seen = Set<Int>()
                         let selected = Array(draft.filter { facts.indices.contains($0.index) && seen.insert($0.index).inserted }
                             .prefix(3))
@@ -973,6 +1015,59 @@ public actor MeetingAnalysisPipeline {
         checkpoint.stage = .completed
         try save(checkpoint)
         return checkpoint
+    }
+
+    /// The translation stage. Each candidate turn is either stored with a validated English rendering or listed as
+    /// untranslated. A model failure other than cancellation, heat or memory is tried once more and then recorded as
+    /// "nothing translated": a translation failure never stops the minutes.
+    private func translate(_ candidates: [AnalysisTurn], into checkpoint: inout MeetingAnalysisCheckpoint,
+                           profile: ModelProfile, participants: [String],
+                           session currentSession: () throws -> any MeetingAnalysisSession) throws {
+        let started = Date()
+        func translateOnce(placement: inout ComputePlacement) throws -> [String: String]? {
+            let active = try currentSession()
+            placement = active.placement
+            return try active.translateToEnglish(candidates)
+        }
+        var produced: [String: String]?
+        attempts: for attempt in 1...2 {
+            do {
+                var placement = ComputePlacement.independent
+                do {
+                    produced = try translateOnce(placement: &placement)
+                } catch {
+                    guard !(error is CancellationError), placement == .gpu, !ComputeEnvironment.gpuAvailable else { throw error }
+                    lastStageTimings.backgroundRetries += 1
+                    produced = try translateOnce(placement: &placement)
+                }
+                break attempts
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch OfflineError.memoryBudget(let required, let budget) {
+                throw OfflineError.memoryBudget(requiredEstimate: required, budget: budget)
+            } catch {
+                // A heat pause still surfaces here; any other failure leaves the turns in Hindi.
+                try checkConditions()
+                if attempt == 2 { produced = [:] }
+            }
+        }
+        // Nil: this session cannot translate. Nothing is stored, so the minutes model reads the original text.
+        guard let produced else { return }
+        var translations: [TurnTranslation] = []
+        var failed: [String] = []
+        for turn in candidates {
+            if let raw = produced[turn.id],
+               let english = TranscriptTranslation.validated(source: turn.text, english: raw, participants: participants) {
+                translations.append(TurnTranslation(turnID: turn.id, source: turn.text, english: english, model: profile.id))
+            } else {
+                failed.append(turn.id)
+            }
+        }
+        checkpoint.translations = translations
+        checkpoint.untranslatedTurnIDs = failed
+        lastStageTimings.translatedTurns = translations.count
+        lastStageTimings.untranslatedTurns = failed.count
+        lastStageTimings.translationMs = Int(Date().timeIntervalSince(started) * 1_000)
     }
 
     /// Runs the two task steps over the whole meeting. Step 1 marks candidate lines; step 2 classifies each marked

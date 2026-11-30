@@ -21,6 +21,7 @@ one-time model download from Hugging Face.
 | Speakers | FluidAudio offline diarization (segmentation, WeSpeaker embeddings, VBx clustering) | 22 MB | Neural Engine / CPU |
 | Speaker names | Voice profiles from the same embeddings, cosine match + optimal assignment | none extra | CPU |
 | Minutes (tasks, decisions, open issues, summary) | Deterministic Hindi/English rules + Qwen3 1.7B Q4_K_M via llama.cpp, grammar-constrained JSON, prompt prefix reuse | 1.28 GB | GPU in the app, CPU in the background |
+| Hindi to English text for the minutes model | The same Qwen3 1.7B, grammar-constrained, each line validated | none extra | GPU in the app, CPU in the background |
 | Vidur answers | Instant structured answers + retrieval (BM25 + metadata filters + rank fusion) over minutes and transcript windows, then the same Qwen3 1.7B for open questions, streamed | none extra | GPU |
 
 ## Why these choices
@@ -32,6 +33,43 @@ one-time model download from Hugging Face.
   every task and decision must quote the transcript exactly or it is dropped.
 - **Fast:** recording-time transcription of 30 s chunks; fast grammar sampling (2.5x faster minutes);
   instant answers for factual Vidur questions.
+
+## Hindi translation for the minutes model
+
+Order of the minutes stage:
+
+```
+transcript turns (spoken language, Devanagari stays Devanagari)
+  -> Hindi detection per turn
+  -> Qwen3 1.7B translates Hindi turns to English as text, 8 lines per call, grammar-constrained JSON
+       validated per line: no Devanagari left, no commentary, every number kept by value,
+       no attendee name the speaker did not say; a line that fails stays in Hindi
+  -> per-chunk minutes model reads the English (discussion, decisions)
+       its quotes are mapped back to the original turn before they are stored
+  -> two-step task finding, Hindi phrase rules and reducer checks read the original turns only
+  -> overview pass reads the English transcript; picked facts keep their original quotes
+  -> minutes carry a language note: how many lines were machine-translated, how many could not be
+```
+
+Why it is built this way:
+
+- **Transcribe in the spoken language, translate as a separate text step.** Whisper large-v3 turbo was
+  fine-tuned without translation data, so its built-in translate task is not expected to work well
+  ([openai/whisper discussion 2363](https://github.com/openai/whisper/discussions/2363)). The text model sees
+  the whole turn, and its output can be checked.
+- **Task finding never reads the translation.** The task steps and the Hindi rules were tuned on the
+  original wording of real recordings. A translation can shift who is asked to do what, so it only helps
+  the model write readable discussion and decisions. In the reducer, a model point may be matched against the
+  English of the turns it cites; task checks never are.
+- **Every quote is what was said.** A quote written against the English is replaced by the matching
+  original sentence (when both renderings split into the same number of sentences) or by the whole original
+  turn, then checked again against the original text. If chunk fitting splits a long turn, the original text is
+  split at the same proportions so both stay aligned.
+- **A translation failure never stops the minutes.** A failed model call is tried once more and then every
+  Hindi turn stays in Hindi. Translations are saved in the checkpoint, so a resumed run never translates again.
+- **Cost.** One extra pass over the Hindi turns before the chunks run, plus one fresh chunk analysis for
+  every chunk that recording-time pre-analysis had already done in Hindi. Not yet measured on a device; read
+  `timings.translationMs` in an evaluation `result.json`.
 
 ## Measured on iPhone 15 (latest runs)
 

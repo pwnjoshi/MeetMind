@@ -120,6 +120,12 @@ Turn ends are the next turn's start. `lang` is a guess from the script and a few
 
 Useful options: `--only id1,id2` (subset), `--language hi` (force the transcription language instead of automatic detection), `--skip-run` (pull and score what is already on the phone), `--skip-push` (files already on the phone), `--task-source rawTasks` (score the reducer's raw tasks instead of the minutes actions).
 
+Translation fields in `result.json`: `timings.translationMs` (time spent translating Hindi turns),
+`translatedTurns` (each translated turn's ID with the English the minutes model read), `untranslatedTurnIDs`
+(Hindi turns whose translation failed validation; the model read their Hindi) and `languageNote` (what the
+minutes tell the reader). Results from older builds lack these fields. They hold meeting content, so keep them
+with the other private results.
+
 Scoring alone, from results you already have: `python Scripts/eval_score.py --golden golden --results build/eval/runs/<commit>`.
 
 ## How the numbers are defined
