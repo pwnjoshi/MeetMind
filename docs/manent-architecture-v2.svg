@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" role="img" aria-labelledby="title"><title id="title">Manent planned on-device meeting architecture</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4058bc"/></marker><marker id="return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#00816e"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1010" rx="0" fill="#f9f8f4" stroke="none"/>
+<text x="55" y="52" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#4058bc">MANENT   /   SYSTEM DESIGN</text>
+<text x="55" y="113" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#121d39">How a meeting becomes minutes</text>
+<text x="57" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#34415c">From the recording clock to verified decisions, actions, and a meeting-wide summary.</text>
+<rect x="1320" y="57" width="225" height="39" rx="15" fill="#e9eeff" stroke="none"/>
+<text x="1340" y="82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">PLANNED ARCHITECTURE</text>
+<rect x="43" y="192" width="1514" height="743" rx="22" fill="#fffefa" stroke="#cbd3e3"/>
+<rect x="62" y="176" width="114" height="31" rx="15" fill="#172449" stroke="none"/>
+<text x="77" y="197" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">ON IPHONE</text>
+<rect x="69" y="223" width="320" height="560" rx="15" fill="#f3f5fa" stroke="none"/>
+<text x="78" y="249" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">01</text>
+<text x="78" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#172449">Capture</text>
+<text x="78" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Two timestamped speech streams</text>
+<rect x="447" y="223" width="320" height="560" rx="15" fill="#f3f5fa" stroke="none"/>
+<text x="456" y="249" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">02</text>
+<text x="456" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#172449">Verify the transcript</text>
+<text x="456" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Repair only disputed spans</text>
+<rect x="825" y="223" width="320" height="560" rx="15" fill="#f3f5fa" stroke="none"/>
+<text x="834" y="249" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">03</text>
+<text x="834" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#172449">Build the minutes</text>
+<text x="834" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Qwen3-1.7B + cited transcript turns</text>
+<rect x="1203" y="223" width="320" height="560" rx="15" fill="#f3f5fa" stroke="none"/>
+<text x="1212" y="249" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">04</text>
+<text x="1212" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#172449">Review and save</text>
+<text x="1212" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">The editable meeting record</text>
+<rect x="78" y="330" width="302" height="67" rx="10" fill="#e9eeff" stroke="#bfcaf0"/>
+<text x="93" y="357" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Original audio</text>
+<text x="93" y="381" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">One clock across pause and resume</text>
+<rect x="78" y="433" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="93" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Apple Speech</text>
+<text x="93" y="484" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Live Hindi–English preview</text>
+<text x="93" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Save finalized captions with timestamps</text>
+<rect x="78" y="558" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="93" y="585" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">WhisperKit</text>
+<text x="93" y="609" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Serial 30-second windows</text>
+<text x="93" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Defer work when resources are tight</text>
+<rect x="78" y="687" width="302" height="71" rx="10" fill="#fff3df" stroke="#dfc791"/>
+<text x="93" y="714" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#775117">Nemotron live-caption trial</text>
+<text x="93" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#654b2b">Experimental alternative to Apple Speech</text>
+<path d="M229 397 V433" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M100 397 V412 H59 V602 H78" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="456" y="330" width="302" height="67" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="471" y="357" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Assemble saved transcript</text>
+<text x="471" y="381" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Reuse completed windows and fill gaps</text>
+<rect x="456" y="433" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="471" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Align and retry</text>
+<text x="471" y="484" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Compare Apple Speech with WhisperKit</text>
+<text x="471" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Re-decode disputed clips only</text>
+<rect x="456" y="558" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="471" y="585" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Label voices</text>
+<text x="471" y="609" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Align FluidAudio labels to timestamps</text>
+<text x="471" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Verify names during review</text>
+<rect x="456" y="682" width="302" height="80" rx="10" fill="#e9eeff" stroke="#bfcaf0"/>
+<text x="471" y="709" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Verify corrections</text>
+<text x="471" y="733" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Qwen3-1.7B checks nearby context</text>
+<text x="471" y="753" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Apply audio-backed edits or flag doubt</text>
+<path d="M380 602 H423 V363 H456" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 477 H456" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M607 397 V433" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M607 521 V558" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M607 646 V682" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="834" y="330" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="849" y="357" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Extract events</text>
+<text x="849" y="381" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Capture requests, proposals and changes</text>
+<text x="849" y="401" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Keep the exact quote and timestamp</text>
+<rect x="834" y="455" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="849" y="482" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Reconcile across chunks</text>
+<text x="849" y="506" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Link transfers, cancellations and reversals</text>
+<text x="849" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Keep disputed outcomes open</text>
+<rect x="834" y="580" width="302" height="88" rx="10" fill="#e9eeff" stroke="#bfcaf0"/>
+<text x="849" y="607" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Write and verify</text>
+<text x="849" y="631" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Check evidence and completeness</text>
+<text x="849" y="651" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Use verified wording if a rewrite fails</text>
+<rect x="834" y="699" width="302" height="63" rx="10" fill="#e9eeff" stroke="none"/>
+<text x="849" y="725" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172449">Maya · Friday → Rahul · Monday</text>
+<text x="849" y="747" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#34415c">One task when evidence links the change.</text>
+<path d="M758 723 H790 V374 H834" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M985 418 V455" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M985 543 V580" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1212" y="330" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="1227" y="357" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Meeting record</text>
+<text x="1227" y="381" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Summary, decisions and suggested actions</text>
+<text x="1227" y="401" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Play audio from a cited quote</text>
+<rect x="1212" y="455" width="302" height="88" rx="10" fill="#ffffff" stroke="#d8dfeb"/>
+<text x="1227" y="482" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Human review</text>
+<text x="1227" y="506" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Edit transcript and minutes</text>
+<text x="1227" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Accept tasks and finalize</text>
+<rect x="1212" y="580" width="302" height="88" rx="10" fill="#e9eeff" stroke="#bfcaf0"/>
+<text x="1227" y="607" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#172449">Local storage</text>
+<text x="1227" y="631" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">SwiftData · audio · checkpoints</text>
+<text x="1227" y="651" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Keep correction history for review</text>
+<text x="1227" y="723" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#34415c">Export or share when the user chooses.</text>
+<path d="M1136 624 H1170 V374 H1212" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1363 418 V455" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1363 543 V580" fill="none" stroke="#4058bc" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1514 499 H1530 V840 H806 V402 H834" fill="none" stroke="#00816e" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#return)"/>
+<rect x="918" y="810" width="513" height="60" rx="12" fill="#e0f3ec" stroke="#a7d5c7"/>
+<text x="934" y="835" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006858">Reprocess from the saved transcript</text>
+<text x="934" y="855" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#285b52">Reruns minutes analysis. Keeps accepted tasks and audio.</text>
+<text x="78" y="906" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4058bc">AFTER STOP</text>
+<text x="180" y="906" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#34415c">The original audio stays available for playback and verification. Captions and completed chunks are reused.</text>
+<text x="56" y="977" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#34415c">Model downloads bring public files onto the device. Audio, transcripts and inference stay on the iPhone.</text>
+</svg>
