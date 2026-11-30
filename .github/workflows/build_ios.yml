@@ -81,7 +81,8 @@ jobs:
               CODE_SIGN_IDENTITY="" \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGN_STYLE="Manual" "$@" 2>&1 | tee build/xcodebuild-app.log
+              CODE_SIGN_STYLE="Manual" \
+              SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) MEETMIND_DIAGNOSTICS' "$@" 2>&1 | tee build/xcodebuild-app.log
           }
           dump_crashes() {
             for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | grep -Ei 'SWBBuildService|XCBBuildService|swift' | head -3); do

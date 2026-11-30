@@ -85,7 +85,7 @@ struct MeetMindApp: App {
         _router = State(initialValue: navRouter)
         _settingsVM = State(initialValue: settings)
         _recordingRecovery = State(initialValue: RecordingRecoveryCenter())
-        if ProcessInfo.processInfo.arguments.contains("--diagnose-storage") {
+        if AppDiagnostics.requested("--diagnose-storage") {
             // Content-free verification of the actual production store open.
             let commit = Bundle.main.object(forInfoDictionaryKey: "ManentBuildCommit") as? String ?? "unknown"
             print("MEETMIND_STORAGE_READY \(initializedContainer != nil) commit=\(commit)")
@@ -111,13 +111,13 @@ struct MeetMindApp: App {
                                 }
                             }
                             .padding()
-                        } else if ProcessInfo.processInfo.arguments.contains("--offline-benchmark") {
+                        } else if AppDiagnostics.requested("--offline-benchmark") {
                             NavigationStack { OfflineBenchmarkView() }
-                        } else if ProcessInfo.processInfo.arguments.contains("--offline-pipeline-smoke") {
+                        } else if AppDiagnostics.requested("--offline-pipeline-smoke") {
                             OfflinePipelineSmokeView()
-                        } else if ProcessInfo.processInfo.arguments.contains("--offline-hindi-smoke") {
+                        } else if AppDiagnostics.requested("--offline-hindi-smoke") {
                             HindiPipelineSmokeView()
-                        } else if ProcessInfo.processInfo.arguments.contains("--offline-evaluation") {
+                        } else if AppDiagnostics.requested("--offline-evaluation") {
                             EvaluationRunView()
                         } else {
                             appContent
@@ -412,4 +412,19 @@ struct MeetMindApp: App {
         }
     }
     #endif
+}
+
+/// Diagnostic, benchmark and evaluation screens are opened by launch arguments. They exist only in Debug
+/// builds and in the development IPA that CI builds with `MEETMIND_DIAGNOSTICS`; an App Store build never
+/// opens them, whatever arguments it is launched with.
+enum AppDiagnostics {
+    #if DEBUG || MEETMIND_DIAGNOSTICS
+    static let isAvailable = true
+    #else
+    static let isAvailable = false
+    #endif
+
+    static func requested(_ argument: String) -> Bool {
+        isAvailable && ProcessInfo.processInfo.arguments.contains(argument)
+    }
 }

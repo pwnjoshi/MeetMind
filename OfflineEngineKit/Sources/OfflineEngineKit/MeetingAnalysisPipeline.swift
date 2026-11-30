@@ -222,10 +222,11 @@ public actor MeetingAnalysisPipeline {
                                       participants: [String] = [], agenda: String? = nil) async throws -> Bool {
         let key = "\(meetingID.uuidString)-\(sequence)"
         guard !running, !preAnalyzing, !preparingChunks.contains(key), resourceGate() else { return false }
-        let profiles = try requiredProfiles(model: .fast)
-        guard await backend.isInstalled(profiles[0]) else { return false }
+        // Claim the window before the first suspension point, so a second call for it can't pass the guard.
         preparingChunks.insert(key)
         defer { preparingChunks.remove(key) }
+        let profiles = try requiredProfiles(model: .fast)
+        guard await backend.isInstalled(profiles[0]) else { return false }
         let folder = try await backend.verifiedFolder(profiles[0])
         let rawTurns = try await backend.transcribe(audio: audio, folder: folder,
             request: speechRequest(meetingID: meetingID, languageCode: languageCode, participants: participants, agenda: agenda))
@@ -505,6 +506,19 @@ public actor MeetingAnalysisPipeline {
 
     /// Signals an active run to cancel and waits briefly for it to relinquish
     /// the meeting before destructive deletion continues.
+    /// Recording-time work (a chunk transcription or the early analysis pass) holds its own model session.
+    /// A full run sets `running` first, so no new recording-time work starts, then waits for work already in
+    /// flight, so two large models are never resident at once.
+    private func waitForRecordingWork(timeout: TimeInterval = 120) async throws {
+        let deadline = Date().addingTimeInterval(timeout)
+        while preAnalyzing || !preparingChunks.isEmpty {
+            guard Date() < deadline else {
+                throw OfflineError.unavailable("Live transcription is still finishing. Try again in a moment.")
+            }
+            try await Task.sleep(for: .milliseconds(50))
+        }
+    }
+
     public func discardCheckpointAndWait(meetingID: UUID, timeout: TimeInterval = 30) async throws {
         discardedPreparationMeetingIDs.insert(meetingID)
         try discardCheckpoint(meetingID: meetingID)
@@ -652,6 +666,7 @@ public actor MeetingAnalysisPipeline {
         activeMeetingID = meetingID
         discardActiveCheckpoint = false
         defer { running = false; activeMeetingID = nil; discardActiveCheckpoint = false }
+        try await waitForRecordingWork()
         lastSpeakerWarning = nil
         lastAnalysisReuse = (0, 0)
         lastAnalysisFallbackChunks = 0
@@ -780,6 +795,7 @@ public actor MeetingAnalysisPipeline {
         activeMeetingID = meetingID
         discardActiveCheckpoint = false
         defer { running = false; activeMeetingID = nil; discardActiveCheckpoint = false }
+        try await waitForRecordingWork()
         lastAnalysisReuse = (0, 0)
         lastAnalysisFallbackChunks = 0
         lastAnalysisFallbackReason = nil
