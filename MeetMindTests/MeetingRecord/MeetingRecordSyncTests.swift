@@ -116,6 +116,40 @@ final class MeetingRecordSyncTests: XCTestCase {
         XCTAssertFalse(text.contains("DISCUSSION:\n\u{2022} Launch is Friday\n\u{2022} Vendor"))
     }
 
+    // MARK: Stale summary (device crash in build 22, MeetingMinutesContent.make reading keyPoints)
+
+    func testDeletedSummaryStillLinkedToMeetingIsTreatedAsNoMinutes() throws {
+        let fixture = try makeFixture()
+        context.delete(fixture.summary)
+        XCTAssertTrue(fixture.summary.isDeleted)
+
+        let record = content(fixture.meeting)
+        XCTAssertEqual(record.summary, "")
+        XCTAssertEqual(record.discussion, [])
+        XCTAssertEqual(record.decisions, [])
+        XCTAssertFalse(record.hasMinutes)
+    }
+
+    func testSummaryDeletedAndSavedDoesNotCrashMinutes() throws {
+        let fixture = try makeFixture()
+        context.delete(fixture.summary)
+        try context.save()
+
+        let record = content(fixture.meeting)
+        XCTAssertEqual(record.discussion, [])
+        XCTAssertEqual(record.decisions, [])
+        XCTAssertFalse(record.hasMinutes)
+    }
+
+    func testUnsavedMeetingKeepsItsInMemorySummary() {
+        let meeting = Meeting(title: "Draft", status: .completed)
+        meeting.summary = Summary(executiveSummary: "Draft overview", keyPoints: ["Launch is Friday"],
+                                  keyDecisions: ["Ship in October"])
+        let record = content(meeting)
+        XCTAssertEqual(record.discussion, ["Launch is Friday"])
+        XCTAssertEqual(record.decisions.map(\.text), ["Ship in October"])
+    }
+
     func testExplicitOpenIssuesInAnalysisDataWinOverDerivedOnes() throws {
         let fixture = try makeFixture(keyPoints: ["Launch is Friday", "Vendor choice is not decided yet"])
         fixture.meeting.offlineAnalysisData = Data(#"{"analysis":[{"openIssues":[{"text":"Who owns QA?"}]}]}"#.utf8)
