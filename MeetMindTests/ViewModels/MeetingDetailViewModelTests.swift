@@ -206,6 +206,8 @@ final class MeetingDetailViewModelTests: XCTestCase {
         let copied = sut.generateCopyableSummaryText()
         XCTAssertTrue(copied.contains("Executive Summary"))
         XCTAssertTrue(copied.contains("Key Decisions"))
+        XCTAssertFalse(copied.contains("Key Points"))
+        XCTAssertFalse(copied.contains("Open Issues"))
     }
     
     /// Tier 1: Feature 41 - Validates regenerate summary updates summary content in store.

@@ -148,6 +148,8 @@ public struct AnalysisStageTimings: Sendable, Equatable {
     public var backgroundRetries = 0
     /// Both task steps (find task lines, choose owners), including every model call they make.
     public var taskStepMs = 0
+    /// The overview pass (pick and copy edit up to three discussion facts), one model call.
+    public var overviewStepMs = 0
 
     public init() {}
 
@@ -156,6 +158,6 @@ public struct AnalysisStageTimings: Sendable, Equatable {
         return "transcribe_ms=\(transcriptionMs) speakers_ms=\(speakersMs) minutes_ms=\(minutesMs) "
             + "model_load_ms=\(modelLoadMs) model_loads=\(modelLoads) chunks=\(chunkMs.count) "
             + "chunk_avg_ms=\(average) chunk_max_ms=\(chunkMs.max() ?? 0) cpu_chunks=\(cpuChunks) "
-            + "background_retries=\(backgroundRetries) task_step_ms=\(taskStepMs)"
+            + "background_retries=\(backgroundRetries) task_step_ms=\(taskStepMs) overview_step_ms=\(overviewStepMs)"
     }
 }
