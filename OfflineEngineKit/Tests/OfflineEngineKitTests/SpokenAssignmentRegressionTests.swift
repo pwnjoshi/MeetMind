@@ -99,18 +99,28 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
     }
 
     func testNameWillBeDoingAssignsOwner() {
-        knownGap("'<Name> will be <verb>ing ...' fails: 'be' is not an action verb") {
-            let reduced = reduce([turn("t1", "Rahul will be handling the model evaluation from now on.", speaker: "S1", at: 0)])
-            assertTask(owner: "Rahul", about: ["model", "evaluation"], in: reduced)
-        }
+        let reduced = reduce([turn("t1", "Rahul will be handling the model evaluation from now on.", speaker: "S1", at: 0)])
+        assertTask(owner: "Rahul", about: ["model", "evaluation"], in: reduced)
+    }
+
+    func testLowercaseNameWillBeDoingDropsTheAside() {
+        let reduced = reduce([turn("t1", "neha will be doing the the pricing research part whatever we discussed earlier", speaker: "S1", at: 0)],
+                             participants: ["Rahul", "Neha"])
+        assertTask(owner: "Neha", about: ["pricing", "research"], in: reduced)
+        XCTAssertFalse(reduced.tasks.contains { $0.title.lowercased().contains("whatever") }, describe(reduced))
+    }
+
+    /// "Neha, do you know the date?" must not become a task: "do" counts only in "will be doing <work>".
+    func testDoOutsideTheProgressiveIsNotAnAction() {
+        let reduced = reduce([turn("t1", "Neha, do you know when the venue opens?", speaker: "S1", at: 0)],
+                             participants: ["Neha"])
+        XCTAssertTrue(reduced.tasks.isEmpty, describe(reduced))
     }
 
     func testLowercaseAsrNameMatchesKnownParticipant() {
-        knownGap("speech recognition often lowercases names mid-sentence; the rules require an uppercase first letter") {
-            let reduced = reduce([turn("t1", "okay that works, so rahul will take over the backend work.", speaker: "S1", at: 0)],
-                                 participants: ["Rahul", "Neha"])
-            assertTask(owner: "Rahul", about: ["backend"], in: reduced)
-        }
+        let reduced = reduce([turn("t1", "okay that works, so rahul will take over the backend work.", speaker: "S1", at: 0)],
+                             participants: ["Rahul", "Neha"])
+        assertTask(owner: "Rahul", about: ["backend"], in: reduced)
     }
 
     func testYouAfterVocativeInEarlierSentenceAssignsAddressee() {

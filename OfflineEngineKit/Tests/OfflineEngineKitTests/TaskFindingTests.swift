@@ -217,6 +217,23 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("engine") }, describe(reduced))
     }
 
+    /// A speaker asking for work for themself names nobody; the model's pick of another attendee is a guess.
+    func testFirstPersonLineIsNotGivenToSomeoneElse() {
+        let turns = [
+            turn("t1", "Meera, please draft the onboarding checklist.", at: 0),
+            turn("t2", "Actually I want that I should take the analytics dashboard myself.", speaker: "S2", at: 5)
+        ]
+        let findings = [
+            TaskFinding(turnID: "t1", sentence: turns[0].text, title: "Draft the onboarding checklist", owner: "Meera"),
+            TaskFinding(turnID: "t2", sentence: turns[1].text, title: "Take the analytics dashboard", owner: "Meera")
+        ]
+        let reduced = reduce(turns, findings: findings, participants: ["Kabir", "Meera"])
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("checklist") }, describe(reduced))
+        XCTAssertFalse(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("analytics") }, describe(reduced))
+        XCTAssertTrue(MeetingAnalysisReducer.isFirstPersonLine("Actually, I'll send the totals."))
+        XCTAssertFalse(MeetingAnalysisReducer.isFirstPersonLine("It's Kabir who sends the totals."))
+    }
+
     func testWorkTopicIgnoresTheVerbAndGenericWorkWords() {
         XCTAssertEqual(MeetingAnalysisReducer.workTopic("Polish the checkout page fully"),
                        MeetingAnalysisReducer.workTopic("Do the checkout page bit"))
