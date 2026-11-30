@@ -155,7 +155,8 @@ public enum MeetingAnalysisReducer {
         if let findings = checkpoint.taskFindings {
             let owners = TaskFindingPlanner.candidateNames(turns: verifiedTurns, participants: participants,
                                                            speakerNames: speakerNames)
-            let found = tasksFromFindings(findings, turns: verifiedTurns, floor: floorTasks, owners: owners)
+            let found = tasksFromFindings(findings, turns: verifiedTurns, floor: floorTasks, owners: owners,
+                                          speakerNames: speakerNames)
             // A rule task on a sentence the model steps already handled is the same task; the checked finding wins.
             let handled = sentenceKeys(found.flatMap { $0.evidence.prefix(1) }, grounding)
             let remaining = floorTasks.filter { sentenceKeys(Array($0.evidence.prefix(1)), grounding).isDisjoint(with: handled) }
@@ -535,8 +536,9 @@ public enum MeetingAnalysisReducer {
     /// be one of the meeting's names. A rule owner is used when the model chose nobody, or when the rule's name is
     /// spoken in the sentence itself ("Neha, you continue ...").
     private static func tasksFromFindings(_ findings: [TaskFinding], turns: [AnalysisTurn], floor: [SuggestedTask],
-                                          owners: [String]) -> [SuggestedTask] {
+                                          owners: [String], speakerNames: [String: String] = [:]) -> [SuggestedTask] {
         let texts = Dictionary(turns.map { ($0.id, $0.text) }, uniquingKeysWith: { first, _ in first })
+        let speakers = Dictionary(turns.map { ($0.id, $0.speaker) }, uniquingKeysWith: { first, _ in first })
         var result: [SuggestedTask] = []
         for finding in findings {
             let sentence = finding.sentence
@@ -558,6 +560,12 @@ public enum MeetingAnalysisReducer {
             // A person named at the start of the line is the one being told ("Yusuf, can you ...", "Ben will ...").
             if let addressed = openingName(sentence, names: owners) ?? soleNamedPerson(sentence, names: owners) {
                 owner = addressed
+            }
+            // "I should take the UI part" belongs to whoever said it. With no name in the line, a different person
+            // chosen by the model is a guess, so the owner is the speaker's name when known and otherwise left empty.
+            if isFirstPersonLine(sentence), !owners.contains(where: { namedIn(sentence, $0) }) {
+                let label = speakers[finding.turnID] ?? nil
+                owner = label.flatMap { speakerNames[$0] }
             }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
             let support = rule.map { Array($0.evidence.dropFirst()) } ?? []
@@ -676,6 +684,13 @@ public enum MeetingAnalysisReducer {
             if sentence.range(of: pattern, options: .regularExpression) != nil { found.append(name) }
         }
         return found.count == 1 ? found[0] : nil
+    }
+
+    /// True when the speaker talks about themself: "I'll send it", "Actually, I want that I should take the UI".
+    static func isFirstPersonLine(_ sentence: String) -> Bool {
+        let text = ActionExtractor.core(sentence).lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
+        let pattern = #"^(?:(?:actually|honestly|basically|personally)[,]?\s+)?(?:i|i'll|i'd|i'm|i've|let\s+me)\b"#
+        return text.range(of: pattern, options: .regularExpression) != nil
     }
 
     private static func namedIn(_ sentence: String, _ name: String) -> Bool {

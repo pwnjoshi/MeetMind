@@ -455,6 +455,8 @@ enum ActionExtractor {
         add(["^", name, #"\s+(?i:to)\s+(.+)$"#], .ownerAction)
         // "Rahul will send the estimate tomorrow"
         add(["^", nameTwo, willForms, #"\s+(.+)$"#], .ownerAction)
+        // "okay that works, so Rahul will take over the backend": the same after a short lead-in clause.
+        add([#"^[^,]{1,40},\s+(?i:(?:so|and|then)\s+)?"#, nameTwo, willForms, #"\s+(.+)$"#], .ownerAction)
         // First person: owner only when the speaker label maps to a named person.
         add([#"^(?i:i'll|i\s+will|i'm\s+going\s+to|i\s+am\s+going\s+to|let\s+me)\s+(.+)$"#], .selfAction)
         // "Maya, send the deck by Friday"
@@ -481,9 +483,53 @@ enum ActionExtractor {
         "it", "that", "this", "them", "those", "these", "same", "one", "so", "you", "me", "us", "him", "her", "all"
     ])
 
+    /// "be handling the model evaluation" -> "handle the model evaluation", for "<Name> will be <verb>ing ...".
+    /// Only a known action verb (or "do" with a real object) is accepted; anything else returns nil.
+    static func activeFromProgressive(_ action: String) -> String? {
+        let words = action.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        guard words.count >= 3, words[0].lowercased() == "be" else { return nil }
+        let gerund = words[1].lowercased()
+        guard gerund.hasSuffix("ing"), gerund.count >= 5 else { return nil }
+        let stem = String(gerund.dropLast(3))
+        var candidates = [stem, stem + "e"]
+        if stem.count >= 3, let last = stem.last, stem.dropLast().last == last { candidates.append(String(stem.dropLast())) }
+        let base: String
+        if stem == "do" {
+            base = "do"
+        } else if let found = candidates.first(where: { isVerbWord($0) }) {
+            base = found
+        } else {
+            return nil
+        }
+        var rest = words.dropFirst(2).joined(separator: " ")
+        // Spoken asides that only point back at the discussion are not part of the work.
+        rest = replace(#"\s+(?:whatever|as)\s+(?:we|you)\s+(?:discussed|said|talked)\b.*$"#, in: rest)
+        rest = replace(#"\b(the|a|an)\s+\1\b"#, in: rest, with: "$1")
+        let objectWords = rest.split(whereSeparator: { $0.isWhitespace })
+            .map { String($0).lowercased().trimmingCharacters(in: .punctuationCharacters) }
+        guard objectWords.contains(where: { !pronounObjects.contains($0) && !$0.isEmpty }) else { return nil }
+        return base + " " + rest
+    }
+
+    /// Speech recognition often writes names in lowercase mid-sentence ("so rahul will take ..."). A lowercase word
+    /// that is exactly a named attendee's first name is restored so the name rules see it. A name that is also an
+    /// everyday word ("Will", "Mark") is left alone.
+    static func capitalizingAttendees(_ text: String, context: ExtractionContext) -> String {
+        var result = text
+        for person in context.participants where !isGenericSpeakerLabel(person) {
+            guard let first = person.split(separator: " ").first.map(String.init), first.count >= 3,
+                  first.first?.isUppercase == true else { continue }
+            let lower = first.lowercased()
+            guard !nameStopwords.contains(lower), !isVerbWord(lower) else { continue }
+            let pattern = #"(?<![\p{L}'])"# + NSRegularExpression.escapedPattern(for: lower) + #"(?![\p{L}'])"#
+            result = replace(pattern, in: result, with: NSRegularExpression.escapedTemplate(for: first), options: [])
+        }
+        return result
+    }
+
     private static func extract(_ sentence: String, turn: AnalysisTurn, rules: [Rule],
                                 context: ExtractionContext) -> SuggestedTask? {
-        let text = core(sentence)
+        let text = capitalizingAttendees(core(sentence), context: context)
         guard !text.isEmpty else { return nil }
         let evidence = [SourceEvidence(turnID: turn.id, quote: sentence)]
         for rule in rules {
@@ -494,8 +540,9 @@ enum ActionExtractor {
                 let rawAction = rule.kind == .ownerAction ? groups[2] : groups[1]
                 var action = replace(#"(?i)^can\s+(?=continue\s)"#, in: rawAction)
                 action = replace(#"(?i),\s*(?:right|okay|ok)$"#, in: action)
-                action = baseFormFirstVerb(action)
-                guard let owner = resolveOwner(ownerRaw, context: context), startsWithVerb(action),
+                let progressive = activeFromProgressive(action)
+                action = progressive ?? baseFormFirstVerb(action)
+                guard let owner = resolveOwner(ownerRaw, context: context), progressive != nil || startsWithVerb(action),
                       let task = makeTask(action: action, object: nil, owner: owner, evidence: evidence) else { continue }
                 return task
             case .ownerObject, .objectOwner:
