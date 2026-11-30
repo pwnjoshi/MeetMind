@@ -55,7 +55,11 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// Written by the reducer; absent in checkpoints saved by older versions.
     public var minutes: MinutesContent? = nil
     public var transcriptCorrections: [TranscriptCorrection]? = nil
+    /// Discussion facts the overview pass picked, in reading order.
     public var rankedOverviewFacts: [SupportedPoint]? = nil
+    /// The overview pass's copy edit of each picked fact, parallel to `rankedOverviewFacts`. An empty line, or one
+    /// the reducer cannot verify, leaves the fact's own wording.
+    public var draftedOverviewLines: [String]? = nil
     /// Tasks from the two model steps (find task lines, then choose each owner from a fixed name list).
     /// nil when the steps did not run (older checkpoints, or the model could not answer); the reducer then
     /// uses the per-chunk model tasks and the transcript rules instead.
@@ -936,16 +940,29 @@ public actor MeetingAnalysisPipeline {
         if let session, !ComputeEnvironment.needsReload(session.placement) {
             let reduced = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
                 meetingDate: meetingDate, timeZone: TimeZone(identifier: timezone) ?? .current)
+            // The model only picks and lightly edits sentences that already pass the overview rules.
+            let overviewTurns = checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns)
+            let overviewNames = MinutesBuilder.overviewNames(turns: overviewTurns, participants: participants,
+                                                             speakerNames: [:], tasks: reduced.tasks)
             let facts = Array(reduced.discussion.filter {
-                MeetingAnalysisReducer.isSummaryContext($0.text) && !HindiText.looksHindi($0.text)
-                    && !$0.evidence.isEmpty && $0.text.utf8.count <= 240
+                MinutesBuilder.isUsableOverviewSentence($0.text, turns: overviewTurns, names: overviewNames)
+                    && !$0.evidence.isEmpty && $0.text.utf8.count <= 280
             }.prefix(10))
-            if facts.count >= 3 {
+            if !facts.isEmpty {
                 do {
-                    let ranked = try session.rankOverviewFacts(facts.map(\.text))
-                    var seen = Set<Int>()
-                    let selected = ranked.filter { facts.indices.contains($0) && seen.insert($0).inserted }
-                    checkpoint.rankedOverviewFacts = selected.isEmpty ? nil : selected.prefix(3).map { facts[$0] }
+                    let outcomes = reduced.decisions + reduced.tasks.map {
+                        SupportedPoint(text: MinutesComposer.taskLine($0), evidence: $0.evidence)
+                    }
+                    let started = Date()
+                    if let draft = try session.draftOverviewContext(facts, transcript: overviewTurns,
+                                                                    outcomes: Array(outcomes.prefix(8))) {
+                        var seen = Set<Int>()
+                        let selected = Array(draft.filter { facts.indices.contains($0.index) && seen.insert($0.index).inserted }
+                            .prefix(3))
+                        checkpoint.rankedOverviewFacts = selected.isEmpty ? nil : selected.map { facts[$0.index] }
+                        checkpoint.draftedOverviewLines = selected.isEmpty ? nil : selected.map(\.text)
+                    }
+                    lastStageTimings.overviewStepMs = elapsedMs(started)
                 } catch is CancellationError {
                     throw CancellationError()
                 } catch {

@@ -23,6 +23,78 @@ enum MinutesBuilder {
         Assembler(input).run()
     }
 
+    // MARK: - Overview sentence rules
+
+    /// People the transcript names. `explicit` holds attendees, speaker names and task owners; `vocatives`
+    /// holds capitalized words used to address someone ("Maya, ..."). `owners` are the people who own a task.
+    struct OverviewNames {
+        var explicit: Set<String> = []
+        var vocatives: Set<String> = []
+        var owners: Set<String> = []
+    }
+
+    private static let vocativeStoplist: Set<String> = [
+        "okay", "yeah", "yes", "thanks", "thank", "right", "well", "sure", "hello", "great", "good", "perfect",
+        "also", "actually", "basically", "however", "then", "first", "next", "finally", "now", "today", "again",
+        "sorry", "please", "nice", "cool", "awesome", "exactly", "absolutely", "definitely", "fine", "alright",
+        "anyway", "honestly", "obviously", "usually", "maybe", "perhaps", "hopefully", "meanwhile", "otherwise",
+        "overall", "still", "since", "because", "hence", "thus", "and", "but", "so", "tomorrow", "yesterday",
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"
+    ]
+
+    private static func nameParts(_ value: String) -> [String] {
+        value.split { !$0.isLetter }.map { $0.lowercased() }.filter { $0.count > 1 }
+    }
+
+    static func overviewNames(turns: [AnalysisTurn], participants: [String], speakerNames: [String: String],
+                              tasks: [SuggestedTask]) -> OverviewNames {
+        var names = OverviewNames()
+        for value in participants + Array(speakerNames.values) where !SpeakerNameInference.isGenericLabel(value) {
+            names.explicit.formUnion(nameParts(value))
+        }
+        let vocative = try? NSRegularExpression(pattern: #"(?:^|[.!?]\s+)([A-Z][a-z]{2,}),\s"#)
+        for turn in turns {
+            if let label = turn.speaker, !SpeakerNameInference.isGenericLabel(label) {
+                names.explicit.formUnion(nameParts(label))
+            }
+            let text = turn.text as NSString
+            vocative?.enumerateMatches(in: turn.text, range: NSRange(location: 0, length: text.length)) { match, _, _ in
+                guard let match = match, match.numberOfRanges > 1 else { return }
+                let word = text.substring(with: match.range(at: 1)).lowercased()
+                if !vocativeStoplist.contains(word) { names.vocatives.insert(word) }
+            }
+        }
+        for task in tasks {
+            guard let owner = task.owner else { continue }
+            let parts = nameParts(owner)
+            names.explicit.formUnion(parts)
+            names.owners.formUnion(parts)
+        }
+        return names
+    }
+
+    /// One overview context sentence must read as a statement about the meeting. It is rejected when it opens
+    /// with a connective or filler, copies a transcript sentence, is a question or an instruction, or names a
+    /// person who owns no task (the recognizer can mishear names, and the overview credits nobody the action list
+    /// does not). The model's copy edit and the deterministic candidates share this check.
+    static func isUsableOverviewSentence(_ text: String, turns: [AnalysisTurn], names: OverviewNames) -> Bool {
+        let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleaned.isEmpty, !HindiText.looksHindi(cleaned) else { return false }
+        let connective = #"(?i)^\W*(?:and|so|but|also|then|okay|ok|basically|however|right|yeah)\b"#
+        let meetingTalk = #"(?i)^\W*(?:we (?:are discussing|need to|will proceed)|agenda to discuss)\b"#
+        guard MinutesRegex.firstMatch(connective, in: cleaned) == nil,
+              MeetingAnalysisReducer.isSummaryContext(cleaned),
+              !MinutesRegex.matches(meetingTalk, in: cleaned),
+              !MeetingAnalysisReducer.isTranscriptCopy(text: cleaned, turns: turns) else { return false }
+        for word in cleaned.split(whereSeparator: { !$0.isLetter }) {
+            let lower = word.lowercased()
+            let capitalized = word.first?.isUppercase == true
+            let named = capitalized && (names.explicit.contains(lower) || names.vocatives.contains(lower))
+            if named && !names.owners.contains(lower) { return false }
+        }
+        return true
+    }
+
     // MARK: - Phrase helpers
 
     /// A discussion point that trails off ("So, X is so...") or repeats a transcript sentence that starts like
@@ -357,9 +429,11 @@ enum MinutesBuilder {
             let attendees = AttendeeSuggester.suggest(turns: input.turns, tasks: input.tasks,
                                                      participants: input.participants, speakerNames: input.speakerNames)
             let next = NextMeetingFinder.find(turns: input.turns, meetingDate: input.meetingDate, timeZone: input.timeZone)
-            let summary = buildSummary(topics: topics, issues: issues)
+            let statements = buildSummary(topics: topics, issues: issues)
+            let summary = statements.map(\.text).joined(separator: " ")
             return MinutesContent(executiveSummary: summary, topics: topics, resolutions: resolutions, actions: actions,
-                                  openIssues: issues, suggestedAttendees: attendees, nextMeeting: next)
+                                  openIssues: issues, suggestedAttendees: attendees, nextMeeting: next,
+                                  summaryStatements: statements)
         }
 
         // MARK: Resolutions
@@ -563,39 +637,84 @@ enum MinutesBuilder {
             return names
         }
 
-        func buildSummary(topics: [MinutesTopic], issues: [MinutesOpenIssue]) -> String {
-            let titles = topics.prefix(5).map { $0.title }
-            var phrases: [String] = []
-            for decision in input.decisions where !HindiText.looksHindi(decision.text) {
-                phrases.append(MinutesBuilder.shortPhrase(decision.text))
+        /// The overview, one cited statement at a time: up to three grounded discussion sentences (blockers and
+        /// rationale first, then the model's ranked facts), the topics, the decisions, one sentence grouping the
+        /// follow-up work, and the subjects that remain open. Every statement keeps the excerpts it rests on, and a
+        /// source whose excerpt is not in its cited turn is left out.
+        func buildSummary(topics: [MinutesTopic], issues: [MinutesOpenIssue]) -> [MinutesSummaryStatement] {
+            func hasTranscriptEvidence(_ evidence: [SourceEvidence]) -> Bool {
+                !evidence.isEmpty && evidence.allSatisfy { item in
+                    guard let index = indexByID[item.turnID],
+                          !item.quote.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+                    return input.turns[index].text.contains(item.quote)
+                }
             }
-            var subjects: [String] = []
-            for issue in issues where issue.topic != nil && !HindiText.looksHindi(issue.subject) && issue.subject.count <= 60 {
-                subjects.append(issue.subject)
+
+            let coveredTopics = Array(topics.filter { hasTranscriptEvidence($0.evidence) }.prefix(5))
+            let decisions = input.decisions.filter { !HindiText.looksHindi($0.text) && hasTranscriptEvidence($0.evidence) }
+            let tasks = input.tasks.filter { hasTranscriptEvidence($0.evidence) }
+            let namedIssues = issues.filter {
+                $0.topic != nil && !HindiText.looksHindi($0.subject) && $0.subject.count <= 60
+                    && !MinutesRegex.matches(#"(?i)^\W*(?:if|whether)\b"#, in: $0.subject)
+                    && !MinutesComposer.words($0.subject).subtracting(["we", "it", "they", "this", "that"]).isEmpty
+                    && hasTranscriptEvidence($0.evidence)
             }
-            var overview = MinutesComposer.executiveSummary(names: summaryNames(), topics: Array(titles),
-                decisionPhrases: phrases, tasks: input.tasks, openSubjects: subjects)
-            let untopical = issues.filter { $0.topic == nil }.count
-            if untopical > 0 {
-                if !overview.isEmpty { overview += " " }
-                overview += untopical == 1 ? "One open question still needs an answer."
-                    : "\(untopical) open questions still need answers."
+
+            var statements: [MinutesSummaryStatement] = []
+            func append(_ text: String, evidence: [SourceEvidence]) {
+                guard !text.isEmpty else { return }
+                statements.append(MinutesSummaryStatement(text: text, evidence: MinutesComposer.unique(evidence)))
             }
-            guard titles.isEmpty || !input.rankedDiscussion.isEmpty else { return overview }
-            let outcomeTurns = Set((input.decisions.flatMap(\.evidence) + input.openIssues.flatMap(\.evidence)
-                + input.tasks.flatMap(\.evidence)).map(\.turnID))
+
+            let outcomeTurns = Set((decisions.flatMap(\.evidence) + issues.flatMap(\.evidence)
+                + tasks.flatMap(\.evidence)).map(\.turnID))
+            // Status and rationale matter even when the model ranking is unavailable or misses them; a topic label
+            // alone does not say that something is blocked or why.
+            let priorityContext = input.discussion.filter { point in
+                MinutesRegex.firstMatch(
+                    #"(?i)\b(?:blocked|blocker|at risk|behind schedule|waiting (?:on|for)|because|due to)\b"#,
+                    in: point.text) != nil
+            }
+            let candidates = priorityContext + input.rankedDiscussion
+                + (coveredTopics.isEmpty || !input.rankedDiscussion.isEmpty ? input.discussion : [])
+            let people = MinutesBuilder.overviewNames(turns: input.turns, participants: input.participants,
+                                                      speakerNames: input.speakerNames, tasks: input.tasks)
             var selectedText = Set<String>()
-            let context = (input.rankedDiscussion + input.discussion).filter { point in
-                !HindiText.looksHindi(point.text) && !point.evidence.isEmpty
-                    && MeetingAnalysisReducer.isSummaryContext(point.text)
-                    && point.evidence.contains { !outcomeTurns.contains($0.turnID) }
+            let context = candidates.filter { point in
+                !HindiText.looksHindi(point.text) && hasTranscriptEvidence(point.evidence)
+                    && MinutesBuilder.isUsableOverviewSentence(point.text, turns: input.turns, names: people)
                     && !MinutesBuilder.isSpokenFragment(point.text, turns: input.turns)
+                    && point.evidence.contains { !outcomeTurns.contains($0.turnID) }
                     && selectedText.insert(MeetingAnalysisReducer.clauseKey(point.text)).inserted
-            }.prefix(2).map { point in
+            }.prefix(3)
+            for point in context {
                 let text = point.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                return text.last.map { ".!?".contains($0) } == true ? text : text + "."
+                append(text.last.map { ".!?".contains($0) } == true ? text : text + ".", evidence: point.evidence)
             }
-            return (Array(context) + [overview]).filter { !$0.isEmpty }.joined(separator: " ")
+
+            let names = summaryNames()
+            append(MinutesComposer.executiveSummary(names: names, topics: coveredTopics.map(\.title),
+                decisionPhrases: [], tasks: [], openSubjects: []), evidence: coveredTopics.flatMap(\.evidence))
+            append(MinutesComposer.executiveSummary(names: names, topics: [],
+                decisionPhrases: decisions.map { MinutesBuilder.shortPhrase($0.text) }, tasks: [], openSubjects: []),
+                evidence: decisions.flatMap(\.evidence))
+            // Owners and deadlines stay on the individual actions; the overview names the work once.
+            let grouped = Array(tasks.prefix(4))
+            let nextSteps = grouped.map { task -> String in
+                let title = MinutesComposer.actionTitle(task.title)
+                let withoutDeadline = ActionExtractor.splitDeadline(title).text
+                return HindiText.lowercaseFirst(MinutesComposer.stripPeriod(withoutDeadline))
+            }.filter { !$0.isEmpty }
+            if !nextSteps.isEmpty {
+                append(MinutesComposer.followUpSentence(nextSteps), evidence: grouped.flatMap(\.evidence))
+            }
+            if tasks.count > 4 {
+                append("The action list contains \(tasks.count - 4) more items.",
+                       evidence: tasks.dropFirst(4).flatMap(\.evidence))
+            }
+            append(MinutesComposer.executiveSummary(names: [], topics: [], decisionPhrases: [], tasks: [],
+                openSubjects: namedIssues.map(\.subject)), evidence: namedIssues.flatMap(\.evidence))
+            return statements
         }
     }
 }

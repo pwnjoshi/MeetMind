@@ -83,6 +83,41 @@ enum MinutesComposer {
         return joined
     }
 
+    /// An action title without spoken tag questions: "Compare the vendors, right, which is cheaper" ->
+    /// "Compare the vendors, which is cheaper"; "Send the totals, okay" -> "Send the totals".
+    static func actionTitle(_ title: String) -> String {
+        let tags = #"(?i),\s*(?:right|okay|ok|you know)\s*(?=,|$)"#
+        var text = MinutesRegex.replace(tags, in: title)
+        text = MinutesRegex.replace(#"^,\s*"#, in: text)
+        text = MinutesRegex.replace(#",\s*,"#, in: text, with: ",")
+        return text.trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ",")))
+    }
+
+    private static let followUpGerunds: [String: String] = [
+        "book": "booking", "check": "checking", "collect": "collecting", "compare": "comparing",
+        "complete": "completing", "continue": "continuing", "draft": "drafting", "evaluate": "evaluating",
+        "finalize": "finalizing", "finish": "finishing", "fix": "fixing", "narrow": "narrowing", "plan": "planning",
+        "prepare": "preparing", "refine": "refining", "research": "researching", "review": "reviewing",
+        "schedule": "scheduling", "send": "sending", "share": "sharing", "test": "testing", "update": "updating",
+        "write": "writing"
+    ]
+
+    /// One sentence for the overview that groups the follow-up work without owners or deadlines (those stay on
+    /// the individual actions): "Follow-up work covers preparing the agenda and sending the deck." When a title
+    /// does not start with a known verb, "Next steps are to prepare the agenda and ...".
+    static func followUpSentence(_ titles: [String]) -> String {
+        guard !titles.isEmpty else { return "" }
+        let phrases = titles.compactMap { title -> String? in
+            let words = title.split(separator: " ", maxSplits: 1)
+            guard words.count == 2, let gerund = followUpGerunds[words[0].lowercased()] else { return nil }
+            return gerund + " " + words[1]
+        }
+        if phrases.count == titles.count {
+            return "Follow-up work covers " + list(phrases) + "."
+        }
+        return "Next steps are to " + list(titles) + "."
+    }
+
     /// "Pawan will prepare the agenda by Friday". A deadline written inside the title is moved out of it, so the
     /// deadline is said once.
     static func taskLine(_ task: SuggestedTask) -> String {
@@ -97,7 +132,7 @@ enum MinutesComposer {
                 if spoken == nil { spoken = found }
             }
         }
-        let title = HindiText.lowercaseFirst(base)
+        let title = HindiText.lowercaseFirst(actionTitle(base))
         var line: String
         if let owner = task.owner { line = owner + " will " + title } else { line = "To do: " + title }
         if let deadline = spoken {
