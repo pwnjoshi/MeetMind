@@ -4,6 +4,10 @@ import SwiftUI
 public struct OnboardingContainerView: View {
     @Environment(AppState.self) private var appState
     @State private var viewModel: OnboardingViewModel
+    /// Stage shown before the latest change; read while rendering the new stage to pick its transition.
+    @State private var previousStage: OnboardingStage = .carousel
+    /// Leaving the carousel follows the Figma prototype: Skip dissolves, Get Started Smart Animates.
+    @State private var carouselExitAnimation: Animation = OnboardingMotion.getStarted
     
     public init(permissionsService: PermissionsServiceProtocol = SystemPermissionsService()) {
         _viewModel = State(initialValue: OnboardingViewModel(permissionsService: permissionsService))
@@ -13,14 +17,13 @@ public struct OnboardingContainerView: View {
         Group {
             switch viewModel.currentStage {
             case .carousel:
-                OnboardingWelcomeView(viewModel: viewModel)
-                    .transition(.asymmetric(
-                        insertion: .opacity,
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
+                OnboardingWelcomeView(viewModel: viewModel) { animation in
+                    carouselExitAnimation = animation
+                }
+                .transition(.opacity)
             case .verifyEmail:
                 WelcomeAndSignInView(viewModel: viewModel)
-                    .transition(.asymmetric(
+                    .transition(previousStage == .carousel ? AnyTransition.opacity : AnyTransition.asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
@@ -38,7 +41,10 @@ public struct OnboardingContainerView: View {
                     ))
             }
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.82), value: viewModel.currentStage)
+        .animation(stageAnimation, value: viewModel.currentStage)
+        .onChange(of: viewModel.currentStage) { _, stage in
+            previousStage = stage
+        }
         .onAppear {
             viewModel.onCompletion = { profile in
                 if let data = try? JSONEncoder().encode(profile) {
@@ -52,6 +58,14 @@ public struct OnboardingContainerView: View {
                 appState.completeOnboarding()
             }
         }
+    }
+}
+
+private extension OnboardingContainerView {
+    var stageAnimation: Animation {
+        previousStage == .carousel && viewModel.currentStage != .carousel
+            ? carouselExitAnimation
+            : .spring(response: 0.45, dampingFraction: 0.82)
     }
 }
 

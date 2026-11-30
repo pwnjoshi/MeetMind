@@ -1,159 +1,306 @@
 import SwiftUI
 
-/// Slide card display for Onboarding Welcome Carousel
-public struct CarouselCardView: View {
-    public let slide: OnboardingSlide
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var waveformPhase = 0
-    @State private var showsMinutesCheck = false
+// Onboarding illustrations, built from Figma "O1/O2/O3 · Onboarding" (file Tar6q6zhuhMDIOBlSKzkdI,
+// frames 2293:13678, 2293:13722, 2293:13760) and the animated components they use:
+// "Empty state · Meetings · Waveform card" (1774:44) and "Empty state · Actions · Assigned to Me" (1773:2383).
+// Coordinates are Figma points. The canvas is the 402 × 433 band of the 402 × 874 frame that sits
+// between the Skip row (ends at y 107) and the title (starts at y 540).
 
-    private let waveformPhases: [[CGFloat]] = [
+enum OnboardingPalette {
+    /// brand/neel #4F46E5
+    static let brand = Color(red: 79 / 255, green: 70 / 255, blue: 229 / 255)
+    static let inactiveDot = Color(red: 60 / 255, green: 60 / 255, blue: 67 / 255).opacity(0.2)
+    static let secondaryText = Color(red: 60 / 255, green: 60 / 255, blue: 67 / 255).opacity(0.6)
+    static let halo = Color(red: 238 / 255, green: 238 / 255, blue: 1)
+    static let violetGlow = Color(red: 109 / 255, green: 91 / 255, blue: 1)
+    static let pinkGlow = Color(red: 1, green: 95 / 255, blue: 162 / 255)
+    static let cyanGlow = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)
+    static let badgeRing = Color(red: 242 / 255, green: 242 / 255, blue: 247 / 255)
+    static let recordRed = Color(red: 1, green: 59 / 255, blue: 48 / 255)
+    static let skeletonLine = Color(red: 199 / 255, green: 199 / 255, blue: 204 / 255)
+    static let chipText = Color(red: 51 / 255, green: 51 / 255, blue: 56 / 255)
+    static let chipIcon = Color(red: 0.2, green: 0.6, blue: 0.35)
+}
+
+enum OnboardingMotion {
+    /// Continue between pages: Smart Animate, ease in and out, 0.45 s.
+    static let pageChange = Animation.easeInOut(duration: 0.45)
+    /// Get Started to the welcome screen: Smart Animate, ease in and out, 0.5 s.
+    static let getStarted = Animation.easeInOut(duration: 0.5)
+    /// Skip to the welcome screen: Dissolve, ease out, 0.25 s.
+    static let skip = Animation.easeOut(duration: 0.25)
+}
+
+/// Halo, ring, glows and the page's illustration. Halo and glows are shared between pages and drift
+/// to each page's position and size; the illustration itself cross-fades.
+struct OnboardingIllustrationCanvas: View {
+    static let size = CGSize(width: 402, height: 433)
+    let pageIndex: Int
+    let onRecordingCardTap: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(pageIndex: Int, onRecordingCardTap: @escaping () -> Void = {}) {
+        self.pageIndex = pageIndex
+        self.onRecordingCardTap = onRecordingCardTap
+    }
+
+    private struct Backdrop {
+        let glowCenter: CGPoint
+        let glowColor: Color
+        let secondGlowCenter: CGPoint
+        let haloDiameter: CGFloat
+        let ringDiameter: CGFloat
+    }
+
+    private static let backdrops: [Backdrop] = [
+        Backdrop(glowCenter: CGPoint(x: 90, y: 103), glowColor: OnboardingPalette.violetGlow,
+                 secondGlowCenter: CGPoint(x: 426, y: 299), haloDiameter: 320, ringDiameter: 380),
+        Backdrop(glowCenter: CGPoint(x: 310, y: 83), glowColor: OnboardingPalette.pinkGlow,
+                 secondGlowCenter: CGPoint(x: 294, y: 307), haloDiameter: 339.2, ringDiameter: 357.2),
+        Backdrop(glowCenter: CGPoint(x: 190, y: 243), glowColor: OnboardingPalette.violetGlow,
+                 secondGlowCenter: CGPoint(x: 366, y: 243), haloDiameter: 300.8, ringDiameter: 402.8)
+    ]
+    private static let artworkCenter = CGPoint(x: 201, y: 203)
+
+    var body: some View {
+        let backdrop = Self.backdrops[min(max(pageIndex, 0), Self.backdrops.count - 1)]
+        ZStack(alignment: .topLeading) {
+            Circle()
+                .fill(backdrop.glowColor.opacity(0.28))
+                .frame(width: 300, height: 300)
+                .blur(radius: 45)
+                .position(backdrop.glowCenter)
+            Circle()
+                .fill(OnboardingPalette.cyanGlow.opacity(0.18))
+                .frame(width: 260, height: 260)
+                .blur(radius: 45)
+                .position(backdrop.secondGlowCenter)
+            Circle()
+                .fill(OnboardingPalette.halo)
+                .frame(width: backdrop.haloDiameter, height: backdrop.haloDiameter)
+                .position(Self.artworkCenter)
+            Circle()
+                .strokeBorder(OnboardingPalette.brand.opacity(0.1), lineWidth: 1.5)
+                .frame(width: backdrop.ringDiameter, height: backdrop.ringDiameter)
+                .position(Self.artworkCenter)
+
+            artwork
+                .id(pageIndex)
+                .transition(.opacity)
+        }
+        .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
+        .animation(reduceMotion ? nil : OnboardingMotion.pageChange, value: pageIndex)
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var artwork: some View {
+        switch pageIndex {
+        case 0:
+            // Tapping the waveform card also moves to O2 in the prototype.
+            RecordingWaveformIllustration(animates: !reduceMotion)
+                .onTapGesture(perform: onRecordingCardTap)
+                .scaleEffect(1.6)
+                .position(Self.artworkCenter)
+        case 1:
+            MinutesDocumentIllustration(animates: !reduceMotion)
+                .scaleEffect(2.1)
+                .position(x: 62 + 147, y: 56 + 147)
+        default:
+            VidurConversationIllustration()
+        }
+    }
+}
+
+/// "Empty state · Meetings · Waveform card", 200 × 150 at 1×. Loops Phase 1 → 2 → 3 → 1;
+/// each step waits 0.05 s and then Smart Animates for 0.6 s, ease in and out.
+private struct RecordingWaveformIllustration: View {
+    let animates: Bool
+    @State private var phase = 0
+
+    private static let barHeights: [[CGFloat]] = [
         [10, 22, 34, 18, 40, 26, 14, 30, 12],
         [18, 34, 20, 38, 22, 36, 26, 16, 24],
         [26, 14, 38, 28, 16, 30, 40, 20, 34]
     ]
-    private let barOpacities = [0.35, 0.43, 0.51, 0.59, 0.68, 0.76, 0.84, 0.92, 1.0]
-    
-    public init(slide: OnboardingSlide) {
-        self.slide = slide
-    }
-    
-    public var body: some View {
-        VStack(spacing: 0) {
-            illustration
-                .accessibilityHidden(true)
-                .padding(.bottom, 26)
-            Text(slide.title)
-                .font(.system(size: 29, weight: .bold))
-                .foregroundStyle(.primary)
-                .multilineTextAlignment(.center)
-            Text(slide.subtitle)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .lineSpacing(3)
-                .padding(.top, 10)
-                .padding(.horizontal, 24)
-            Spacer(minLength: 12)
+    private static let barOpacities: [Double] = [0.35, 0.43, 0.51, 0.59, 0.68, 0.76, 0.84, 0.92, 1]
+    private static let badgeDiameters: [CGFloat] = [36, 40, 36]
+
+    var body: some View {
+        let badge = Self.badgeDiameters[phase]
+        ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.white.opacity(0.6))
+                .frame(width: 132, height: 92)
+                .rotationEffect(.degrees(-6))
+                .position(x: 112.447, y: 60.847)
+            RoundedRectangle(cornerRadius: 22)
+                .fill(Color.white)
+                .frame(width: 140, height: 96)
+                .shadow(color: .black.opacity(0.1), radius: 11, y: 8)
+                .position(x: 100, y: 82)
+            ForEach(0..<9, id: \.self) { index in
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(OnboardingPalette.brand.opacity(Self.barOpacities[index]))
+                    .frame(width: 6, height: Self.barHeights[phase][index])
+                    .position(x: 52 + CGFloat(index) * 12, y: 82)
+            }
+            ZStack {
+                Circle().fill(OnboardingPalette.badgeRing).frame(width: badge + 8, height: badge + 8)
+                Circle().fill(OnboardingPalette.recordRed).frame(width: badge, height: badge)
+                Image(systemName: "mic.fill")
+                    .font(.system(size: 17))
+                    .foregroundStyle(.white)
+            }
+            .position(x: 164, y: 124)
         }
-        .padding(.horizontal, 20)
+        .frame(width: 200, height: 150, alignment: .topLeading)
+        .contentShape(Rectangle())
+        .task(id: animates) {
+            phase = 0
+            guard animates else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+                withAnimation(.easeInOut(duration: 0.6)) { phase = (phase + 1) % 3 }
+                do { try await Task.sleep(for: .milliseconds(600)) } catch { return }
+            }
+        }
+    }
+}
+
+/// "Empty state · Actions · Assigned to Me", 140 × 140 at 1×. Phase 1 (no badge) waits 0.4 s, the
+/// check pops to Phase 2 (0.35 s ease out) and settles to Phase 3 (0.2 s); the card then floats
+/// between Phase 3 and Phase 4, 1.4 s each way with a 1 s rest at Phase 3.
+private struct MinutesDocumentIllustration: View {
+    let animates: Bool
+    @State private var phase = 0
+
+    private struct Phase {
+        let cardTop: CGFloat
+        let badgeDiameter: CGFloat
+        let badgeCenterY: CGFloat
+        let badgeOpacity: Double
     }
 
-    private var illustration: some View {
-        GeometryReader { geometry in
-            let scale = max(0, min(geometry.size.width, geometry.size.height, 380)) / 380
+    private static let phases: [Phase] = [
+        Phase(cardTop: 22, badgeDiameter: 1, badgeCenterY: 108, badgeOpacity: 0),
+        Phase(cardTop: 20, badgeDiameter: 40, badgeCenterY: 106, badgeOpacity: 1),
+        Phase(cardTop: 22, badgeDiameter: 34, badgeCenterY: 108, badgeOpacity: 1),
+        Phase(cardTop: 18, badgeDiameter: 36, badgeCenterY: 104, badgeOpacity: 1)
+    ]
+
+    var body: some View {
+        let current = Self.phases[phase]
+        ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.white)
+                .frame(width: 72, height: 90)
+                .overlay(alignment: .topLeading) { documentLines }
+                .shadow(color: .black.opacity(0.1), radius: 9, y: 6)
+                .position(x: 66, y: current.cardTop + 45)
+            // The badge is drawn at Phase 2 size and scaled, so the glyph scales with it
+            // (18 / 15 / 16 pt glyphs on 40 / 34 / 36 pt badges in Figma).
             ZStack {
-                Image("OnboardingHalo").resizable().frame(width: 320, height: 320)
-                Image("OnboardingRing").resizable().frame(width: 380, height: 380)
-                switch slide.id {
-                case 0: recordingArtwork
-                case 1: minutesArtwork
-                default: vidurArtwork
-                }
+                Circle().fill(OnboardingPalette.badgeRing).frame(width: 46, height: 46)
+                Circle().fill(OnboardingPalette.brand).frame(width: 40, height: 40)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 18))
+                    .foregroundStyle(.white)
             }
-            .frame(width: 380, height: 380)
-            .scaleEffect(scale)
-            .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+            .scaleEffect(current.badgeDiameter / 40)
+            .opacity(current.badgeOpacity)
+            .position(x: 98, y: current.badgeCenterY)
         }
-        .task(id: reduceMotion) {
-            waveformPhase = 0
-            showsMinutesCheck = reduceMotion
-            guard !reduceMotion else { return }
-            if slide.id == 1 {
-                do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.78)) {
-                    showsMinutesCheck = true
-                }
+        .frame(width: 140, height: 140, alignment: .topLeading)
+        .task(id: animates) {
+            guard animates else {
+                phase = 2
                 return
             }
-            guard slide.id == 0 else { return }
-            while !Task.isCancelled {
-                do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
-                withAnimation(.easeInOut(duration: 0.32)) {
-                    waveformPhase = (waveformPhase + 1) % waveformPhases.count
+            phase = 0
+            do {
+                try await Task.sleep(for: .milliseconds(400))
+                withAnimation(.easeOut(duration: 0.35)) { phase = 1 }
+                try await Task.sleep(for: .milliseconds(360))
+                withAnimation(.easeInOut(duration: 0.2)) { phase = 2 }
+                try await Task.sleep(for: .milliseconds(200))
+                while !Task.isCancelled {
+                    try await Task.sleep(for: .milliseconds(1000))
+                    withAnimation(.easeInOut(duration: 1.4)) { phase = 3 }
+                    try await Task.sleep(for: .milliseconds(1410))
+                    withAnimation(.easeInOut(duration: 1.4)) { phase = 2 }
+                    try await Task.sleep(for: .milliseconds(1400))
                 }
+            } catch {
+                return
             }
         }
     }
 
-    private var recordingArtwork: some View {
-        ZStack {
-                RoundedRectangle(cornerRadius: 32)
-                    .fill(Color.white.opacity(0.6))
-                    .frame(width: 211.2, height: 147.2)
-                    .rotationEffect(.degrees(-6))
-                    .offset(x: 20, y: -23)
-                RoundedRectangle(cornerRadius: 35.2)
-                    .fill(.white)
-                    .frame(width: 224, height: 153.6)
-                    .shadow(color: .black.opacity(0.1), radius: 17.6, y: 12.8)
-                    .offset(y: 11.2)
-                HStack(spacing: 9.6) {
-                    ForEach(barOpacities.indices, id: \.self) { index in
-                        Capsule()
-                            .fill(Color(hex: "#4F46E5").opacity(barOpacities[index]))
-                            .frame(width: 9.6, height: waveformPhases[waveformPhase][index] * 1.6)
-                    }
-                }
-                .offset(y: 11.2)
-                Image("OnboardingMic")
-                    .resizable()
-                    .frame(width: 70.4, height: 70.4)
-                    .overlay {
-                        Image(systemName: "mic").font(.system(size: 27)).foregroundStyle(.white)
-                    }
-                    .scaleEffect(waveformPhase == 1 ? 1.09 : 1)
-                    .offset(x: 102.4, y: 78.4)
+    private var documentLines: some View {
+        ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 3).fill(OnboardingPalette.skeletonLine)
+                .frame(width: 30, height: 6).offset(x: 14, y: 16)
+            RoundedRectangle(cornerRadius: 3).fill(OnboardingPalette.skeletonLine.opacity(0.7))
+                .frame(width: 44, height: 4).offset(x: 14, y: 30)
+            RoundedRectangle(cornerRadius: 3).fill(OnboardingPalette.skeletonLine.opacity(0.7))
+                .frame(width: 38, height: 4).offset(x: 14, y: 44)
+            RoundedRectangle(cornerRadius: 3).fill(OnboardingPalette.skeletonLine.opacity(0.7))
+                .frame(width: 26, height: 4).offset(x: 14, y: 58)
         }
     }
+}
 
-    private var minutesArtwork: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            ForEach([CGFloat(63), 92, 80, 54], id: \.self) { width in
-                Capsule()
-                    .fill(Color(uiColor: .systemGray4))
-                    .frame(width: width, height: width == 63 ? 12 : 8)
-            }
-        }
-        .padding(.top, 34)
-        .padding(.leading, 30)
-        .frame(width: 151, height: 189, alignment: .topLeading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 33))
-        .shadow(color: .black.opacity(0.10), radius: 18, y: 10)
-        .overlay(alignment: .bottomTrailing) {
-            Image("OnboardingCheck")
-                .resizable()
-                .frame(width: 50, height: 50)
-                .overlay { Image(systemName: "checkmark").foregroundStyle(.white) }
-                .scaleEffect(showsMinutesCheck ? 1 : 0.04)
-                .offset(x: 16, y: 16)
-        }
-    }
-
-    private var vidurArtwork: some View {
-        VStack(spacing: 14) {
+/// O3 conversation: question, Vidur's answer and the on-device chip. They have no counterpart on
+/// O2, so Smart Animate fades them in with the page.
+private struct VidurConversationIllustration: View {
+    var body: some View {
+        ZStack(alignment: .topLeading) {
             Text("Was the budget approved?")
-                .padding(.horizontal, 17).padding(.vertical, 12)
+                .font(.system(size: 16))
                 .foregroundStyle(.white)
-                .background(Theme.Colors.manentAccent, in: Capsule())
-                .frame(maxWidth: .infinity, alignment: .trailing)
-            VStack(alignment: .leading, spacing: 10) {
-                Label("Vidur", systemImage: "sparkles")
-                    .font(.footnote.bold()).foregroundStyle(Theme.Colors.manentAccent)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(width: 236, alignment: .leading)
+                .background(OnboardingPalette.brand, in: RoundedRectangle(cornerRadius: 22))
+                .shadow(color: .black.opacity(0.08), radius: 9, y: 6)
+                .offset(x: 126, y: 93)
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 4) {
+                    Image(systemName: "sparkles").font(.system(size: 12))
+                    Text("Vidur").font(.system(size: 13, weight: .semibold))
+                }
+                .foregroundStyle(OnboardingPalette.brand)
                 Text("Not yet. It’s waiting for the Finance estimate.")
+                    .font(.system(size: 16))
+                    .foregroundStyle(.black)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
             .frame(width: 262, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 22))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Label("Stays on this iPhone", systemImage: "doc.text")
-                .font(.footnote.weight(.semibold))
-                .padding(12)
-                .background(.white, in: Capsule())
-                .padding(.top, 8)
+            .background(Color.white, in: RoundedRectangle(cornerRadius: 22))
+            .shadow(color: .black.opacity(0.08), radius: 9, y: 6)
+            .offset(x: 40, y: 150)
+
+            HStack(spacing: 6) {
+                Image(systemName: "doc.text")
+                    .font(.system(size: 13))
+                    .foregroundStyle(OnboardingPalette.chipIcon)
+                Text("Stays on this iPhone")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(OnboardingPalette.chipText)
+            }
+            .padding(.leading, 12)
+            .padding(.trailing, 14)
+            .padding(.vertical, 7)
+            .background(Color.white, in: Capsule())
+            .shadow(color: .black.opacity(0.08), radius: 9, y: 6)
+            .offset(x: 113, y: 262)
         }
-        .frame(width: 322)
-        .shadow(color: .black.opacity(0.08), radius: 10, y: 5)
+        .frame(width: OnboardingIllustrationCanvas.size.width,
+               height: OnboardingIllustrationCanvas.size.height,
+               alignment: .topLeading)
     }
 }
