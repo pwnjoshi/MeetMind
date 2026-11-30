@@ -686,11 +686,13 @@ public enum MeetingAnalysisReducer {
         return found.count == 1 ? found[0] : nil
     }
 
-    /// True when the speaker talks about themself: "I'll send it", "Actually, I want that I should take the UI".
+    /// True when the speaker is the one who will do the work: "I'll send it", "Actually, I want that I should take
+    /// the UI". "I want you to ..." asks someone else, so it is not one.
     static func isFirstPersonLine(_ sentence: String) -> Bool {
         let text = ActionExtractor.core(sentence).lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
-        let pattern = #"^(?:(?:actually|honestly|basically|personally)[,]?\s+)?(?:i|i'll|i'd|i'm|i've|let\s+me)\b"#
-        return text.range(of: pattern, options: .regularExpression) != nil
+        let lead = #"^(?:(?:actually|honestly|basically|personally)[,]?\s+)?"#
+        let selfForms = #"(?:i'll|i\s+will|i'm\s+going\s+to|i\s+am\s+going\s+to|let\s+me|i\s+(?:should|can|could|shall|must)|i\s+(?:want|need|would\s+like)\s+to|i'd\s+like\s+to|i\s+(?:want|think|feel|wish)\s+(?:that\s+)?i)\b"#
+        return text.range(of: lead + selfForms, options: .regularExpression) != nil
     }
 
     private static func namedIn(_ sentence: String, _ name: String) -> Bool {
