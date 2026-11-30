@@ -458,6 +458,75 @@ final class TaskFindingTests: XCTestCase {
             participants: ["Neha"], agenda: nil)
         XCTAssertNil(checkpoint.taskFindings)
     }
+
+    /// At "serious" heat the model refuses work. The steps wait for the phone to cool, and a call that fails because
+    /// the phone heated up during it is tried again, so the model's tasks aren't lost to heat.
+    func testTaskStepsWaitForThePhoneToCoolInsteadOfFailing() async throws {
+        let heat = HeatSensor(warmChecks: 2)
+        let session = HeatSession(heat: heat)
+        let cooling = TaskStepCooling(isTooWarm: { heat.check() }, pollInterval: .milliseconds(10), limit: .seconds(5))
+        let turns = [
+            turn("t0", "Thanks everyone, good progress this week.", at: 0),
+            turn("t1", "Kabir, please book the demo room.", at: 5),
+            turn("t2", "Meera, you can take the billing screen.", at: 10)
+        ]
+        let findings = try await MeetingAnalysisPipeline.findTasks(in: turns, session: session,
+                                                                   participants: ["Kabir", "Meera"], cooling: cooling)
+        XCTAssertEqual(try XCTUnwrap(findings).map(\.turnID), ["t1", "t2"])
+        let counts = try XCTUnwrap(TaskStepDiagnostics.lastRun())
+        XCTAssertEqual(counts.linesUnanswered, 0, "\(counts)")
+        XCTAssertEqual(counts.reviewFailures, 0, "\(counts)")
+        XCTAssertGreaterThan(counts.coolingWaitMs ?? 0, 0, "\(counts)")
+        XCTAssertEqual(session.heatFailures(), 1, "the call that failed in the heat was tried again")
+    }
+
+    func testCoolingGivesUpAfterItsLimit() async throws {
+        let cooling = TaskStepCooling(isTooWarm: { true }, pollInterval: .milliseconds(10), limit: .milliseconds(50))
+        let waited = try await cooling.waitUntilCool()
+        XCTAssertGreaterThanOrEqual(waited, 50)
+        XCTAssertLessThan(waited, 2_000)
+    }
+}
+
+/// Reports "too warm" for a set number of checks, then "cool". `heatUp` makes it warm again.
+private final class HeatSensor: @unchecked Sendable {
+    private let lock = NSLock()
+    private var remaining: Int
+    init(warmChecks: Int) { remaining = warmChecks }
+    func check() -> Bool { lock.lock(); defer { lock.unlock() }; if remaining > 0 { remaining -= 1; return true }; return false }
+    func heatUp(checks: Int) { lock.lock(); remaining = checks; lock.unlock() }
+}
+
+/// The first review call fails because the phone heats up during it; every later call answers.
+private final class HeatSession: MeetingAnalysisSession, @unchecked Sendable {
+    private let heat: HeatSensor
+    private let lock = NSLock()
+    private var failedOnce = false
+    private var failures = 0
+    init(heat: HeatSensor) { self.heat = heat }
+    func heatFailures() -> Int { lock.lock(); defer { lock.unlock() }; return failures }
+    var inputTokenLimit: Int { 4_096 }
+    func inputTokenCount(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?) throws -> Int {
+        turns.reduce(10) { $0 + $1.text.utf8.count }
+    }
+    func analyze(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?) throws -> LocalAnalysisResult {
+        LocalAnalysisResult(discussion: [], decisions: [], tasks: [])
+    }
+    func markTaskLines(_ lines: [String]) throws -> [Bool]? {
+        lines.map { $0.contains("please") || $0.contains("you can") }
+    }
+    func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview? {
+        lock.lock()
+        let failNow = !failedOnce
+        if failNow { failedOnce = true; failures += 1 }
+        lock.unlock()
+        if failNow {
+            heat.heatUp(checks: 2)
+            throw OfflineError.unavailable("iPhone is too warm. Let it cool down and retry.")
+        }
+        if line.contains("demo room") { return TaskLineReview(kind: .assignment, title: "Book the demo room", owner: "Kabir") }
+        return TaskLineReview(kind: .assignment, title: "Take the billing screen", owner: "Meera")
+    }
 }
 
 private final class TaskStepRecorder: @unchecked Sendable {

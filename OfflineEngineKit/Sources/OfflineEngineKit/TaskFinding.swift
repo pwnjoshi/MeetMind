@@ -48,8 +48,31 @@ public struct TaskStepCounts: Codable, Equatable, Sendable {
     /// Step-2 answers by kind (`TaskLineKind` raw values).
     public var kinds: [String: Int] = [:]
     public var findings = 0
+    /// Time the steps spent waiting for the phone to cool, in milliseconds. Nil when they never waited.
+    public var coolingWaitMs: Int? = nil
 
     public init() {}
+}
+
+/// How the task steps wait out heat. At iOS thermal state "serious" the model refuses work. Skipping the steps then
+/// leaves only the transcript rules, which miss assignments that name nobody ("you can take the UI part"), so the
+/// steps wait for the phone to cool instead. After `limit` they stop waiting and the call is allowed to fail.
+struct TaskStepCooling: Sendable {
+    var isTooWarm: @Sendable () -> Bool = { DeviceConditions.isTooWarm }
+    var pollInterval: Duration = .seconds(15)
+    var limit: Duration = .seconds(600)
+
+    /// Waits until the phone is cool or `limit` has passed. Returns the time waited in milliseconds.
+    func waitUntilCool() async throws -> Int {
+        guard isTooWarm() else { return 0 }
+        let clock = ContinuousClock()
+        let start = clock.now
+        while isTooWarm(), clock.now - start < limit {
+            try await Task.sleep(for: pollInterval)
+        }
+        let waited = clock.now - start
+        return Int(waited.components.seconds) * 1_000 + Int(waited.components.attoseconds / 1_000_000_000_000_000)
+    }
 }
 
 /// The counts of the most recent task-step run in this process.
