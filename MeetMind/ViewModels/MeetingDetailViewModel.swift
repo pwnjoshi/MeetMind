@@ -320,7 +320,8 @@ public final class MeetingDetailViewModel {
         return Self.formattedMinutes(content)
     }
 
-    /// Plain categorized minutes text. Suggested tasks that were not accepted are left out.
+    /// Plain categorized minutes text. Suggested tasks that were not accepted are left out. Like the PDF and text
+    /// exports it has no standalone discussion or open-issue list; the executive summary covers both.
     static func formattedMinutes(_ content: MeetingMinutesContent) -> String {
         var blocks: [String] = []
         func add(_ heading: String, _ lines: [String]) {
@@ -331,8 +332,6 @@ public final class MeetingDetailViewModel {
         add("Agenda", content.agenda)
         add(content.hasAttendanceRecord ? "Present" : "Attendees", content.present.map(\.label))
         add("Absent", content.absent.map(\.label))
-        add("Key Points", content.discussion)
-        add("Open Issues", content.openIssues)
         add("Key Decisions", content.decisions.map { content.decisionLine($0) })
         var actionLines: [String] = []
         for action in content.actions {
