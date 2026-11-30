@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Test the evaluation tooling (no simulator needed)
         run: |
@@ -50,7 +50,7 @@ jobs:
         run: echo "version=$(xcodebuild -version | tr '\n' '-')" >> "$GITHUB_OUTPUT"
 
       - name: Restore pinned native runtime
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: OfflineEngineKit/Artifacts
           key: llama-b12491-arm64-simulator-${{ runner.os }}-${{ steps.native-toolchain.outputs.version }}-${{ hashFiles('Scripts/prepare_llama.sh') }}
@@ -59,7 +59,7 @@ jobs:
         run: bash Scripts/prepare_llama.sh
 
       - name: Restore compiled Swift dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             OfflineEngineKit/.build
@@ -103,7 +103,7 @@ jobs:
 
       - name: Restore model downloads
         id: models-cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: build/ci-models
           key: eval-models-v1-${{ hashFiles('OfflineEngineKit/Sources/OfflineEngineKit/Resources/models.json') }}
@@ -114,7 +114,7 @@ jobs:
 
       - name: Save model downloads
         if: ${{ always() && steps.models-cache.outputs.cache-hit != 'true' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: build/ci-models
           key: eval-models-v1-${{ hashFiles('OfflineEngineKit/Sources/OfflineEngineKit/Resources/models.json') }}
@@ -159,7 +159,7 @@ jobs:
 
       - name: Upload evaluation report
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: offline-evaluation-report
           path: |
@@ -170,7 +170,7 @@ jobs:
 
       - name: Upload logs
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: eval-logs
           path: build/eval-logs

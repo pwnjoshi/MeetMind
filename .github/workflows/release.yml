@@ -40,7 +40,7 @@ jobs:
 
     steps:
       - name: Checkout exact workflow SHA
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
@@ -117,7 +117,7 @@ jobs:
         run: echo "version=$(xcodebuild -version | tr '\n' '-')" >> "$GITHUB_OUTPUT"
 
       - name: Restore pinned native runtime
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: OfflineEngineKit/Artifacts
           key: llama-b12491-arm64-simulator-${{ runner.os }}-${{ steps.native-toolchain.outputs.version }}-${{ hashFiles('Scripts/prepare_llama.sh') }}
@@ -126,7 +126,7 @@ jobs:
         run: bash Scripts/prepare_llama.sh
 
       - name: Restore compiled Swift dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             OfflineEngineKit/.build
@@ -429,7 +429,7 @@ jobs:
 
       - name: Upload IPA and release summary
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Manent-AppStore-Release
           path: |
@@ -441,7 +441,7 @@ jobs:
 
       - name: Upload test result bundle
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Manent-Release-TestResults
           path: build/TestResults.xcresult
@@ -450,7 +450,7 @@ jobs:
 
       - name: Upload launch smoke screenshots and diagnostics
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Manent-Release-Launch-Smoke
           path: build/smoke
@@ -459,7 +459,7 @@ jobs:
 
       - name: Upload crash symbols
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Manent-Release-dSYMs
           path: |
@@ -470,7 +470,7 @@ jobs:
 
       - name: Upload release logs
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Manent-Release-Logs
           path: |
