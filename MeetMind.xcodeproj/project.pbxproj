@@ -10,7 +10,6 @@
 		1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */; };
 		1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */; };
 		1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C32CEE000100000001 /* MockExportService.swift */; };
-		1A00C0C42CEE000100000001 /* MockRemindersSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */; };
 		1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */; };
 		1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C92CEE000100000001 /* MockSummarizationService.swift */; };
 		1A00C0652CEE000100000001 /* NavigationTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0662CEE000100000001 /* NavigationTypes.swift */; };
@@ -352,7 +351,6 @@
 		1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C32CEE000100000001 /* MockExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockExportService.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockRemindersSyncService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C92CEE000100000001 /* MockSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0662CEE000100000001 /* NavigationTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/NavigationTypes.swift"; sourceTree = SOURCE_ROOT; };
@@ -1007,7 +1005,6 @@
 				1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */,
 				1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */,
 				1B00C0C32CEE000100000001 /* MockExportService.swift */,
-				1B00C0C52CEE000100000001 /* MockRemindersSyncService.swift */,
 				1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */,
 				1B00C0C92CEE000100000001 /* MockSummarizationService.swift */,
 				1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */,
@@ -1615,7 +1612,6 @@
 				1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
 				1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */,
 				1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */,
-				1A00C0C42CEE000100000001 /* MockRemindersSyncService.swift in Sources */,
 				1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */,
 				1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */,
 				1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */,
