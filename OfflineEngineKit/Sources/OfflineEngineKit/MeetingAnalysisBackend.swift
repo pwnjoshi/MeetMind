@@ -7,7 +7,9 @@ protocol MeetingAnalysisSession {
     /// Where this session runs. The pipeline reloads a GPU session on the CPU when the
     /// app moves to the background, and back on the GPU when it returns.
     var placement: ComputePlacement { get }
-    func rankOverviewFacts(_ facts: [String]) throws -> [Int]
+    /// The overview pass: up to three of `facts` with a copy edit of each, in reading order. nil means no answer.
+    func draftOverviewContext(_ facts: [SupportedPoint], transcript: [AnalysisTurn],
+                              outcomes: [SupportedPoint]) throws -> [(index: Int, text: String)]?
     func reviewCaptionContext(_ contexts: [[String: String]]) throws -> [Int]?
     func inputTokenCount(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?) throws -> Int
     func analyze(turns: [AnalysisTurn], meetingDate: Date, timezone: String, question: String?) throws -> LocalAnalysisResult
@@ -26,7 +28,8 @@ protocol MeetingAnalysisSession {
 }
 
 extension MeetingAnalysisSession {
-    func rankOverviewFacts(_ facts: [String]) throws -> [Int] { [] }
+    func draftOverviewContext(_ facts: [SupportedPoint], transcript: [AnalysisTurn],
+                              outcomes: [SupportedPoint]) throws -> [(index: Int, text: String)]? { nil }
     func reviewCaptionContext(_ contexts: [[String: String]]) throws -> [Int]? { nil }
     func markTaskLines(_ lines: [String]) throws -> [Bool]? { nil }
     func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview? { nil }

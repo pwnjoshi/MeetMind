@@ -187,10 +187,24 @@ public enum MeetingAnalysisReducer {
                 candidate.text == fact.text && candidate.evidence.elementsEqual(fact.evidence) { $0.turnID == $1.turnID && $0.quote == $1.quote }
             }
         }
-        let overviewDiscussion = ranked.isEmpty ? discussion : ranked
+        // The overview pass may return a copy edit of each fact it picked. A line replaces its fact only when it
+        // keeps the fact's words in order and passes the overview sentence rules; the evidence stays the fact's.
+        var overviewFacts = ranked
+        if let lines = checkpoint.draftedOverviewLines, let picked = checkpoint.rankedOverviewFacts,
+           lines.count == picked.count {
+            let overviewNames = MinutesBuilder.overviewNames(turns: verifiedTurns, participants: participants,
+                                                             speakerNames: speakerNames, tasks: tasks)
+            for (fact, line) in zip(picked, lines) {
+                guard let index = overviewFacts.firstIndex(where: { $0.text == fact.text }),
+                      let checked = verifiedOverviewContext(line, source: overviewFacts[index],
+                                                            turns: verifiedTurns, names: overviewNames) else { continue }
+                overviewFacts[index] = checked
+            }
+        }
+        let overviewDiscussion = overviewFacts.isEmpty ? discussion : overviewFacts
         var executiveSummary = composeExecutiveSummary(discussion: overviewDiscussion, decisions: decisions)
         let minutes = MinutesBuilder.build(MinutesBuilder.Input(
-            turns: verifiedTurns, hindi: hindi, decisions: decisions, discussion: discussion, rankedDiscussion: ranked,
+            turns: verifiedTurns, hindi: hindi, decisions: decisions, discussion: discussion, rankedDiscussion: overviewFacts,
             openIssues: openIssues, tasks: tasks,
             participants: participants, speakerNames: speakerNames, meetingDate: meetingDate, timeZone: timeZone))
         if !minutes.executiveSummary.isEmpty { executiveSummary = minutes.executiveSummary }
@@ -258,8 +272,13 @@ public enum MeetingAnalysisReducer {
 
     /// A model point that is not English or that nearly repeats a transcript sentence adds nothing to minutes.
     private static func isTranscriptCopy(_ point: SupportedPoint, turns: [AnalysisTurn]) -> Bool {
-        if HindiText.looksHindi(point.text) { return true }
-        let tokens = meaningfulTokens(point.text)
+        isTranscriptCopy(text: point.text, turns: turns)
+    }
+
+    /// True when the text is not English or when at least 70% of its meaningful words sit in one transcript sentence.
+    static func isTranscriptCopy(text: String, turns: [AnalysisTurn]) -> Bool {
+        if HindiText.looksHindi(text) { return true }
+        let tokens = meaningfulTokens(text)
         guard !tokens.isEmpty else { return false }
         for turn in turns {
             for sentence in sentences(in: turn.text) {
@@ -374,12 +393,43 @@ public enum MeetingAnalysisReducer {
         return sentences.isEmpty ? "No substantive meeting outcomes were identified." : sentences.joined(separator: " ")
     }
 
+    /// Checks the overview model's copy edit of one fact. It is kept only when it is short, English, states no
+    /// detail the fact does not, and keeps every word of the fact in the same order (dropping "basically",
+    /// "actually", "um" and "uh" is allowed), so names, numbers, negations and qualifiers survive. With `turns`
+    /// and `names` it must also pass the shared overview sentence rules. The fact's evidence is kept.
+    static func verifiedOverviewContext(_ draft: String, source: SupportedPoint, turns: [AnalysisTurn]? = nil,
+                                        names: MinutesBuilder.OverviewNames? = nil) -> SupportedPoint? {
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.utf8.count <= 280, !text.contains("\n"), !HindiText.looksHindi(text),
+              !source.evidence.isEmpty, isSummaryContext(text),
+              TaskGrounding.claimDetailsMatch(text, cited: [source.text]) else { return nil }
+        if let turns = turns, let names = names,
+           !MinutesBuilder.isUsableOverviewSentence(text, turns: turns, names: names) { return nil }
+        let fillers: Set<String> = ["basically", "actually", "um", "uh"]
+        func words(_ value: String) -> [String] {
+            clauseKey(value).split(separator: " ").map(String.init).filter { !fillers.contains($0) }
+        }
+        guard words(text) == words(source.text) else { return nil }
+        return SupportedPoint(text: text, evidence: source.evidence)
+    }
+
     static func isSummaryContext(_ text: String) -> Bool {
         let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cleaned.hasSuffix("?") else { return false }
+        guard !cleaned.isEmpty, !cleaned.hasSuffix("?"), !cleaned.hasSuffix("..."),
+              !cleaned.hasSuffix("\u{2026}") else { return false }
         let key = clauseKey(cleaned)
-        let opening = [" okay so ", " can i get a quick ", " let's get started ", " let's call it a day "]
-        return !opening.contains { key.hasPrefix($0) }
+        let opening = [
+            " okay so ", " can i get a quick ", " let's get started ", " let's call it a day ",
+            " so given this ", " given this we understand "
+        ]
+        // An instruction belongs in the action list once its evidence is checked, not in the overview.
+        let directive = #"(?i)^(?:(?:and|also|then|please)\s+)+(?:look|check|review|send|work|allocate)\b"#
+        guard MinutesRegex.firstMatch(directive, in: cleaned) == nil else { return false }
+        // A clipped turn that opens with filler and an isolated activity or a vague reference has no clear subject.
+        let fragment = #"(?i)^(?:(?:basically|just)\s+[a-z]+ing\b|(?:so\s+)?(?:that|it)(?:['\x{2019}]ll|\s+will)\b)"#
+        guard MinutesRegex.firstMatch(fragment, in: cleaned) == nil else { return false }
+        let acknowledgements: Set<String> = ["yes", "yes i have been", "okay", "sure", "oh yeah"]
+        return !opening.contains { key.hasPrefix($0) } && !acknowledgements.contains(normalize(cleaned))
     }
 
     private static func deduplicatePoints(_ values: [SupportedPoint]) -> [SupportedPoint] {
