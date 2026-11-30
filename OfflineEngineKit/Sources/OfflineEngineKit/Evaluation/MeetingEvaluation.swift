@@ -117,6 +117,14 @@ public struct EvaluationResult: Codable, Sendable {
         public let fallbackChunks: Int
         /// Both task steps (find task lines, choose owners).
         public let taskStepMs: Int
+        /// Translating Hindi turns to English. Absent in results from older builds.
+        public let translationMs: Int?
+    }
+
+    /// The English text the minutes model read for one Hindi turn. `turns` keeps the spoken words.
+    public struct TranslatedTurn: Codable, Sendable {
+        public let id: String
+        public let english: String
     }
 
     /// Speech decoding counters (numbers only) and the attendee-name prompt style the run used.
@@ -164,6 +172,12 @@ public struct EvaluationResult: Codable, Sendable {
     public let stageMarks: [StageMark]
     public let peakFootprintMB: Int
     public let thermalStateEnd: Int
+    /// Hindi turns translated to English for the minutes model. Absent in results from older builds.
+    public let translatedTurns: [TranslatedTurn]?
+    /// Hindi turns whose translation was missing or failed validation; the minutes model read their Hindi text.
+    public let untranslatedTurnIDs: [String]?
+    /// What the minutes tell the reader about machine translation.
+    public let languageNote: String?
 }
 
 extension MeetingAnalysisPipeline {
@@ -249,13 +263,18 @@ public enum MeetingEvaluation {
                 minutesMs: timings.minutesMs, modelLoadMs: timings.modelLoadMs, modelLoads: timings.modelLoads,
                 chunks: timings.chunkMs.count, chunkAvgMs: chunkAverage, chunkMaxMs: timings.chunkMs.max() ?? 0,
                 cpuChunks: timings.cpuChunks, backgroundRetries: timings.backgroundRetries,
-                fallbackChunks: fallbackChunks, taskStepMs: timings.taskStepMs),
+                fallbackChunks: fallbackChunks, taskStepMs: timings.taskStepMs,
+                translationMs: timings.translationMs),
             speech: EvaluationResult.Speech(
                 prompt: participants.isEmpty && agenda == nil ? "none" : (speechPrompt ?? .off).rawValue,
                 regions: speechStats.regions, detections: speechStats.detections, redecodes: speechStats.redecodes,
                 wholeFileRuns: speechStats.wholeFileRuns, decodeSeconds: speechStats.decodeSeconds,
                 segments: speechStats.segments, unsplitSegments: speechStats.unsplitSegments),
             stageMarks: stages.snapshot(), peakFootprintMB: Int(peakBytes / 1_048_576),
-            thermalStateEnd: ProcessInfo.processInfo.thermalState.rawValue)
+            thermalStateEnd: ProcessInfo.processInfo.thermalState.rawValue,
+            translatedTurns: (checkpoint.translations ?? []).map {
+                EvaluationResult.TranslatedTurn(id: $0.turnID, english: $0.english)
+            },
+            untranslatedTurnIDs: checkpoint.untranslatedTurnIDs ?? [], languageNote: minutes.languageNote)
     }
 }
