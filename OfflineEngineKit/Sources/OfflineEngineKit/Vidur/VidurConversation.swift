@@ -52,15 +52,17 @@ public struct VidurAssistantContext: Sendable, Equatable {
         self.dueTodayActionCount = dueTodayActionCount
     }
 
+    private static let placeholderNames: Set<String> = ["you", "user", "me", "local", "guest", "unknown"]
+
+    private static let nameHonorifics: Set<String> = ["dr", "dr.", "mr", "mr.", "mrs", "mrs.", "ms", "ms.", "prof", "prof."]
+
     /// "Arjun" for "Arjun Mehta". Nil when the name is the generic placeholder or empty.
     public var firstName: String? {
         guard let userName else { return nil }
-        let honorifics: Set<String> = ["dr", "dr.", "mr", "mr.", "mrs", "mrs.", "ms", "ms.", "prof", "prof."]
         let words = userName.split(whereSeparator: { $0.isWhitespace }).map(String.init)
-            .filter { !honorifics.contains($0.lowercased()) }
+            .filter { !Self.nameHonorifics.contains($0.lowercased()) }
         guard let first = words.first, first.count > 1 else { return nil }
-        let generic: Set<String> = ["you", "user", "me", "local", "guest", "unknown"]
-        return generic.contains(first.lowercased()) ? nil : first
+        return Self.placeholderNames.contains(first.lowercased()) ? nil : first
     }
 }
 

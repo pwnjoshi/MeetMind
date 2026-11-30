@@ -17,6 +17,9 @@ struct SpeechVocabulary: Sendable, Equatable {
     var terms: [String]
     var style: Style = .mixedScript
 
+    private static let agendaStopwords: Set<String> = ["the", "and", "for", "with", "about", "agenda", "meeting", "discuss", "discussion",
+        "this", "that", "will", "need", "next", "update", "review"]
+
     /// Nil when the meeting has neither named attendees nor agenda words.
     static func make(participants: [String], agenda: String?) -> SpeechVocabulary? {
         var names: [String] = []
@@ -28,14 +31,12 @@ struct SpeechVocabulary: Sendable, Equatable {
             if names.count >= 6 { break }
         }
         var terms: [String] = []
-        let stop: Set<String> = ["the", "and", "for", "with", "about", "agenda", "meeting", "discuss", "discussion",
-                                 "this", "that", "will", "need", "next", "update", "review"]
         if let agenda = agenda {
             let pieces = agenda.split(whereSeparator: { !$0.isLetter && !$0.isNumber })
             for piece in pieces {
                 let word = String(piece)
                 let lower = word.lowercased()
-                guard word.count >= 3, !stop.contains(lower), !terms.contains(where: { $0.lowercased() == lower }) else { continue }
+                guard word.count >= 3, !agendaStopwords.contains(lower), !terms.contains(where: { $0.lowercased() == lower }) else { continue }
                 terms.append(word)
                 if terms.count >= maxTerms { break }
             }

@@ -85,7 +85,7 @@ enum NameMentions {
             if !allowed { return false }
         }
         let lower = raw.lowercased()
-        if ActionExtractor.nameStopwords.contains(lower) || extraNotNames.contains(lower) { return false }
+        if WordLists.nameStopwords.contains(lower) || extraNotNames.contains(lower) { return false }
         if HindiText.isRomanHindiWord(token.key) { return false }
         if raw.count <= 4, raw == raw.uppercased() { return false }
         return true

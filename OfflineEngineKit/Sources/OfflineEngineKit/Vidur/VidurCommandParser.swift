@@ -257,6 +257,8 @@ public enum VidurCommandParser {
         return false
     }
 
+    private static let genericMeetingTitles = ["meeting", "a meeting", "meet", "call", "a call", "meetings"]
+
     static func scheduleDraft(_ input: String, now: Date, calendar: Calendar) -> VidurScheduleDraft? {
         var text = input
         text = VidurRx.replacing(#"^(?:schedule|set\s*up|book|arrange|organi[sz]e|fix|plan|create|add|put|make|new)\b\s*(?:me\s+)?(?:up\s+)?"#, in: text, with: "")
@@ -270,8 +272,7 @@ public enum VidurCommandParser {
 
         text = VidurRx.replacing(#"\b(?:ke\s+saath|ke\s+liye)\b"#, in: text)
         var title = cleanTitle(text)
-        let generic = ["meeting", "a meeting", "meet", "call", "a call", "meetings"]
-        if title.isEmpty || generic.contains(title.lowercased()) { title = "Meeting" }
+        if title.isEmpty || genericMeetingTitles.contains(title.lowercased()) { title = "Meeting" }
 
         let resolved = VidurWhenParser.resolveStart(when, now: now, calendar: calendar)
         return VidurScheduleDraft(title: title, start: resolved.date, durationMinutes: minutes ?? 30, people: people,
@@ -290,15 +291,16 @@ public enum VidurCommandParser {
         return splitNames(raw)
     }
 
+    private static let nonNameReferents: Set<String> = ["me", "us", "myself", "everyone", "everybody", "them", "him", "her", "the team", "team"]
+
     static func splitNames(_ raw: String) -> [String] {
         let separated = VidurRx.replacing(#"\s*(?:,|&|\band\b|\baur\b|\bplus\b)\s*"#, in: raw, with: "|")
         var names: [String] = []
-        let pronouns: Set<String> = ["me", "us", "myself", "everyone", "everybody", "them", "him", "her", "the team", "team"]
         for piece in separated.split(separator: "|") {
             let words = piece.split(whereSeparator: { $0.isWhitespace }).map(String.init)
             guard !words.isEmpty, words.count <= 3 else { continue }
             let joined = words.joined(separator: " ")
-            if pronouns.contains(joined.lowercased()) { continue }
+            if nonNameReferents.contains(joined.lowercased()) { continue }
             if joined.contains(where: { $0.isNumber }) { continue }
             let capitalised = words.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
             if !names.contains(capitalised), names.count < 8 { names.append(capitalised) }

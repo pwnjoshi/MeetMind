@@ -344,6 +344,8 @@ enum HindiMeetingExtractor {
 
         // MARK: Clause
 
+        private static let questionWords: Set<String> = ["kya", "kaun", "kab", "kyun", "kaise", "kahan", "kitna"]
+
         func processClause(_ tokens: [HindiToken], piece: String, turnIndex: Int, pieceIndex: Int,
                            turn: AnalysisTurn) -> Bool {
             let scan = scanLead(tokens)
@@ -352,8 +354,7 @@ enum HindiMeetingExtractor {
             let keys = rest.map { $0.key }
             let quote = HindiText.text(of: tokens, in: piece)
             let evidence = SourceEvidence(turnID: turn.id, quote: quote)
-            let questionWords: Set<String> = ["kya", "kaun", "kab", "kyun", "kaise", "kahan", "kitna"]
-            let isQuestion = quote.contains("?") || keys.contains(where: { questionWords.contains($0) })
+            let isQuestion = quote.contains("?") || keys.contains(where: { Self.questionWords.contains($0) })
 
             if !isQuestion {
                 if handleAgenda(rest, keys: keys, evidence: evidence) { return true }
@@ -381,11 +382,12 @@ enum HindiMeetingExtractor {
             analysis.topics.append(HindiTopic(title: title, evidence: evidence))
         }
 
+        private static let topicNoise: Set<String> = ["ka", "ki", "ke", "par", "pe", "mein", "ko", "se", "the", "wala", "ek", "hamara",
+            "hum", "hamein", "aaj", "bhi", "hi", "ya", "baare", "is", "us", "yah", "wo"]
+
         func topicTitle(_ tokens: [HindiToken]) -> String? {
-            let noise: Set<String> = ["ka", "ki", "ke", "par", "pe", "mein", "ko", "se", "the", "wala", "ek", "hamara",
-                                      "hum", "hamein", "aaj", "bhi", "hi", "ya", "baare", "is", "us", "yah", "wo"]
             var words: [String] = []
-            for token in tokens where !noise.contains(token.key) { words.append(token.display) }
+            for token in tokens where !Self.topicNoise.contains(token.key) { words.append(token.display) }
             guard !words.isEmpty, words.count <= 4 else { return nil }
             return HindiText.capitalizeFirst(words.joined(separator: " "))
         }
@@ -405,6 +407,8 @@ enum HindiMeetingExtractor {
             if !current.isEmpty { groups.append(current) }
             return groups
         }
+
+        private static let possessiveMarkers: Set<String> = ["ki", "ke", "ka", "par", "pe"]
 
         func handleAgenda(_ rest: [HindiToken], keys: [String], evidence: SourceEvidence) -> Bool {
             var groups: [[HindiToken]] = []
@@ -427,8 +431,7 @@ enum HindiMeetingExtractor {
                 statement = true
             }
             if groups.isEmpty, keys.first == "pehle" || keys.first == "ab", keys.contains("baat") {
-                let markers: Set<String> = ["ki", "ke", "ka", "par", "pe"]
-                if let marker = keys.indices.first(where: { $0 > 1 && markers.contains(keys[$0]) }) {
+                if let marker = keys.indices.first(where: { $0 > 1 && Self.possessiveMarkers.contains(keys[$0]) }) {
                     groups = [Array(rest[1..<marker])]
                 }
             }
@@ -443,13 +446,14 @@ enum HindiMeetingExtractor {
             return found
         }
 
+        private static let bannedTopicWords: Set<String> = ["it", "this", "that", "them", "tomorrow", "later", "today", "next", "again", "more", "now"]
+
         func addEnglishTopics(_ piece: String, turn: AnalysisTurn) {
             let patterns: [String] = [
                 #"(?i)\b(?:we(?:'ll|\s+will|\s+are\s+going\s+to|\s+need\s+to|\s+should|\s+shall)|let(?:'s|s|\s+us))\s+(?:discuss|talk\s+about|cover|go\s+over)\s+(.+?)[.!?]*$"#,
                 #"(?i)\b(?:the\s+)?agenda\s+(?:for\s+today\s+)?(?:is|includes)\s*:?\s+(.+?)[.!?]*$"#,
                 #"(?i)\bon\s+the\s+agenda\s+(?:is|are)\s*:?\s+(.+?)[.!?]*$"#
             ]
-            let banned: Set<String> = ["it", "this", "that", "them", "tomorrow", "later", "today", "next", "again", "more", "now"]
             let matchText = piece.replacingOccurrences(of: "\u{2019}", with: "'")
             for pattern in patterns {
                 guard let regex = RegexCache.regex(pattern) else { continue }
@@ -461,7 +465,7 @@ enum HindiMeetingExtractor {
                     var words = part.split(separator: " ").map(String.init)
                     if words.first?.lowercased() == "the" { words.removeFirst() }
                     guard !words.isEmpty, words.count <= 3,
-                          !words.contains(where: { banned.contains($0.lowercased()) }) else { continue }
+                          !words.contains(where: { Self.bannedTopicWords.contains($0.lowercased()) }) else { continue }
                     addTopic(HindiText.capitalizeFirst(words.joined(separator: " ")),
                              evidence: SourceEvidence(turnID: turn.id, quote: piece))
                 }
@@ -494,12 +498,13 @@ var words: [String] = []
             return nil
         }
 
+        private static let decideWords: Set<String> = ["decide", "decided", "tay", "final", "faisla"]
+
         func handleOpen(_ rest: [HindiToken], keys: [String], evidence: SourceEvidence, turnIndex: Int) -> Bool {
             var marker: Int?
             var pending = false
-            let decideWords: Set<String> = ["decide", "decided", "tay", "final", "faisla"]
             for index in 0..<keys.count {
-                if decideWords.contains(keys[index]), index + 1 < keys.count, keys[index + 1] == "nahi" { marker = index; break }
+                if Self.decideWords.contains(keys[index]), index + 1 < keys.count, keys[index + 1] == "nahi" { marker = index; break }
                 if keys[index] == "pata", index + 1 < keys.count, keys[index + 1] == "nahi" { marker = index; break }
                 if keys[index] == "pending" { marker = index; pending = true; break }
             }
@@ -613,6 +618,13 @@ var words: [String] = []
             return (true, [proposal.evidence] + evidence)
         }
 
+        private static let decisionVerbs: Set<String> = ["karte", "karenge", "lete", "rakhte", "kar"]
+
+        private static let decisionTrigger: Set<String> = ["final", "tay", "decide", "decided"]
+
+        private static let decisionTail: Set<String> = ["hai", "hain", "ho", "gaya", "gayi", "hua", "karte", "kar", "dete", "lete",
+            "kiya", "diya", "liya", "hi", "bhi", "to", "chuke"]
+
         func handleDecision(_ rest: [HindiToken], keys: [String], chalo: Bool, evidence: SourceEvidence,
                             turnIndex: Int) -> Bool {
             // "let's go with X"
@@ -637,10 +649,7 @@ var words: [String] = []
                 }
             }
             // "... final hai / final karte hain / tay hua"
-            let allowedTail: Set<String> = ["hai", "hain", "ho", "gaya", "gayi", "hua", "karte", "kar", "dete", "lete",
-                                            "kiya", "diya", "liya", "hi", "bhi", "to", "chuke"]
-            let trigger: Set<String> = ["final", "tay", "decide", "decided"]
-            for index in 0..<keys.count where trigger.contains(keys[index]) {
+            for index in 0..<keys.count where Self.decisionTrigger.contains(keys[index]) {
                 if keys.contains("nahi") || keys.contains("agar") { return false }
                 var tail = Array(keys[(index + 1)...])
                 if let comma = rest[index...].firstIndex(where: { $0.commaAfter }), comma > index {
@@ -652,7 +661,7 @@ var words: [String] = []
                 }
                 let isFinal = keys[index] == "final"
                 if isFinal {
-                    guard tail.allSatisfy({ allowedTail.contains($0) }) else { continue }
+                    guard tail.allSatisfy({ Self.decisionTail.contains($0) }) else { continue }
                 } else {
                     guard let first = tail.first, ["hua", "ho", "kiya", "kar", "hui"].contains(first) else { continue }
                 }
@@ -664,8 +673,7 @@ var words: [String] = []
             if chalo, let last = keys.last, ["hain", "hai"].contains(last) || last == "karenge" {
                 let hasDate = zip(keys, keys.dropFirst()).contains { isDayNumber($0.0) && HindiText.months.contains($0.1) }
                 if hasDate || keys.contains("hi") {
-                    let verbs: Set<String> = ["karte", "karenge", "lete", "rakhte", "kar"]
-                    let before = rest.filter { !verbs.contains($0.key) }
+                    let before = rest.filter { !Self.decisionVerbs.contains($0.key) }
                     if let result = phrase(before, forFinal: true) {
                         addDecision(text: result.text, detail: result.detail, proposed: false, evidence: [evidence],
                                     turnIndex: turnIndex)
@@ -725,16 +733,19 @@ var words: [String] = []
             return true
         }
 
+        private static let lowWords: [String] = ["kam", "sasta", "cheap", "cheaper", "low"]
+
+        private static let priceWords: [String] = ["price", "cost", "rate"]
+
+        private static let opinionSkipWords: Set<String> = ["mere", "hisaab", "khayal", "se", "lagta", "hai", "ki", "ye", "wo", "bahut", "kaafi",
+            "bhi", "hi", "wala", "to", "yah", "mujhe"]
+
         func handleOpinion(_ rest: [HindiToken], keys: [String], evidence: SourceEvidence) -> Bool {
             guard let good = keys.firstIndex(of: "accha"), good > 0 else { return false }
-            let skip: Set<String> = ["mere", "hisaab", "khayal", "se", "lagta", "hai", "ki", "ye", "wo", "bahut", "kaafi",
-                                     "bhi", "hi", "wala", "to", "yah", "mujhe"]
-            let subject = rest[0..<good].filter { !skip.contains($0.key) }
+            let subject = rest[0..<good].filter { !Self.opinionSkipWords.contains($0.key) }
             guard !subject.isEmpty, subject.count <= 4 else { return false }
             var reason: String?
-            let priceWords: [String] = ["price", "cost", "rate"]
-            let lowWords: [String] = ["kam", "sasta", "cheap", "cheaper", "low"]
-            if let price = priceWords.first(where: { keys.contains($0) }), lowWords.contains(where: { keys.contains($0) }) {
+            if let price = Self.priceWords.first(where: { keys.contains($0) }), Self.lowWords.contains(where: { keys.contains($0) }) {
                 reason = "lower " + price
             }
             let text = subject.map { $0.display }.joined(separator: " ")

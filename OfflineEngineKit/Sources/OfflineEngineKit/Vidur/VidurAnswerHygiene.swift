@@ -214,6 +214,8 @@ enum VidurLeakFilter {
         return kept.joined()
     }
 
+    private static let leakSummaryVerbs = ["mentions", "states", "says", "notes", "indicates", "shows", "describes"]
+
     private static func rewrite(_ text: String) -> String {
         var value = text
         let preposition = #"\b(in|from|within|across)\s+(?:the\s+|these\s+|those\s+|all\s+the\s+|all\s+)?(?:provided\s+|given\s+|retrieved\s+|numbered\s+)*(?:context\s+)?(?:blocks?|snippets?|excerpts?)\b(?!\s*(?:c|no\.?\s*|number\s+)?\d)"#
@@ -224,8 +226,7 @@ enum VidurLeakFilter {
         value = VidurRx.replacing(#"\b(?:the\s+)?(?:provided\s+|given\s+|retrieved\s+)*context\s+blocks?\b(?!\s*(?:c|no\.?\s*|number\s+)?\d)"#,
                                   in: value, with: "your meetings")
         value = VidurRx.replacing(#"\bthe\s+blocks\b(?!\s*(?:c|no\.?\s*|number\s+)?\d)"#, in: value, with: "your meetings")
-        let summaryVerbs = ["mentions", "states", "says", "notes", "indicates", "shows", "describes"]
-        for verb in summaryVerbs {
+        for verb in leakSummaryVerbs {
             let plural = verbPairs.first { $0.0 == verb }?.1 ?? verb
             value = VidurRx.replacing("\\bthe\\s+(?:meeting\\s+)?summary\\s+" + verb + "\\b", in: value, with: "your meetings " + plural)
         }

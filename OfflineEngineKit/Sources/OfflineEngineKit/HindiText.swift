@@ -803,12 +803,13 @@ enum HindiText {
 
     // MARK: - Refusal and acceptance cues (Devanagari only)
 
+    private static let refusalCues: [String] = ["paunga", "paungi", "payega", "payegi", "paoge", "sakta", "sakti", "sakte"]
+
     static func isRefusal(_ sentence: String) -> Bool {
         guard containsDevanagari(sentence) else { return false }
         let keys = tokenize(sentence).map { $0.key }
         guard keys.contains("nahi") else { return false }
-        let cues: [String] = ["paunga", "paungi", "payega", "payegi", "paoge", "sakta", "sakti", "sakte"]
-        for cue in cues where keys.contains(cue) { return true }
+        for cue in refusalCues where keys.contains(cue) { return true }
         return keys.contains("mujhse")
     }
 

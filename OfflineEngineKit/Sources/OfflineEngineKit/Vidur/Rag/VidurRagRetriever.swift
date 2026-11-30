@@ -226,12 +226,13 @@ public enum VidurRagRetriever {
         return best
     }
 
+    private static let whoSaidCues = ["who said", "who mentioned", "who told", "who raised", "who talked about", "who spoke about",
+        "kisne kaha", "kisne bola", "kaun bola", "\u{0915}\u{093F}\u{0938}\u{0928}\u{0947} \u{0915}\u{0939}\u{093E}"]
+
     /// English and Hinglish "who said / who mentioned" questions.
     static func asksWhoSaid(_ question: String) -> Bool {
         let lower = question.lowercased()
-        let cues = ["who said", "who mentioned", "who told", "who raised", "who talked about", "who spoke about",
-                    "kisne kaha", "kisne bola", "kaun bola", "\u{0915}\u{093F}\u{0938}\u{0928}\u{0947} \u{0915}\u{0939}\u{093E}"]
-        return cues.contains { lower.contains($0) }
+        return whoSaidCues.contains { lower.contains($0) }
     }
 
     private static func factsBlocks(for meetingIDs: [UUID], index: VidurRagIndex) -> [VidurRagChunk] {

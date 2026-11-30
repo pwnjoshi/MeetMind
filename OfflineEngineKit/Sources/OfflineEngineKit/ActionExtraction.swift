@@ -246,44 +246,6 @@ enum ActionExtractor {
 
     // MARK: - Names
 
-    static let nameStopwords: Set<String> = Set<String>([
-        "i", "i'll", "i'm", "i've", "we'll", "we're", "you'll", "it's", "that's", "there's", "we", "you", "he", "she", "it", "they", "me", "us", "them", "this", "that", "these", "those", "there",
-        "here", "the", "a", "an", "and", "or", "but", "so", "also", "then", "now", "well", "okay", "ok", "yes", "no",
-        "yeah", "yep", "nope", "sure", "thanks", "thank", "hello", "hi", "hey", "please", "sorry", "right", "great",
-        "cool", "fine", "good", "perfect", "alright", "actually", "basically", "finally", "next", "first", "last",
-        "can", "could", "would", "will", "should", "shall", "may", "might", "must", "do", "does", "did", "is", "are",
-        "was", "were", "has", "have", "had", "be", "let", "lets", "let's", "if", "when", "what", "who", "why", "how",
-        "where", "which", "while", "after", "before", "once", "since", "because", "maybe", "perhaps", "someone",
-        "anyone", "everyone", "everybody", "somebody", "nobody", "all", "both", "each", "team", "speaker", "speakers",
-        "guys", "folks", "sir", "madam", "mam", "ma'am", "boss", "bro", "brother", "dude",
-        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "today", "tomorrow", "tonight",
-        "yesterday", "january", "february", "march", "april", "june", "july", "august", "september", "october",
-        "november", "december",
-        "agenda", "estimate", "estimates", "deck", "budget", "report", "reports", "notes", "note", "minutes",
-        "meeting", "meetings", "call", "calls", "email", "emails", "mail", "invoice", "invoices", "contract",
-        "contracts", "proposal", "proposals", "document", "documents", "doc", "docs", "file", "files", "sheet",
-        "spreadsheet", "slides", "slide", "presentation", "demo", "design", "designs", "plan", "plans", "task",
-        "tasks", "ticket", "tickets", "issue", "issues", "bug", "bugs", "feature", "features", "release", "launch",
-        "vendor", "vendors", "client", "clients", "customer", "customers", "room", "venue", "schedule", "timeline",
-        "quote", "quotes", "payment", "payments", "order", "orders", "update", "updates", "review", "draft", "list",
-        "summary", "details", "data", "numbers", "figures", "pricing", "price", "cost", "costs", "sales", "marketing",
-        "finance", "legal", "hr", "it", "product", "project", "projects", "sprint", "roadmap", "stage", "phase",
-        "approval", "access", "code", "build", "tests", "test", "feedback", "follow", "followup", "reminder",
-        "haan", "haanji", "han", "nahi", "nahin", "accha", "achha", "theek", "thik", "kal", "aaj", "parso", "abhi",
-        "phir", "fir", "toh", "to", "kya", "kaun", "kab", "kyun", "sab", "koi", "hum", "ham", "main", "mai", "mein",
-        "tum", "tu", "aap", "woh", "wo", "vo", "yeh", "ye", "ji", "bhai", "chalo", "bas", "bilkul", "done", "wait",
-        "hamara", "humara", "log", "bhi", "aur", "lekin", "par", "magar", "agar", "jab", "tab", "ab",
-        "tay", "final", "decide", "hua", "hui", "gaya", "hai", "pehle", "baad", "ek", "sirf", "dekho", "suno", "arre", "matlab", "jaise", "kuch",
-        "\u{0939}\u{093E}\u{0901}", "\u{0939}\u{093E}\u{0902}", "\u{091C}\u{0940}", "\u{0920}\u{0940}\u{0915}",
-        "\u{0905}\u{091A}\u{094D}\u{091B}\u{093E}", "\u{0938}\u{0941}\u{0928}\u{094B}", "\u{092F}\u{0939}",
-        "\u{0935}\u{0939}", "\u{0939}\u{092E}", "\u{092E}\u{0948}\u{0902}", "\u{0924}\u{0941}\u{092E}",
-        "\u{0906}\u{092A}", "\u{0915}\u{0932}", "\u{0906}\u{091C}", "\u{092A}\u{0930}\u{0938}\u{094B}\u{0902}",
-        "\u{0938}\u{092C}", "\u{0915}\u{094B}\u{0908}", "\u{091F}\u{0940}\u{092E}", "\u{0913}\u{0915}\u{0947}",
-        "\u{0928}\u{0939}\u{0940}\u{0902}", "\u{0915}\u{094D}\u{092F}\u{093E}", "\u{0914}\u{0930}",
-        "\u{090F}\u{091C}\u{0947}\u{0902}\u{0921}\u{093E}", "\u{0930}\u{093F}\u{092A}\u{094B}\u{0930}\u{094D}\u{091F}",
-        "\u{092C}\u{091C}\u{091F}", "\u{092E}\u{0940}\u{091F}\u{093F}\u{0902}\u{0917}", "\u{0921}\u{0947}\u{0915}"
-    ])
-
     private static func isDevanagari(_ scalar: Unicode.Scalar) -> Bool {
         scalar.value >= 0x0900 && scalar.value <= 0x097F
     }
@@ -305,7 +267,7 @@ enum ActionExtractor {
             ($0.split(separator: " ").first.map { String($0).lowercased() } ?? "") == key
         }
         if firstNameMatches.count == 1 { return firstNameMatches[0] }
-        for word in cleaned.split(separator: " ") where nameStopwords.contains(String(word).lowercased()) { return nil }
+        for word in cleaned.split(separator: " ") where WordLists.nameStopwords.contains(String(word).lowercased()) { return nil }
         guard let first = cleaned.unicodeScalars.first else { return nil }
         if isDevanagari(first) { return HindiText.isKnownWord(cleaned) ? nil : cleaned }
         guard CharacterSet.uppercaseLetters.contains(first) else { return nil }
@@ -529,7 +491,7 @@ enum ActionExtractor {
             guard let first = person.split(separator: " ").first.map(String.init), first.count >= 3,
                   first.first?.isUppercase == true else { continue }
             let lower = first.lowercased()
-            guard !nameStopwords.contains(lower), !isVerbWord(lower) else { continue }
+            guard !WordLists.nameStopwords.contains(lower), !isVerbWord(lower) else { continue }
             let pattern = #"(?<![\p{L}'])"# + NSRegularExpression.escapedPattern(for: lower) + #"(?![\p{L}'])"#
             result = replace(pattern, in: result, with: NSRegularExpression.escapedTemplate(for: first), options: [])
         }
@@ -721,7 +683,7 @@ enum ActionExtractor {
         }
         words.removeAll { otherPronouns.contains($0.lowercased()) || spokenFillers.contains($0.lowercased()) }
         guard !words.isEmpty, !words.contains(where: { descriptiveWords.contains($0.lowercased()) }) else { return nil }
-        if let first = words.first, nameStopwords.contains(first.lowercased()) { words[0] = first.lowercased() }
+        if let first = words.first, WordLists.nameStopwords.contains(first.lowercased()) { words[0] = first.lowercased() }
         let title: String
         switch tail.light {
         case .send: title = "Send " + words.joined(separator: " ")
@@ -793,6 +755,8 @@ enum DecisionExtractor {
         "\u{0905}\u{0917}\u{0930}", "\u{0915}\u{094D}\u{092F}\u{093E}"
     ]
 
+    private static let meetingOpeningWords: Set<String> = ["shuru", "start", "begin", "meeting", "session", "suru"]
+
     static func isDecision(_ sentence: String) -> Bool {
         let trimmed = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.hasSuffix("?"), !trimmed.hasSuffix("\u{FF1F}") else { return false }
@@ -807,9 +771,8 @@ enum DecisionExtractor {
             // A Devanagari "chalo ... karte hain" opens or paces a meeting unless it names a date or stresses the choice.
             if HindiText.containsDevanagari(sentence) { return HindiMeetingExtractor.settlesChoice(sentence) }
             // "Chalo, meeting shuru karte hain" opens a meeting; it settles nothing.
-            let opening: Set<String> = ["shuru", "start", "begin", "meeting", "session", "suru"]
             let keys = HindiText.tokenize(sentence).map { $0.key }
-            if !Set(keys).isDisjoint(with: opening) {
+            if !Set(keys).isDisjoint(with: meetingOpeningWords) {
                 if keys.contains("final") { return true }
                 for index in 0..<keys.count where index + 1 < keys.count {
                     if Int(keys[index]) != nil, HindiText.months.contains(keys[index + 1]) { return true }

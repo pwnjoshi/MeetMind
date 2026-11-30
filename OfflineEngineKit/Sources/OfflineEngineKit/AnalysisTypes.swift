@@ -63,14 +63,16 @@ public struct LocalAnalysisResult: Codable, Sendable {
         openIssues = try container.decodeIfPresent([SupportedPoint].self, forKey: .openIssues) ?? []
     }
 
+    /// Task categories and priorities a model result may use; anything else is dropped or rejected.
+    private static let validCategories: Set<String> = ["Follow-up", "Research", "Create/Update", "Review/Approve", "Coordination", "Other"]
+    private static let validPriorities: Set<String> = ["low", "medium", "high", "urgent"]
+
     /// Keeps only items whose every quote is an exact substring of its cited
     /// turn, and tasks with a valid title, category and priority. A small local
     /// model sometimes copies a prompt example or garbles one quote; dropping
     /// that item is safer than discarding the whole meeting, and never invents.
     public func sanitized(against turns: [AnalysisTurn]) -> LocalAnalysisResult {
         let sources = Dictionary(turns.map { ($0.id, $0.text) }, uniquingKeysWith: { first, _ in first })
-        let categories = Set(["Follow-up", "Research", "Create/Update", "Review/Approve", "Coordination", "Other"])
-        let priorities = Set(["low", "medium", "high", "urgent"])
         func grounded(_ evidence: [SourceEvidence]) -> Bool {
             !evidence.isEmpty && evidence.allSatisfy { item in
                 !item.quote.isEmpty && (sources[item.turnID]?.contains(item.quote) == true)
@@ -83,10 +85,10 @@ public struct LocalAnalysisResult: Codable, Sendable {
         }
         let validTasks = tasks.filter { task in
             let titled = !task.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            let priorityOK = task.priority.map { priorities.contains($0) } ?? true
+            let priorityOK = task.priority.map { Self.validPriorities.contains($0) } ?? true
             let copied = [task.title, task.owner ?? "", task.deadlineText ?? ""]
                 .contains { Self.copiesPromptExample($0, spoken: spoken) }
-            return titled && categories.contains(task.category) && priorityOK && grounded(task.evidence) && !copied
+            return titled && Self.validCategories.contains(task.category) && priorityOK && grounded(task.evidence) && !copied
         }
         return LocalAnalysisResult(discussion: discussion.filter(keep), decisions: decisions.filter(keep),
                                    tasks: validTasks, openIssues: openIssues.filter(keep))
@@ -111,14 +113,12 @@ public struct LocalAnalysisResult: Codable, Sendable {
             throw OfflineError.unavailable("Transcript turn IDs must be unique.")
         }
         let sources = Dictionary(uniqueKeysWithValues: turns.map { ($0.id, $0.text) })
-        let categories = Set(["Follow-up", "Research", "Create/Update", "Review/Approve", "Coordination", "Other"])
-        let priorities = Set(["low", "medium", "high", "urgent"])
         guard (discussion + decisions + openIssues).allSatisfy({ !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
             throw OfflineError.unavailable("Analysis returned an empty supported point. Review the transcript and retry.")
         }
         for task in tasks {
             guard !task.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                  categories.contains(task.category), task.priority == nil || priorities.contains(task.priority!) else {
+                  Self.validCategories.contains(task.category), task.priority == nil || Self.validPriorities.contains(task.priority!) else {
                 throw OfflineError.unavailable("Analysis returned an invalid task. No results were saved to your meetings.")
             }
         }

@@ -124,11 +124,12 @@ extension VidurProactive {
 public enum VidurAnswerShape: Sendable, Equatable {
     case fact, overview
 
+    private static let summaryCues = ["summarize", "summarise", "summary", "recap", "overview", "walk me through", "saransh"]
+
     public static func of(_ question: String) -> VidurAnswerShape {
         if VidurRagRouting.isOpenEnded(question) { return .overview }
         let lower = question.lowercased()
-        let cues = ["summarize", "summarise", "summary", "recap", "overview", "walk me through", "saransh"]
-        return cues.contains { lower.contains($0) } ? .overview : .fact
+        return summaryCues.contains { lower.contains($0) } ? .overview : .fact
     }
 
     /// The sentence-length rule placed in the system prompt.
