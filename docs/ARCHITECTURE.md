@@ -2,7 +2,7 @@
 
 Written from the source on 30 November 2026 (branch `main`, commit `e13d9a4`). The Xcode target, scheme and bundle ID still use the old name **MeetMind**. The app shows the name **Manent**.
 
-> `PROJECT.md` describes the first milestone plan (M1–M6: four tabs, Apple NaturalLanguage summaries, an "Ask AI" cockpit). The code has moved past it. This document describes the code as it is now. `ARCHITECTURE_V2.md` is the target plan, and section 12 notes where the code still differs from it.
+> This document describes the code as it is now. [`architecture/roadmap-v2.md`](architecture/roadmap-v2.md) is the target plan, and section 12 notes where the code still differs from it.
 
 ---
 
@@ -424,12 +424,12 @@ flowchart TD
 4. **Privacy holds up in the details**: content-free logs, file protection, exclusion from backup, and an erase-all that covers sidecar files.
 
 **Risks and gaps worth fixing**
-1. **The lifecycle still depends on strings.** `Meeting.analysisState` is a free-form string ("speakerReview", "paused", "failed") that `MeetingLifecycle` parses. A typo compiles fine and breaks routing silently. A typed enum mirrored from `AnalysisJobState` would remove this risk. `ARCHITECTURE_V2.md` lists this problem itself.
+1. **The lifecycle still depends on strings.** `Meeting.analysisState` is a free-form string ("speakerReview", "paused", "failed") that `MeetingLifecycle` parses. A typo compiles fine and breaks routing silently. A typed enum mirrored from `AnalysisJobState` would remove this risk. The roadmap ([`architecture/roadmap-v2.md`](architecture/roadmap-v2.md)) lists this problem itself.
 2. **Simulation code ships in production view models.** `ProcessingPipelineViewModel` and `LiveRecordingViewModel` still expose `simulate*` methods. Stage A of v2 asks for these to be removed or isolated (for example behind `#if DEBUG` or in a test-only extension).
 3. **Two generations of code coexist.** The legacy `Summary` entity, `NaturalLanguageSummarizationService`, `MeetingDetailViewModel` with its "cockpit" tabs, and `ExportService` exist alongside the newer `MeetingAnalysisCheckpoint` minutes, `MoMDocument` and `MoMPDFRenderer`. Two sources of truth for minutes is how exports drift from the on-screen document. Decide which path is canonical and delete the other.
 4. **No composition root yet.** Services default to `.shared` singletons (`MeetingAnalysisPipeline.shared`, `AnalysisJobStore.shared`, `OfflineModelStore.shared`). The v2 `AppEnvironment` would make dependency wiring explicit.
 5. **Schema migration.** SwiftData has no versioned schema yet (v2 Stage E). Add one, with real legacy-store fixtures, before changing any `@Model`.
-6. **Stale documents.** `PROJECT.md` describes an app that no longer exists (four tabs, an NL summarizer, an "Ask AI" sheet). Mark it as historical or replace it with this file so new contributors and evaluators aren't misled.
+6. **Stale documents.** The original milestone plan has been removed; this file is the current description of the app.
 7. **Speed numbers are mostly not measured end to end.** `docs/VIDUR.md` says Vidur latency is calculated from per-token speeds. Before you quote numbers in a report or viva, measure them on the iPhone 15 (`Scripts/device_benchmark.py`) and report WER, speaker error and task precision/recall on a labelled golden set (`docs/EVALUATION.md`). Real multi-speaker Hinglish accuracy is the claim that most needs evidence.
 
 ---

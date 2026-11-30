@@ -159,7 +159,7 @@ Source: Manent canvas `161:552`. Frame names and IDs are from Figma metadata. Pr
 
 ## Navigation contract
 
-Prototype link checked: [Manent onboarding flow](https://www.figma.com/proto/Tar6q6zhuhMDIOBlSKzkdI/Manent?node-id=1797-12&page-id=161%3A552&starting-point-node-id=1797%3A12).
+Prototype flow checked: onboarding (Record → Minutes → Vidur → Welcome).
 
 Verified via Figma interaction data:
 

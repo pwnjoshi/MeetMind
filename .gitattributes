@@ -1,0 +1,15 @@
+# Normalise text to LF in the repository; check out with the platform's line endings.
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.py      text eol=lf
+*.swift   text eol=lf
+*.gbnf    text eol=lf
+*.pbxproj text eol=lf
+
+*.png     binary
+*.jpg     binary
+*.pdf     binary
+*.m4a     binary
+*.wav     binary
+*.aiff    binary

@@ -68,7 +68,7 @@ Run these stages after transcript correction and speaker labeling. Reuse the Qwe
 
 - **First**, persist finalized live captions on the saved audio clock and update the recording worker to defer Qwen meeting analysis until Stop.
 - **Second**, verify chunk reuse and add timestamp comparison, bounded retries, and context checks in the saved-meeting pipeline.
-- **TEST MEET.** Compare POC versus PUC against the audio. Check that a short reply retains its speaker label and that ownership stays open if the recording is unclear.
+- **Reference meeting.** Compare similar-sounding terms against the audio. Check that a short reply retains its speaker label and that ownership stays open if the recording is unclear.
 - **Hindi.** Check whether the missing budget discussion is recovered. Confirm the amount from the recording before including it in the minutes.
 - **iPhone performance.** Compare time from Stop to transcript and to minutes, peak memory, and capture responsiveness on a longer meeting. Test pause and resume alignment, Low Power Mode, skipped chunks, and recordings without usable live captions.
 - **Minutes quality.** Test assignments, refusals, transfers, deadline changes, cancellations, and decision reversals across chunk boundaries. Include ambiguous follow-ups, meetings with no decisions, and summaries that omit important facts. Score missed items, unsupported claims, and incorrect owners or deadlines alongside readability.

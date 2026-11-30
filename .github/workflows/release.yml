@@ -33,6 +33,8 @@ env:
 jobs:
   release:
     name: Qualify, archive and upload Manent
+    # Signing secrets are only used for builds of main.
+    if: github.ref == 'refs/heads/main'
     runs-on: macos-latest
     timeout-minutes: 120
 
@@ -296,6 +298,9 @@ jobs:
           echo "$APP_STORE_CONNECT_KEY_P8" | base64 --decode > "$KEY_PATH"
           chmod 600 "$KEY_PATH"
           grep -q "BEGIN PRIVATE KEY" "$KEY_PATH" || { echo "::error title=Bad API key::APP_STORE_CONNECT_KEY_P8 is not a base64-encoded .p8 key."; exit 1; }
+
+      - name: Remove test-only audio before archiving
+        run: rm -f OfflineEngineKit/Sources/OfflineEngineKit/Resources/synthetic-smoke.aiff
 
       - name: Archive tested SHA with build provenance
         env:

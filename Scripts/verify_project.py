@@ -91,8 +91,9 @@ REQUIRED_FILES = [
     # Scaffolding & Config
     ".gitignore",
     "README.md",
-    "PROJECT.md",
-    "TEST_INFRA.md",
+    "LICENSE",
+    "docs/ARCHITECTURE.md",
+    "docs/TESTING.md",
     "MeetMind.xcodeproj/project.pbxproj",
     "MeetMind/Resources/Info.plist",
     # Design System
@@ -134,7 +135,6 @@ REQUIRED_FILES = [
     "MeetMind/Services/Export/MockExportService.swift",
     # Scripts
     "Scripts/verify_project.py",
-    "Scripts/run_unit_tests.py",
 ]
 
 
@@ -226,17 +226,7 @@ class ProjectVerifier:
             self.log_pass("Source Encoding", "All Swift and grammar sources are valid UTF-8")
 
     def verify_filesystem_layout(self):
-        # 1. State Isolation Check
-        teamwork_dir = os.path.join(self.root_dir, ".agents", "teamwork")
-        if os.path.exists(teamwork_dir):
-            self.log_warn(
-                "State Directory Notice",
-                ".agents/teamwork found in working directory (created by concurrent agent). State should reside in AppData scratch."
-            )
-        else:
-            self.log_pass("State Directory Isolation", ".agents/teamwork is cleanly isolated from working directory")
-
-        # 2. Required directories
+        # Required directories
         missing_dirs = []
         for d in REQUIRED_DIRECTORIES:
             full_p = os.path.join(self.root_dir, d)

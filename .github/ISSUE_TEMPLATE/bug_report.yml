@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in MeetMind doesn't work as expected
+labels: [bug]
+body:
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have not attached real recordings, transcripts or personal data. I describe meeting content with invented examples.
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Record a 2-minute meeting in Hindi and English
+        2. Stop and open the minutes
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 15, iOS 26.5
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: App build
+      description: Settings → About shows the version and build.

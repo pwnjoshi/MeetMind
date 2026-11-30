@@ -1,88 +1,92 @@
 # MeetMind
 
 [![iOS CI](https://github.com/pwnjoshi/MeetMind/actions/workflows/build_ios.yml/badge.svg?branch=main)](https://github.com/pwnjoshi/MeetMind/actions/workflows/build_ios.yml?query=branch%3Amain)
-[![iOS 17+](https://img.shields.io/badge/iOS-17%2B-1d4ed8)](#build-and-test)
-[![Swift 6.2+](https://img.shields.io/badge/Swift-6.2%2B-F05138)](#build-and-test)
-[![GitHub stars](https://img.shields.io/github/stars/pwnjoshi/MeetMind)](https://github.com/pwnjoshi/MeetMind/stargazers)
-[![GitHub discussions](https://img.shields.io/badge/GitHub-Discussions-2563eb)](https://github.com/pwnjoshi/MeetMind/discussions)
+[![iOS 17+](https://img.shields.io/badge/iOS-17%2B-1d4ed8)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE)
 
-Native iOS 17+ meeting recorder built with SwiftUI and SwiftData. No account is
-required; recordings, transcripts, notes, photos, and summaries are stored locally.
-
-See [REPAIR_NOTES.md](REPAIR_NOTES.md) for the confirmed launch-crash diagnosis,
-repairs, verification evidence, and remaining limitations.
+MeetMind (shown on the device as **Manent**) is an iPhone meeting recorder that writes meeting minutes
+entirely on the device. It records a meeting, transcribes English, Hindi and mixed Hindi–English speech,
+separates the speakers, and drafts minutes with decisions and owned action items. No account, no server
+and no cloud speech service is involved: recordings, transcripts and minutes never leave the phone.
 
 ## Features
 
-- AAC recording, live microphone metering, pause/resume, and persistent audio.
-- Offline multilingual Whisper transcription after recording; optional on-device Apple Speech live preview.
-- Local Qwen-generated English discussion points, decisions, and source-linked task suggestions requiring review.
-- Transcript editing, manual speaker attribution, playback, notes, and photos.
-- Meeting scheduling, audio import, filtering, and cross-meeting search services.
-- Action checklists, categories, and optional export to on-device Apple Reminders lists.
-- PDF sharing, Markdown export, and email-draft text.
+- **Recording:** AAC recording with live level metering, pause and resume, and crash-safe recovery of
+  an interrupted recording.
+- **Transcription:** offline Whisper (large-v3 turbo, via WhisperKit) after recording, with an optional
+  on-device Apple Speech live preview. Hindi stays in Devanagari, English in Latin script.
+- **Speakers:** on-device speaker separation (FluidAudio), with manual naming and correction.
+- **Minutes:** a local Qwen3-1.7B model writes a cited overview, decisions and action items. Every
+  generated item quotes the transcript line it came from and stays a suggestion until the user reviews it.
+- **Action items:** owners are chosen in two checked model steps from the meeting's attendees, backed by
+  English and Hindi phrase rules. Reassignments ("X will take the UI, Y the backend") replace earlier owners.
+- **Hindi:** Hindi turns are translated to English for the minutes model only; task finding always reads
+  the spoken words.
+- **Vidur:** ask questions about past meetings and get answers grounded in the transcripts.
+- **Sharing:** PDF and Markdown export, email draft text, and optional export of actions to Apple Reminders.
 
-On-device recognition depends on device/language support and installed speech
-models; unavailable local recognition fails visibly rather than using cloud speech.
-Calendar import/read and iCloud sync are not provided. Writing a requested Calendar follow-up, sharing,
-and exporting or updating selected actions in Apple Reminders are explicit user actions; Manent does not import completion from Reminders.
+## Requirements
 
-Build 7 integrates offline WhisperKit transcription, FluidAudio speaker separation,
-and local Qwen analysis into saved-meeting processing, with explicit model setup,
-protected resume checkpoints, and human review before generated tasks are saved.
-The current app uses Qwen3 1.7B for meeting analysis and Vidur. The earlier 4B candidate was a diagnostics-only experiment and is not a production option. Settings includes model management and a separate diagnostics lab. Real Hinglish
-accuracy and long-meeting performance remain unqualified. See
-[OFFLINE_QUALIFICATION.md](OFFLINE_QUALIFICATION.md) for device measurements and
-outstanding Hinglish quality gates.
+- iPhone with iOS 17 or later. An iPhone 15 or newer is recommended for the on-device models.
+- About 1.9 GB of free space for the models, downloaded once on first use.
+- To build: macOS with Xcode 26 (Swift 6.2 toolchain; the code uses the Swift 5 language mode).
 
-## Support
-
-- [Recording privacy and offline transcription](https://github.com/pwnjoshi/MeetMind/discussions/4)
-- [Building and testing on an iOS simulator](https://github.com/pwnjoshi/MeetMind/discussions/5)
-
-Ask setup or usage questions in [Discussions Q&A](https://github.com/pwnjoshi/MeetMind/discussions/categories/q-a). For reproducible bugs, [open an issue](https://github.com/pwnjoshi/MeetMind/issues/new) with your iOS version, device model, and steps to reproduce. Use sample data in place of private recordings or transcripts.
-
-## Build and test
-
-Use Xcode 26+ with Swift 6.2+ on macOS. Before opening the project, prepare the
-checksummed native runtime and its matching simulator slice:
+## Build
 
 ```sh
-bash Scripts/prepare_llama.sh
+git clone https://github.com/pwnjoshi/MeetMind.git
+cd MeetMind
+bash Scripts/prepare_llama.sh   # downloads and checksums the llama.cpp runtime
+open MeetMind.xcodeproj
 ```
 
-Open `MeetMind.xcodeproj`, select the MeetMind scheme and an
-iOS 17+ simulator or signed iPhone destination. Build with Cmd+B; run Swift XCTest
-with Cmd+U. GitHub Actions also builds the Release app and runs simulator tests
-and repeated-launch checks. Inspect the complete workflow outcome, not just the
-compilation step.
+Select the **MeetMind** scheme and an iOS 17+ simulator or a signed iPhone, then build (⌘B) and run the
+tests (⌘U). See [docs/TESTING.md](docs/TESTING.md) for command-line builds, CI and the test data rule.
 
-Cross-platform structural checks:
+Every push to `main` builds the app in GitHub Actions and uploads an **unsigned** IPA. To install it on
+your own iPhone, re-sign it with your Apple ID (for example with Sideloadly) and keep the same bundle
+identifier between updates so your data is preserved.
 
-```sh
-python -X utf8 Scripts/verify_project.py
-python Scripts/validate_ipa.py MeetMind/Resources/Info.plist
-python Scripts/validate_ipa.py path/to/MeetMind.ipa
-```
+## Privacy
 
-`Scripts/run_unit_tests.py` is a legacy Python domain simulation. It does not
-compile or execute the Swift app and cannot certify iOS behavior.
+- All processing happens on the device. The only network use is downloading the public model files.
+- Recordings and transcripts are stored with iOS file protection and are never uploaded.
+- The privacy policy is in [docs/privacy-policy.md](docs/privacy-policy.md).
 
-## Sideloading
+Please don't attach real recordings or transcripts to issues. Use invented sample data instead.
 
-Download the IPA artifact for the current successful GitHub Actions run. The
-artifact is **unsigned** and must be re-signed by Sideloadly or equivalent for your
-device. Update using the same signing account and bundle identifier to preserve
-app data. The old local `build/MeetMind.ipa` predates these repairs and should not
-be used for verification. Do not commit IPA files or build outputs.
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the app and the offline engine fit together |
+| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Models, libraries and why they were chosen |
+| [docs/VIDUR.md](docs/VIDUR.md) | The meeting question-answering assistant |
+| [docs/TESTING.md](docs/TESTING.md) | Tests, CI and test data |
+| [docs/EVALUATION.md](docs/EVALUATION.md) | Measuring transcription and minutes quality on a device |
+| [docs/QUALIFICATION.md](docs/QUALIFICATION.md) | Device qualification results |
+| [docs/architecture/roadmap-v2.md](docs/architecture/roadmap-v2.md) | Planned architecture |
 
 ## Repository layout
 
-- `MeetMind/App`: lifecycle and routing
-- `MeetMind/Models`: SwiftData entities
-- `MeetMind/Services`: audio, speech, persistence, summaries, export, integrations
-- `MeetMind/ViewModels` and `MeetMind/Views`: app behavior and SwiftUI screens
-- `MeetMind/DesignSystem` and `MeetMind/Resources`: UI tokens and bundled assets
-- `MeetMindTests`: Swift XCTest unit and integration suites
-- `OfflineEngineKit`: pinned local engines, model manifests, and qualification tests
-- `Scripts`: project, package, and simulator launch checks
+```
+MeetMind/            SwiftUI app: App, Models, Services, ViewModels, Views, DesignSystem, Resources
+MeetMindTests/       XCTest unit and integration tests for the app
+OfflineEngineKit/    Swift package: speech, speakers, local language model, minutes and Vidur engines
+Scripts/             Build, project, release and evaluation tools
+docs/                Architecture, testing, evaluation, privacy and App Store material
+```
+
+## Contributing and support
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Report security issues privately as described in [SECURITY.md](SECURITY.md).
+- Ask questions in [Discussions](https://github.com/pwnjoshi/MeetMind/discussions) and report bugs as
+  [issues](https://github.com/pwnjoshi/MeetMind/issues/new/choose).
+
+## License
+
+MeetMind is released under the [MIT License](LICENSE). The bundled and downloaded third-party
+components (WhisperKit, FluidAudio, llama.cpp, Whisper, Qwen3 and the speaker-separation models) keep
+their own licenses, listed in
+[OfflineEngineKit/Sources/OfflineEngineKit/Resources/notices.txt](OfflineEngineKit/Sources/OfflineEngineKit/Resources/notices.txt).

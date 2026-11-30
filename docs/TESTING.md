@@ -1,0 +1,54 @@
+# Testing
+
+## What runs where
+
+| Suite | Location | Runs on |
+|---|---|---|
+| App unit and integration tests | `MeetMindTests` (XCTest) | iOS Simulator, in CI and Xcode |
+| Engine tests | `OfflineEngineKit/Tests` | `swift test` in CI, or Xcode |
+| Launch smoke test | CI step "Smoke test onboarding and repeated main-tab launches" | iOS Simulator |
+| Structure checks | `Scripts/verify_project.py`, `Scripts/validate_ipa.py` | any OS with Python 3 |
+| Model quality evaluation | `Scripts/task_eval`, `Scripts/device_eval.py` | PC with llama.cpp, or a physical iPhone |
+
+The app tests use in-memory SwiftData containers and injected test doubles. They cover models,
+service contracts, view models, view construction and end-to-end workflows such as onboarding,
+recording completion, transcript search, local summaries, PDF export and preference persistence.
+They do not replace testing on a physical device: microphone, thermal and memory behaviour need a
+real iPhone (see [EVALUATION.md](EVALUATION.md)).
+
+## Running the tests
+
+Requirements: macOS with Xcode 26 (Swift 6.2 toolchain).
+
+```sh
+bash Scripts/prepare_llama.sh          # once: checksummed llama.cpp runtime
+xcodebuild test -project MeetMind.xcodeproj -scheme MeetMind \
+  -destination 'platform=iOS Simulator,name=iPhone 15' \
+  -resultBundlePath build/TestResults.xcresult
+```
+
+Pick any simulator listed by `xcrun simctl list devices available`.
+
+Cross-platform checks:
+
+```sh
+python -X utf8 Scripts/verify_project.py
+python Scripts/validate_ipa.py MeetMind/Resources/Info.plist
+python Scripts/validate_ipa.py path/to/MeetMind.ipa
+```
+
+These check the source tree, project file and bundled declarations. They do not run the app.
+
+## Continuous integration
+
+Every push to `main` and every pull request runs `.github/workflows/build_ios.yml`. It builds the
+Release app, validates the compiled `Info.plist`, runs the engine and app tests, launches the app on a
+simulator (onboarding plus repeated main-tab launches), and uploads an unsigned IPA, test results,
+screenshots and release symbols. A green compile step alone is not a passing build: check the whole
+workflow.
+
+## Test data
+
+Only synthetic data belongs in the repository. Never commit real recordings, transcripts or the names
+of real meeting participants, in tests, fixtures, scripts or commit messages. Use invented names and
+wording.

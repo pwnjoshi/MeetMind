@@ -4,14 +4,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  # Pull request builds are superseded by newer pushes; every main build runs to completion.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -30,10 +31,8 @@ jobs:
           python3 Scripts/register_new_sources.py --check
           git diff --check
 
-      - name: Test offline qualification scorer (synthetic data only)
-        run: |
-          python3 -m unittest discover -s Scripts -p test_evaluate_offline.py
-          python3 -m unittest discover -s Scripts -p 'test_eval_*.py'
+      - name: Run Python script tests (synthetic data only)
+        run: python3 -X utf8 -m unittest discover -s Scripts -p 'test_*.py'
 
       - name: Identify native toolchain
         id: native-toolchain
@@ -54,9 +53,7 @@ jobs:
           path: |
             OfflineEngineKit/.build
             build/DerivedData
-          key: swift-${{ runner.os }}-${{ runner.arch }}-${{ steps.native-toolchain.outputs.version }}-${{ hashFiles('OfflineEngineKit/Package.swift', 'OfflineEngineKit/Package.resolved', 'Scripts/prepare_llama.sh') }}-${{ github.sha }}
-          restore-keys: |
-            swift-${{ runner.os }}-${{ runner.arch }}-${{ steps.native-toolchain.outputs.version }}-${{ hashFiles('OfflineEngineKit/Package.swift', 'OfflineEngineKit/Package.resolved', 'Scripts/prepare_llama.sh') }}-
+          key: swift-${{ runner.os }}-${{ runner.arch }}-${{ steps.native-toolchain.outputs.version }}-${{ hashFiles('OfflineEngineKit/Package.swift', 'OfflineEngineKit/Package.resolved', 'Scripts/prepare_llama.sh') }}
 
       - name: Verify Xcode Environment
         run: |

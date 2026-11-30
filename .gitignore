@@ -26,7 +26,7 @@ Carthage/Build/
 .DS_Store
 .AppleDouble
 .LSOverride
-Icon
+Icon[]
 ._*
 .Spotlight-V100
 .Trashes
@@ -40,8 +40,10 @@ Desktop.ini
 *.env
 *.env.local
 
-# Teamwork and Scratch (internal state)
+# Local tool and editor state
 .agents/
+.claude/
+.kiro/
 .vscode/
 screenshots/
 
@@ -55,3 +57,22 @@ OfflineEngineKit/Sources/OfflineEngineKit/Resources/synthetic-smoke.aiff
 OfflineEngineKit/Artifacts/
 # Private evaluation recordings and labels (see docs/EVALUATION.md)
 golden/
+golden*/
+
+# Test and crash artefacts
+*.xcresult
+*.ips
+
+# Signing material never belongs in the repository
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+ExportOptions.plist
+
+# Audio: real recordings must never be committed. Synthetic fixtures are generated in CI.
+*.m4a
+*.wav
+*.caf
+*.aiff
+*.mp3
