@@ -26,7 +26,7 @@ public struct RootEditActionItemSheet: View {
                     if let a = assignee {
                         item.assignee = Speaker(name: a)
                     }
-                    try? modelContext.save()
+                    modelContext.saveUserEdit("action.edit")
                 }
                 onDismiss()
             },

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */; };
+		1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B62CEE000100000001 /* ModelContextSaving.swift */; };
 		1A00C0B32CEE000100000001 /* RecordingRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */; };
 		1A00C00D2CEE000100000001 /* ConnectivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00E2CEE000100000001 /* ConnectivityMonitor.swift */; };
 		1A00C00F2CEE000100000001 /* RecordingRecoveryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0102CEE000100000001 /* RecordingRecoveryCoordinator.swift */; };
@@ -350,6 +352,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Persistence/SchemaVersioningTests.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0B62CEE000100000001 /* ModelContextSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/ModelContextSaving.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/RecordingRecoveryTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C00E2CEE000100000001 /* ConnectivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Connectivity/ConnectivityMonitor.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0102CEE000100000001 /* RecordingRecoveryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/RecordingRecovery/RecordingRecoveryCoordinator.swift"; sourceTree = SOURCE_ROOT; };
@@ -716,6 +720,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0B62CEE000100000001 /* ModelContextSaving.swift */,
 				1B00C00E2CEE000100000001 /* ConnectivityMonitor.swift */,
 				1B00C0102CEE000100000001 /* RecordingRecoveryCoordinator.swift */,
 				1B00C0142CEE000100000001 /* RecordingTakeJournal.swift */,
@@ -1011,6 +1016,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */,
 				1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */,
 				1B00C05F2CEE000100000001 /* ModelDownloadUXTests.swift */,
 				1B00C0BB2CEE000100000001 /* SpeakerVoiceNamingTests.swift */,
@@ -1358,6 +1364,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */,
 				1A00C00D2CEE000100000001 /* ConnectivityMonitor.swift in Sources */,
 				1A00C00F2CEE000100000001 /* RecordingRecoveryCoordinator.swift in Sources */,
 				1A00C0132CEE000100000001 /* RecordingTakeJournal.swift in Sources */,
@@ -1622,6 +1629,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */,
 				1A00C0B32CEE000100000001 /* RecordingRecoveryTests.swift in Sources */,
 				1A00C05E2CEE000100000001 /* ModelDownloadUXTests.swift in Sources */,
 				1A00C0BA2CEE000100000001 /* SpeakerVoiceNamingTests.swift in Sources */,

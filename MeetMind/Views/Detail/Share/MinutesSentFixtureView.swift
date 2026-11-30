@@ -26,7 +26,7 @@ struct MinutesSentFixtureView: View {
             sample.addParticipant(Speaker(name: person.name, email: person.email, avatarColorHex: person.colorHex))
         }
         sample.addActionItem(ActionItem(title: "Send estimate", meeting: sample))
-        try? container.mainContext.save()
+        container.mainContext.saveLogged("fixture.minutesSent")
         store = container
         meeting = sample
         return container

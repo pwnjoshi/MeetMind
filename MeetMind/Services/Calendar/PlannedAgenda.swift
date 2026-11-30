@@ -53,7 +53,7 @@ enum PlannedAgenda {
             meeting.agendaText = own
             changed = true
         }
-        if changed { try? context.save() }
+        if changed { context.saveLogged("agenda.repairCopied") }
     }
 
     static func normalized(_ text: String) -> String {

@@ -482,7 +482,7 @@ public final class ProcessingPipelineViewModel {
         currentStageIndex = index
         overallProgress = Double(index) / Double(stages.count)
         meeting?.analysisState = stage.rawValue
-        try? modelContext?.save()
+        modelContext?.saveLogged("pipeline.stage")
     }
 
     private func runOfflinePipeline(stopAfterSpeakers: Bool = false) async throws {
@@ -597,7 +597,7 @@ public final class ProcessingPipelineViewModel {
                         meeting: meeting
                     ))
                 }
-                try? modelContext?.save()
+                modelContext?.saveLogged("pipeline.actionItems")
             }
             if isAppInBackground {
                 onProcessingNotificationPosted?()

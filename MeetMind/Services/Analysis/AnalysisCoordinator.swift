@@ -287,14 +287,14 @@ public final class AnalysisCoordinator {
         } catch is CancellationError {
             try? await commitTranscriptCheckpoint(meetingID: meetingID)
             meeting.analysisState = "paused"
-            try? context.save()
+            context.saveLogged("analysis.paused")
             try? await jobs.pause(lease)
             throw CancellationError()
         } catch {
             try? await commitTranscriptCheckpoint(meetingID: meetingID)
             let failure = mapFailure(error)
             meeting.analysisState = "failed"
-            try? context.save()
+            context.saveLogged("analysis.failed")
             try? await jobs.fail(lease, failure: failure)
             // OfflineError text is authored by the engine (no transcript content).
             let engineReason = (error as? OfflineError)?.errorDescription ?? String(describing: type(of: error))
@@ -320,7 +320,7 @@ public final class AnalysisCoordinator {
         try? await jobs.transition(lease, state: .running, stage: mapped, warning: warning)
         if let meeting = try? fetchMeeting(meetingID) {
             meeting.analysisState = stage.rawValue
-            try? context.save()
+            context.saveLogged("analysis.stage")
         }
     }
 
@@ -390,7 +390,7 @@ public final class AnalysisCoordinator {
             }
             changedAny = true
         }
-        if changedAny { try? context.save() }
+        if changedAny { context.saveLogged("analysis.minutesFields") }
     }
 
     /// The minutes text derived from a completed checkpoint, shared by the final pass and repairs.

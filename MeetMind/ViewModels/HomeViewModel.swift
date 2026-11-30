@@ -200,7 +200,7 @@ public final class HomeViewModel {
         if let context = modelContext {
             if meeting.modelContext == nil {
                 context.insert(meeting)
-                try? context.save()
+                context.saveUserEdit("home.addMeeting")
             }
         } else if !inMemoryMeetings.contains(where: { $0.id == meeting.id }) {
             inMemoryMeetings.append(meeting)
@@ -258,7 +258,7 @@ public final class HomeViewModel {
     
     public func toggleFavorite(for meeting: Meeting) {
         meeting.toggleFavorite()
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("home.toggleFavorite")
         fetchMeetings()
     }
     
@@ -315,7 +315,7 @@ public final class HomeViewModel {
                     f.meetings.append(meeting)
                 }
             }
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("home.moveToFolder")
             fetchMeetings()
         }
     }
@@ -328,7 +328,7 @@ public final class HomeViewModel {
                 f.meetings.removeAll { $0.id == meeting.id }
             }
             meeting.folder = nil
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("home.removeFromFolder")
             fetchMeetings()
         }
     }
@@ -340,14 +340,14 @@ public final class HomeViewModel {
         if !tag.meetings.contains(where: { $0.id == meeting.id }) {
             tag.meetings.append(meeting)
         }
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("home.addTag")
         fetchMeetings()
     }
     
     public func removeTag(_ tag: Tag, from meeting: Meeting) {
         meeting.tags.removeAll { $0.id == tag.id }
         tag.meetings.removeAll { $0.id == meeting.id }
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("home.removeTag")
         fetchMeetings()
     }
     
@@ -362,7 +362,7 @@ public final class HomeViewModel {
     
     public func transitionStatus(for meeting: Meeting, to nextStatus: MeetingStatus) {
         meeting.status = nextStatus
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("home.transitionStatus")
         fetchMeetings()
     }
     

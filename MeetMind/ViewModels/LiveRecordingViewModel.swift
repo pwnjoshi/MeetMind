@@ -514,7 +514,7 @@ public final class LiveRecordingViewModel {
         startSession()
         try await waitUntilRecordingStarted()
         targetMeeting.status = .recording
-        try? modelContext?.save()
+        modelContext?.saveLogged("recording.started")
     }
     
     
@@ -599,7 +599,7 @@ public final class LiveRecordingViewModel {
                     meeting: meeting
                 )
                 meeting.addTranscriptSegment(transcriptSegment)
-                try? modelContext?.save()
+                modelContext?.saveLogged("recording.transcriptSegment")
             }
         } else {
             interimTranscriptText = text
@@ -677,7 +677,7 @@ public final class LiveRecordingViewModel {
         if let meeting = meeting {
             let note = Note(id: noteID, content: text, timestamp: noteCaptureTimestamp, meeting: meeting)
             meeting.addNote(note)
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.addNote")
         }
     }
     
@@ -704,7 +704,7 @@ public final class LiveRecordingViewModel {
         if let meeting = meeting {
             let note = Note(content: "Bookmark", timestamp: elapsedDuration, isBookmark: true, meeting: meeting)
             meeting.addNote(note)
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.addBookmark")
         }
     }
     
@@ -754,7 +754,7 @@ public final class LiveRecordingViewModel {
             let content = trimmedCaption.isEmpty ? "Whiteboard photo: \(url.lastPathComponent)" : trimmedCaption
             let note = Note(id: photoID, content: content, timestamp: elapsedDuration, imageAttachmentPath: url.path, meeting: meeting)
             meeting.addNote(note)
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.addPhoto")
         }
     }
     
@@ -787,7 +787,7 @@ public final class LiveRecordingViewModel {
             } else {
                 note.content = trimmed
             }
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.editCapture")
         }
     }
 
@@ -804,7 +804,7 @@ public final class LiveRecordingViewModel {
         if let meeting, let note = meeting.notes.first(where: { $0.id == id }) {
             meeting.notes.removeAll { $0.id == id }
             modelContext?.delete(note)
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.deleteCapture")
         }
     }
 
@@ -1120,7 +1120,7 @@ public final class LiveRecordingViewModel {
         let toDelete = targetMeeting ?? meeting ?? (modelContext != nil ? try? modelContext?.fetch(FetchDescriptor<Meeting>(predicate: #Predicate { $0.id == meetingId })).first : nil)
         if let m = toDelete {
             modelContext?.delete(m)
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("recording.discard")
         }
     }
     

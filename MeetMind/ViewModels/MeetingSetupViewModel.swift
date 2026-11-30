@@ -530,7 +530,7 @@ public final class MeetingSetupViewModel {
     
     public func detachFolder(for meeting: Meeting) {
         meeting.folder = nil
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("setup.detachFolder")
     }
     
     public func addTag(_ tag: Tag) {
@@ -552,7 +552,7 @@ public final class MeetingSetupViewModel {
         let tag = Tag(name: name, colorHex: colorHex)
         if let context = modelContext {
             context.insert(tag)
-            try? context.save()
+            context.saveUserEdit("setup.createTag")
         }
         selectedTags.append(tag)
         return tag
@@ -754,7 +754,7 @@ public final class MeetingSetupViewModel {
         
         if let context = modelContext {
             context.insert(meeting)
-            try? context.save()
+            context.saveUserEdit("setup.createMeeting")
         }
         
         let meetingId = meeting.id
@@ -983,7 +983,7 @@ public final class MeetingSetupViewModel {
             meeting.status = .completed
         }
         
-        try? modelContext?.save()
+        modelContext?.saveLogged("setup.importCompleted")
         return meeting
     }
     

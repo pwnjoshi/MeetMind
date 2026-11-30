@@ -1,20 +1,37 @@
 import Foundation
 import SwiftData
 
+/// The first released shape of the on-device store. Every future model change adds a `SchemaV2`
+/// (with its own copies of the changed models) and a stage in `MeetMindMigrationPlan`, so stores
+/// written by older versions open and migrate instead of failing.
+public enum SchemaV1: VersionedSchema {
+    public static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
+
+    public static var models: [any PersistentModel.Type] {
+        [
+            Meeting.self,
+            TranscriptSegment.self,
+            Speaker.self,
+            Summary.self,
+            ActionItem.self,
+            Note.self,
+            Tag.self,
+            Folder.self
+        ]
+    }
+}
+
+/// Ordered schema versions and the migrations between them. There is one version so far, so no stages.
+public enum MeetMindMigrationPlan: SchemaMigrationPlan {
+    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
+    public static var stages: [MigrationStage] { [] }
+}
+
 @MainActor
 public final class ModelContainerFactory {
     
     /// Complete canonical schema defining all 8 persistence entities
-    public static let schema: Schema = Schema([
-        Meeting.self,
-        TranscriptSegment.self,
-        Speaker.self,
-        Summary.self,
-        ActionItem.self,
-        Note.self,
-        Tag.self,
-        Folder.self
-    ])
+    public static let schema: Schema = Schema(versionedSchema: SchemaV1.self)
     
     /// In-memory container strictly for unit tests and deterministic isolation
     public static func createInMemoryContainer() throws -> ModelContainer {
@@ -22,7 +39,8 @@ public final class ModelContainerFactory {
             schema: schema,
             isStoredInMemoryOnly: true
         )
-        return try ModelContainer(for: schema, configurations: [configuration])
+        return try ModelContainer(for: schema, migrationPlan: MeetMindMigrationPlan.self,
+                                  configurations: [configuration])
     }
     
     
@@ -44,6 +62,7 @@ public final class ModelContainerFactory {
             isStoredInMemoryOnly: false,
             cloudKitDatabase: .none
         )
-        return try ModelContainer(for: schema, configurations: [configuration])
+        return try ModelContainer(for: schema, migrationPlan: MeetMindMigrationPlan.self,
+                                  configurations: [configuration])
     }
 }

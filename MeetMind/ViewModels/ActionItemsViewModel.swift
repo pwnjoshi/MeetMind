@@ -281,7 +281,7 @@ public final class ActionItemsViewModel {
     
     public func toggleCompletion(for item: ActionItem) {
         item.toggleCompleted()
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("action.toggleCompletion")
     }
     
     public func hasStrikethrough(for item: ActionItem) -> Bool {
@@ -372,7 +372,7 @@ public final class ActionItemsViewModel {
             itemToReturn = newItem
         }
         
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("action.upsert")
         isShowingActionItemSheet = false
         return itemToReturn
     }
@@ -415,7 +415,7 @@ public final class ActionItemsViewModel {
         item.assignedByLocalUser = true
         if let context = modelContext {
             context.insert(item)
-            try? context.save()
+            context.saveUserEdit("action.create")
         }
         allActionItems.append(item)
         return item
@@ -435,7 +435,7 @@ public final class ActionItemsViewModel {
             TaskResponseStore.shared.remove(for: id)
             if let context = modelContext {
                 context.delete(item)
-                try? context.save()
+                context.saveUserEdit("action.delete")
             }
             allActionItems.removeAll { $0.id == id }
         }
@@ -535,6 +535,6 @@ public final class ActionItemsViewModel {
             item.isCompleted = true
             item.completedAt = Date()
         }
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("action.bulkComplete")
     }
 }

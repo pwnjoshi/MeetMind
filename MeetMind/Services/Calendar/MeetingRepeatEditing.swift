@@ -41,7 +41,7 @@ enum MeetingRepeatEditing {
 
         store.remove(next.id)
         context.delete(next)
-        try? context.save()
+        context.saveUserEdit("repeat.removeStaleOccurrence")
         return true
     }
 }

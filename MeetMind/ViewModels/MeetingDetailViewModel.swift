@@ -377,7 +377,7 @@ public final class MeetingDetailViewModel {
             )
             meeting?.summary = newSummary
         }
-        try? modelContext?.save()
+        modelContext?.saveLogged("detail.summary")
         return newSummary
     }
     
@@ -558,7 +558,7 @@ public final class MeetingDetailViewModel {
            let segment = transcriptSegments.first(where: { $0.id == segmentId }) {
             segment.text = original.text
             segment.isEdited = original.isEdited
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("detail.undoTranscriptEdit")
         }
     }
     
@@ -581,7 +581,7 @@ public final class MeetingDetailViewModel {
             segment.speaker = newSpeaker
             segment.isEdited = true
         }
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("detail.renameSpeaker")
     }
     
     public func reassignSpeaker(from oldSpeaker: Speaker, to newSpeaker: Speaker) {
@@ -589,7 +589,7 @@ public final class MeetingDetailViewModel {
             segment.speaker = newSpeaker
             segment.isEdited = true
         }
-        try? modelContext?.save()
+        modelContext?.saveUserEdit("detail.reassignSpeaker")
     }
     
     public func reassignSpeaker(segment: TranscriptSegment, newSpeaker: Speaker) throws {
@@ -612,7 +612,7 @@ public final class MeetingDetailViewModel {
         }
         self.transcriptSegments = segments
         self.meeting?.transcriptSegments = segments
-        try? modelContext?.save()
+        modelContext?.saveLogged("detail.setTranscriptSegments")
     }
     
     
@@ -726,7 +726,7 @@ public final class MeetingDetailViewModel {
                 modelContext?.delete(p)
             }
             meeting?.notes.removeAll { $0.hasImage }
-            try? modelContext?.save()
+            modelContext?.saveUserEdit("detail.clearGalleryPhotos")
         }
     }
     

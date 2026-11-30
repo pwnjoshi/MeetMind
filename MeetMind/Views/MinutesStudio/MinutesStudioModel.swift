@@ -150,7 +150,7 @@ final class MinutesStudioModel {
         let current = meeting.absentParticipantIDs ?? []
         if Set(absent) != Set(current) {
             meeting.absentParticipantIDs = absent
-            try? context.save()
+            context.saveUserEdit("studio.attendance")
         }
     }
 
