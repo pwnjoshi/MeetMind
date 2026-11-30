@@ -10,6 +10,8 @@ Thanks for helping. This guide covers setup, the workflow and the rules every ch
 
 New Swift files must be added to the Xcode project. `python Scripts/register_new_sources.py` registers
 files you created outside Xcode, and `python -X utf8 Scripts/verify_project.py` checks the project file.
+After adding, removing or splitting Swift files, run `python -X utf8 Scripts/docs_catalog.py` to refresh the
+file catalog in `docs/ARCHITECTURE.md`; CI fails when it is out of date.
 
 ## Workflow
 

@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 -X utf8 Scripts/verify_project.py
           python3 Scripts/register_new_sources.py --check
+          python3 -X utf8 Scripts/docs_catalog.py --check
           git diff --check
 
       - name: Run Python script tests (synthetic data only)
