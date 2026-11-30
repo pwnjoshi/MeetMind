@@ -7,6 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0CB2CEE000100000001 /* LiveRecordingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */; };
+		1A00C0CD2CEE000100000001 /* LiveRecordingViewModel+Captures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */; };
+		1A00C0CF2CEE000100000001 /* LiveRecordingViewModel+Finish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */; };
+		1A00C0D12CEE000100000001 /* MeetingDetailModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D22CEE000100000001 /* MeetingDetailModels.swift */; };
+		1A00C0D32CEE000100000001 /* MeetingDetailViewModel+ExportAndAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D42CEE000100000001 /* MeetingDetailViewModel+ExportAndAI.swift */; };
+		1A00C0D52CEE000100000001 /* MeetingDetailViewModel+Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D62CEE000100000001 /* MeetingDetailViewModel+Playback.swift */; };
+		1A00C0D72CEE000100000001 /* MeetingDetailViewModel+Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D82CEE000100000001 /* MeetingDetailViewModel+Transcript.swift */; };
+		1A00C0D92CEE000100000001 /* MeetingSetupModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DA2CEE000100000001 /* MeetingSetupModels.swift */; };
+		1A00C0DB2CEE000100000001 /* MeetingSetupViewModel+Participants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DC2CEE000100000001 /* MeetingSetupViewModel+Participants.swift */; };
+		1A00C0DD2CEE000100000001 /* MeetingSetupViewModel+Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DE2CEE000100000001 /* MeetingSetupViewModel+Persistence.swift */; };
+		1A00C0DF2CEE000100000001 /* MeetingSetupViewModel+Preparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E02CEE000100000001 /* MeetingSetupViewModel+Preparation.swift */; };
+		1A00C0E12CEE000100000001 /* AskAIAssistantSheet+Asking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E22CEE000100000001 /* AskAIAssistantSheet+Asking.swift */; };
+		1A00C0E32CEE000100000001 /* AskAIAssistantSheet+Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E42CEE000100000001 /* AskAIAssistantSheet+Conversation.swift */; };
+		1A00C0E52CEE000100000001 /* MeetingProcessingView+Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E62CEE000100000001 /* MeetingProcessingView+Actions.swift */; };
+		1A00C0E72CEE000100000001 /* MeetingSeriesMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E82CEE000100000001 /* MeetingSeriesMenu.swift */; };
+		1A00C0E92CEE000100000001 /* OfflinePipelineSmokeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0EA2CEE000100000001 /* OfflinePipelineSmokeView.swift */; };
+		1A00C0EB2CEE000100000001 /* OfflineAnalysisModelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0EC2CEE000100000001 /* OfflineAnalysisModelsView.swift */; };
+		1A00C0ED2CEE000100000001 /* OrganizationDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0EE2CEE000100000001 /* OrganizationDetailsView.swift */; };
+		1A00C0EF2CEE000100000001 /* ProfileEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F02CEE000100000001 /* ProfileEditorView.swift */; };
 		1A00C0CA2CEE000100000001 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CB2CEE000100000001 /* AppInfo.swift */; };
 		1A00C0CC2CEE000100000001 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CD2CEE000100000001 /* Formatters.swift */; };
 		1A00C0CE2CEE000100000001 /* PersistenceKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */; };
@@ -354,6 +373,25 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingModels.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingViewModel+Captures.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingViewModel+Finish.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D22CEE000100000001 /* MeetingDetailModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingDetail/MeetingDetailModels.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D42CEE000100000001 /* MeetingDetailViewModel+ExportAndAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingDetail/MeetingDetailViewModel+ExportAndAI.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D62CEE000100000001 /* MeetingDetailViewModel+Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingDetail/MeetingDetailViewModel+Playback.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D82CEE000100000001 /* MeetingDetailViewModel+Transcript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingDetail/MeetingDetailViewModel+Transcript.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DA2CEE000100000001 /* MeetingSetupModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingSetup/MeetingSetupModels.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DC2CEE000100000001 /* MeetingSetupViewModel+Participants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingSetup/MeetingSetupViewModel+Participants.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DE2CEE000100000001 /* MeetingSetupViewModel+Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingSetup/MeetingSetupViewModel+Persistence.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E02CEE000100000001 /* MeetingSetupViewModel+Preparation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/MeetingSetup/MeetingSetupViewModel+Preparation.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E22CEE000100000001 /* AskAIAssistantSheet+Asking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/AskAI/AskAIAssistantSheet+Asking.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E42CEE000100000001 /* AskAIAssistantSheet+Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/AskAI/AskAIAssistantSheet+Conversation.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E62CEE000100000001 /* MeetingProcessingView+Actions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/MeetingProcessingView+Actions.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E82CEE000100000001 /* MeetingSeriesMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/MeetingSeriesMenu.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0EA2CEE000100000001 /* OfflinePipelineSmokeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/OfflinePipelineSmokeView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0EC2CEE000100000001 /* OfflineAnalysisModelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OfflineAnalysisModelsView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0EE2CEE000100000001 /* OrganizationDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OrganizationDetailsView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0F02CEE000100000001 /* ProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/ProfileEditorView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CB2CEE000100000001 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/AppInfo.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CD2CEE000100000001 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/Formatters.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/PersistenceKeys.swift"; sourceTree = SOURCE_ROOT; };
@@ -724,6 +762,25 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */,
+				1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */,
+				1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */,
+				1B00C0D22CEE000100000001 /* MeetingDetailModels.swift */,
+				1B00C0D42CEE000100000001 /* MeetingDetailViewModel+ExportAndAI.swift */,
+				1B00C0D62CEE000100000001 /* MeetingDetailViewModel+Playback.swift */,
+				1B00C0D82CEE000100000001 /* MeetingDetailViewModel+Transcript.swift */,
+				1B00C0DA2CEE000100000001 /* MeetingSetupModels.swift */,
+				1B00C0DC2CEE000100000001 /* MeetingSetupViewModel+Participants.swift */,
+				1B00C0DE2CEE000100000001 /* MeetingSetupViewModel+Persistence.swift */,
+				1B00C0E02CEE000100000001 /* MeetingSetupViewModel+Preparation.swift */,
+				1B00C0E22CEE000100000001 /* AskAIAssistantSheet+Asking.swift */,
+				1B00C0E42CEE000100000001 /* AskAIAssistantSheet+Conversation.swift */,
+				1B00C0E62CEE000100000001 /* MeetingProcessingView+Actions.swift */,
+				1B00C0E82CEE000100000001 /* MeetingSeriesMenu.swift */,
+				1B00C0EA2CEE000100000001 /* OfflinePipelineSmokeView.swift */,
+				1B00C0EC2CEE000100000001 /* OfflineAnalysisModelsView.swift */,
+				1B00C0EE2CEE000100000001 /* OrganizationDetailsView.swift */,
+				1B00C0F02CEE000100000001 /* ProfileEditorView.swift */,
 				1B00C0CB2CEE000100000001 /* AppInfo.swift */,
 				1B00C0CD2CEE000100000001 /* Formatters.swift */,
 				1B00C0CF2CEE000100000001 /* PersistenceKeys.swift */,
@@ -1371,6 +1428,25 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0CB2CEE000100000001 /* LiveRecordingModels.swift in Sources */,
+				1A00C0CD2CEE000100000001 /* LiveRecordingViewModel+Captures.swift in Sources */,
+				1A00C0CF2CEE000100000001 /* LiveRecordingViewModel+Finish.swift in Sources */,
+				1A00C0D12CEE000100000001 /* MeetingDetailModels.swift in Sources */,
+				1A00C0D32CEE000100000001 /* MeetingDetailViewModel+ExportAndAI.swift in Sources */,
+				1A00C0D52CEE000100000001 /* MeetingDetailViewModel+Playback.swift in Sources */,
+				1A00C0D72CEE000100000001 /* MeetingDetailViewModel+Transcript.swift in Sources */,
+				1A00C0D92CEE000100000001 /* MeetingSetupModels.swift in Sources */,
+				1A00C0DB2CEE000100000001 /* MeetingSetupViewModel+Participants.swift in Sources */,
+				1A00C0DD2CEE000100000001 /* MeetingSetupViewModel+Persistence.swift in Sources */,
+				1A00C0DF2CEE000100000001 /* MeetingSetupViewModel+Preparation.swift in Sources */,
+				1A00C0E12CEE000100000001 /* AskAIAssistantSheet+Asking.swift in Sources */,
+				1A00C0E32CEE000100000001 /* AskAIAssistantSheet+Conversation.swift in Sources */,
+				1A00C0E52CEE000100000001 /* MeetingProcessingView+Actions.swift in Sources */,
+				1A00C0E72CEE000100000001 /* MeetingSeriesMenu.swift in Sources */,
+				1A00C0E92CEE000100000001 /* OfflinePipelineSmokeView.swift in Sources */,
+				1A00C0EB2CEE000100000001 /* OfflineAnalysisModelsView.swift in Sources */,
+				1A00C0ED2CEE000100000001 /* OrganizationDetailsView.swift in Sources */,
+				1A00C0EF2CEE000100000001 /* ProfileEditorView.swift in Sources */,
 				1A00C0CA2CEE000100000001 /* AppInfo.swift in Sources */,
 				1A00C0CC2CEE000100000001 /* Formatters.swift in Sources */,
 				1A00C0CE2CEE000100000001 /* PersistenceKeys.swift in Sources */,

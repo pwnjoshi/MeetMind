@@ -3,129 +3,6 @@ import SwiftData
 import Observation
 import OfflineEngineKit
 
-/// Segment item displayed in the live transcript stream
-public struct LiveTranscriptSegmentItem: Identifiable, Sendable, Equatable {
-    public let id: UUID
-    public let speakerName: String
-    public let text: String
-    public let startTime: TimeInterval
-    public let endTime: TimeInterval
-    public let confidence: Float
-    
-    public init(
-        id: UUID = UUID(),
-        speakerName: String,
-        text: String,
-        startTime: TimeInterval,
-        endTime: TimeInterval,
-        confidence: Float = 1.0
-    ) {
-        self.id = id
-        self.speakerName = speakerName
-        self.text = text
-        self.startTime = startTime
-        self.endTime = endTime
-        self.confidence = confidence
-    }
-}
-
-/// Note item captured during live recording
-public struct NoteItem: Identifiable, Sendable, Equatable {
-    public let id: UUID
-    public let text: String
-    public let timestamp: TimeInterval
-    public let isFlagged: Bool
-    
-    public init(id: UUID = UUID(), text: String, timestamp: TimeInterval, isFlagged: Bool = false) {
-        self.id = id
-        self.text = text
-        self.timestamp = timestamp
-        self.isFlagged = isFlagged
-    }
-}
-
-/// Bookmark item flagged during live recording
-public struct BookmarkItem: Identifiable, Sendable, Equatable {
-    public let id: UUID
-    public let timestamp: TimeInterval
-    
-    public init(id: UUID = UUID(), timestamp: TimeInterval) {
-        self.id = id
-        self.timestamp = timestamp
-    }
-}
-
-/// Speaker item for live speaker switching
-public struct SpeakerItem: Identifiable, Sendable, Equatable {
-    public let id: UUID
-    public let name: String
-    public let colorHex: String
-    
-    public init(id: UUID = UUID(), name: String, colorHex: String = "#3B82F6") {
-        self.id = id
-        self.name = name
-        self.colorHex = colorHex
-    }
-}
-
-/// Photo item attached during live recording
-public struct PhotoAttachmentItem: Identifiable, Sendable, Equatable {
-    public let id: UUID
-    public let url: URL
-    public let timestamp: TimeInterval
-    public let isCompressed: Bool
-    
-    public init(id: UUID = UUID(), url: URL, timestamp: TimeInterval, isCompressed: Bool = false) {
-        self.id = id
-        self.url = url
-        self.timestamp = timestamp
-        self.isCompressed = isCompressed
-    }
-}
-
-/// One note or photo captured during the current recording, shown in the live
-/// "Notes & photos" list. `id` matches the persisted `Note.id`.
-public struct LiveCaptureItem: Identifiable, Sendable, Equatable {
-    public enum Kind: Sendable, Equatable { case note, photo }
-    public let id: UUID
-    public let kind: Kind
-    public var text: String
-    public let timestamp: TimeInterval
-    public let photoURL: URL?
-
-    public init(id: UUID, kind: Kind, text: String, timestamp: TimeInterval, photoURL: URL? = nil) {
-        self.id = id
-        self.kind = kind
-        self.text = text
-        self.timestamp = timestamp
-        self.photoURL = photoURL
-    }
-}
-
-/// System audio interruption type
-public enum InterruptionType: Sendable, Equatable {
-    case began
-    case ended
-}
-
-/// Optional persistence seam used by tests and alternate local stores. The
-/// default path continues to save through the injected SwiftData context.
-@MainActor
-public protocol RecordingMeetingSaving: AnyObject {
-    func saveRecording(meeting: Meeting, audioURL: URL, duration: TimeInterval) throws
-}
-
-public enum RecordingSaveError: LocalizedError {
-    case persistenceFailed(String)
-
-    public var errorDescription: String? {
-        switch self {
-        case .persistenceFailed(let reason):
-            return String(localized: "The audio is safe on this iPhone, but the meeting could not be saved: \(reason)")
-        }
-    }
-}
-
 /// ViewModel powering the live recording console HUD, dynamic waveforms, notes, and transcription
 @Observable
 @MainActor
@@ -188,7 +65,7 @@ public final class LiveRecordingViewModel {
     public var bookmarks: [BookmarkItem] = []
     public var isBookmarkButtonHighlighted: Bool = false
     public var isBookmarkLimitReached: Bool = false
-    private var lastBookmarkTimestamp: TimeInterval? = nil
+    var lastBookmarkTimestamp: TimeInterval? = nil
     
     public var isNoteSheetPresented: Bool = false
     public var noteCaptureTimestamp: TimeInterval = 0.0
@@ -208,7 +85,7 @@ public final class LiveRecordingViewModel {
     public var photosCount: Int { capturedPhotos.count }
 
     /// Notes and photos captured in this recording only, in capture order.
-    public private(set) var sessionCaptures: [LiveCaptureItem] = []
+    public internal(set) var sessionCaptures: [LiveCaptureItem] = []
     /// Newest first, for the live "Notes & photos" list.
     public var liveCaptureFeed: [LiveCaptureItem] { Array(sessionCaptures.reversed()) }
     
@@ -228,15 +105,15 @@ public final class LiveRecordingViewModel {
     public var wasInterruptedBySystem: Bool = false
     public var isInterrupted: Bool = false
     public private(set) var interruptionCanResume: Bool = false
-    public private(set) var pendingAudioURL: URL?
-    public private(set) var recordingMetrics = RecordingMetrics()
+    public internal(set) var pendingAudioURL: URL?
+    public internal(set) var recordingMetrics = RecordingMetrics()
     
     public var isUsingOnDeviceSpeechFallback: Bool = false
     public var hasOfflineIndicatorPill: Bool = false
     /// Number of durable 30-second audio windows saved while recording. These
     /// are preparation checkpoints, not a user-visible transcript.
-    public private(set) var preparedAudioChunkCount: Int = 0
-    public private(set) var preprocessedTranscriptChunkCount: Int = 0
+    public internal(set) var preparedAudioChunkCount: Int = 0
+    public internal(set) var preprocessedTranscriptChunkCount: Int = 0
     
     /// True when recording could not start because microphone access is denied.
     public var isMicrophoneUnavailable: Bool = false
@@ -244,28 +121,28 @@ public final class LiveRecordingViewModel {
     public var isShowingCameraPermissionAlert: Bool = false
     public var cameraAlertMessage: String = ""
     
-    private var meeting: Meeting?
-    private var modelContext: ModelContext?
-    private var recordingService: AudioRecordingServiceProtocol?
-    private var transcriptionService: SpeechTranscriptionServiceProtocol?
+    var meeting: Meeting?
+    var modelContext: ModelContext?
+    var recordingService: AudioRecordingServiceProtocol?
+    var transcriptionService: SpeechTranscriptionServiceProtocol?
     public var errorMessage: String?
-    private var sessionTask: Task<Void, Never>?
-    private var meterTask: Task<Void, Never>?
-    private var clockTask: Task<Void, Never>?
-    private var speechTask: Task<Void, Never>?
+    var sessionTask: Task<Void, Never>?
+    var meterTask: Task<Void, Never>?
+    var clockTask: Task<Void, Never>?
+    var speechTask: Task<Void, Never>?
     /// Audio-time boundary of the immutable live-caption prefix.
     private var liveTranscriptCommittedEnd: TimeInterval = 0
-    private var interruptionTask: Task<Void, Never>?
-    private var chunkPump: RecordingChunkPump?
-    private var preprocessingWorker: RecordingPreprocessingWorker?
-    private var metricsCollector = RecordingMetricsCollector()
+    var interruptionTask: Task<Void, Never>?
+    var chunkPump: RecordingChunkPump?
+    var preprocessingWorker: RecordingPreprocessingWorker?
+    var metricsCollector = RecordingMetricsCollector()
     private let chunkPreprocessor: any RecordingChunkPreprocessing
-    private var destinationAudioURL: URL?
+    var destinationAudioURL: URL?
     private var offlineLanguageCode: String? = "hi"
     private let updatesFromRecordingClock: Bool
-    private let recoveryStore: RecordingTakeJournalStore
+    let recoveryStore: RecordingTakeJournalStore
     private var lastJournalDurationCheckpoint: TimeInterval = 0
-    private var dataStore: Any?
+    var dataStore: Any?
     
     public init(
         meeting: Meeting? = nil,
@@ -506,14 +383,12 @@ public final class LiveRecordingViewModel {
         targetMeeting.status = .recording
         modelContext?.saveLogged("recording.started")
     }
-    
-    
+
     public func simulateTimerTick(seconds: Double) {
         guard recordingState == .recording else { return }
         elapsedDuration += seconds
     }
-    
-    
+
     public func simulateAudioPowerUpdate(power: Float) {
         guard recordingState == .recording else { return }
         let clamped: Float
@@ -525,8 +400,7 @@ public final class LiveRecordingViewModel {
         if !waveformLevels.isEmpty { waveformLevels.removeLast() }
         waveformLevels.insert(clamped, at: 0)
     }
-    
-    
+
     public func updateWaveformLevels(with level: Float) {
         simulateAudioPowerUpdate(power: level)
     }
@@ -647,163 +521,6 @@ public final class LiveRecordingViewModel {
         interimTranscriptText = ""
     }
     
-    public func openNoteDock() {
-        noteCaptureTimestamp = elapsedDuration
-        isNoteSheetPresented = true
-    }
-    
-    public func saveNote(text: String) {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else {
-            isNoteSheetPresented = false
-            return
-        }
-        isNoteSheetPresented = false
-        let noteID = UUID()
-        let noteItem = NoteItem(id: noteID, text: text, timestamp: noteCaptureTimestamp, isFlagged: false)
-        capturedNotes.append(noteItem)
-        sessionCaptures.append(LiveCaptureItem(id: noteID, kind: .note, text: trimmed, timestamp: noteCaptureTimestamp))
-        
-        if let meeting = meeting {
-            let note = Note(id: noteID, content: text, timestamp: noteCaptureTimestamp, meeting: meeting)
-            meeting.addNote(note)
-            modelContext?.saveUserEdit("recording.addNote")
-        }
-    }
-    
-    public func addLiveNote(text: String) {
-        noteCaptureTimestamp = elapsedDuration
-        saveNote(text: text)
-    }
-    
-    
-    public func addBookmark() {
-        if bookmarks.count >= 100 {
-            isBookmarkLimitReached = true
-            return
-        }
-        if let lastTime = lastBookmarkTimestamp, abs(elapsedDuration - lastTime) < 1.0 {
-            return
-        }
-        lastBookmarkTimestamp = elapsedDuration
-        let b = BookmarkItem(timestamp: elapsedDuration)
-        bookmarks.append(b)
-        bookmarks.sort { $0.timestamp < $1.timestamp }
-        isBookmarkButtonHighlighted = true
-        
-        if let meeting = meeting {
-            let note = Note(content: "Bookmark", timestamp: elapsedDuration, isBookmark: true, meeting: meeting)
-            meeting.addNote(note)
-            modelContext?.saveUserEdit("recording.addBookmark")
-        }
-    }
-    
-    
-    public func resetBookmarkHighlight() {
-        isBookmarkButtonHighlighted = false
-    }
-    
-    public func switchSpeaker(to name: String) {
-        activeSpeaker = Speaker(name: name)
-        if !availableSpeakers.contains(where: { $0.name == name }) {
-            availableSpeakers.append(SpeakerItem(name: name))
-        }
-    }
-    
-    public func switchActiveSpeaker(to speaker: Speaker) {
-        activeSpeaker = speaker
-        if !availableSpeakers.contains(where: { $0.name == speaker.name }) {
-            availableSpeakers.append(SpeakerItem(name: speaker.name, colorHex: speaker.avatarColorHex))
-        }
-    }
-    
-    public func switchActiveSpeaker(to name: String) {
-        switchSpeaker(to: name)
-    }
-    
-    public func clearActiveSpeaker() {
-        activeSpeaker = nil
-    }
-    
-    public func addNewSpeaker(name: String, colorHex: String = "#3B82F6") {
-        let speaker = SpeakerItem(name: name, colorHex: colorHex)
-        availableSpeakers.append(speaker)
-        activeSpeaker = Speaker(name: name, avatarColorHex: colorHex)
-    }
-    
-    public func attachPhoto(url: URL, originalSizeBytes: Int? = nil, caption: String = "") {
-        let isCompressed = (originalSizeBytes ?? 0) > 10 * 1024 * 1024
-        let photoID = UUID()
-        let trimmedCaption = caption.trimmingCharacters(in: .whitespacesAndNewlines)
-        let item = PhotoAttachmentItem(id: photoID, url: url, timestamp: elapsedDuration, isCompressed: isCompressed)
-        capturedPhotos.append(item)
-        whiteboardPhotos.append(url)
-        sessionCaptures.append(LiveCaptureItem(id: photoID, kind: .photo, text: trimmedCaption,
-                                               timestamp: elapsedDuration, photoURL: url))
-        if let meeting = meeting {
-            let content = trimmedCaption.isEmpty ? "Whiteboard photo: \(url.lastPathComponent)" : trimmedCaption
-            let note = Note(id: photoID, content: content, timestamp: elapsedDuration, imageAttachmentPath: url.path, meeting: meeting)
-            meeting.addNote(note)
-            modelContext?.saveUserEdit("recording.addPhoto")
-        }
-    }
-    
-    public func captureWhiteboardPhoto(data: Data, caption: String = "") {
-        let filename = "whiteboard_\(UUID().uuidString).jpg"
-        do {
-            let directory = URL.documentsDirectory
-                .appendingPathComponent("Attachments", isDirectory: true)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let url = directory.appendingPathComponent(filename)
-            try data.write(to: url, options: .atomic)
-            attachPhoto(url: url, originalSizeBytes: data.count, caption: caption)
-        } catch { errorMessage = error.localizedDescription }
-    }
-    
-    /// Edits the text of a note, or the caption of a photo, captured in this recording.
-    public func updateCapture(id: UUID, text: String) {
-        guard let index = sessionCaptures.firstIndex(where: { $0.id == id }) else { return }
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let item = sessionCaptures[index]
-        if item.kind == .note && trimmed.isEmpty { return }
-        sessionCaptures[index].text = trimmed
-        if let noteIndex = capturedNotes.firstIndex(where: { $0.id == id }) {
-            let old = capturedNotes[noteIndex]
-            capturedNotes[noteIndex] = NoteItem(id: old.id, text: trimmed, timestamp: old.timestamp, isFlagged: old.isFlagged)
-        }
-        if let note = meeting?.notes.first(where: { $0.id == id }) {
-            if item.kind == .photo && trimmed.isEmpty, let url = item.photoURL {
-                note.content = "Whiteboard photo: \(url.lastPathComponent)"
-            } else {
-                note.content = trimmed
-            }
-            modelContext?.saveUserEdit("recording.editCapture")
-        }
-    }
-
-    /// Removes a note or photo captured in this recording, including the photo file.
-    public func deleteCapture(id: UUID) {
-        guard let item = sessionCaptures.first(where: { $0.id == id }) else { return }
-        sessionCaptures.removeAll { $0.id == id }
-        capturedNotes.removeAll { $0.id == id }
-        if let url = item.photoURL {
-            capturedPhotos.removeAll { $0.id == id }
-            whiteboardPhotos.removeAll { $0 == url }
-            try? FileManager.default.removeItem(at: url)
-        }
-        if let meeting, let note = meeting.notes.first(where: { $0.id == id }) {
-            meeting.notes.removeAll { $0.id == id }
-            modelContext?.delete(note)
-            modelContext?.saveUserEdit("recording.deleteCapture")
-        }
-    }
-
-    
-    public func handleCameraPermissionDenied() {
-        isShowingCameraPermissionAlert = true
-        cameraAlertMessage = "Camera access is required to capture whiteboards."
-    }
-    
     public func pauseSession() {
         guard recordingState == .recording, let recordingService else { return }
         do {
@@ -861,8 +578,7 @@ public final class LiveRecordingViewModel {
             hasEnded: !began
         ))
     }
-    
-    
+
     public func simulateNetworkDrop() {
         isUsingOnDeviceSpeechFallback = true
         hasOfflineIndicatorPill = true
@@ -870,249 +586,5 @@ public final class LiveRecordingViewModel {
     
     public func simulateAppDidEnterBackground() {}
     public func simulateAppWillEnterForeground() {}
-    
-    public func isDurationUnderThreshold(seconds: Double) -> Bool {
-        return elapsedDuration < seconds
-    }
-    
-    public func requestStop() {
-        if isDurationUnderThreshold(seconds: 3.0) {
-            isShowingShortRecordingAlert = true
-            shortRecordingPrompt = "Recording is very short (\(String(format: "%.1f", elapsedDuration))s). Save or Discard?"
-        }
-    }
-    
-    public func stopSession() async throws -> URL {
-        try await finishSession()
-    }
-    
-    public func finishSession() async throws -> URL {
-        if recordingState == .saveFailed || recordingState == .stoppedUnsaved {
-            return try retrySave()
-        }
-        if let sessionTask { await sessionTask.value }
-        guard let service = recordingService else {
-            throw AudioRecordingError.invalidState("No audio recorder is active.")
-        }
-
-        let stopStarted = Date()
-        elapsedDuration = service.currentDuration
-        metricsCollector.recordElapsed(elapsedDuration)
-        recordingState = .stopping
-        _ = try recoveryStore.transition(meetingID: meetingId, to: .stopping, duration: elapsedDuration)
-        preprocessingWorker?.cancel()
-        preprocessingWorker = nil
-
-        let url: URL
-        do {
-            url = try await service.stopRecording()
-            pendingAudioURL = url
-        } catch {
-            pendingAudioURL = destinationAudioURL
-            recordingState = .stoppedUnsaved
-            try? recoveryStore.recordFailure(meetingID: meetingId, code: "canonical_stop_failed")
-            metricsCollector.recordWriteFailure(code: "canonical_stop_failed")
-            metricsCollector.recordStopLatency(Date().timeIntervalSince(stopStarted))
-            syncMetrics()
-            throw error
-        }
-
-        meterTask?.cancel()
-        clockTask?.cancel()
-        speechTask?.cancel()
-        interruptionTask?.cancel()
-        transcriptionService?.stopLiveTranscription()
-
-        // The pump only waits for buffer-to-disk writes. Its inference consumer
-        // was cancelled above and is deliberately not awaited.
-        if let chunkPump {
-            do {
-                let chunks = try await chunkPump.finishAfterSourceEnds()
-                preparedAudioChunkCount = chunks.count
-            } catch {
-                metricsCollector.recordWriteFailure(code: "rolling_chunk_finish_failed")
-            }
-        }
-        preprocessedTranscriptChunkCount = metricsCollector.snapshot.preprocessedChunkCount
-
-        let info: CanonicalRecordingInfo
-        do {
-            info = try CanonicalRecordingValidator.validate(url)
-            elapsedDuration = info.duration
-            metricsCollector.recordCanonicalAudio(frameCount: info.frameCount, duration: info.duration)
-            _ = try recoveryStore.transition(meetingID: meetingId, to: .validated, duration: info.duration)
-        } catch {
-            recordingState = .stoppedUnsaved
-            let code = canonicalValidationCode(for: error)
-            try? recoveryStore.recordFailure(meetingID: meetingId, code: code)
-            metricsCollector.recordWriteFailure(code: code)
-            metricsCollector.recordStopLatency(Date().timeIntervalSince(stopStarted))
-            syncMetrics()
-            throw error
-        }
-
-        recordingState = .stoppedUnsaved
-        do {
-            try persistStoppedRecording(url, duration: info.duration)
-            try markOwnershipPersistedAndClearJournal(url, duration: info.duration)
-            recordingState = .saved
-            metricsCollector.recordStopLatency(Date().timeIntervalSince(stopStarted))
-            syncMetrics()
-            metricsCollector.logSummary()
-            return url
-        } catch {
-            recordingState = .saveFailed
-            metricsCollector.recordStopLatency(Date().timeIntervalSince(stopStarted))
-            syncMetrics()
-            throw RecordingSaveError.persistenceFailed(error.localizedDescription)
-        }
-    }
-
-    /// Retries only meeting persistence. The recorder is never restarted and
-    /// the previously validated canonical URL remains intact.
-    public func retrySave() throws -> URL {
-        guard let url = pendingAudioURL else {
-            throw AudioRecordingError.invalidState("There is no stopped recording to save.")
-        }
-        recordingState = .stopping
-        do {
-            let info = try CanonicalRecordingValidator.validate(url)
-            elapsedDuration = info.duration
-            metricsCollector.recordCanonicalAudio(frameCount: info.frameCount, duration: info.duration)
-            _ = try recoveryStore.transition(meetingID: meetingId, to: .validated, duration: info.duration)
-            try persistStoppedRecording(url, duration: info.duration)
-            try markOwnershipPersistedAndClearJournal(url, duration: info.duration)
-            recordingState = .saved
-            syncMetrics()
-            metricsCollector.logSummary()
-            return url
-        } catch let error as CanonicalRecordingValidationError {
-            recordingState = .stoppedUnsaved
-            let code = canonicalValidationCode(for: error)
-            try? recoveryStore.recordFailure(meetingID: meetingId, code: code)
-            metricsCollector.recordWriteFailure(code: code)
-            syncMetrics()
-            throw error
-        } catch {
-            recordingState = .saveFailed
-            throw RecordingSaveError.persistenceFailed(error.localizedDescription)
-        }
-    }
-
-    private func persistStoppedRecording(_ url: URL, duration: TimeInterval) throws {
-        guard let meeting else { return }
-        let evidence = liveTranscriptChunks.compactMap { chunk -> LiveTranscriptSegment? in
-            guard chunk.isFinal, let first = chunk.segments.first, let last = chunk.segments.last,
-                  first.startTime.isFinite, last.endTime.isFinite,
-                  first.startTime >= 0, last.endTime > first.startTime, last.endTime <= duration else { return nil }
-            return LiveTranscriptSegment(text: chunk.text, startTime: first.startTime,
-                                         duration: last.endTime - first.startTime)
-        }
-        meeting.liveCaptionEvidenceData = evidence.isEmpty ? nil : try? JSONEncoder().encode(evidence)
-        meeting.setAudioFileURL(url)
-        meeting.duration = duration
-        meeting.status = .processing
-        meeting.analysisState = "ready"
-        if let saver = dataStore as? RecordingMeetingSaving {
-            try saver.saveRecording(meeting: meeting, audioURL: url, duration: duration)
-        } else {
-            try modelContext?.save()
-        }
-    }
-
-    private func markOwnershipPersistedAndClearJournal(_ url: URL, duration: TimeInterval) throws {
-        // Some protocol-only tests intentionally have no Meeting. Production
-        // recording routes always bind one before starting and use this check.
-        guard let meeting else { return }
-        let expectedRelative = try recoveryStore.relativeAudioPath(for: url)
-        let ownsURL = meeting.audioRelativePath == expectedRelative
-            || meeting.audioFileURL?.standardizedFileURL == url.standardizedFileURL
-        guard ownsURL, meeting.duration == duration, meeting.status == .processing else {
-            throw RecordingSaveError.persistenceFailed("Saved recording ownership could not be verified.")
-        }
-        if let modelContext {
-            let id = meeting.id
-            var descriptor = FetchDescriptor<Meeting>(predicate: #Predicate { $0.id == id })
-            descriptor.fetchLimit = 1
-            guard let saved = try modelContext.fetch(descriptor).first else {
-                throw RecordingSaveError.persistenceFailed("The saved meeting could not be verified.")
-            }
-            let savedOwnsURL = saved.audioRelativePath == expectedRelative
-                || saved.audioFileURL?.standardizedFileURL == url.standardizedFileURL
-            guard savedOwnsURL, saved.duration == duration, saved.status == .processing else {
-                throw RecordingSaveError.persistenceFailed("Saved recording ownership could not be verified.")
-            }
-        }
-        _ = try recoveryStore.transition(meetingID: meetingId, to: .persisted, duration: duration)
-        try recoveryStore.remove(meetingID: meetingId)
-    }
-
-    private func canonicalValidationCode(for error: Error) -> String {
-        switch error as? CanonicalRecordingValidationError {
-        case .fileMissing: return "canonical_file_missing"
-        case .unreadableAudio: return "canonical_file_unreadable"
-        case .emptyAudio: return "canonical_file_empty"
-        case .invalidDuration: return "canonical_duration_invalid"
-        case nil: return "canonical_validation_failed"
-        }
-    }
-
-    private func syncMetrics() {
-        recordingMetrics = metricsCollector.snapshot
-    }
-    
-    
-    public func requestDiscard() {
-        isShowingDiscardAlert = true
-    }
-    
-    public func cancelDiscard() {
-        isShowingDiscardAlert = false
-    }
-    
-    public func confirmDiscard(for targetMeeting: Meeting? = nil) {
-        sessionTask?.cancel()
-        meterTask?.cancel()
-        clockTask?.cancel()
-        speechTask?.cancel()
-        interruptionTask?.cancel()
-        preprocessingWorker?.cancel()
-        chunkPump?.cancelAndDiscard()
-        transcriptionService?.stopLiveTranscription()
-        isShowingDiscardAlert = false
-        recordingState = .idle
-        try? recordingService?.cancelRecording()
-        chunkPump = nil
-        preprocessingWorker = nil
-        pendingAudioURL = nil
-        preparedAudioChunkCount = 0
-        preprocessedTranscriptChunkCount = 0
-        elapsedDuration = 0
-        finalTranscriptSegments.removeAll()
-        capturedNotes.removeAll()
-        sessionCaptures.removeAll()
-        bookmarks.removeAll()
-        capturedPhotos.removeAll()
-        didCompleteDismissal = true
-        
-        // Deleting is permanent: remove the journaled take and attached photos too.
-        let fileManager = FileManager.default
-        if let journal = try? recoveryStore.load(meetingID: meetingId) {
-            try? recoveryStore.deleteAudioAndJournal(journal)
-        } else {
-            if let url = destinationAudioURL { try? fileManager.removeItem(at: url) }
-            try? recoveryStore.remove(meetingID: meetingId)
-        }
-        for photoURL in whiteboardPhotos { try? fileManager.removeItem(at: photoURL) }
-        if let audioURL = (targetMeeting ?? meeting)?.resolvedAudioFileURL { try? fileManager.removeItem(at: audioURL) }
-        whiteboardPhotos.removeAll()
-
-        let toDelete = targetMeeting ?? meeting ?? (modelContext != nil ? try? modelContext?.fetch(FetchDescriptor<Meeting>(predicate: #Predicate { $0.id == meetingId })).first : nil)
-        if let m = toDelete {
-            modelContext?.delete(m)
-            modelContext?.saveUserEdit("recording.discard")
-        }
-    }
-    
     
 }
