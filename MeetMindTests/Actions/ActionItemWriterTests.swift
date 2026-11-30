@@ -22,12 +22,12 @@ final class ActionItemWriterTests: XCTestCase {
 
     func testCreateLinksMeetingAndParticipantOwner() throws {
         let meeting = Meeting(title: "Finance review")
-        let speaker = Speaker(name: "Vaishnavi Shukla")
+        let speaker = Speaker(name: "Ishita Rao")
         context.insert(meeting)
         context.insert(speaker)
         meeting.participants = [speaker]
 
-        let draft = ActionDraft(title: "  Request estimate ", note: "Q4", dueDate: nil, ownerName: "vaishnavi shukla", meetingID: meeting.id)
+        let draft = ActionDraft(title: "  Request estimate ", note: "Q4", dueDate: nil, ownerName: "ishita rao", meetingID: meeting.id)
         let item = try ActionItemWriter.create(from: draft, meetings: [meeting], context: context)
 
         XCTAssertEqual(item.title, "Request estimate")

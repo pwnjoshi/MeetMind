@@ -91,12 +91,12 @@ final class MeetingRecordTests: XCTestCase {
         let entry = SharedMinutesEntry(
             channel: .mail,
             recipients: [
-                SharedMinutesRecipient(name: "Dr. Sachin Ghai", email: nil, colorHex: "#30B0C7"),
+                SharedMinutesRecipient(name: "Dr. Rohan Desai", email: nil, colorHex: "#30B0C7"),
                 SharedMinutesRecipient(name: "Pawan Joshi", email: nil, colorHex: "#FF9500"),
-                SharedMinutesRecipient(name: "Garima Pant", email: nil, colorHex: "#AF52DE")
+                SharedMinutesRecipient(name: "Meera Kapoor", email: nil, colorHex: "#AF52DE")
             ],
             subject: "S", bodyText: "")
-        XCTAssertEqual(entry.recipientSummary, "Sachin, Pawan and Garima")
+        XCTAssertEqual(entry.recipientSummary, "Rohan, Pawan and Meera")
         XCTAssertEqual(MeetingRecordFormatting.joinedNames(["A", "B"]), "A and B")
         XCTAssertEqual(MeetingRecordFormatting.joinedNames([]), "")
     }
@@ -159,10 +159,10 @@ final class MeetingRecordTests: XCTestCase {
         let row = try XCTUnwrap(MeetingPeopleEditor.voices(in: fixture.meeting, record: store.record(for: fixture.meeting.id)).first)
 
         XCTAssertThrowsError(try MeetingPeopleEditor.rename(row, to: "  ", meeting: fixture.meeting, context: context, store: store))
-        try MeetingPeopleEditor.rename(row, to: "Vaishnavi Shukla", meeting: fixture.meeting, context: context, store: store)
+        try MeetingPeopleEditor.rename(row, to: "Ishita Rao", meeting: fixture.meeting, context: context, store: store)
 
-        XCTAssertTrue(fixture.meeting.namedAttendees.contains(where: { $0.name == "Vaishnavi Shukla" }))
-        XCTAssertEqual(fixture.meeting.orderedTranscriptSegments.first?.speaker?.name, "Vaishnavi Shukla")
+        XCTAssertTrue(fixture.meeting.namedAttendees.contains(where: { $0.name == "Ishita Rao" }))
+        XCTAssertEqual(fixture.meeting.orderedTranscriptSegments.first?.speaker?.name, "Ishita Rao")
     }
 
     func testMergeMovesSegmentsToTargetVoice() throws {

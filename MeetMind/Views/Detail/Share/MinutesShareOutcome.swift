@@ -66,7 +66,7 @@ struct MinutesSentState: Equatable {
         }
     }
 
-    /// "Maya, Arjun, Pawan and Garima have the minutes and their action items."
+    /// "Maya, Arjun, Pawan and Meera have the minutes and their action items."
     static func sentMessage(firstNames: [String]) -> String {
         if firstNames.isEmpty { return "The minutes and their action items are on their way." }
         if firstNames.count == 1 { return "\(firstNames[0]) has the minutes and the action items." }

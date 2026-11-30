@@ -2,7 +2,7 @@ import Foundation
 
 /// Persistent user identity and personalization profile
 public struct UserProfile: Codable, Sendable, Equatable {
-    public static let defaultLocalName = "Dr. Sachin Ghai"
+    public static let defaultLocalName = "You"
     public var name: String
     public var email: String
     public var role: String

@@ -1,8 +1,10 @@
 import XCTest
 @testable import OfflineEngineKit
 
-/// A conversation recorded on a real iPhone: a scheduled meeting that never happened, and two "Quick meeting"
-/// recordings with noisy English speech recognition. Vidur has to answer plainly, never paste transcript
+/// The scripted test meeting (Neha and Pawan: a 20 November launch, the Pune vendor, the agenda by Friday) read
+/// aloud on an iPhone, as the speech recognizer heard it. It contains no real meeting. The fixtures are a
+/// scheduled meeting that never happened and two "Quick meeting" recordings with noisy English speech
+/// recognition. Vidur has to answer plainly, never paste transcript
 /// lines, never show "Speaker 1", and be honest when nothing was saved.
 final class VidurRealConversationTests: XCTestCase {
     private let scheduledID = UUID()

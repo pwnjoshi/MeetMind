@@ -155,7 +155,7 @@ final class MoMTests: XCTestCase {
            "outcome":{"kind":"deferred","text":"Wait for QA"},"timestamp":"12:10","speaker":"Maya Rao"},
           {"title":"  "},
           {"title":"Checklist","outcome":"Pawan owns it","timestamp":1265}],
-         "suggestedAttendees":[{"name":"Garima Pant","evidence":"mentioned"},"Garima Pant"],
+         "suggestedAttendees":[{"name":"Meera Kapoor","evidence":"mentioned"},"Meera Kapoor"],
          "nextMeeting":{"date":"2026-11-19T09:00:00Z","text":"Same venue"}}]}
         """
         let parsed = MoMEngineFields.parse(Data(json.utf8))
@@ -164,7 +164,7 @@ final class MoMTests: XCTestCase {
         XCTAssertEqual(parsed.topics[0].timestamp, 730)
         XCTAssertEqual(parsed.topics[0].sourceChipText, "Maya \u{00B7} 12:10")
         XCTAssertEqual(parsed.topics[1].outcomeText, "Pawan owns it")
-        XCTAssertEqual(parsed.suggestedAttendees.map(\.name), ["Garima Pant"])
+        XCTAssertEqual(parsed.suggestedAttendees.map(\.name), ["Meera Kapoor"])
         XCTAssertNotNil(parsed.nextMeeting?.date)
         XCTAssertEqual(parsed.nextMeeting?.note, "Same venue")
     }
@@ -173,7 +173,7 @@ final class MoMTests: XCTestCase {
         let topic = MoMTopic(id: "t", title: "T", outcomeText: "x", speaker: "Speaker 1", timestamp: 65)
         XCTAssertEqual(topic.sourceChipText, "1:05")
         XCTAssertTrue(MoMTopic.isGenericSpeakerLabel("S2"))
-        XCTAssertFalse(MoMTopic.isGenericSpeakerLabel("Sachin"))
+        XCTAssertFalse(MoMTopic.isGenericSpeakerLabel("Rohan"))
     }
 
     // MARK: Share outcome routing

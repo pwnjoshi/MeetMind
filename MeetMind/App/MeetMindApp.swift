@@ -354,8 +354,8 @@ struct MeetMindApp: App {
         store.mainContext.insert(meeting)
         meeting.seriesID = UUID()
         meeting.seriesName = "Product planning"
-        for (name, color) in [("Sachin Ghai", "#22AFC4"), ("Pawan Joshi", "#FF9500"),
-                              ("Vaishnavi Shukla", "#FF2D55"), ("Garima Pant", "#AF52DE")] {
+        for (name, color) in [("Rohan Desai", "#22AFC4"), ("Pawan Joshi", "#FF9500"),
+                              ("Ishita Rao", "#FF2D55"), ("Meera Kapoor", "#AF52DE")] {
             meeting.addParticipant(Speaker(name: name, avatarColorHex: color))
         }
         let absent = Speaker(name: "Aaditya Uniyal", avatarColorHex: "#34C759")

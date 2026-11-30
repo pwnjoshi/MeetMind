@@ -9,7 +9,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
 
     private let people = [
         SharedMinutesRecipient(name: "Pawan Joshi", email: "pawan@studio.example", colorHex: "#FF9500"),
-        SharedMinutesRecipient(name: "Garima Pant", email: "garima@studio.example", colorHex: "#AF52DE")
+        SharedMinutesRecipient(name: "Meera Kapoor", email: "meera@studio.example", colorHex: "#AF52DE")
     ]
 
     func testMailResultsMapToOutcomes() {
@@ -43,7 +43,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         let mail = MinutesSentState.make(outcome: .mailSent, recipients: people)
         XCTAssertEqual(mail?.title, "Minutes Sent")
         XCTAssertEqual(mail?.recipients.count, 2)
-        XCTAssertEqual(mail?.message, "Pawan and Garima have the minutes and their action items.")
+        XCTAssertEqual(mail?.message, "Pawan and Meera have the minutes and their action items.")
 
         let shared = MinutesSentState.make(outcome: .shared, recipients: people)
         XCTAssertEqual(shared?.title, "Minutes Shared")
@@ -51,8 +51,8 @@ final class MinutesShareOutcomeTests: XCTestCase {
     }
 
     func testSuccessCopyJoinsNamesNaturally() {
-        XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun", "Pawan", "Garima"]),
-                       "Maya, Arjun, Pawan and Garima have the minutes and their action items.")
+        XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun", "Pawan", "Meera"]),
+                       "Maya, Arjun, Pawan and Meera have the minutes and their action items.")
         XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun"]),
                        "Maya and Arjun have the minutes and their action items.")
         XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya"]),
@@ -108,11 +108,11 @@ final class MinutesShareOutcomeTests: XCTestCase {
         let duplicate = Speaker(name: "Maya R", email: " MAYA@studio.example ")
         let noEmail = Speaker(name: "Arjun Mehta", email: nil)
         let blank = Speaker(name: "Pawan Joshi", email: "  ")
-        let garima = Speaker(name: "Garima Pant", email: "garima@studio.example")
-        for person in [me, maya, duplicate, noEmail, blank, garima] { container.mainContext.insert(person) }
+        let meera = Speaker(name: "Meera Kapoor", email: "meera@studio.example")
+        for person in [me, maya, duplicate, noEmail, blank, meera] { container.mainContext.insert(person) }
 
-        let result = MinutesSendPlan.candidates(from: [me, maya, duplicate, noEmail, blank, garima], userName: "Me User")
-        XCTAssertEqual(result.map(\.name), ["Maya Rao", "Garima Pant"])
+        let result = MinutesSendPlan.candidates(from: [me, maya, duplicate, noEmail, blank, meera], userName: "Me User")
+        XCTAssertEqual(result.map(\.name), ["Maya Rao", "Meera Kapoor"])
         XCTAssertEqual(MinutesSendPlan.defaultSelection(result), Set(result.map(\.id)))
         XCTAssertTrue(MinutesSendPlan.defaultSelection([]).isEmpty)
     }
@@ -125,7 +125,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         meeting.seriesID = UUID()
         meeting.seriesName = "Product planning"
         meeting.addParticipant(Speaker(name: "Pawan Joshi", email: "pawan@studio.example"))
-        meeting.addParticipant(Speaker(name: "Garima Pant", email: "garima@studio.example"))
+        meeting.addParticipant(Speaker(name: "Meera Kapoor", email: "meera@studio.example"))
         meeting.addActionItem(ActionItem(title: "Send estimate", meeting: meeting))
 
         let draft = MinutesFollowUpDraft.make(from: meeting, modelContext: context)
@@ -133,7 +133,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         XCTAssertEqual(draft.title, "Product planning")
         XCTAssertEqual(draft.scheduledSeriesID, meeting.seriesID)
         XCTAssertTrue(draft.followUpSource === meeting)
-        XCTAssertEqual(Set(draft.participants.map(\.name)), ["Pawan Joshi", "Garima Pant"])
+        XCTAssertEqual(Set(draft.participants.map(\.name)), ["Pawan Joshi", "Meera Kapoor"])
         XCTAssertEqual(draft.openActionsToCarry.count, 1)
         XCTAssertTrue(draft.carryOverOpenActions)
     }

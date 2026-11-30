@@ -22,7 +22,7 @@ final class MeetingModelTests: XCTestCase {
         meeting.addParticipant(attendee)
         XCTAssertEqual(meeting.namedAttendees.map(\.id), [attendee.id])
 
-        voice.name = "Sachin Ghai"
+        voice.name = "Rohan Desai"
         XCTAssertEqual(Set(meeting.namedAttendees.map(\.id)), Set([voice.id, attendee.id]))
     }
 

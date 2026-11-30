@@ -33,7 +33,7 @@ final class NotesOnlyMinutesBuilderTests: XCTestCase {
         let draft = NotesOnlyDraft(
             discussion: "Launch target is 24 November. Budget waits on a Finance estimate.",
             decisions: ["Get a Finance estimate before approval", "  "],
-            actions: [NotesOnlyActionDraft(title: "Request the estimate", owner: "Vaishnavi Shukla", dueDate: due)]
+            actions: [NotesOnlyActionDraft(title: "Request the estimate", owner: "Ishita Rao", dueDate: due)]
         )
         let meeting = try NotesOnlyMinutesBuilder.save(draft: draft, title: "Product planning", context: context)
 
@@ -55,7 +55,7 @@ final class NotesOnlyMinutesBuilderTests: XCTestCase {
         XCTAssertEqual(meeting.actionItems.count, 1)
         let action = try XCTUnwrap(meeting.actionItems.first)
         XCTAssertEqual(action.title, "Request the estimate")
-        XCTAssertEqual(action.assignee?.name, "Vaishnavi Shukla")
+        XCTAssertEqual(action.assignee?.name, "Ishita Rao")
         XCTAssertEqual(action.dueDate, due)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Meeting>()), 1)
     }

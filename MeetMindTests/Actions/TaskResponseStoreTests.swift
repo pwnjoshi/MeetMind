@@ -32,7 +32,7 @@ final class TaskResponseStoreTests: XCTestCase {
     func testCorrectionSummaryIncludesText() {
         let response = TaskResponse(kind: .correctionRequested, correctionText: "Move the deadline to Monday.")
         XCTAssertEqual(response.summary, "Correction requested: Move the deadline to Monday.")
-        XCTAssertTrue(response.shareText(taskTitle: "Estimate", ownerName: "Vaishnavi").contains("Task for Vaishnavi: Estimate"))
+        XCTAssertTrue(response.shareText(taskTitle: "Estimate", ownerName: "Ishita").contains("Task for Ishita: Estimate"))
     }
 
     func testResponsesPersistAcrossInstances() throws {

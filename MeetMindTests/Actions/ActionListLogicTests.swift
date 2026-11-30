@@ -5,7 +5,7 @@ import SwiftData
 
 @MainActor
 final class ActionListLogicTests: XCTestCase {
-    private let me = "Dr. Sachin Ghai"
+    private let me = "Dr. Rohan Desai"
     private var calendar = Calendar(identifier: .gregorian)
     private var now = Date()
 
@@ -22,14 +22,14 @@ final class ActionListLogicTests: XCTestCase {
     func testSectionsSplitYoursFromWaitingOnOthers() {
         let mine = ActionItem(title: "Mine", assigneeName: me)
         let unassigned = ActionItem(title: "Nobody", assigneeName: nil)
-        let theirs = ActionItem(title: "Theirs", assigneeName: "Vaishnavi Shukla")
+        let theirs = ActionItem(title: "Theirs", assigneeName: "Ishita Rao")
         let sections = ActionListLogic.sections([mine, unassigned, theirs], localName: me)
         XCTAssertEqual(sections.yours.map(\.title), ["Mine", "Nobody"])
         XCTAssertEqual(sections.waitingOnOthers.map(\.title), ["Theirs"])
     }
 
     func testOwnerNameMatchIgnoresCaseAndWhitespace() {
-        let item = ActionItem(title: "Case", assigneeName: "  dr. sachin ghai ")
+        let item = ActionItem(title: "Case", assigneeName: "  dr. rohan desai ")
         XCTAssertTrue(ActionListLogic.isAssignedToLocalUser(item, localName: me))
         XCTAssertFalse(ActionListLogic.isWaitingOnOthers(item, localName: me))
     }
@@ -86,14 +86,14 @@ final class ActionListLogicTests: XCTestCase {
 
     func testOwnerOptionsDeduplicateAndIncludeParticipants() {
         let meeting = Meeting(title: "Finance review")
-        meeting.participants = [Speaker(name: "Vaishnavi Shukla"), Speaker(name: "pawan joshi")]
+        meeting.participants = [Speaker(name: "Ishita Rao"), Speaker(name: "pawan joshi")]
         let options = ActionListLogic.ownerOptions(
             localName: me,
             meeting: meeting,
             extras: ["Pawan Joshi", "Riya"],
-            current: "vaishnavi shukla"
+            current: "ishita rao"
         )
-        XCTAssertEqual(options, [me, "Vaishnavi Shukla", "pawan joshi", "Riya"])
+        XCTAssertEqual(options, [me, "Ishita Rao", "pawan joshi", "Riya"])
     }
 
     func testViewModelAppliesScopeSortAndFilter() throws {

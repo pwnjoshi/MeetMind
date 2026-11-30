@@ -218,9 +218,9 @@ final class MinutesStudioTests: XCTestCase {
     }
 
     func testDocumentListsPresentAndAbsentPeople() throws {
-        let a = MinutesParticipant(id: UUID(), name: "Dr. Sachin Ghai", role: nil)
+        let a = MinutesParticipant(id: UUID(), name: "Dr. Rohan Desai", role: nil)
         let b = MinutesParticipant(id: UUID(), name: "Pawan Joshi", role: nil)
-        let c = MinutesParticipant(id: UUID(), name: "Garima Pant", role: "Invitee")
+        let c = MinutesParticipant(id: UUID(), name: "Meera Kapoor", role: "Invitee")
         var config = MinutesStudioConfig.standard()
         config.attendance[a.id.uuidString] = .presentInPerson
         config.attendance[b.id.uuidString] = .presentByVideo
@@ -234,7 +234,7 @@ final class MinutesStudioTests: XCTestCase {
         XCTAssertEqual(doc.statusLabel, "Finalized")
         XCTAssertEqual(doc.blocks.first?.heading, "Agenda")
         let present = try XCTUnwrap(doc.blocks.first { $0.id == "attendance" })
-        XCTAssertEqual(present.lines, ["Dr. Sachin Ghai · Present in person", "Pawan Joshi · Present by video"])
+        XCTAssertEqual(present.lines, ["Dr. Rohan Desai · Present in person", "Pawan Joshi · Present by video"])
         let absences = try XCTUnwrap(doc.blocks.first { $0.id == "absences" })
         XCTAssertEqual(absences.lines, ["No confirmed absences or leave recorded."])
     }
