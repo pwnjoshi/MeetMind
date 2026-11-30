@@ -217,20 +217,26 @@ final class TaskFindingTests: XCTestCase {
         XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("engine") }, describe(reduced))
     }
 
-    /// A speaker asking for work for themself names nobody; the model's pick of another attendee is a guess.
+    /// A speaker asking for work for themself names nobody; with no way to tell who spoke, the model's pick of
+    /// another attendee is a guess and is not kept.
     func testFirstPersonLineIsNotGivenToSomeoneElse() {
         let turns = [
-            turn("t1", "Meera, please draft the onboarding checklist.", at: 0),
+            turn("t1", "Let's split the release work today.", speaker: "S1", at: 0),
             turn("t2", "Actually I want that I should take the analytics dashboard myself.", speaker: "S2", at: 5)
         ]
         let findings = [
-            TaskFinding(turnID: "t1", sentence: turns[0].text, title: "Draft the onboarding checklist", owner: "Meera"),
             TaskFinding(turnID: "t2", sentence: turns[1].text, title: "Take the analytics dashboard", owner: "Meera")
         ]
         let reduced = reduce(turns, findings: findings, participants: ["Kabir", "Meera"])
-        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("checklist") }, describe(reduced))
         XCTAssertFalse(reduced.tasks.contains { $0.owner == "Meera" && $0.title.lowercased().contains("analytics") }, describe(reduced))
+    }
+
+    func testFirstPersonLineMeansTheSpeakerDoesTheWork() {
         XCTAssertTrue(MeetingAnalysisReducer.isFirstPersonLine("Actually, I'll send the totals."))
+        XCTAssertTrue(MeetingAnalysisReducer.isFirstPersonLine("Actually I want that I should take the dashboard."))
+        XCTAssertTrue(MeetingAnalysisReducer.isFirstPersonLine("I should take the backend part."))
+        XCTAssertFalse(MeetingAnalysisReducer.isFirstPersonLine("So I want you to shortlist two vendors."))
+        XCTAssertFalse(MeetingAnalysisReducer.isFirstPersonLine("I would love if you can finish the report."))
         XCTAssertFalse(MeetingAnalysisReducer.isFirstPersonLine("It's Kabir who sends the totals."))
     }
 
