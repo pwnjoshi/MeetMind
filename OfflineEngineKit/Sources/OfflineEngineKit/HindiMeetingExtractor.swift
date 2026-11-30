@@ -103,7 +103,7 @@ enum HindiMeetingExtractor {
     ]
     static let objectNoise: Set<String> = [
         "tak", "ko", "ka", "ki", "ke", "se", "par", "pe", "mein", "bhi", "hi", "ek", "ab", "abhi", "kya", "na",
-        "please", "plz", "zara", "jaldi", "to", "aur", "ya", "phir", "bas", "kuch", "sab"
+        "please", "plz", "zara", "jaldi", "to", "aur", "ya", "phir", "bas", "kuch", "sab", "jaake", "acche", "baare", "dhyan"
     ]
     static let phraseNoise: Set<String> = [
         "ko", "ka", "ki", "ke", "se", "par", "pe", "mein", "bhi", "hi", "ek", "ab", "abhi", "kya", "na", "to", "ya",
@@ -136,6 +136,47 @@ enum HindiMeetingExtractor {
         "kar": "Handle", "bhej": "Send", "bana": "Create", "de": "Provide", "dekh": "Review"
     ]
     static let stemKeys: Set<String> = ["kar", "bhej", "bana", "de", "dekh"]
+
+    /// Verb stems whose second-person future ("समझोगी", "likhoge") hands the listener a piece of work.
+    /// Only stems listed here count, so "तुम जाओगी" (you will go) stays plain talk.
+    static let futureRequestStems: [String: String] = {
+        var table: [String: String] = [:]
+        let entries: [(String, [String])] = [
+            ("Understand", ["समझ", "samajh", "samjh"]),
+            ("Explain", ["बता", "samjha", "समझा", "bata"]),
+            ("Find", ["ढूंढ", "ढूढ", "dhoondh", "dhundh", "dhoond", "dhund"]),
+            ("Research", ["खोज", "khoj"]),
+            ("Write", ["लिख", "likh"]),
+            ("Read", ["पढ", "padh"]),
+            ("Learn", ["सीख", "seekh", "sikh"]),
+            ("Think through", ["सोच", "soch"]),
+            ("Fix", ["सुधार", "sudhar"]),
+            ("Check", ["चेक", "check"]),
+            ("Test", ["टेस्ट", "test"])
+        ]
+        for (lemma, stems) in entries {
+            for stem in stems { table[HindiText.normalized(stem)] = lemma }
+        }
+        return table
+    }()
+
+    /// The English verb for a second-person future request ("बताओगी" -> "Explain"), or nil.
+    static func futureRequestLemma(_ token: HindiToken) -> String? {
+        let word = token.isDevanagari ? HindiText.normalized(token.raw) : token.key
+        let suffixes = token.isDevanagari
+            ? ["\u{094B}\u{0917}\u{0947}", "\u{094B}\u{0917}\u{0940}", "\u{0913}\u{0917}\u{0947}", "\u{0913}\u{0917}\u{0940}"]
+            : ["oge", "ogi"]
+        // Compared by scalar: "ोगी" opens with a vowel sign, which Character-based hasSuffix never matches.
+        let scalars = Array(word.unicodeScalars)
+        for suffix in suffixes {
+            let tail = Array(suffix.unicodeScalars)
+            guard scalars.count > tail.count, Array(scalars.suffix(tail.count)) == tail else { continue }
+            var stem = ""
+            stem.unicodeScalars.append(contentsOf: scalars.dropLast(tail.count))
+            if let lemma = futureRequestStems[stem] { return lemma }
+        }
+        return nil
+    }
 
     enum Person { case first, second, third }
 
@@ -712,15 +753,33 @@ var words: [String] = []
                         piece: String, turn: AnalysisTurn, turnIndex: Int, pieceIndex: Int) -> Bool {
             var end = keys.count
             while end > 0, HindiMeetingExtractor.tailFillers.contains(keys[end - 1]) { end -= 1 }
-            guard end >= 2, let inflection = HindiMeetingExtractor.inflections[keys[end - 1]] else { return false }
-            var verbIndex = end - 1
+            // A closing "ठीक है" (okay?) only checks the listener agreed.
+            if end >= 2, keys[end - 1] == "thik", end < keys.count {
+                end -= 1
+                while end > 0, HindiMeetingExtractor.tailFillers.contains(keys[end - 1]) { end -= 1 }
+            }
+            guard end >= 2 else { return false }
+            var verbAt = end - 1
+            var futureLemma: String?
+            var found = HindiMeetingExtractor.inflections[keys[verbAt]]
+            if found == nil {
+                // "तुम X समझोगी और फिर बताओगी": a future request need not end the clause, and the first one
+                // names the work.
+                if let index = (1..<end).first(where: { HindiMeetingExtractor.futureRequestLemma(rest[$0]) != nil }) {
+                    verbAt = index
+                    futureLemma = HindiMeetingExtractor.futureRequestLemma(rest[index])
+                    found = Inflection(person: .second, aux: false, stem: nil, modal: false, obligation: false)
+                }
+            }
+            guard let inflection = found else { return false }
+            var verbIndex = verbAt
             var stem = inflection.stem ?? ""
             if inflection.aux {
-                guard HindiMeetingExtractor.stemKeys.contains(keys[end - 2]) else { return false }
-                stem = keys[end - 2]
-                verbIndex = end - 2
+                guard HindiMeetingExtractor.stemKeys.contains(keys[verbAt - 1]) else { return false }
+                stem = keys[verbAt - 1]
+                verbIndex = verbAt - 1
             }
-            var lemma = HindiMeetingExtractor.baseLemma[stem] ?? "Handle"
+            var lemma = futureLemma ?? HindiMeetingExtractor.baseLemma[stem] ?? "Handle"
             var objectEnd = verbIndex
             if stem == "kar", verbIndex >= 1 {
                 let before = keys[verbIndex - 1]
@@ -742,7 +801,8 @@ var words: [String] = []
             var removed = Set<Int>()
             var koOwner = false
             var recipient: String?
-            for (index, token) in head.enumerated() where token.key == "ko" && index >= 1 {
+            // In a future request ("तुम X को समझोगी") "को" marks what to work on; the listener is the owner.
+            for (index, token) in head.enumerated() where token.key == "ko" && index >= 1 && futureLemma == nil {
                 let previous = head[index - 1]
                 if isNameCandidate(previous), inflection.person != .first, !(lemma == "Send" && !isKnownPerson(previous)) {
                     owner = ownerName(previous)
@@ -756,6 +816,16 @@ var words: [String] = []
                 }
             }
             if let vocative = vocative, inflection.person == .second { owner = ownerName(vocative) }
+            // "सरन भी तुम ...": an attendee's name right before "you" (or "you too") without a comma.
+            if owner == nil, inflection.person == .second,
+               let you = headKeys.firstIndex(where: { $0 == "tum" || $0 == "aap" }) {
+                var index = you - 1
+                if index >= 1, headKeys[index] == "bhi" { index -= 1 }
+                if index >= 0, !removed.contains(index), isNameCandidate(head[index]), isKnownPerson(head[index]) {
+                    owner = ownerName(head[index])
+                    removed.insert(index)
+                }
+            }
             switch inflection.person {
             case .second:
                 if inflection.modal {
@@ -783,6 +853,21 @@ var words: [String] = []
                 deadline = HindiText.text(of: Array(head[found.lowerBound...found.upperBound]), in: piece)
                     .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
                 for index in found { removed.insert(index) }
+            }
+
+            // "X के बारे में" (about X): the work is about X, so the words just before it are the object.
+            if let about = headKeys.firstIndex(of: "baare"), about >= 2, headKeys[about - 1] == "ke" {
+                var begin = about - 1
+                while begin > 0 {
+                    let token = head[begin - 1]
+                    if removed.contains(begin - 1) || HindiMeetingExtractor.pronouns.contains(token.key)
+                        || HindiMeetingExtractor.objectNoise.contains(token.key)
+                        || HindiMeetingExtractor.leadFillers.contains(token.key) { break }
+                    begin -= 1
+                }
+                if begin < about - 1 {
+                    for index in head.indices where index < begin || index >= about - 1 { removed.insert(index) }
+                }
             }
 
             // Object
