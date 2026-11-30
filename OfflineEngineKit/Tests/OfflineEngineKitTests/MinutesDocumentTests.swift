@@ -83,10 +83,15 @@ final class MinutesDocumentTests: XCTestCase {
         let marketing = budgetSubject.lowercased()
         let expected = "Neha and Pawan discussed the launch date, vendor, budget and design change. "
             + "They decided to launch on 20 November and go with the Pune vendor. "
-            + "Pawan will prepare the agenda by Friday. Neha will send the presentation to the client by tomorrow. "
+            + "Follow-up work covers preparing the agenda and sending the presentation to the client. "
             + "The \(marketing) and design change remain open."
         XCTAssertEqual(reduced.executiveSummary, expected, debug, file: file, line: line)
         XCTAssertEqual(minutes.executiveSummary, expected, debug, file: file, line: line)
+        // Each overview sentence is saved with its cited excerpts and survives a JSON round trip.
+        let restored = try? JSONDecoder().decode(MinutesContent.self, from: JSONEncoder().encode(minutes))
+        let statements = restored?.summaryStatements ?? []
+        XCTAssertEqual(statements.map(\.text).joined(separator: " "), expected, debug, file: file, line: line)
+        XCTAssertTrue(statements.allSatisfy { !$0.evidence.isEmpty }, debug, file: file, line: line)
         XCTAssertFalse(HindiText.containsDevanagari(reduced.executiveSummary), debug, file: file, line: line)
 
         // Evidence quotes stay exact substrings of their cited turns.

@@ -119,7 +119,7 @@ final class HindiLoanwordNoiseTests: XCTestCase {
         XCTAssertFalse(HindiText.containsDevanagari(reduced.executiveSummary), debug, file: file, line: line)
         XCTAssertTrue(reduced.executiveSummary.contains("20 November"), debug, file: file, line: line)
         XCTAssertTrue(reduced.executiveSummary.contains("Pune vendor"), debug, file: file, line: line)
-        XCTAssertTrue(reduced.executiveSummary.contains("Pawan will prepare the agenda by Friday"), debug, file: file, line: line)
+        XCTAssertTrue(reduced.executiveSummary.contains("preparing the agenda"), debug, file: file, line: line)
         XCTAssertTrue(reduced.discussion.contains { $0.text.hasPrefix("Launch date: proposed 20 November") }, debug, file: file, line: line)
         XCTAssertTrue(reduced.discussion.contains { $0.text.hasPrefix("Vendor: Pune vendor preferred for lower price") }, debug, file: file, line: line)
         XCTAssertFalse(reduced.discussion.contains { HindiText.containsDevanagari($0.text) }, debug, file: file, line: line)
@@ -232,11 +232,11 @@ final class HindiLoanwordNoiseTests: XCTestCase {
         XCTAssertFalse(reduced.discussion.contains { $0.text.lowercased().contains("agreed") }, debug)
         XCTAssertFalse(reduced.executiveSummary.lowercased().contains("go with the design change"), debug)
 
-        // The summary names each deadline once, with "by".
+        // The overview groups the work; deadlines belong to the individual actions.
         let summary = reduced.executiveSummary
         XCTAssertFalse(summary.contains("Friday Friday"), debug)
-        XCTAssertEqual(summary.components(separatedBy: "by Friday").count - 1, 1, debug)
-        XCTAssertEqual(summary.components(separatedBy: "by tomorrow").count - 1, 1, debug)
+        XCTAssertFalse(summary.contains("by Friday"), debug)
+        XCTAssertFalse(summary.contains("by tomorrow"), debug)
         XCTAssertFalse(summary.contains("agenda Friday"), debug)
         XCTAssertFalse(summary.lowercased().contains("budget for marketing"), debug)
         XCTAssertFalse(summary.lowercased().contains("current design"), debug)
