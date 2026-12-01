@@ -1202,7 +1202,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-02: 367 Swift 
   functions: `defaultResourceGate`, `checkpointURL`, `preparationDirectory`, `preAnalysisURL`, `loadPreAnalysis`, `savePreAnalysis`, `removePreAnalysis`, `preparationURL`, `prepareRecordingChunk`, `speechRequest`, `preparedWindows`, `transcribeReusingPreparedWindows`, `isCaptionDisagreement`, `isUncoveredCaption`, `retryCaptionDisagreements`, `words`, `confirm`, `preAnalyzeRecording`, `discardCheckpoint`, `waitForRecordingWork`, `discardCheckpointAndWait`, `answer`, `rankedQuestionChunks`, `score`, `savedCheckpoint`, `removeCheckpoint`, `modelReadiness`, `missingModels`, `diarizationModelRevision`, `embedVoiceSample`, `requiredProfiles`, `run`, `elapsedMs`, `save`, `reprocessTranscript`, `analyzeTranscript`, `currentSession`, `analyzeOnce`, `analyzeChunk`, `translate`, `translateOnce`, `checkConditions`
 - **MeetingAnalysisReducer+Certainty.swift** (83 lines)
   functions: `clauseKey`, `isUndecidedSentence`, `isWorkRequest`, `isNonCommittalSentence`
-- **MeetingAnalysisReducer+Discussion.swift** (38 lines)
+- **MeetingAnalysisReducer+Discussion.swift** (49 lines)
   functions: `strippedSpeakerPrefix`, `isDiscussionNoise`, `isClippedTaskTitle`
 - **MeetingAnalysisReducer+Grounding.swift** (156 lines) · types: `Grounding`, `Focus`
   functions: `glossSentences`, `gloss`, `sentences`, `focus`, `hasRelevantEvidence`, `isUndecidedPoint`, `isRequestOnly`, `focusKeys`, `sharesFocus`, `deduplicateOpenIssues`, `isGroundedCommitment`

@@ -19,8 +19,11 @@ extension MeetingAnalysisReducer {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return true }
         if trimmed.hasSuffix("?") { return true }
-        // "Iris, what is that?" or "Omar, you continue with the prototype."
-        if MinutesRegex.matches(#"^\p{Lu}[\p{L}'\-]{1,20},\s"#, in: trimmed) { return true }
+        // "Iris, what is that?" or "Omar, you continue with the prototype." An opener such as "Basically," is not a name.
+        if let lead = MinutesRegex.firstMatch(#"^\p{Lu}[\p{L}'\-]{1,20}(?=,\s)"#, in: trimmed) {
+            let word = lead.lowercased()
+            if !word.hasSuffix("ly"), !sentenceOpeners.contains(word) { return true }
+        }
         if MinutesRegex.matches(#"(?i)\bnext meeting\b"#, in: trimmed) { return true }
         if MinutesRegex.matches(#"(?i)^the (?:main |next )?action items? (?:is|are|was|were)\b"#, in: trimmed) {
             return true
@@ -28,6 +31,14 @@ extension MeetingAnalysisReducer {
         let wordCount = trimmed.split(whereSeparator: { $0.isWhitespace }).count
         return wordCount >= 4 && MinutesBuilder.isSpokenFragment(trimmed, turns: turns)
     }
+
+    /// Capitalized words that open a sentence with a comma without addressing anyone.
+    private static let sentenceOpeners: Set<String> = [
+        "okay", "ok", "yes", "yeah", "no", "so", "well", "also", "now", "then", "first", "second", "next", "finally",
+        "however", "sure", "right", "great", "thanks", "sorry", "hi", "hello", "alright", "again", "today", "meanwhile",
+        "overall", "still", "anyway", "besides", "otherwise", "instead", "here", "there", "therefore", "thus", "hence",
+        "currently", "initially", "later", "earlier", "tomorrow", "yesterday", "unfortunately", "fortunately"
+    ]
 
     /// A Latin-script task title of one word ("Recommend") is a clipped request with no object.
     static func isClippedTaskTitle(_ title: String) -> Bool {

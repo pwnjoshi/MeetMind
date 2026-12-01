@@ -153,6 +153,8 @@ final class MinutesSummaryWriterTests: XCTestCase {
         XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("We will meet again at the next meeting on Monday.", turns: []))
         XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("The action item is to grow the app.", turns: []))
         XCTAssertFalse(MeetingAnalysisReducer.isDiscussionNoise("The pilot moved to two more schools.", turns: []))
+        XCTAssertFalse(MeetingAnalysisReducer.isDiscussionNoise("Basically, survey responses from 40 schools arrived early.",
+                                                                turns: []))
         XCTAssertEqual(MeetingAnalysisReducer.strippedSpeakerPrefix("Lena: the budget is final now"),
                        "The budget is final now")
         XCTAssertEqual(MeetingAnalysisReducer.strippedSpeakerPrefix("Note: final"), "Note: final")
