@@ -152,7 +152,7 @@ final class MoMTests: XCTestCase {
         let json = """
         {"analysis":[{"topics":[
           {"title":"Launch date","discussion":["a","b"],
-           "outcome":{"kind":"deferred","text":"Wait for QA"},"timestamp":"12:10","speaker":"Maya Rao"},
+           "outcome":{"kind":"deferred","text":"Wait for QA"},"timestamp":"12:10","speaker":"Lena Fox"},
           {"title":"  "},
           {"title":"Checklist","outcome":"Pawan owns it","timestamp":1265}],
          "suggestedAttendees":[{"name":"Meera Kapoor","evidence":"mentioned"},"Meera Kapoor"],
@@ -162,7 +162,7 @@ final class MoMTests: XCTestCase {
         XCTAssertEqual(parsed.topics.count, 2)
         XCTAssertEqual(parsed.topics[0].outcomeKind, .deferred)
         XCTAssertEqual(parsed.topics[0].timestamp, 730)
-        XCTAssertEqual(parsed.topics[0].sourceChipText, "Maya \u{00B7} 12:10")
+        XCTAssertEqual(parsed.topics[0].sourceChipText, "Lena \u{00B7} 12:10")
         XCTAssertEqual(parsed.topics[1].outcomeText, "Pawan owns it")
         XCTAssertEqual(parsed.suggestedAttendees.map(\.name), ["Meera Kapoor"])
         XCTAssertNotNil(parsed.nextMeeting?.date)

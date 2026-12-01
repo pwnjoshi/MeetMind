@@ -6,8 +6,8 @@ final class NameSpeakerSuggestionTests: XCTestCase {
         let json: [String: Any] = [
             "minutes": [
                 "suggestedAttendees": [
-                    ["name": "Maya Rao", "reason": "Addressed by Arjun", "evidence": [["turnID": 3, "quote": "Maya, can you"]]],
-                    ["name": "  Arjun Mehta ", "reason": ""],
+                    ["name": "Lena Fox", "reason": "Addressed by Arjun", "evidence": [["turnID": 3, "quote": "Maya, can you"]]],
+                    ["name": "  Omar Pike ", "reason": ""],
                     ["name": "maya rao", "reason": "duplicate"],
                     ["name": "   ", "reason": "blank"]
                 ]
@@ -15,7 +15,7 @@ final class NameSpeakerSuggestionTests: XCTestCase {
         ]
         let data = try JSONSerialization.data(withJSONObject: json)
         let result = NameSpeakerSuggestion.parse(data)
-        XCTAssertEqual(result.map(\.name), ["Maya Rao", "Arjun Mehta"])
+        XCTAssertEqual(result.map(\.name), ["Lena Fox", "Omar Pike"])
         XCTAssertEqual(result.first?.reason, "Addressed by Arjun")
     }
 

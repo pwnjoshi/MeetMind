@@ -315,8 +315,8 @@ struct MeetMindApp: App {
         let store = try! ModelContainerFactory.createInMemoryContainer()
         let now = Date()
         let people = [
-            Speaker(name: "Maya Rao", avatarColorHex: "#FF9500"),
-            Speaker(name: "Arjun Mehta", avatarColorHex: "#34C759"),
+            Speaker(name: "Lena Fox", avatarColorHex: "#FF9500"),
+            Speaker(name: "Omar Pike", avatarColorHex: "#34C759"),
             Speaker(name: "Pawan Joshi", avatarColorHex: "#3B82F6"),
             Speaker(name: "Neha Singh", avatarColorHex: "#8E8E93")
         ]
@@ -368,7 +368,7 @@ struct MeetMindApp: App {
                               ("Ishita Rao", "#FF2D55"), ("Meera Kapoor", "#AF52DE")] {
             meeting.addParticipant(Speaker(name: name, avatarColorHex: color))
         }
-        let absent = Speaker(name: "Aaditya Uniyal", avatarColorHex: "#34C759")
+        let absent = Speaker(name: "Iris Vale", avatarColorHex: "#34C759")
         meeting.addParticipant(absent)
         meeting.absentParticipantIDs = [absent.id]
         if state != .review {

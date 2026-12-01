@@ -73,17 +73,17 @@ final class SpeakerNamingTests: XCTestCase {
         let item = ActionItem(title: "Update forecast", assignee: fixture.first)
         context.insert(item)
         meeting.addActionItem(item)
-        let maya = Speaker(name: "Maya Rao", avatarColorHex: "#FF9500")
+        let maya = Speaker(name: "Lena Fox", avatarColorHex: "#FF9500")
         context.insert(maya)
 
         try MeetingPeopleEditor.assign(try row("Speaker 1", in: meeting), to: maya, meeting: meeting,
                                        context: context, store: store)
 
         let ordered = meeting.orderedTranscriptSegments
-        XCTAssertEqual(ordered.map(\.speakerDisplayName), ["Maya Rao", "Speaker 2", "Maya Rao"])
+        XCTAssertEqual(ordered.map(\.speakerDisplayName), ["Lena Fox", "Speaker 2", "Lena Fox"])
         XCTAssertFalse(ordered.contains { $0.speaker == nil })
         XCTAssertEqual(item.assignee?.id, maya.id)
-        XCTAssertEqual(item.assignee?.displayName, "Maya Rao")
+        XCTAssertEqual(item.assignee?.displayName, "Lena Fox")
         XCTAssertTrue(meeting.namedAttendees.contains { $0.id == maya.id })
         XCTAssertFalse(meeting.participants.contains { $0.name == "Speaker 1" })
         XCTAssertEqual(store.record(for: meeting.id).voiceAssignments.map(\.label), ["Speaker 1"])
@@ -96,7 +96,7 @@ final class SpeakerNamingTests: XCTestCase {
     func test_replaceTranscript_mapsAssignedLabelBackToPerson() throws {
         let fixture = try makeFixture()
         let meeting = fixture.meeting
-        let maya = Speaker(name: "Maya Rao", avatarColorHex: "#FF9500")
+        let maya = Speaker(name: "Lena Fox", avatarColorHex: "#FF9500")
         context.insert(maya)
         try MeetingPeopleEditor.assign(try row("Speaker 1", in: meeting), to: maya, meeting: meeting,
                                        context: context, store: store)
@@ -143,14 +143,14 @@ final class SpeakerNamingTests: XCTestCase {
 
     func test_speakerNames_resolveAssignedAndUnnamedLabels() throws {
         let fixture = try makeFixture()
-        let maya = Speaker(name: "Maya Rao")
+        let maya = Speaker(name: "Lena Fox")
         context.insert(maya)
         fixture.meeting.addParticipant(maya)
         var record = MeetingRecordData()
         record.voiceAssignments = [VoiceAssignment(label: "Speaker 1", personID: maya.id, segmentIDs: [])]
 
         let names = MeetingSpeakerNames(meeting: fixture.meeting, record: record)
-        XCTAssertEqual(names.name(forLabel: "Speaker 1"), "Maya Rao")
+        XCTAssertEqual(names.name(forLabel: "Speaker 1"), "Lena Fox")
         XCTAssertEqual(names.name(forLabel: "Speaker 2"), "Speaker 2")
         XCTAssertEqual(names.name(forLabel: nil), "Unknown Speaker")
         XCTAssertEqual(names.name(forLabel: "  "), "Unknown Speaker")
@@ -166,11 +166,11 @@ final class SpeakerNamingTests: XCTestCase {
 
     func test_fullTranscriptText_usesDisplayNames() throws {
         let fixture = try makeFixture()
-        let maya = Speaker(name: "Maya Rao")
+        let maya = Speaker(name: "Lena Fox")
         context.insert(maya)
         try MeetingPeopleEditor.assign(try row("Speaker 1", in: fixture.meeting), to: maya,
                                        meeting: fixture.meeting, context: context, store: store)
-        XCTAssertTrue(fixture.meeting.fullTranscriptText.contains("Maya Rao: Let us start"))
+        XCTAssertTrue(fixture.meeting.fullTranscriptText.contains("Lena Fox: Let us start"))
         XCTAssertFalse(fixture.meeting.fullTranscriptText.contains("Speaker 1"))
     }
 }

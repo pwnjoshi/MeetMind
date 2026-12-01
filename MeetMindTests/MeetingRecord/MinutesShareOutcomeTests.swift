@@ -104,15 +104,15 @@ final class MinutesShareOutcomeTests: XCTestCase {
     func testRecipientsDefaultToEveryAttendeeWithAnEmail() throws {
         let container = try ModelContainerFactory.createInMemoryContainer()
         let me = Speaker(name: "Me User", email: "me@studio.example")
-        let maya = Speaker(name: "Maya Rao", email: "maya@studio.example")
-        let duplicate = Speaker(name: "Maya R", email: " MAYA@studio.example ")
-        let noEmail = Speaker(name: "Arjun Mehta", email: nil)
+        let maya = Speaker(name: "Lena Fox", email: "lena@studio.example")
+        let duplicate = Speaker(name: "Lena F", email: " LENA@studio.example ")
+        let noEmail = Speaker(name: "Omar Pike", email: nil)
         let blank = Speaker(name: "Pawan Joshi", email: "  ")
         let meera = Speaker(name: "Meera Kapoor", email: "meera@studio.example")
         for person in [me, maya, duplicate, noEmail, blank, meera] { container.mainContext.insert(person) }
 
         let result = MinutesSendPlan.candidates(from: [me, maya, duplicate, noEmail, blank, meera], userName: "Me User")
-        XCTAssertEqual(result.map(\.name), ["Maya Rao", "Meera Kapoor"])
+        XCTAssertEqual(result.map(\.name), ["Lena Fox", "Meera Kapoor"])
         XCTAssertEqual(MinutesSendPlan.defaultSelection(result), Set(result.map(\.id)))
         XCTAssertTrue(MinutesSendPlan.defaultSelection([]).isEmpty)
     }

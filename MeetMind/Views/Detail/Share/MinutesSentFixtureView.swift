@@ -10,7 +10,7 @@ struct MinutesSentFixtureView: View {
     private static let recipients: [SharedMinutesRecipient] = [
         SharedMinutesRecipient(name: "Pawan Joshi", email: "pawan@studio.example", colorHex: "#FF9500"),
         SharedMinutesRecipient(name: "Ishita Rao", email: "ishita@studio.example", colorHex: "#FF2D55"),
-        SharedMinutesRecipient(name: "Aaditya Uniyal", email: "aaditya@studio.example", colorHex: "#34C759"),
+        SharedMinutesRecipient(name: "Iris Vale", email: "iris@studio.example", colorHex: "#34C759"),
         SharedMinutesRecipient(name: "Meera Kapoor", email: "meera@studio.example", colorHex: "#AF52DE")
     ]
 

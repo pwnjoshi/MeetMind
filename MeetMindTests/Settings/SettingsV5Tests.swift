@@ -40,15 +40,15 @@ final class SettingsV5Tests: XCTestCase {
     func testContactsDirectoryExcludesVoiceLabelsAndDuplicates() throws {
         let container = try ModelContainerFactory.createInMemoryContainer()
         let context = container.mainContext
-        let maya = Speaker(name: "Maya Rao", email: "maya@example.com")
-        let mayaDuplicate = Speaker(name: "maya rao")
-        let arjun = Speaker(name: "Arjun Mehta", role: "Finance")
+        let lena = Speaker(name: "Lena Fox", email: "lena@example.com")
+        let lenaDuplicate = Speaker(name: "lena fox")
+        let omar = Speaker(name: "Omar Pike", role: "Finance")
         let voice = Speaker(name: "Speaker 1")
-        for speaker in [maya, mayaDuplicate, arjun, voice] { context.insert(speaker) }
-        let all = ContactsDirectory.people(from: [maya, mayaDuplicate, arjun, voice], query: "")
-        XCTAssertEqual(all.map(\.name), ["Arjun Mehta", "Maya Rao"])
-        XCTAssertEqual(ContactsDirectory.people(from: all, query: "financ").map(\.name), ["Arjun Mehta"])
-        XCTAssertEqual(ContactsDirectory.people(from: all, query: "maya@").map(\.name), ["Maya Rao"])
+        for speaker in [lena, lenaDuplicate, omar, voice] { context.insert(speaker) }
+        let all = ContactsDirectory.people(from: [lena, lenaDuplicate, omar, voice], query: "")
+        XCTAssertEqual(all.map(\.name), ["Lena Fox", "Omar Pike"])
+        XCTAssertEqual(ContactsDirectory.people(from: all, query: "financ").map(\.name), ["Omar Pike"])
+        XCTAssertEqual(ContactsDirectory.people(from: all, query: "lena@").map(\.name), ["Lena Fox"])
     }
 
     func testPreferredMinutesFormatDefaultsToAutomaticAndReadsStoredChoice() throws {
