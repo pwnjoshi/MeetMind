@@ -2,6 +2,7 @@ import XCTest
 @testable import MeetMind
 
 /// "Try instead" suggestions under an answer Vidur could not find (Figma R8).
+@MainActor
 final class VidurTryInsteadTests: XCTestCase {
     func testKeyTermPrefersAProperNoun() {
         XCTAssertEqual(VidurTryInstead.keyTerm(in: "What did we decide about the Lisbon office?"), "Lisbon")

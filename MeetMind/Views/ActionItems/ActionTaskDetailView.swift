@@ -19,6 +19,7 @@ struct ActionTaskDetailView: View {
     @State private var showsDeleteConfirm = false
     @State private var showsResponse = false
     @State private var showsRepeat = false
+    @State private var showsReminder = false
     @State private var isRemoved = false
     @State private var isCompleted: Bool
 
@@ -102,6 +103,9 @@ struct ActionTaskDetailView: View {
             TaskAssignmentResponseView(item: item, ownerName: ownerName) { recorded in
                 response = recorded
             }
+        }
+        .sheet(isPresented: $showsReminder) {
+            SendReminderSheet(item: item)
         }
         .sheet(isPresented: $showsRepeat) {
             if let meeting = item.meeting {
@@ -251,6 +255,23 @@ struct ActionTaskDetailView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                Divider().padding(.leading, 16)
+                Button {
+                    showsReminder = true
+                } label: {
+                    HStack {
+                        Label("Send Reminder", systemImage: "paperplane")
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 52)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isCompleted)
                 Divider().padding(.leading, 16)
                 ShareLink(item: assignmentShareText) {
                     HStack {

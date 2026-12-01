@@ -341,7 +341,7 @@ Code: `Views/Recording/RecordingNoticesModifier.swift`, `RecordingNoticeSheet.sw
 
 ## 13b · iOS system and dark mode
 
-Code: Dark mode follows the system colours in every screen. Widgets (S3), Control Center (S4) and Lock Screen widgets (S1) need an app extension and are not built
+Code: Dark mode follows the system colours in every screen. S5 is the system share sheet; S6 Send Reminder is `Views/ActionItems/SendReminderSheet.swift`. Widgets (S1, S3) and the Control Center control (S4) need an app extension and are not built; the notification actions (S2) are not built
 
 - D · A2 · Meetings home (dark) (`2665:17329`)
 - D · P1 · Meeting record (dark) (`2665:17522`)

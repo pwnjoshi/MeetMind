@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift files, 2735 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 364 Swift files, 2738 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -818,16 +818,18 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift 
 - **MeetingSetupViewModel+Preparation.swift** (134 lines)
   functions: `captureDraftBaseline`, `prepareForEditing`, `setFollowsUp`, `setStart`, `describeAction`, `effectiveAgendaForSave`, `finalizePreparation`
 
-### `MeetMind/Views/ActionItems/` — 5 files, 10 functions
+### `MeetMind/Views/ActionItems/` — 6 files, 13 functions
 
 - **ActionItemsConsoleView.swift** (267 lines) · types: `ActionItemsConsoleView`
   functions: `taskDetail`, `handleToggle`
-- **ActionTaskDetailView.swift** (310 lines) · types: `ActionTaskDetailView`
+- **ActionTaskDetailView.swift** (331 lines) · types: `ActionTaskDetailView`
   functions: `meetingCard`, `save`, `setCompleted`, `remove`
 - **NewActionSheet.swift** (71 lines) · types: `NewActionSheet`
   functions: `save`
 - **RepeatMeetingSheet.swift** (93 lines) · types: `RepeatMeetingSheet`
   functions: `confirm`
+- **SendReminderSheet.swift** (140 lines) · types: `ReminderChannel`, `SendReminderSheet`
+  functions: `url`, `defaultMessage`, `send`
 - **TaskAssignmentResponseView.swift** (179 lines) · types: `TaskAssignmentResponseView`, `Step`
   functions: `heading`, `record`
 
