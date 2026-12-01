@@ -295,8 +295,8 @@ public struct MeetingTranscriptScreen: View {
 
     /// True when the speech engine's audio retry could not confirm a line of this card.
     private func isUnclear(_ card: TranscriptCard) -> Bool {
-        guard let (_, correction) = correction(for: card) else { return false }
-        return correction.replacement == nil
+        guard let match = correction(for: card) else { return false }
+        return match.1.replacement == nil
     }
 
     private var unclearCount: Int { cards.filter(isUnclear).count }
