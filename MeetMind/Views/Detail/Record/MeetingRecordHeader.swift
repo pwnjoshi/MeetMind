@@ -47,20 +47,25 @@ struct MeetingRecordHeader: View {
     static let sections = ["Minutes", "Actions", "Decisions"]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Button(action: onRename) {
-                Text(viewModel.headerTitle)
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Button(action: onRename) {
+                    Text(viewModel.headerTitle)
+                        .font(.largeTitle.bold())
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHint("Rename this meeting")
+                if let meeting = viewModel.meeting {
+                    Text(Self.metaLine(for: meeting))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityHint("Rename this meeting")
+            .padding(.horizontal, 4)
             if let meeting = viewModel.meeting {
-                Text(Self.metaLine(for: meeting))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) {
                         statusPill
@@ -86,32 +91,43 @@ struct MeetingRecordHeader: View {
             .font(.footnote.weight(.semibold))
             .foregroundStyle(status.tint)
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.vertical, 6)
             .background(status.tint.opacity(0.14), in: Capsule())
             .accessibilityLabel("Status: \(status.title)")
     }
 
     private var reviewBanner: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Image(systemName: "sparkles")
                 .font(.title3)
                 .foregroundStyle(Theme.Colors.manentAccent)
                 .accessibilityHidden(true)
-            Text(pendingReviewCount == 1 ? "1 action needs your review" : "\(pendingReviewCount) actions need your review")
-                .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("NEW")
+                    .font(.caption2.bold())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1)
+                    .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(pendingReviewCount == 1 ? "1 action needs your review" : "\(pendingReviewCount) actions need your review")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onReview) {
                 Text("Review")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 44)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
                     .background(Theme.Colors.manentAccent, in: Capsule())
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Review suggested actions")
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 14)
         .padding(.vertical, 6)
         .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
@@ -152,11 +168,9 @@ struct MeetingRecordHeader: View {
                 Button {
                     section = name
                 } label: {
-                    Text(label(for: name))
-                        .font(.subheadline.weight(.semibold))
+                    segmentLabel(name, selected: selected)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                        .foregroundStyle(selected ? Color.primary : Color.primary.opacity(0.8))
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background {
                             if selected {
@@ -177,6 +191,18 @@ struct MeetingRecordHeader: View {
             if value == "Minutes" { viewModel.selectTab(.summary) }
             if value == "Actions" { viewModel.selectTab(.actionItems) }
         }
+    }
+
+    /// "Actions  3": the name, then the count in bold accent colour, as in the design.
+    private func segmentLabel(_ name: String, selected: Bool) -> Text {
+        let count = name == "Actions" ? actionCount : name == "Decisions" ? decisionCount : 0
+        let title = Text(name)
+            .font(.subheadline.weight(selected ? .semibold : .medium))
+            .foregroundStyle(.primary)
+        guard count > 0 else { return title }
+        return title + Text("  ") + Text("\(count)")
+            .font(.subheadline.bold())
+            .foregroundStyle(Theme.Colors.manentAccent)
     }
 
     private func label(for name: String) -> String {
@@ -229,9 +255,9 @@ struct MeetingPeopleRow: View {
                     Text(summary).font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 8)
-                HStack(spacing: -8) {
+                HStack(spacing: 2) {
                     ForEach(Array(present.prefix(4)), id: \.id) { person in
-                        RecordAvatar(initials: person.initials, colorHex: person.avatarColorHex, size: 30)
+                        RecordAvatar(initials: person.initials, colorHex: person.avatarColorHex, size: 28)
                             .overlay(Circle().strokeBorder(Color(uiColor: .secondarySystemGroupedBackground), lineWidth: 2))
                     }
                 }
