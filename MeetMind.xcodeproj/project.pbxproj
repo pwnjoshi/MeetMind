@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0EA2CEE000100000001 /* TextLineDiff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0EB2CEE000100000001 /* TextLineDiff.swift */; };
+		1A00C0EC2CEE000100000001 /* MoMVersionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0ED2CEE000100000001 /* MoMVersionViews.swift */; };
+		1A00C0EE2CEE000100000001 /* MoMVersionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0EF2CEE000100000001 /* MoMVersionTests.swift */; };
 		1A00C0E62CEE000100000001 /* VoiceMemoryPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */; };
 		1A00C0E82CEE000100000001 /* VoicesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */; };
 		1A00C03C2CEE000100000001 /* RecordingConditionsMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */; };
@@ -386,6 +389,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0EB2CEE000100000001 /* TextLineDiff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MinutesStudio/TextLineDiff.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0ED2CEE000100000001 /* MoMVersionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/MoM/MoMVersionViews.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0EF2CEE000100000001 /* MoMVersionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/MinutesStudio/MoMVersionTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/VoiceMemoryPreferences.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/VoicesSettingsView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/RecordingConditionsMonitor.swift"; sourceTree = SOURCE_ROOT; };
@@ -788,6 +794,8 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0EB2CEE000100000001 /* TextLineDiff.swift */,
+				1B00C0ED2CEE000100000001 /* MoMVersionViews.swift */,
 				1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */,
 				1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */,
 				1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */,
@@ -1113,6 +1121,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0EF2CEE000100000001 /* MoMVersionTests.swift */,
 				1B00C0E12CEE000100000001 /* MeetingPeopleFixesTests.swift */,
 				1B00C0D12CEE000100000001 /* FormattersTests.swift */,
 				1B00C0CA2CEE000100000001 /* TypographyTests.swift */,
@@ -1467,6 +1476,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0EA2CEE000100000001 /* TextLineDiff.swift in Sources */,
+				1A00C0EC2CEE000100000001 /* MoMVersionViews.swift in Sources */,
 				1A00C0E62CEE000100000001 /* VoiceMemoryPreferences.swift in Sources */,
 				1A00C0E82CEE000100000001 /* VoicesSettingsView.swift in Sources */,
 				1A00C03C2CEE000100000001 /* RecordingConditionsMonitor.swift in Sources */,
@@ -1758,6 +1769,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0EE2CEE000100000001 /* MoMVersionTests.swift in Sources */,
 				1A00C0E02CEE000100000001 /* MeetingPeopleFixesTests.swift in Sources */,
 				1A00C0D02CEE000100000001 /* FormattersTests.swift in Sources */,
 				1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */,

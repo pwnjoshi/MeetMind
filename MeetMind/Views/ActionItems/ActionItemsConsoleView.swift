@@ -40,7 +40,10 @@ public struct ActionItemsConsoleView: View {
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
-                        ActionsWeekSummaryCard(summary: weekSummary)
+                        ActionsWeekSummaryCard(
+                            summary: weekSummary,
+                            shownDoneCount: showCompleted.wrappedValue
+                                ? viewModel.visibleActionItems.filter(\.isCompleted).count : nil)
                         ForEach(buckets) { bucket in
                             ActionsListSectionView(
                                 title: bucket.title,

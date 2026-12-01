@@ -24,6 +24,9 @@ struct MoMDocumentScreen: View {
     @State private var showSignHint = false
     @State private var selectedPerson: Speaker?
     @State private var showNameSpeakers = false
+    @State private var showsVersions = false
+    /// "Amend Signed Minutes?" (Figma V1).
+    @State private var confirmsAmend = false
 
     private var unnamedVoiceCount: Int {
         MeetingPeopleEditor.voices(in: meeting, record: records.record(for: meeting.id))
@@ -107,6 +110,33 @@ struct MoMDocumentScreen: View {
             MoMSignatureSheet(signerName: doc.signOff.name, initialPlace: sidecar.signedPlace ?? "") { png, place in
                 sign(png: png, place: place, name: doc.signOff.name)
             }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    if !sidecar.signedVersions.isEmpty {
+                        Button("Version History", systemImage: "clock.arrow.circlepath") { showsVersions = true }
+                    }
+                    if sidecar.isSigned {
+                        Button("Amend Minutes\u{2026}", systemImage: "pencil") { confirmsAmend = true }
+                    } else {
+                        Button("Edit Minutes", systemImage: "pencil", action: onEdit)
+                    }
+                } label: {
+                    Label("More", systemImage: "ellipsis")
+                }
+            }
+        }
+        .navigationDestination(isPresented: $showsVersions) {
+            MoMVersionHistoryScreen(meetingTitle: meeting.title,
+                                    meetingDate: meeting.scheduledStartTime ?? meeting.createdAt,
+                                    sidecar: sidecar, currentText: doc.plainText)
+        }
+        .alert("Amend Signed Minutes?", isPresented: $confirmsAmend) {
+            Button("Create Version \(sidecar.currentVersionNumber + 1)", action: onEdit)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Version \(sidecar.currentVersionNumber) stays on record exactly as signed. You\u{2019}ll edit version \(sidecar.currentVersionNumber + 1), which must be signed again before it replaces version \(sidecar.currentVersionNumber).")
         }
         .alert("Finalize Before Signing", isPresented: $showSignHint) {
             Button("OK") {}
@@ -509,7 +539,10 @@ struct MoMDocumentScreen: View {
     }
 
     private func sign(png: Data, place: String, name: String) {
-        do { try MoMEditor.sign(meeting, signerName: name, place: place, png: png, store: sidecars) }
+        do {
+            try MoMEditor.sign(meeting, signerName: name, place: place, png: png,
+                               documentText: document.plainText, store: sidecars)
+        }
         catch { errorMessage = error.localizedDescription }
     }
 

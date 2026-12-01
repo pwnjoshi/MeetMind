@@ -447,7 +447,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift files, 2727 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift files, 2731 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -598,7 +598,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
   functions: `name`
 - **MeetingVoiceSamples.swift** (115 lines) · types: `MeetingVoiceSample`, `MeetingVoiceStats`, `MeetingVoiceSamples`
   functions: `samples`, `stats`, `longest`
-- **MoMEditor.swift** (74 lines) · types: `MoMEditor`, `MoMEditError`
+- **MoMEditor.swift** (84 lines) · types: `MoMEditor`, `MoMEditError`
   functions: `edit`, `sign`, `clearSignature`, `dismissMention`, `addMention`
 
 ### `MeetMind/Services/Integration/` — 1 files, 4 functions
@@ -622,7 +622,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
 - **LocalRecordingStorage.swift** (72 lines) · types: `LocalRecordingFile`, `LocalRecordingStorage`
   functions: `fileSize`, `totalBytes`, `newestFirst`, `formatted`, `removeAudioFiles`
 
-### `MeetMind/Services/MinutesStudio/` — 8 files, 71 functions
+### `MeetMind/Services/MinutesStudio/` — 9 files, 74 functions
 
 - **MinutesDocumentBuilder.swift** (299 lines) · types: `MinutesParticipant`, `MinutesActionLine`, `MinutesMeetingSnapshot`, `MinutesDocument`, `BlockStyle`, `Block`, `MinutesDocumentBuilder`
   functions: `make`, `status`, `confirmedCount`, `absentIDs`, `headerLines`, `dateLine`, `shortDate`, `build`, `block`, `statusFor`
@@ -634,12 +634,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
   functions: `templateFileURL`, `letterheadFileURL`, `config`, `save`, `remove`, `eraseAll`, `template`, `letterhead`, `templateName`, `letterheadName`, `saveCurrentSetup`, `importTemplatePDF`, `deleteTemplate`, `addLetterhead`, `deleteLetterhead`, `cleanName`, `copyIn`, `persistLibrary`, `persistConfigs`, `readThrowing`, `write`, `writeThrowing`
 - **MoMDocument.swift** (357 lines) · types: `MoMStatusKind`, `MoMDocumentModel`, `PersonRow`, `ActionRow`, `PreviousMinutes`, `SignOff`, `MoMDocumentBuilder`
   functions: `longDate`, `ordinal`, `seriesMeetings`, `build`, `current`
-- **MoMModels.swift** (361 lines) · types: `MoMOutcomeKind`, `MoMTopic`, `MoMSuggestedAttendee`, `MoMNextMeetingHint`, `MoMEngineFields`, `MoMStyle`, `MoMReference`, `MoMSidecar`, `CodingKeys`, `MoMTopicResolver`
+- **MoMModels.swift** (383 lines) · types: `MoMOutcomeKind`, `MoMTopic`, `MoMSuggestedAttendee`, `MoMNextMeetingHint`, `MoMEngineFields`, `MoMStyle`, `MoMReference`, `MoMSignedVersion`, `MoMSidecar`, `CodingKeys`, `MoMTopicResolver`
   functions: `isGenericSpeakerLabel`, `parse`, `parseTopic`, `seconds`, `parseNextMeeting`, `initials`, `format`, `resolve`
 - **MoMPDFRenderer.swift** (178 lines) · types: `MoMPDFRenderer`
   functions: `render`, `height`, `attributed`, `ensure`, `text`, `row`, `section`, `outcomeColor`, `writeTemporaryPDF`
 - **MoMSidecarStore.swift** (97 lines) · types: `MoMSidecarStore`
   functions: `defaultFileURL`, `sidecar`, `update`, `referenceNumber`, `remove`, `eraseAll`, `persist`
+- **TextLineDiff.swift** (74 lines) · types: `TextLineDiff`, `Change`, `Hunk`
+  functions: `changes`, `hunks`, `lines`
 
 ### `MeetMind/Services/People/` — 2 files, 15 functions
 
@@ -815,7 +817,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
 
 ### `MeetMind/Views/ActionItems/` — 5 files, 10 functions
 
-- **ActionItemsConsoleView.swift** (264 lines) · types: `ActionItemsConsoleView`
+- **ActionItemsConsoleView.swift** (267 lines) · types: `ActionItemsConsoleView`
   functions: `taskDetail`, `handleToggle`
 - **ActionTaskDetailView.swift** (310 lines) · types: `ActionTaskDetailView`
   functions: `meetingCard`, `save`, `setCompleted`, `remove`
@@ -832,7 +834,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
   functions: `display`, `addPerson`
 - **ActionsListSectionView.swift** (113 lines) · types: `ActionsListSectionView`, `ActionsListRow`
   functions: `dueLabel`
-- **ActionsV5Components.swift** (153 lines) · types: `ActionTimeBucket`, `ActionWeekSummary`, `ActionsWeekSummaryCard`, `ProfileToolbarButton`
+- **ActionsV5Components.swift** (158 lines) · types: `ActionTimeBucket`, `ActionWeekSummary`, `ActionsWeekSummaryCard`, `ProfileToolbarButton`
   functions: `make`, `add`
 
 ### `MeetMind/Views/Detail/` — 3 files, 37 functions
@@ -870,10 +872,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
 - **AskAIAssistantSheet+Conversation.swift** (240 lines)
   functions: `activateConversation`, `persistConversation`, `newChat`, `startPrewarm`, `loadPersistedHistory`, `refreshAssistant`, `conversationRow`, `answerRow`, `isCurrentMeeting`, `canPlay`, `openSource`, `openTask`, `meetingExists`, `requestCompletion`, `confirmCompletion`, `sendTyped`
 
-### `MeetMind/Views/Detail/MoM/` — 6 files, 36 functions
+### `MeetMind/Views/Detail/MoM/` — 7 files, 37 functions
 
 - **MoMComponents.swift** (213 lines) · types: `MoMSectionTitle`, `MoMCaption`, `MoMCard`, `MoMStatusPill`, `MoMAvatar`, `MoMPersonRowView`, `MoMOutcomeBox`, `MoMTopicCard`, `MoMActionTable`
-- **MoMDocumentScreen.swift** (526 lines) · types: `MoMDocumentScreen`
+- **MoMDocumentScreen.swift** (559 lines) · types: `MoMDocumentScreen`
   functions: `header`, `formatMenu`, `detailCard`, `detailRow`, `personDetailRow`, `colorHex`, `chips`, `attendance`, `personGroup`, `mentions`, `previous`, `agenda`, `actions`, `simpleSection`, `nextMeeting`, `signOff`, `signatureArea`, `play`, `open`, `setStyle`, `toggle`, `addMention`, `dismissMention`, `sign`, `removeSignature`, `ensureReference`
 - **MoMEditMinutesSheet.swift** (250 lines) · types: `MoMTopicEditor`, `MoMAttendanceChoice`, `MoMEditMinutesSheet`
   functions: `choiceBinding`, `load`, `save`
@@ -882,6 +884,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift 
 - **MoMPersonPage.swift** (213 lines) · types: `MoMPersonPage`
 - **MoMSignatureSheet.swift** (90 lines) · types: `MoMSignatureCanvas`, `MoMSignatureSheet`
   functions: `makeUIView`, `updateUIView`, `save`
+- **MoMVersionViews.swift** (169 lines) · types: `MoMVersionHistoryScreen`, `MoMSignedVersionScreen`, `MoMVersionCompareScreen`
+  functions: `versionRow`
 
 ### `MeetMind/Views/Detail/People/` — 4 files, 27 functions
 

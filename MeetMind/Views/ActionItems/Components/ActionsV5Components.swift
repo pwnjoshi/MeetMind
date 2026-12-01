@@ -88,6 +88,8 @@ struct ActionWeekSummary {
 
 struct ActionsWeekSummaryCard: View {
     let summary: ActionWeekSummary
+    /// Completed actions visible in the list when Show Completed is on (Figma F1b), otherwise nil.
+    var shownDoneCount: Int? = nil
 
     var body: some View {
         HStack(spacing: 16) {
@@ -117,6 +119,9 @@ struct ActionsWeekSummaryCard: View {
 
     private var detailText: Text {
         let overdue = Text("\(summary.overdue) overdue").foregroundColor(summary.overdue > 0 ? Color.red : Color.secondary)
+        if let shownDoneCount {
+            return overdue + Text(" \u{00B7} \(shownDoneCount) done shown").foregroundColor(Color.secondary)
+        }
         let today = Text(" \u{00B7} \(summary.dueToday) due today").foregroundColor(Color.secondary)
         return overdue + today
     }

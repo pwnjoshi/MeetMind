@@ -29,9 +29,11 @@ enum MoMEditor {
         }
     }
 
-    /// Stores the chairperson's drawn signature. Signing never changes the reviewed text.
+    /// Stores the chairperson's drawn signature and keeps a frozen copy of what was signed
+    /// (`documentText`) as a new version. Signing the same text again only refreshes that version's time.
+    /// Signing never changes the reviewed text.
     static func sign(_ meeting: Meeting, signerName: String, place: String?, png: Data,
-                     store: MoMSidecarStore, now: Date = Date()) throws {
+                     documentText: String, store: MoMSidecarStore, now: Date = Date()) throws {
         guard !png.isEmpty else { throw MoMEditError.emptySignature }
         let trimmed = place?.trimmingCharacters(in: .whitespacesAndNewlines)
         try store.update(meeting.id) {
@@ -39,6 +41,14 @@ enum MoMEditor {
             $0.signedAt = now
             $0.signedByName = signerName
             $0.signedPlace = (trimmed?.isEmpty ?? true) ? nil : trimmed
+            let version = MoMSignedVersion(number: ($0.signedVersions.last?.number ?? 0) + 1, signedAt: now,
+                                           signedByName: signerName, text: documentText)
+            if let last = $0.signedVersions.last, last.text == documentText {
+                $0.signedVersions[$0.signedVersions.count - 1].signedAt = now
+                $0.signedVersions[$0.signedVersions.count - 1].signedByName = signerName
+            } else {
+                $0.signedVersions.append(version)
+            }
         }
     }
 

@@ -276,6 +276,19 @@ enum MoMReference {
 
 // MARK: - Sidecar record
 
+/// A signed version of the minutes, kept exactly as it was signed (Figma V2 · Version history).
+/// Signed versions are never edited or deleted, so the minutes stay auditable.
+struct MoMSignedVersion: Codable, Equatable, Identifiable, Sendable {
+    /// 1 for the first signature, 2 for the first amendment, and so on.
+    var number: Int
+    var signedAt: Date
+    var signedByName: String
+    /// The document text at the moment of signing.
+    var text: String
+
+    var id: Int { number }
+}
+
 /// Per-meeting MoM data that has no field on the SwiftData models. Stored in `MoMSidecarStore`.
 struct MoMSidecar: Codable, Equatable, Sendable {
     var version: Int = 1
@@ -299,15 +312,23 @@ struct MoMSidecar: Codable, Equatable, Sendable {
     var signedByName: String?
     var signedAt: Date?
     var signedPlace: String?
+    /// Every signed version, oldest first. Amending signed minutes edits the next version.
+    var signedVersions: [MoMSignedVersion] = []
 
     init() {}
 
     var isSigned: Bool { signaturePNG != nil && signedAt != nil }
 
+    /// The version being shown: the latest signed one while signed, otherwise the next one being drafted.
+    var currentVersionNumber: Int {
+        let latest = signedVersions.last?.number ?? 0
+        return isSigned ? max(latest, 1) : latest + 1
+    }
+
     private enum CodingKeys: String, CodingKey {
         case version, referenceNumber, venue, chairpersonID, minutesBy, style, inviteeIDs, leaveGrantedIDs
         case topics, dismissedMentions, anyOtherBusiness, nextMeetingDate, nextMeetingNote, closure
-        case signaturePNG, signedByName, signedAt, signedPlace
+        case signaturePNG, signedByName, signedAt, signedPlace, signedVersions
     }
 
     init(from decoder: Decoder) throws {
@@ -330,6 +351,7 @@ struct MoMSidecar: Codable, Equatable, Sendable {
         signedByName = try c.decodeIfPresent(String.self, forKey: .signedByName)
         signedAt = try c.decodeIfPresent(Date.self, forKey: .signedAt)
         signedPlace = try c.decodeIfPresent(String.self, forKey: .signedPlace)
+        signedVersions = try c.decodeIfPresent([MoMSignedVersion].self, forKey: .signedVersions) ?? []
     }
 }
 
