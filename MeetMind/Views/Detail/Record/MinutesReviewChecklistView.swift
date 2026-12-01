@@ -79,7 +79,7 @@ public struct MinutesReviewChecklistView: View {
             MeetingTranscriptAudioPage(viewModel: viewModel, searchText: .constant("")) { _ in showsPeople = true }
         }
         .sheet(isPresented: $showsPeople) {
-            MeetingPeopleSheet(meeting: meeting, viewModel: viewModel)
+            NavigationStack { MeetingPeopleScreen(meeting: meeting, showsCloseButton: true) }
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showsTasks) {

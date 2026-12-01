@@ -44,9 +44,17 @@ struct MinutesShareFlowModifier: ViewModifier {
     @State private var bodyText = ""
     @State private var activityFile: URL?
     @State private var sentState: MinutesSentState?
+    /// "Before You Share" (Figma B7a) is shown first when the people list has something to check.
+    @State private var showChecks = false
+    /// Set when the user chose Share Anyway; the Send sheet opens once the checks sheet has closed.
+    @State private var sendAfterChecks = false
 
+    /// Attendees who should receive the minutes and have an email address.
     private var candidates: [Speaker] {
-        MinutesSendPlan.candidates(from: meeting?.namedAttendees ?? [], userName: userName)
+        guard let meeting else { return [] }
+        let record = MeetingRecordStore.shared.record(for: meeting.id)
+        let people = meeting.namedAttendees.filter { record.receivesMinutes($0.id) }
+        return MinutesSendPlan.candidates(from: people, userName: userName)
     }
 
     private var formats: [MinutesShareFormat] {
@@ -65,6 +73,16 @@ struct MinutesShareFlowModifier: ViewModifier {
                 guard let request else { return }
                 externalRequest = nil
                 beginExternal(request)
+            }
+            .sheet(isPresented: $showChecks, onDismiss: {
+                if sendAfterChecks {
+                    sendAfterChecks = false
+                    showSend = true
+                }
+            }) {
+                if let meeting {
+                    MinutesBeforeShareSheet(meeting: meeting, userName: userName) { sendAfterChecks = true }
+                }
             }
             .sheet(isPresented: $showSend, onDismiss: shareSheetDidDismiss) {
                 MinutesSendSheet(candidates: candidates, meeting: meeting, formats: formats, subject: subject,
@@ -101,7 +119,12 @@ struct MinutesShareFlowModifier: ViewModifier {
         subject = viewModel.headerTitle
         bodyText = shareText?() ?? viewModel.exportPlainText()
         activityFile = nil
-        showSend = true
+        if let meeting, !MinutesShareCheck.checks(for: meeting, record: MeetingRecordStore.shared.record(for: meeting.id),
+                                                  userName: userName).isEmpty {
+            showChecks = true
+        } else {
+            showSend = true
+        }
     }
 
     private func beginExternal(_ request: MinutesShareRequest) {
@@ -156,7 +179,11 @@ struct MinutesShareFlowModifier: ViewModifier {
             : []
         let entry = SharedMinutesEntry(channel: channel, recipients: recipients, subject: subject, bodyText: bodyText)
         do {
-            try MeetingRecordStore.shared.update(meeting.id) { $0.shares.append(entry) }
+            try MeetingRecordStore.shared.update(meeting.id) { record in
+                record.shares.append(entry)
+                // A fresh share carries every change, so nothing is waiting for a correction any more.
+                record.changesSinceShare.removeAll()
+            }
         } catch {
             onError(error.localizedDescription)
         }

@@ -30,6 +30,9 @@ public struct MeetingDetailView: View {
     @State private var deletionError: String?
     @State private var showNoteSheet = false
     @State private var showPeople = false
+    @State private var showCorrection = false
+    /// Set by Send Correction; the Send sheet opens once the correction sheet has finished closing.
+    @State private var shareAfterCorrection = false
     @State private var showMinutesEditor = false
     @State private var followUpDraft: MeetingSetupViewModel?
     @State private var showFollowUp = false
@@ -68,7 +71,9 @@ public struct MeetingDetailView: View {
     private var recordStatus: MeetingRecordStatus {
         guard let meeting = viewModel.meeting else { return .draft }
         let record = recordStore.record(for: meeting.id)
-        if !record.shares.isEmpty { return .shared(people: Self.sharedPeopleCount(record)) }
+        if !record.shares.isEmpty {
+            return record.changesSinceShare.isEmpty ? .shared(people: Self.sharedPeopleCount(record)) : .editedSinceShared
+        }
         if record.keptPrivate { return .keptPrivate }
         return lifecycleResolution?.state == .finalized ? .finalized : .draft
     }
@@ -92,6 +97,24 @@ public struct MeetingDetailView: View {
     private var keptPrivate: Bool {
         guard let id = viewModel.meeting?.id else { return false }
         return recordStore.record(for: id).keptPrivate
+    }
+
+    /// People changes made since the minutes were shared (Figma P7).
+    private var correctionCount: Int {
+        guard let id = viewModel.meeting?.id else { return 0 }
+        let record = recordStore.record(for: id)
+        return record.shares.isEmpty ? 0 : record.changesSinceShare.count
+    }
+
+    private var outdatedRecipientCount: Int {
+        guard let id = viewModel.meeting?.id else { return 0 }
+        return Self.sharedPeopleCount(recordStore.record(for: id))
+    }
+
+    /// Shared text with the "Corrected minutes" preface when people changed since the last share.
+    private func correctedText(_ body: String) -> String {
+        guard let id = viewModel.meeting?.id else { return body }
+        return MinutesCorrection.apply(to: body, record: recordStore.record(for: id))
     }
 
     private var unnamedVoiceCount: Int {
@@ -218,17 +241,27 @@ public struct MeetingDetailView: View {
             externalRequest: $externalShare,
             onBackToMeetings: { router.popToRoot(on: .home) },
             onError: { deletionError = $0 },
-            formalText: { momDocument()?.plainText ?? viewModel.exportPlainText() },
+            shareText: { correctedText(viewModel.exportPlainText()) },
+            formalText: { correctedText(momDocument()?.plainText ?? viewModel.exportPlainText()) },
             formalPDF: {
                 guard let document = momDocument() else { throw MinutesShareFormatError.unavailable }
                 return try MoMPDFRenderer.writeTemporaryPDF(document: document, letterhead: nil,
                                                             logo: UIImage(named: "ManentLogo"))
             }
         ))
-        .sheet(isPresented: $showPeople) {
+        .sheet(isPresented: $showCorrection, onDismiss: {
+            guard shareAfterCorrection else { return }
+            shareAfterCorrection = false
+            startSharing = true
+        }) {
             if let meeting = viewModel.meeting {
-                MeetingPeopleSheet(meeting: meeting, viewModel: viewModel)
-                    .presentationDragIndicator(.visible)
+                MinutesCorrectionSheet(meeting: meeting, userName: settings.userProfile?.name) { shareAfterCorrection = true }
+            }
+        }
+        .navigationDestination(isPresented: $showPeople) {
+            if let meeting = viewModel.meeting {
+                MeetingPeopleScreen(meeting: meeting)
+                    .onAppear { viewModel.stopPlayback() }
             }
         }
         .sheet(isPresented: $showMinutesEditor, onDismiss: {
@@ -489,6 +522,9 @@ public struct MeetingDetailView: View {
                     actionCount: (content?.actions.count ?? 0) + suggestionCount,
                     decisionCount: content?.decisions.count ?? 0,
                     unnamedVoiceCount: unnamedVoiceCount,
+                    correctionCount: correctionCount,
+                    outdatedRecipientCount: outdatedRecipientCount,
+                    onSendCorrection: { showCorrection = true },
                     onRename: {
                         renameText = viewModel.headerTitle
                         showRenameAlert = true

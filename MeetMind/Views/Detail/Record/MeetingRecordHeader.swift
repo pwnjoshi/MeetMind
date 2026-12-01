@@ -7,6 +7,8 @@ enum MeetingRecordStatus: Equatable {
     case keptPrivate
     /// `people` is the number of distinct recipients the user addressed; 0 when only the share sheet was used.
     case shared(people: Int)
+    /// Shared, then people changed; the recipients have an older version (Figma P7).
+    case editedSinceShared
 
     var title: String {
         switch self {
@@ -16,6 +18,7 @@ enum MeetingRecordStatus: Equatable {
         case .shared(let people):
             if people == 0 { return "Shared" }
             return people == 1 ? "Shared with 1 person" : "Shared with \(people) people"
+        case .editedSinceShared: return "Shared \u{00B7} Edited since"
         }
     }
 
@@ -25,6 +28,7 @@ enum MeetingRecordStatus: Equatable {
         case .finalized: return Theme.Colors.manentAccent
         case .keptPrivate: return Color.secondary
         case .shared: return Color(red: 0.13, green: 0.55, blue: 0.24)
+        case .editedSinceShared: return Color.orange
         }
     }
 }
@@ -38,6 +42,11 @@ struct MeetingRecordHeader: View {
     let actionCount: Int
     let decisionCount: Int
     let unnamedVoiceCount: Int
+    /// People changes made after sharing; when > 0 the "Send Correction" banner shows.
+    var correctionCount: Int = 0
+    /// How many people received the older version, for the banner text.
+    var outdatedRecipientCount: Int = 0
+    var onSendCorrection: () -> Void = {}
     let onRename: () -> Void
     let onOpenPeople: () -> Void
     let onNameVoices: () -> Void
@@ -78,6 +87,7 @@ struct MeetingRecordHeader: View {
                 }
                 MeetingPeopleRow(meeting: meeting, openPeople: onOpenPeople)
                 if unnamedVoiceCount > 0 { nameVoicesCard }
+                if correctionCount > 0 { correctionBanner }
                 if pendingReviewCount > 0 { reviewBanner }
             }
             segmentedControl
@@ -130,6 +140,51 @@ struct MeetingRecordHeader: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
         .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    /// "People changed after sharing. 5 people have the old version." with Send Correction (Figma P7).
+    private var correctionBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "sparkles")
+                .font(.title3)
+                .foregroundStyle(Theme.Colors.manentAccent)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("EDITED")
+                    .font(.caption2.bold())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1)
+                    .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(correctionText)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: onSendCorrection) {
+                Text("Send Correction")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(Theme.Colors.manentAccent, in: Capsule())
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var correctionText: String {
+        switch outdatedRecipientCount {
+        case 0: return "People changed after sharing."
+        case 1: return "People changed after sharing. 1 person has the old version."
+        default: return "People changed after sharing. \(outdatedRecipientCount) people have the old version."
+        }
     }
 
     private var nameVoicesCard: some View {
@@ -230,19 +285,15 @@ struct MeetingRecordHeader: View {
     }
 }
 
-/// White "People" card with present and absent counts and an avatar stack.
+/// White "People" card with the attendance summary and an avatar stack of who was there.
+@MainActor
 struct MeetingPeopleRow: View {
     let meeting: Meeting
     let openPeople: () -> Void
 
+    /// "7 present · 1 on leave" (Figma P1b).
     private var summary: String {
-        let absentIDs = Set(meeting.absentParticipantIDs ?? [])
-        let people = meeting.namedAttendees
-        let absent = people.filter { absentIDs.contains($0.id) }.count
-        let present = people.count - absent
-        if people.isEmpty { return "Add the people who were there" }
-        if absent == 0 { return "\(present) present" }
-        return "\(present) present \u{00B7} \(absent) absent"
+        MeetingAttendanceBook.summary(for: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
     }
 
     var body: some View {

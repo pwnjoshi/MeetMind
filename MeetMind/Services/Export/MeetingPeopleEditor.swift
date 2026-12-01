@@ -32,7 +32,7 @@ public enum MeetingPeopleError: LocalizedError, Equatable {
 /// Persistent edits behind the People sheet: naming voices, assigning them to people, merging voices and marking absence.
 @MainActor
 public enum MeetingPeopleEditor {
-    private static let palette = ["#30B0C7", "#FF9500", "#FF2D55", "#AF52DE", "#34C759"]
+    static let palette = ["#30B0C7", "#FF9500", "#FF2D55", "#AF52DE", "#34C759"]
 
     /// Unnamed voices still in the transcript plus voices that were assigned to a person, ordered by first appearance.
     public static func voices(in meeting: Meeting, record: MeetingRecordData) -> [MeetingVoiceRow] {
@@ -62,8 +62,11 @@ public enum MeetingPeopleEditor {
     }
 
     /// Moves every segment of `row` to `person` and remembers the assignment.
+    /// - Parameter includeWork: When true (the default) actions the unnamed voice owned move to `person` too.
+    ///   "Assign Lines Only" passes false so the actions keep their current owner.
     public static func assign(_ row: MeetingVoiceRow, to person: Speaker, meeting: Meeting,
-                              context: ModelContext, store: MeetingRecordStore) throws {
+                              context: ModelContext, store: MeetingRecordStore,
+                              includeWork: Bool = true) throws {
         let before = store.record(for: meeting.id)
         try store.update(meeting.id) { record in
             record.voiceAssignments.removeAll { $0.label == row.label }
@@ -72,7 +75,7 @@ public enum MeetingPeopleEditor {
         do {
             let previous = moveSegments(row.segmentIDs, in: meeting, to: person)
             meeting.addParticipant(person)
-            repointActions(from: previous, to: person, meeting: meeting)
+            if includeWork { repointActions(from: previous, to: person, meeting: meeting) }
             for old in previous { retireIfUnused(old, meeting: meeting, context: context) }
             try context.save()
         } catch {
@@ -141,11 +144,11 @@ public enum MeetingPeopleEditor {
 
     // MARK: - Attendees
 
-    private static func normalizedName(_ value: String) -> String {
+    static func normalizedName(_ value: String) -> String {
         value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
-    private static func sameName(_ left: String, _ right: String) -> Bool {
+    static func sameName(_ left: String, _ right: String) -> Bool {
         normalizedName(left) == normalizedName(right)
     }
 
@@ -322,7 +325,7 @@ public enum MeetingPeopleEditor {
         }
     }
 
-    private static func moveSegments(_ ids: [UUID], in meeting: Meeting, to speaker: Speaker) -> [Speaker] {
+    static func moveSegments(_ ids: [UUID], in meeting: Meeting, to speaker: Speaker) -> [Speaker] {
         var previous: [Speaker] = []
         for segment in meeting.transcriptSegments where ids.contains(segment.id) {
             if let old = segment.speaker, old.id != speaker.id, !previous.contains(where: { $0.id == old.id }) {
@@ -335,7 +338,7 @@ public enum MeetingPeopleEditor {
 
     /// Actions owned by a detected voice ("Speaker 1") move to the person the voice now belongs to.
     /// Named people keep their actions; only unnamed voices are re-pointed.
-    private static func repointActions(from previous: [Speaker], to person: Speaker, meeting: Meeting) {
+    static func repointActions(from previous: [Speaker], to person: Speaker, meeting: Meeting) {
         for old in previous where old.isUnnamedVoice && old.id != person.id {
             for item in meeting.actionItems where item.assignee?.id == old.id {
                 item.assignee = person
@@ -413,7 +416,7 @@ public enum MeetingPeopleEditor {
     }
 
     /// Removes an unnamed voice that no longer owns any segment of this meeting.
-    private static func retireIfUnused(_ speaker: Speaker, meeting: Meeting, context: ModelContext) {
+    static func retireIfUnused(_ speaker: Speaker, meeting: Meeting, context: ModelContext) {
         guard let label = speaker.recordingVoiceLabel, speaker.name == label else { return }
         guard !meeting.transcriptSegments.contains(where: { $0.speaker?.id == speaker.id }) else { return }
         meeting.removeParticipant(speaker)

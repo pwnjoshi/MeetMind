@@ -67,8 +67,38 @@ public struct MeetingRecordData: Codable, Equatable, Sendable {
     public var keptPrivateAt: Date?
     public var shares: [SharedMinutesEntry] = []
     public var voiceAssignments: [VoiceAssignment] = []
+    /// Attendance per person id. See `MeetingAttendanceBook` for how it relates to older fields.
+    public var attendance: [String: MeetingAttendance] = [:]
+    /// People (by id) who were in the meeting but should not be sent the minutes.
+    public var minutesOptOutIDs: [String] = []
+    /// Plain-language people changes made after the minutes were last shared, newest last.
+    /// Shown on the record ("People changed after sharing") and in Send Correction; cleared by the next share.
+    public var changesSinceShare: [String] = []
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case deciderIDs, keptPrivate, keptPrivateAt, shares, voiceAssignments
+        case attendance, minutesOptOutIDs, changesSinceShare
+    }
+
+    /// Every field is optional on disk, so records written by older versions still load.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        deciderIDs = try c.decodeIfPresent([String].self, forKey: .deciderIDs) ?? []
+        keptPrivate = try c.decodeIfPresent(Bool.self, forKey: .keptPrivate) ?? false
+        keptPrivateAt = try c.decodeIfPresent(Date.self, forKey: .keptPrivateAt)
+        shares = try c.decodeIfPresent([SharedMinutesEntry].self, forKey: .shares) ?? []
+        voiceAssignments = try c.decodeIfPresent([VoiceAssignment].self, forKey: .voiceAssignments) ?? []
+        attendance = try c.decodeIfPresent([String: MeetingAttendance].self, forKey: .attendance) ?? [:]
+        minutesOptOutIDs = try c.decodeIfPresent([String].self, forKey: .minutesOptOutIDs) ?? []
+        changesSinceShare = try c.decodeIfPresent([String].self, forKey: .changesSinceShare) ?? []
+    }
+
+    /// True when the person should be offered the minutes when they are shared.
+    public func receivesMinutes(_ personID: UUID) -> Bool {
+        !minutesOptOutIDs.contains(personID.uuidString)
+    }
 
     public func decider(at index: Int) -> UUID? {
         guard deciderIDs.indices.contains(index) else { return nil }

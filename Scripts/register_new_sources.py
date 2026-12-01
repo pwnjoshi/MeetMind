@@ -3,6 +3,7 @@
 
 App files join the MeetMind group and app Sources phase; test files join the MeetMindTests group and test
 Sources phase. Matching is by SOURCE_ROOT-relative path, so files with the same name in different folders work.
+The check also fails when the project still references a Swift file that was deleted or moved.
 Usage: python Scripts/register_new_sources.py [--check]
 """
 import os, re, sys
@@ -30,6 +31,12 @@ def main():
         integrity_errors.append(f"duplicate object declarations: {', '.join(duplicate_ids)}")
     if duplicate_paths:
         integrity_errors.append(f"duplicate Swift file references: {', '.join(duplicate_paths)}")
+    # A deleted or moved file that is still referenced breaks the build with "file not found".
+    stale_paths = sorted({value for value in paths if not os.path.isfile(value)})
+    if stale_paths:
+        integrity_errors.append(
+            "references to Swift files that no longer exist (remove them from the project): "
+            + ", ".join(stale_paths))
     referenced = set(paths)
     used = set(re.findall(r"[0-9A-F]{24}", pbx))
     counter = [0xC000]

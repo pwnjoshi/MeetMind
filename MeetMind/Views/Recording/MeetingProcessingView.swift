@@ -139,11 +139,8 @@ public struct MeetingProcessingView: View {
         }
         .sheet(isPresented: $showsPeople) {
             if let meeting {
-                MeetingPeopleSheet(
-                    meeting: meeting,
-                    viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meeting.id, modelContext: modelContext)
-                )
-                .presentationDragIndicator(.visible)
+                NavigationStack { MeetingPeopleScreen(meeting: meeting, showsCloseButton: true) }
+                    .presentationDragIndicator(.visible)
             }
         }
         .alert("Rename Meeting", isPresented: $showsRename) {

@@ -447,7 +447,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift files, 2647 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift files, 2693 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -578,7 +578,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **EvaluationRunner.swift** (186 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
 
-### `MeetMind/Services/Export/` — 9 files, 87 functions
+### `MeetMind/Services/Export/` — 9 files, 88 functions
 
 - **ExportService.swift** (260 lines) · types: `DocumentSnapshot`, `Section`, `Action`, `TranscriptLine`, `ExportService`
   functions: `make`, `withoutTranscript`, `currentRecord`, `generatePDFReport`, `renderPDF`, `startNewPage`, `drawSection`, `generateMarkdown`, `generatePlainText`
@@ -586,12 +586,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `generatePDFReport`, `generateMarkdown`, `generatePlainText`
 - **MeetingMinutesContent.swift** (261 lines) · types: `OpenIssueDetector`, `MeetingMinutesContent`, `Person`, `Decision`, `ActionLine`, `Suggestion`
   functions: `isOpenIssue`, `partition`, `explicitOpenIssues`, `collect`, `uniqueTrimmed`, `containsWholePhrase`, `make`, `decisionLine`, `readableSummary`, `clean`
-- **MeetingPeopleEditor.swift** (425 lines) · types: `MeetingVoiceRow`, `MeetingPeopleError`, `MeetingPeopleEditor`
+- **MeetingPeopleEditor.swift** (428 lines) · types: `MeetingVoiceRow`, `MeetingPeopleError`, `MeetingPeopleEditor`
   functions: `voices`, `assign`, `rename`, `keepUnknown`, `merge`, `normalizedName`, `sameName`, `optionalText`, `isGenericVoice`, `richness`, `candidates`, `knownSpeaker`, `existingOrNewSpeaker`, `ownerChoices`, `addAttendee`, `addNewAttendee`, `canRemove`, `removeAttendee`, `updatePerson`, `isAbsent`, `setAbsent`, `moveSegments`, `repointActions`, `replaceTranscript`, `speakerForLabel`, `findPerson`, `retireIfUnused`
 - **MeetingRecordEditor.swift** (243 lines) · types: `MeetingRecordEditError`, `DecisionEdit`, `MeetingRecordEditor`
   functions: `addDecision`, `updateDecision`, `setDecider`, `deleteDecision`, `applyDecisionEdits`, `commitDecisions`, `addAction`, `updateAction`, `setCompleted`, `deleteAction`, `acceptSuggestion`, `discardSuggestion`
-- **MeetingRecordStore.swift** (207 lines) · types: `SharedMinutesRecipient`, `SharedMinutesEntry`, `Channel`, `VoiceAssignment`, `MeetingRecordData`, `MeetingRecordFormatting`, `MeetingRecordStore`
-  functions: `decider`, `setDecider`, `removeDecision`, `remapDeciders`, `firstName`, `joinedNames`, `defaultFileURL`, `record`, `update`, `remove`, `eraseAll`, `persist`
+- **MeetingRecordStore.swift** (237 lines) · types: `SharedMinutesRecipient`, `SharedMinutesEntry`, `Channel`, `VoiceAssignment`, `MeetingRecordData`, `CodingKeys`, `MeetingRecordFormatting`, `MeetingRecordStore`
+  functions: `receivesMinutes`, `decider`, `setDecider`, `removeDecision`, `remapDeciders`, `firstName`, `joinedNames`, `defaultFileURL`, `record`, `update`, `remove`, `eraseAll`, `persist`
 - **MeetingSpeakerNames.swift** (43 lines) · types: `MeetingSpeakerNames`
   functions: `name`
 - **MeetingVoiceSamples.swift** (115 lines) · types: `MeetingVoiceSample`, `MeetingVoiceStats`, `MeetingVoiceSamples`
@@ -638,6 +638,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `render`, `height`, `attributed`, `ensure`, `text`, `row`, `section`, `outcomeColor`, `writeTemporaryPDF`
 - **MoMSidecarStore.swift** (97 lines) · types: `MoMSidecarStore`
   functions: `defaultFileURL`, `sidecar`, `update`, `referenceNumber`, `remove`, `eraseAll`, `persist`
+
+### `MeetMind/Services/People/` — 2 files, 15 functions
+
+- **MeetingAttendance.swift** (143 lines) · types: `MeetingAttendance`, `MeetingAttendanceBook`, `MeetingAttendanceError`
+  functions: `status`, `set`, `summary`
+- **MeetingPeopleEditor+Fixes.swift** (240 lines) · types: `MeetingPersonOwnership`
+  functions: `segments`, `talkTime`, `voiceRow`, `ownership`, `assignmentEffects`, `split`, `removeVoice`, `redactLines`, `reassignWork`, `renameInThisMeeting`, `setReceivesMinutes`, `logChange`
 
 ### `MeetMind/Services/Permissions/` — 3 files, 10 functions
 
@@ -824,12 +831,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **ActionsV5Components.swift** (153 lines) · types: `ActionTimeBucket`, `ActionWeekSummary`, `ActionsWeekSummaryCard`, `ProfileToolbarButton`
   functions: `make`, `add`
 
-### `MeetMind/Views/Detail/` — 3 files, 36 functions
+### `MeetMind/Views/Detail/` — 3 files, 37 functions
 
 - **MeetingDetailContainerView.swift** (94 lines) · types: `MeetingDetailContainerView`
   functions: `loadReviewState`, `destination`
-- **MeetingDetailView.swift** (584 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
-  functions: `sharedPeopleCount`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
+- **MeetingDetailView.swift** (620 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
+  functions: `sharedPeopleCount`, `correctedText`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
 - **ScheduledMeetingDetailView.swift** (668 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
   functions: `content`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
 
@@ -872,12 +879,23 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **MoMSignatureSheet.swift** (90 lines) · types: `MoMSignatureCanvas`, `MoMSignatureSheet`
   functions: `makeUIView`, `updateUIView`, `save`
 
+### `MeetMind/Views/Detail/People/` — 4 files, 27 functions
+
+- **MeetingPeopleComponents.swift** (226 lines) · types: `MeetingPersonRow`, `PeopleCard`, `PeopleRowDivider`, `PeopleSectionTitle`, `PeopleActionRow`, `PeopleClipRow`, `MeetingPeopleDirectory`, `Person`
+  functions: `roleTitle`, `voiceSummary`
+- **MeetingPeopleScreen.swift** (157 lines) · types: `MeetingPeopleScreen`
+  functions: `unnamedBanner`, `group`, `personRow`
+- **MeetingPersonScreen.swift** (578 lines) · types: `MeetingPersonScreen`, `MeetingPersonNameScreen`, `MeetingReassignWorkSheet`, `MeetingNewPersonSheet`
+  functions: `detailRow`, `attendanceButton`, `requestRemoval`, `remove`, `setRole`, `saveEmail`, `run`, `scopeRow`, `save`, `reassign`, `field`, `pickerRow`
+- **MeetingVoiceSheet.swift** (436 lines) · types: `MeetingVoiceSheet`, `Fix`, `PeopleActionLabel`, `MeetingVoiceMergeScreen`, `MeetingVoiceSplitScreen`
+  functions: `assign`, `removeVoice`, `close`, `run`, `name`, `targetRow`, `merge`, `toggle`, `split`
+
 ### `MeetMind/Views/Detail/Prepare/` — 1 files, 6 functions
 
 - **PrepareMeetingSupport.swift** (132 lines) · types: `PrepareMeetingFormat`, `PrepareGlassIcon`, `PrepareSectionHeader`, `PrepareAvatarStack`
   functions: `subtitle`, `dayText`, `timeRange`, `agendaItems`, `due`, `peopleSummary`
 
-### `MeetMind/Views/Detail/Record/` — 17 files, 104 functions
+### `MeetMind/Views/Detail/Record/` — 16 files, 99 functions
 
 - **EditSavedMinutesSheet.swift** (183 lines) · types: `EditSavedMinutesSheet`, `EditableDecision`
   functions: `personRow`, `decisionField`, `decider`, `save`
@@ -890,11 +908,9 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **MeetingDetailsSheet.swift** (64 lines) · types: `MeetingDetailsSheet`
 - **MeetingMinutesView.swift** (343 lines) · types: `MeetingMinutesView`, `BulletDot`, `SuggestedTaskRow`
   functions: `recordErrorAlert`, `section`, `summarySection`, `agendaSection`, `peopleSection`, `personRow`, `discussionSection`, `openIssuesSection`, `decisionsSection`, `nextMeetingSection`, `nextMeetingText`, `quotes`, `pointRow`, `togglePlay`, `pending`, `accept`, `discard`
-- **MeetingPeopleSheet.swift** (252 lines) · types: `MeetingPeopleSheet`
-  functions: `attendeeRow`, `voiceRow`, `voiceMenu`, `displayName`, `run`
 - **MeetingRecordComponents.swift** (229 lines) · types: `RecordAvatar`, `RecordChip`, `RecordDecisionStatus`, `EvidenceMoment`, `MeetingEvidence`, `RecordPlayback`, `EvidenceQuoteRow`
   functions: `recordCard`, `initials`, `clock`, `normalized`, `discussion`, `decision`, `openIssue`, `moments`, `firstTime`, `why`, `status`, `toggle`
-- **MeetingRecordHeader.swift** (278 lines) · types: `MeetingRecordStatus`, `MeetingRecordHeader`, `MeetingPeopleRow`
+- **MeetingRecordHeader.swift** (329 lines) · types: `MeetingRecordStatus`, `MeetingRecordHeader`, `MeetingPeopleRow`
   functions: `segmentLabel`, `label`, `metaLine`
 - **MeetingRecordPages.swift** (244 lines) · types: `MeetingDecisionsList`, `MeetingTranscriptAudioPage`
   functions: `addButton`, `decidedLine`, `row`, `syncPlayback`
@@ -905,17 +921,21 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `checklistRow`, `openTitle`, `open`, `acknowledgement`, `acknowledgementTitle`, `setAcknowledgement`, `finalize`
 - **MinutesSentView.swift** (143 lines) · types: `MinutesSentView`, `MeetingRecordInitials`
   functions: `runTimeline`, `announce`, `planNextMeeting`, `initials`
-- **MinutesShareFlow.swift** (284 lines) · types: `MinutesShareRequest`, `MinutesShareFlowModifier`, `MinutesShareFormat`, `MinutesShareAttachment`, `MinutesShareFormatError`, `RecordMailComposer`, `Coordinator`, `RecordActivitySheet`
+- **MinutesShareFlow.swift** (311 lines) · types: `MinutesShareRequest`, `MinutesShareFlowModifier`, `MinutesShareFormat`, `MinutesShareAttachment`, `MinutesShareFormatError`, `RecordMailComposer`, `Coordinator`, `RecordActivitySheet`
   functions: `body`, `begin`, `beginExternal`, `makePackage`, `completeFromSheet`, `handle`, `finish`, `shareSheetDidDismiss`, `presentSentIfPending`, `safeName`, `mailComposeController`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`
 - **SharedMinutesViews.swift** (163 lines) · types: `OpenSharedMinutesView`, `SharedMinutesView`, `Block`
   functions: `field`, `menuTitle`
 - **VoiceSamplePlayer.swift** (73 lines) · types: `VoiceSamplePlayer`
   functions: `isPlaying`, `toggle`, `stop`, `preparedPlayer`, `watchEnd`
 
-### `MeetMind/Views/Detail/Share/` — 4 files, 21 functions
+### `MeetMind/Views/Detail/Share/` — 6 files, 28 functions
 
+- **MinutesBeforeShareSheet.swift** (161 lines) · types: `MinutesShareCheck`, `Kind`, `MinutesBeforeShareSheet`
+  functions: `checks`, `checkRow`, `askEmail`, `saveEmail`, `share`
 - **MinutesCelebrationView.swift** (121 lines) · types: `MinutesSentStage`, `MinutesCelebrationView`, `MinutesAvatarBubble`, `MinutesCheckShape`
   functions: `path`
+- **MinutesCorrectionSheet.swift** (116 lines) · types: `MinutesCorrectionSheet`, `MinutesCorrection`
+  functions: `preface`, `apply`
 - **MinutesSendSheet.swift** (407 lines) · types: `MinutesSharePackage`, `MinutesSendSheet`, `MinutesPDFFullScreenView`
   functions: `recipientRow`, `loadPackage`, `loadThumbnail`, `send`, `mailFinished`, `activityFinished`, `printPDF`
 - **MinutesSentFixtureView.swift** (46 lines) · types: `MinutesSentFixtureView`
@@ -1001,7 +1021,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`
-- **MeetingProcessingView.swift** (653 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
+- **MeetingProcessingView.swift** (650 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
   functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MicrophonePermissionView.swift** (54 lines) · types: `MicrophonePermissionView`
 - **MicrophoneUnavailableView.swift** (109 lines) · types: `MicrophoneUnavailableView`

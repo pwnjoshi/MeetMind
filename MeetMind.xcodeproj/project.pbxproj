@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0C42CEE000100000001 /* MeetingAttendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C52CEE000100000001 /* MeetingAttendance.swift */; };
+		1A00C0D22CEE000100000001 /* MeetingPeopleEditor+Fixes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */; };
+		1A00C0D42CEE000100000001 /* MeetingPeopleComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */; };
+		1A00C0D62CEE000100000001 /* MeetingPeopleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D72CEE000100000001 /* MeetingPeopleScreen.swift */; };
+		1A00C0D82CEE000100000001 /* MeetingPersonScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D92CEE000100000001 /* MeetingPersonScreen.swift */; };
+		1A00C0DA2CEE000100000001 /* MeetingVoiceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DB2CEE000100000001 /* MeetingVoiceSheet.swift */; };
+		1A00C0DC2CEE000100000001 /* MinutesBeforeShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DD2CEE000100000001 /* MinutesBeforeShareSheet.swift */; };
+		1A00C0DE2CEE000100000001 /* MinutesCorrectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0DF2CEE000100000001 /* MinutesCorrectionSheet.swift */; };
+		1A00C0E02CEE000100000001 /* MeetingPeopleFixesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E12CEE000100000001 /* MeetingPeopleFixesTests.swift */; };
 		1A00C0CB2CEE000100000001 /* LiveRecordingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */; };
 		1A00C0CD2CEE000100000001 /* LiveRecordingViewModel+Captures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */; };
 		1A00C0CF2CEE000100000001 /* LiveRecordingViewModel+Finish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */; };
@@ -194,7 +203,6 @@
 		1A00C0362CEE000100000001 /* ActionsListSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0372CEE000100000001 /* ActionsListSectionView.swift */; };
 		1A00C0382CEE000100000001 /* EditSavedMinutesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */; };
 		1A00C03A2CEE000100000001 /* MeetingDecisionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */; };
-		1A00C03C2CEE000100000001 /* MeetingPeopleSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03D2CEE000100000001 /* MeetingPeopleSheet.swift */; };
 		1A00C03E2CEE000100000001 /* MeetingRecordHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */; };
 		1A00C0402CEE000100000001 /* MeetingRecordPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0412CEE000100000001 /* MeetingRecordPages.swift */; };
 		1A00C0422CEE000100000001 /* MeetingTaskReviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */; };
@@ -373,6 +381,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0C52CEE000100000001 /* MeetingAttendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingAttendance.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingPeopleEditor+Fixes.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPeopleComponents.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D72CEE000100000001 /* MeetingPeopleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPeopleScreen.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0D92CEE000100000001 /* MeetingPersonScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPersonScreen.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DB2CEE000100000001 /* MeetingVoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingVoiceSheet.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DD2CEE000100000001 /* MinutesBeforeShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Share/MinutesBeforeShareSheet.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0DF2CEE000100000001 /* MinutesCorrectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Share/MinutesCorrectionSheet.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E12CEE000100000001 /* MeetingPeopleFixesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/MeetingRecord/MeetingPeopleFixesTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingModels.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingViewModel+Captures.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/ViewModels/LiveRecording/LiveRecordingViewModel+Finish.swift"; sourceTree = SOURCE_ROOT; };
@@ -560,7 +577,6 @@
 		1B00C0372CEE000100000001 /* ActionsListSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/ActionItems/Components/ActionsListSectionView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/EditSavedMinutesSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingDecisionViews.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C03D2CEE000100000001 /* MeetingPeopleSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingPeopleSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingRecordHeader.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0412CEE000100000001 /* MeetingRecordPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingRecordPages.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingTaskReviewViews.swift"; sourceTree = SOURCE_ROOT; };
@@ -762,6 +778,14 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0C52CEE000100000001 /* MeetingAttendance.swift */,
+				1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */,
+				1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */,
+				1B00C0D72CEE000100000001 /* MeetingPeopleScreen.swift */,
+				1B00C0D92CEE000100000001 /* MeetingPersonScreen.swift */,
+				1B00C0DB2CEE000100000001 /* MeetingVoiceSheet.swift */,
+				1B00C0DD2CEE000100000001 /* MinutesBeforeShareSheet.swift */,
+				1B00C0DF2CEE000100000001 /* MinutesCorrectionSheet.swift */,
 				1B00C0CC2CEE000100000001 /* LiveRecordingModels.swift */,
 				1B00C0CE2CEE000100000001 /* LiveRecordingViewModel+Captures.swift */,
 				1B00C0D02CEE000100000001 /* LiveRecordingViewModel+Finish.swift */,
@@ -915,7 +939,6 @@
 				1B00C0372CEE000100000001 /* ActionsListSectionView.swift */,
 				1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */,
 				1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */,
-				1B00C03D2CEE000100000001 /* MeetingPeopleSheet.swift */,
 				1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */,
 				1B00C0412CEE000100000001 /* MeetingRecordPages.swift */,
 				1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */,
@@ -1075,6 +1098,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0E12CEE000100000001 /* MeetingPeopleFixesTests.swift */,
 				1B00C0D12CEE000100000001 /* FormattersTests.swift */,
 				1B00C0CA2CEE000100000001 /* TypographyTests.swift */,
 				1B00C0BF2CEE000100000001 /* MockAudioPlaybackService.swift */,
@@ -1428,6 +1452,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0C42CEE000100000001 /* MeetingAttendance.swift in Sources */,
+				1A00C0D22CEE000100000001 /* MeetingPeopleEditor+Fixes.swift in Sources */,
+				1A00C0D42CEE000100000001 /* MeetingPeopleComponents.swift in Sources */,
+				1A00C0D62CEE000100000001 /* MeetingPeopleScreen.swift in Sources */,
+				1A00C0D82CEE000100000001 /* MeetingPersonScreen.swift in Sources */,
+				1A00C0DA2CEE000100000001 /* MeetingVoiceSheet.swift in Sources */,
+				1A00C0DC2CEE000100000001 /* MinutesBeforeShareSheet.swift in Sources */,
+				1A00C0DE2CEE000100000001 /* MinutesCorrectionSheet.swift in Sources */,
 				1A00C0CB2CEE000100000001 /* LiveRecordingModels.swift in Sources */,
 				1A00C0CD2CEE000100000001 /* LiveRecordingViewModel+Captures.swift in Sources */,
 				1A00C0CF2CEE000100000001 /* LiveRecordingViewModel+Finish.swift in Sources */,
@@ -1581,7 +1613,6 @@
 				1A00C0362CEE000100000001 /* ActionsListSectionView.swift in Sources */,
 				1A00C0382CEE000100000001 /* EditSavedMinutesSheet.swift in Sources */,
 				1A00C03A2CEE000100000001 /* MeetingDecisionViews.swift in Sources */,
-				1A00C03C2CEE000100000001 /* MeetingPeopleSheet.swift in Sources */,
 				1A00C03E2CEE000100000001 /* MeetingRecordHeader.swift in Sources */,
 				1A00C0402CEE000100000001 /* MeetingRecordPages.swift in Sources */,
 				1A00C0422CEE000100000001 /* MeetingTaskReviewViews.swift in Sources */,
@@ -1707,6 +1738,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0E02CEE000100000001 /* MeetingPeopleFixesTests.swift in Sources */,
 				1A00C0D02CEE000100000001 /* FormattersTests.swift in Sources */,
 				1A00C0C92CEE000100000001 /* TypographyTests.swift in Sources */,
 				1A00C0BE2CEE000100000001 /* MockAudioPlaybackService.swift in Sources */,
