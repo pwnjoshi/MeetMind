@@ -66,7 +66,14 @@ jobs:
         run: say -o OfflineEngineKit/Sources/OfflineEngineKit/Resources/synthetic-smoke.aiff 'Rahul will send the estimate tomorrow. We have not decided to change the design.'
 
       - name: Test offline engine contracts (no model downloads)
-        run: swift test --package-path OfflineEngineKit
+        run: |
+          mkdir -p build
+          set -o pipefail
+          if swift test --package-path OfflineEngineKit 2>&1 | tee build/engine-test.log; then exit 0; fi
+          # Surface failing tests and compiler errors as annotations so they are readable from the run summary.
+          grep -E ': error: ' build/engine-test.log | sort -u | head -30 |
+            sed -E 's#^.*/(OfflineEngineKit/[^:]+):([0-9]+):([0-9]+)?:? ?error: (.*)$#::error file=\1,line=\2::\4#' || true
+          exit 1
 
       - name: Build MeetMind iOS App
         run: |
