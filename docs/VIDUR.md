@@ -145,11 +145,11 @@ User message:
 ```
 Context blocks:
 [1] Launch readiness · Mon 10 Nov 2025 · meeting facts
-Held Mon 10 Nov 2025 at 09:00, 40 min. Present: Neha Sharma, Pawan Kumar, Maya Rao. Absent: Arjun Mehta. ...
+Held Mon 10 Nov 2025 at 09:00, 40 min. Present: Neha Sharma, Pawan Kumar, Lena Fox. Absent: Omar Pike. ...
 [2] Launch readiness · Mon 10 Nov 2025 · decision · by Neha Sharma at 01:35
 Decision: Launch on 20 November (decided by Neha Sharma) Reason or words: “we launch on 20 November”
 [3] Launch readiness · Mon 10 Nov 2025 · transcript · at 05:00
-Maya Rao [05:00]: The marketing budget is still not decided, we need a number from finance.
+Lena Fox [05:00]: The marketing budget is still not decided, we need a number from finance.
 ...
 
 Earlier chat:                      (last 4 turns, one line each: question 90 characters, first sentence of the answer 150)

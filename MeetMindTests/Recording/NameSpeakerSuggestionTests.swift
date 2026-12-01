@@ -6,9 +6,9 @@ final class NameSpeakerSuggestionTests: XCTestCase {
         let json: [String: Any] = [
             "minutes": [
                 "suggestedAttendees": [
-                    ["name": "Lena Fox", "reason": "Addressed by Arjun", "evidence": [["turnID": 3, "quote": "Maya, can you"]]],
+                    ["name": "Lena Fox", "reason": "Addressed by Omar", "evidence": [["turnID": 3, "quote": "Lena, can you"]]],
                     ["name": "  Omar Pike ", "reason": ""],
-                    ["name": "maya rao", "reason": "duplicate"],
+                    ["name": "lena fox", "reason": "duplicate"],
                     ["name": "   ", "reason": "blank"]
                 ]
             ]
@@ -16,7 +16,7 @@ final class NameSpeakerSuggestionTests: XCTestCase {
         let data = try JSONSerialization.data(withJSONObject: json)
         let result = NameSpeakerSuggestion.parse(data)
         XCTAssertEqual(result.map(\.name), ["Lena Fox", "Omar Pike"])
-        XCTAssertEqual(result.first?.reason, "Addressed by Arjun")
+        XCTAssertEqual(result.first?.reason, "Addressed by Omar")
     }
 
     func testMissingOrMalformedDataYieldsNoSuggestions() throws {
