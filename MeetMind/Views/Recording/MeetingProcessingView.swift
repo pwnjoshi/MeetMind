@@ -209,7 +209,7 @@ public struct MeetingProcessingView: View {
                 showsRename = true
             } label: {
                 Text(meeting?.title ?? "Quick meeting")
-                    .font(.largeTitle.bold())
+                    .font(.title.bold())
                     .multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
@@ -259,15 +259,16 @@ public struct MeetingProcessingView: View {
     private func panel<Content: View>(highlight: Bool = false, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) { content() }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(18)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 20)
             .background {
                 if highlight {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
                         .fill(LinearGradient(
-                            colors: [Theme.Colors.manentAccent.opacity(0.16), Color.blue.opacity(0.08)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing))
+                            colors: [Theme.Colors.manentAccent.opacity(0.10), Color(hex: "#0A84FF").opacity(0.10)],
+                            startPoint: .leading, endPoint: .trailing))
                 } else {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
                         .fill(Color(uiColor: .secondarySystemGroupedBackground))
                 }
             }
@@ -450,14 +451,24 @@ public struct MeetingProcessingView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(runningTitle).font(.headline)
                 Text(detail)
-                    .font(.subheadline)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine)
-        ProgressView(value: runningProgress)
-            .tint(Theme.Colors.manentAccent)
+        Capsule()
+            .fill(Theme.Colors.manentAccent.opacity(0.15))
+            .frame(height: 6)
+            .overlay(alignment: .leading) {
+                GeometryReader { bar in
+                    Capsule()
+                        .fill(Theme.Colors.manentAccent)
+                        .frame(width: bar.size.width * max(0, min(1, runningProgress)))
+                }
+            }
+            .padding(.top, 4)
+            .accessibilityElement()
             .accessibilityLabel("Progress")
             .accessibilityValue("\(Int((runningProgress * 100).rounded())) percent")
         if downloading {
@@ -466,7 +477,7 @@ public struct MeetingProcessingView: View {
                 .foregroundStyle(.secondary)
         } else {
             Text("You can close the app. We\u{2019}ll notify you when it\u{2019}s ready.")
-                .font(.footnote)
+                .font(.caption)
                 .foregroundStyle(.secondary)
         }
     }
@@ -512,36 +523,40 @@ public struct MeetingProcessingView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Progress").font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
+                .padding(.leading, 16)
             VStack(spacing: 0) {
-                HStack(spacing: 12) {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                HStack(spacing: 16) {
+                    Image(systemName: "checkmark.circle.fill").font(.title3).foregroundStyle(.green)
+                        .frame(width: 36)
                     Text("Recording saved").font(.body)
                     Spacer(minLength: 8)
                     if let meeting, meeting.duration >= 30 {
                         Text("\(max(1, Int((meeting.duration / 60).rounded()))) min")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.body).foregroundStyle(.secondary)
                     }
                 }
-                .padding(.vertical, 14)
+                .frame(minHeight: 52)
                 .accessibilityElement(children: .combine)
                 ForEach(stageRows) { row in
-                    Divider()
+                    Divider().padding(.leading, 52)
                     let state = stageState(row)
-                    HStack(spacing: 12) {
+                    HStack(spacing: 16) {
                         Image(systemName: state == .done ? "checkmark.circle.fill" : (state == .working ? "circle.dotted" : "circle"))
+                            .font(.title3)
                             .foregroundStyle(state == .done ? Color.green : (state == .working ? Theme.Colors.manentAccent : Color.secondary))
+                            .frame(width: 36)
                         Text(row.title).font(.body)
                         Spacer(minLength: 8)
                         Text(stageDetail(row, state: state))
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(state == .working ? Theme.Colors.manentAccent : Color.secondary)
                     }
-                    .padding(.vertical, 14)
+                    .frame(minHeight: 52)
                     .accessibilityElement(children: .combine)
                 }
             }
             .padding(.horizontal, 16)
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
     }
 
@@ -557,6 +572,7 @@ public struct MeetingProcessingView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Next").font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
+                    .padding(.leading, 16)
                 VStack(spacing: 0) {
                     if canNameVoices {
                         nextRow(
@@ -566,7 +582,7 @@ public struct MeetingProcessingView: View {
                             tint: Theme.Colors.manentAccent
                         ) { showsNameSpeakers = true }
                     }
-                    if canNameVoices && showsTranscriptRow { Divider().padding(.leading, 56) }
+                    if canNameVoices && showsTranscriptRow { Divider().padding(.leading, 68) }
                     if showsTranscriptRow {
                         nextRow(
                             icon: "doc.text",
@@ -577,7 +593,7 @@ public struct MeetingProcessingView: View {
                         .disabled(busy)
                     }
                 }
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
             }
         }
     }
@@ -585,8 +601,8 @@ public struct MeetingProcessingView: View {
     private func nextRow(icon: String, title: String, detail: String, tint: Color,
                          action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: icon).font(.title3).foregroundStyle(tint).frame(width: 28)
+            HStack(spacing: 16) {
+                Image(systemName: icon).font(.title3).foregroundStyle(tint).frame(width: 36)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.body).foregroundStyle(tint)
                     Text(detail).font(.subheadline).foregroundStyle(.secondary)
@@ -594,8 +610,9 @@ public struct MeetingProcessingView: View {
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
-            .padding(16)
-            .frame(minHeight: 56)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(minHeight: 68)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

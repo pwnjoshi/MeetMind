@@ -900,7 +900,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `addButton`, `decidedLine`, `row`, `syncPlayback`
 - **MeetingTaskReviewViews.swift** (117 lines) · types: `MeetingTaskReviewView`, `SuggestedTaskEditor`
   functions: `save`
-- **MeetingVoiceViews.swift** (85 lines) · types: `MeetingVoiceCard`, `MeetingVoiceSampleRow`
+- **MeetingVoiceViews.swift** (84 lines) · types: `MeetingVoiceCard`, `MeetingVoiceSampleRow`
 - **MinutesReviewChecklistView.swift** (204 lines) · types: `MinutesReviewChecklistView`
   functions: `checklistRow`, `openTitle`, `open`, `acknowledgement`, `acknowledgementTitle`, `setAcknowledgement`, `finalize`
 - **MinutesSentView.swift** (143 lines) · types: `MinutesSentView`, `MeetingRecordInitials`
@@ -1001,12 +1001,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`
-- **MeetingProcessingView.swift** (636 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
+- **MeetingProcessingView.swift** (653 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
   functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MicrophonePermissionView.swift** (54 lines) · types: `MicrophonePermissionView`
 - **MicrophoneUnavailableView.swift** (109 lines) · types: `MicrophoneUnavailableView`
   functions: `optionRow`
-- **NameSpeakersView.swift** (272 lines) · types: `NameSpeakerSuggestion`, `NameSpeakersView`
+- **NameSpeakersView.swift** (292 lines) · types: `NameSpeakerSuggestion`, `NameSpeakersView`
   functions: `parse`, `voiceCard`, `chips`, `chip`, `voiceMenu`, `voiceMatch`, `likelyPerson`, `matchedByVoice`, `displayName`, `run`
 - **NotesOnlyMinutes.swift** (215 lines) · types: `NotesOnlyActionDraft`, `NotesOnlyDraft`, `NotesOnlyMinutesError`, `NotesOnlyMinutesBuilder`
   functions: `discussionParagraphs`, `discussionPoints`, `stripMarker`, `save`

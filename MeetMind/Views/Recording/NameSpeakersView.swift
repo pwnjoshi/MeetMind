@@ -52,9 +52,19 @@ struct NameSpeakersView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("Who said what?").font(.title.bold())
-                    Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Who said what?").font(.title.bold())
+                        Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 4)
+                    if !voices.isEmpty {
+                        Text("Voices")
+                            .font(.title3.weight(.semibold))
+                            .accessibilityAddTraits(.isHeader)
+                            .padding(.leading, 16)
+                            .padding(.top, 12)
+                    }
                     if voices.isEmpty {
                         Text("No separate voices were detected in this recording.")
                             .font(.subheadline)
@@ -65,7 +75,8 @@ struct NameSpeakersView: View {
                         voiceCard(row)
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 20)
             }
             .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
@@ -140,8 +151,9 @@ struct NameSpeakersView: View {
             }
             chips(for: row)
         }
-        .padding(16)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     @ViewBuilder
@@ -206,6 +218,14 @@ struct NameSpeakersView: View {
         let likely = likelyPerson(row)
         let title = assigned?.displayName ?? likely.map { "\($0.displayName) (likely)" } ?? "Choose name"
         return Menu {
+            ForEach(meeting.namedAttendees.filter { $0.id != row.assignedPersonID }, id: \.id) { person in
+                Button(person.name) {
+                    run {
+                        try MeetingPeopleEditor.assign(row, to: person, meeting: meeting, context: context, store: store)
+                        confirmedLabels.insert(row.label)
+                    }
+                }
+            }
             if row.assignedPersonID != nil {
                 Button("Keep as Unknown") {
                     run {

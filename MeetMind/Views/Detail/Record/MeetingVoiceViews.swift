@@ -59,11 +59,10 @@ struct MeetingVoiceSampleRow: View {
             if canPlay {
                 Button(action: onToggle) {
                     Image(systemName: isPlaying ? "stop.fill" : "play.fill")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(Theme.Colors.manentAccent)
-                        .frame(width: 32, height: 32)
-                        .background(Theme.Colors.manentAccent.opacity(0.12), in: Circle())
                         .frame(width: 44, height: 44)
+                        .background(Theme.Colors.manentAccent.opacity(0.10), in: Circle())
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderless)
@@ -74,11 +73,11 @@ struct MeetingVoiceSampleRow: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                 Text("\u{201C}\(sample.text)\u{201D}")
-                    .font(.footnote)
+                    .font(.subheadline)
                     .foregroundStyle(.primary)
                     .lineLimit(2)
             }
-            .padding(.top, canPlay ? 4 : 0)
+            .padding(.top, canPlay ? 2 : 0)
             Spacer(minLength: 0)
         }
     }
