@@ -112,7 +112,11 @@ public enum MeetingAnalysisReducer {
             openIssues.contains { nearDuplicate(decision.text, $0.text) || sharesFocus(decision, $0, grounding) }
         }
 
-        var discussion = deduplicatePoints(discussionCandidates)
+        var discussion = deduplicatePoints(discussionCandidates).compactMap { point -> SupportedPoint? in
+            let text = strippedSpeakerPrefix(point.text)
+            guard !isDiscussionNoise(text, turns: verifiedTurns) else { return nil }
+            return SupportedPoint(text: text, evidence: point.evidence)
+        }
         discussion.removeAll { item in
             decisions.contains { nearDuplicate(item.text, $0.text) }
                 || openIssues.contains { nearDuplicate(item.text, $0.text) || sharesFocus(item, $0, grounding) }
@@ -178,6 +182,7 @@ public enum MeetingAnalysisReducer {
         tasks = supersedeReassignedTasks(tasks, order: turnOrder)
         tasks = Array(applyLaterTaskUpdates(reconcileExplicitTransfers(tasks, order: turnOrder),
                                       turns: verifiedTurns, order: turnOrder).prefix(24))
+        tasks.removeAll { isClippedTaskTitle($0.title) }
         if checkpoint.taskFindings != nil {
             // A request the model steps turned into a task ("if you can find a lighter model ...") is not also an
             // open question.
@@ -229,6 +234,17 @@ public enum MeetingAnalysisReducer {
                 if !merged.contains(where: { nearDuplicate($0.text, point.text) }) { merged.append(point) }
             }
             discussion = Array(merged.prefix(16))
+        }
+        // The summary pass's paragraph replaces the template overview when the same facts it was written from still
+        // support its opening sentence. Unsupported later sentences are dropped; see MinutesSummaryWriter.verify.
+        if let written = checkpoint.writtenSummary {
+            let facts = SummaryFacts.make(turns: verifiedTurns, participants: participants, speakerNames: speakerNames,
+                                          discussion: discussion, decisions: decisions, tasks: tasks, minutes: minutes)
+            if let verified = MinutesSummaryWriter.verify(written, facts: facts, turns: verifiedTurns) {
+                let cited = uniqueEvidence((decisions + discussion).flatMap(\.evidence) + tasks.flatMap(\.evidence))
+                executiveSummary = verified
+                minutes = minutes.replacingSummary(verified, evidence: Array(cited.prefix(12)))
+            }
         }
         // The stored checkpoint carries the document-grade wording: contextual action titles, formal
         // resolutions and formal open issues, each with its original evidence.

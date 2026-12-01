@@ -199,12 +199,8 @@ struct MeetingMinutesView: View {
 
     private func nextMeetingText(_ analysis: MeetingAnalysisCheckpoint?) -> String {
         guard let next = analysis?.minutes?.nextMeeting else { return "Not set" }
-        let when = [next.dateText, next.timeText]
-            .compactMap { value in value?.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-        if !when.isEmpty { return when.joined(separator: ", ") }
-        let text = next.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return text.isEmpty ? "Not set" : text
+        return NextMeetingFormatting.text(dateText: next.dateText, timeText: next.timeText, isoDate: next.isoDate,
+                                          fallback: next.text)
     }
 
     // MARK: Points with evidence

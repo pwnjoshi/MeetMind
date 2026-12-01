@@ -913,6 +913,26 @@ public actor MeetingAnalysisPipeline {
                     try Task.checkCancellation()
                 }
             }
+            // The summary pass writes a paragraph from the final checked facts, so it reads the reduce that already
+            // includes the overview pick. The reducer verifies the paragraph again whenever the minutes are rebuilt.
+            if checkpoint.writtenSummary == nil {
+                let settled = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
+                    meetingDate: meetingDate, timeZone: TimeZone(identifier: timezone) ?? .current)
+                let facts = SummaryFacts.make(turns: overviewTurns, participants: participants, speakerNames: [:],
+                                              discussion: settled.discussion, decisions: settled.decisions,
+                                              tasks: settled.tasks, minutes: settled.minutes)
+                if !facts.isThin {
+                    do {
+                        let started = Date()
+                        checkpoint.writtenSummary = try session.writeSummary(facts)
+                        lastStageTimings.summaryStepMs = elapsedMs(started)
+                    } catch is CancellationError {
+                        throw CancellationError()
+                    } catch {
+                        try Task.checkCancellation()
+                    }
+                }
+            }
         }
         checkpoint.stage = .completed
         try save(checkpoint)

@@ -169,6 +169,17 @@ public struct MinutesContent: Codable, Sendable {
         languageNote = try container.decodeIfPresent(String.self, forKey: .languageNote)
     }
 
+    /// The same minutes with a different overview: the summary pass's checked paragraph, cited by the facts it was
+    /// written from.
+    func replacingSummary(_ text: String, evidence: [SourceEvidence]) -> MinutesContent {
+        var copy = MinutesContent(executiveSummary: text, topics: topics, resolutions: resolutions, actions: actions,
+                                  openIssues: openIssues, suggestedAttendees: suggestedAttendees,
+                                  nextMeeting: nextMeeting,
+                                  summaryStatements: [MinutesSummaryStatement(text: text, evidence: evidence)])
+        copy.languageNote = languageNote
+        return copy
+    }
+
     /// Agenda text derived from topic titles, one per line.
     public var agendaText: String { topics.map(\.title).joined(separator: "\n") }
 }

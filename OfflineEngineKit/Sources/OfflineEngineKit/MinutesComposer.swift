@@ -155,6 +155,25 @@ enum MinutesComposer {
         "explore", "study", "improve", "send", "share", "write", "draft", "plan", "fix", "test", "update"
     ]
 
+    /// Verbs that can be left over when a clipped action title is stripped to its subject.
+    private static let workTopicVerbs: Set<String> = [
+        "recommend", "discuss", "decide", "think", "see", "say", "talk", "ask", "tell", "try", "use", "need", "want",
+        "know", "come", "help", "suggest", "consider", "join", "call", "meet", "follow", "proceed", "resume", "move",
+        "build", "create", "add", "remove", "change", "finalize", "confirm", "approve", "decided", "done"
+    ]
+
+    /// A work subject as the overview names it: "the user flow", but "good designs" and "models" without an article,
+    /// and a name or acronym ("SwiftUI", "POC") as it is.
+    static func withArticle(_ topic: String) -> String {
+        let trimmed = topic.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let first = trimmed.first else { return trimmed }
+        let lead = trimmed.split(separator: " ").first.map { String($0).lowercased() } ?? ""
+        if first.isUppercase || workTopicDeterminers.contains(lead) { return trimmed }
+        let last = trimmed.split(separator: " ").last.map(String.init) ?? trimmed
+        if last.count > 3, last.hasSuffix("s"), !last.hasSuffix("ss") { return trimmed }
+        return "the " + trimmed
+    }
+
     /// Subjects named by the agreed work, for an overview when nobody stated an agenda: "Do the UI part" -> "UI",
     /// "Go further on the user flow and look for designs" -> "user flow". The leading verbs, determiners and
     /// words like "part" are dropped; a phrase still longer than four words is left out.
@@ -170,6 +189,8 @@ enum MinutesComposer {
                 while let first = words.first, workTopicDeterminers.contains(first.lowercased()) { words.removeFirst() }
                 while let last = words.last, workTopicTail.contains(last.lowercased()) { words.removeLast() }
                 guard !words.isEmpty, words.count <= 4 else { continue }
+                // A title that was only a verb ("Recommend") names no subject.
+                if words.count == 1, workTopicVerbs.contains(words[0].lowercased()) { continue }
                 let phrase = words.joined(separator: " ")
                 if seen.insert(phrase.lowercased()).inserted { topics.append(phrase) }
             }
@@ -177,13 +198,15 @@ enum MinutesComposer {
         return Array(topics.prefix(4))
     }
 
+    /// - Parameter sharedArticle: true writes "discussed the launch date, vendor and budget" (agenda titles); false
+    ///   expects each topic to carry its own article already (`withArticle`).
     static func executiveSummary(names: [String], topics: [String], decisionPhrases: [String],
-                                 tasks: [SuggestedTask], openSubjects: [String]) -> String {
+                                 tasks: [SuggestedTask], openSubjects: [String], sharedArticle: Bool = true) -> String {
         var sentences: [String] = []
         if !topics.isEmpty {
             let subject = names.isEmpty ? "The meeting covered" : list(names) + " discussed"
             let lowered = topics.map { HindiText.lowercaseFirst($0) }
-            sentences.append(subject + " the " + list(lowered) + ".")
+            sentences.append(subject + (sharedArticle ? " the " : " ") + list(lowered) + ".")
         }
         if !decisionPhrases.isEmpty {
             let lead = names.count > 1 ? "They decided to " : "The meeting resolved to "
@@ -195,7 +218,8 @@ enum MinutesComposer {
             sentences.append(contentsOf: lines.map {
                 HindiText.capitalizeFirst(stripPeriod($0)) + "."
             })
-            if tasks.count > 4 { sentences.append("The action list contains \(tasks.count - 4) more items.") }
+            if tasks.count == 5 { sentences.append("There is one more action.") }
+            if tasks.count > 5 { sentences.append("There are \(tasks.count - 4) more actions.") }
         }
         if !openSubjects.isEmpty {
             let lowered = openSubjects.map { HindiText.lowercaseFirst($0) }

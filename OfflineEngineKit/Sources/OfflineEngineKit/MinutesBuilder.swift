@@ -81,7 +81,7 @@ enum MinutesBuilder {
         let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty, !HindiText.looksHindi(cleaned) else { return false }
         let connective = #"(?i)^\W*(?:and|so|but|also|then|okay|ok|basically|however|right|yeah)\b"#
-        let meetingTalk = #"(?i)^\W*(?:we (?:are discussing|need to|will proceed)|agenda to discuss)\b"#
+        let meetingTalk = #"(?i)^\W*(?:we (?:are discussing|need to|will proceed|should|must|have to)|agenda to discuss|the (?:main |next )?action items? (?:is|are|was|were))\b"#
         guard MinutesRegex.firstMatch(connective, in: cleaned) == nil,
               MeetingAnalysisReducer.isSummaryContext(cleaned),
               !MinutesRegex.matches(meetingTalk, in: cleaned),
@@ -698,6 +698,7 @@ enum MinutesBuilder {
             let names = summaryNames()
             var topicTitles = coveredTopics.map(\.title)
             var topicEvidence = coveredTopics.flatMap(\.evidence)
+            var sharedArticle = true
             if topicTitles.isEmpty, !tasks.isEmpty {
                 // Nobody stated an agenda: name the subjects from the agreed work, so the overview still says
                 // what the meeting was about before it lists the next steps.
@@ -706,9 +707,16 @@ enum MinutesBuilder {
                     ActionExtractor.splitDeadline(MinutesComposer.actionTitle($0.title)).text
                 })
                 topicEvidence = work.flatMap(\.evidence)
+                // "the billing screen and pilot" when every subject takes "the"; otherwise each carries its own
+                // article: "the user flow, good designs and models".
+                let articled = topicTitles.map(MinutesComposer.withArticle)
+                if !zip(topicTitles, articled).allSatisfy({ "the " + $0 == $1 }) {
+                    topicTitles = articled
+                    sharedArticle = false
+                }
             }
             append(MinutesComposer.executiveSummary(names: names, topics: topicTitles,
-                decisionPhrases: [], tasks: [], openSubjects: []), evidence: topicEvidence)
+                decisionPhrases: [], tasks: [], openSubjects: [], sharedArticle: sharedArticle), evidence: topicEvidence)
             append(MinutesComposer.executiveSummary(names: names, topics: [],
                 decisionPhrases: decisions.map { MinutesBuilder.shortPhrase($0.text) }, tasks: [], openSubjects: []),
                 evidence: decisions.flatMap(\.evidence))
@@ -721,10 +729,6 @@ enum MinutesBuilder {
             }.filter { !$0.isEmpty }
             if !nextSteps.isEmpty {
                 append(MinutesComposer.followUpSentence(nextSteps), evidence: grouped.flatMap(\.evidence))
-            }
-            if tasks.count > 4 {
-                append("The action list contains \(tasks.count - 4) more items.",
-                       evidence: tasks.dropFirst(4).flatMap(\.evidence))
             }
             append(MinutesComposer.executiveSummary(names: [], topics: [], decisionPhrases: [], tasks: [],
                 openSubjects: namedIssues.map(\.subject)), evidence: namedIssues.flatMap(\.evidence))

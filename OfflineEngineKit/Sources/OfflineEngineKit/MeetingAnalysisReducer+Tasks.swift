@@ -344,6 +344,8 @@ extension MeetingAnalysisReducer {
         var text = value.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         text = text.replacingOccurrences(of: #"^(?:[-•*]|\d+[.)])\s*"#, with: "", options: .regularExpression)
+        // A clipped sentence ending in a comma or dash ("... or should we do,") would otherwise read ",.".
+        text = text.replacingOccurrences(of: #"[\s,;:\-\x{2013}\x{2014}]+$"#, with: "", options: .regularExpression)
         guard let last = text.last else { return text }
         if !".!?".contains(last) { text.append(".") }
         return text.prefix(1).uppercased() + text.dropFirst()

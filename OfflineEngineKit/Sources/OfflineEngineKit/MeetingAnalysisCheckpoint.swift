@@ -58,6 +58,9 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// The overview pass's copy edit of each picked fact, parallel to `rankedOverviewFacts`. An empty line, or one
     /// the reducer cannot verify, leaves the fact's own wording.
     public var draftedOverviewLines: [String]? = nil
+    /// The summary pass's paragraph, written from the checked facts. The reducer checks it against the facts again on
+    /// every reduce and uses it only when its opening sentence holds; nil keeps the deterministic overview.
+    public var writtenSummary: String? = nil
     /// Tasks from the two model steps (find task lines, then choose each owner from a fixed name list).
     /// nil when the steps did not run (older checkpoints, or the model could not answer); the reducer then
     /// uses the per-chunk model tasks and the transcript rules instead.

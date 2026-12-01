@@ -48,6 +48,10 @@ transcript turns (spoken language, Devanagari stays Devanagari)
        its quotes are mapped back to the original turn before they are stored
   -> two-step task finding, Hindi phrase rules and reducer checks read the original turns only
   -> overview pass reads the English transcript; picked facts keep their original quotes
+  -> summary pass reads only the checked facts (topics, discussion, decisions, who will do what, open
+       subjects) and writes a 2-5 sentence paragraph; MinutesSummaryWriter.verify drops any sentence that
+       adds a name, number or date, claims a decision when none was made, guesses pronouns, talks about the
+       minutes, repeats itself or copies the transcript; if the opening sentence fails, the template overview stays
   -> minutes carry a language note: how many lines were machine-translated, how many could not be
 ```
 

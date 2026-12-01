@@ -153,6 +153,26 @@ It runs the same transcription, speaker separation and minutes code as the app's
 | `Scripts/test_eval_score.py` | Scorer tests (run in CI) |
 | `MeetMind/Services/Evaluation/` | On-device runner and hidden launch view |
 | `OfflineEngineKit/.../Evaluation/MeetingEvaluation.swift` | Pipeline run, memory sampler, result format |
+| `Scripts/task_eval/summary_eval.py` | Minutes summary pass on a PC with the real model (see below) |
+| `Scripts/task_eval/summary_facts.json` | Invented fact sets for the summary pass |
+
+## Summary pass on a PC
+
+The summary paragraph is written by the language model from the checked facts only, then checked sentence by
+sentence (`MinutesSummaryWriter.verify`). To change its prompt or its checks, measure the change first:
+
+```
+python -X utf8 Scripts/task_eval/summary_eval.py --llama-dir <llama.cpp b12491> --model <model.gguf>
+```
+
+The script reads the prompt from `LocalLanguageModel.writeSummary` and the grammar from `Resources/summary.gbnf`,
+so it scores what ships. It prints every sentence with keep or drop and the reason, then: how many paragraphs the
+app would use, how many sentences the checks dropped, the expected words present and any forbidden words. Its
+checks mirror the Swift ones; keep the two in step. Add a case to `summary_facts.json` (invented names only) for
+every kind of meeting that produced a poor summary.
+
+Baseline (Qwen3 1.7B Q4_K_M, 8 cases): 7/8 paragraphs used (the eighth carries an injected instruction and falls
+back to the template), 6/35 sentences dropped, 22/22 expected words present, 0 forbidden words.
 
 ## Manual full evaluation (simulator, synthetic meetings)
 
