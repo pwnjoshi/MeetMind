@@ -708,7 +708,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 364 Swift 
   functions: `apply`, `learn`, `match`, `person`, `sameVoices`, `currentUser`, `enrollSamples`, `withoutVoiceEmbeddings`
 - **VoiceMemoryPreferences.swift** (30 lines) · types: `VoiceMemoryPreferences`, `State`
   functions: `state`, `set`, `isOn`
-- **VoiceProfileStore.swift** (194 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
+- **VoiceProfileStore.swift** (196 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
   functions: `storeURL`, `defaultFileURL`, `profiles`, `profile`, `learn`, `record`, `setRecord`, `removeMeeting`, `hasMeeting`, `rememberedPersonIDs`, `meetingCount`, `forget`, `forgetAllVoices`, `eraseAll`, `locked`, `persist`
 
 ### `MeetMind/Services/Tasks/` — 4 files, 27 functions
