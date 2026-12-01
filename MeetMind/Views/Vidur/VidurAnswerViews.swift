@@ -138,6 +138,53 @@ struct VidurAnswerCardModel {
     /// True while the model is writing the reply, so the words on screen are still growing.
     var isWriting = false
     var completedTaskKeys: Set<String> = []
+    /// Other ways to find it, shown under an answer that found nothing (Figma R8).
+    var tryInstead: [VidurTryInstead] = []
+}
+
+/// A suggestion under "Try instead" when Vidur could not find an answer (Figma R8).
+struct VidurTryInstead: Identifiable, Equatable {
+    enum Action: Equatable {
+        /// Open Search with this text.
+        case search(String)
+        /// Ask Vidur this question.
+        case ask(String)
+    }
+
+    let title: String
+    let detail: String
+    let action: Action
+    var id: String { title }
+
+    /// Suggestions for a question Vidur could not answer: search the transcripts for its key words,
+    /// and ask about the meeting's series when there is one.
+    static func make(for prompt: String, seriesName: String?) -> [VidurTryInstead] {
+        var result: [VidurTryInstead] = []
+        if let term = keyTerm(in: prompt) {
+            result.append(VidurTryInstead(title: "Search transcripts for \u{201C}\(term)\u{201D}",
+                                          detail: "Finds exact words, even in passing", action: .search(term)))
+        }
+        if let seriesName, !seriesName.isEmpty {
+            result.append(VidurTryInstead(title: "Ask about the \(seriesName) series",
+                                          detail: "Vidur knows these meetings",
+                                          action: .ask("What did the \(seriesName) series decide?")))
+        }
+        return result
+    }
+
+    /// The most specific word in a question: a capitalised word that does not start the sentence,
+    /// otherwise the longest word that is not a common question word.
+    static func keyTerm(in prompt: String) -> String? {
+        let common: Set<String> = ["what", "when", "where", "which", "who", "whom", "whose", "why", "how", "did",
+                                   "does", "do", "we", "the", "a", "an", "about", "decide", "decided", "say",
+                                   "said", "is", "are", "was", "were", "for", "of", "in", "on", "to", "and",
+                                   "our", "my", "you", "i", "it", "that", "this", "with", "any", "there"]
+        let words = prompt.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
+        if let proper = words.dropFirst().first(where: { $0.first?.isUppercase == true && !common.contains($0.lowercased()) }) {
+            return proper
+        }
+        return words.filter { $0.count > 3 && !common.contains($0.lowercased()) }.max { $0.count < $1.count }
+    }
 }
 
 /// Vidur's side of one exchange.
@@ -151,6 +198,8 @@ struct VidurAssistantMessage: View {
     let onOpenTask: (VidurQuickTask) -> Void
     let onToggleTask: (VidurQuickTask) -> Void
     let onAsk: (String) -> Void
+    /// Runs a "Try instead" suggestion. Searches are passed to the Search tab by the caller.
+    var onTryInstead: (VidurTryInstead.Action) -> Void = { _ in }
 
     private var hasSources: Bool { showsSources && !model.citations.isEmpty }
 
@@ -228,6 +277,7 @@ struct VidurAssistantMessage: View {
             }
             if hasSources { sources }
             if hasSources, !model.people.isEmpty { people }
+            if !model.tryInstead.isEmpty, !model.isRefining { tryInsteadRows }
             if let notice = model.notice, !model.isRefining {
                 Label(notice, systemImage: "info.circle")
                     .font(.footnote)
@@ -244,6 +294,39 @@ struct VidurAssistantMessage: View {
     }
 
     // MARK: Parts
+
+    private var tryInsteadRows: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            VidurSectionLabel(title: "Try instead")
+            VStack(spacing: 0) {
+                ForEach(Array(model.tryInstead.enumerated()), id: \.element.id) { index, suggestion in
+                    if index > 0 { Divider().padding(.leading, 44) }
+                    Button { onTryInstead(suggestion.action) } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundStyle(VidurFigma.accent)
+                                .frame(width: 20)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(suggestion.title).font(.subheadline).foregroundStyle(.primary)
+                                Text(suggestion.detail).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
+                        }
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 56)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(VidurFigma.surface))
+        }
+    }
 
     private var sources: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -405,13 +488,14 @@ struct VidurConversationRow: View {
     let onOpenTask: (VidurQuickTask) -> Void
     let onToggleTask: (VidurQuickTask) -> Void
     let onAsk: (String) -> Void
+    var onTryInstead: (VidurTryInstead.Action) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VidurPromptBubble(text: prompt)
             VidurAssistantMessage(prompt: prompt, model: model, showsSources: showsSources, now: now,
                                   onOpenSource: onOpenSource, onOpenTask: onOpenTask,
-                                  onToggleTask: onToggleTask, onAsk: onAsk)
+                                  onToggleTask: onToggleTask, onAsk: onAsk, onTryInstead: onTryInstead)
         }
     }
 }

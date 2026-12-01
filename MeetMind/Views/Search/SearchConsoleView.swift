@@ -6,6 +6,7 @@ public struct SearchConsoleView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(NavigationRouter.self) private var router
     @Environment(SettingsViewModel.self) private var settings
+    @Environment(AppState.self) private var appState: AppState?
     @Query private var allMeetings: [Meeting]
     @State public var viewModel: SearchViewModel
     
@@ -60,7 +61,9 @@ public struct SearchConsoleView: View {
             viewModel.setModelContext(modelContext)
             viewModel.indexMeetings(allMeetings)
             viewModel.search(query: viewModel.searchQuery, recordsHistory: false)
+            takePendingQuery()
         }
+        .onChange(of: appState?.pendingSearchQuery) { _, _ in takePendingQuery() }
         .onChange(of: allMeetings) { _, newMeetings in
             viewModel.indexMeetings(newMeetings)
             viewModel.search(query: viewModel.searchQuery, recordsHistory: false)
@@ -72,6 +75,14 @@ public struct SearchConsoleView: View {
             viewModel.isDebouncing = false
             viewModel.search(query: viewModel.searchQuery, recordsHistory: false)
         }
+    }
+
+    /// Searches the text another screen handed over, once.
+    private func takePendingQuery() {
+        guard let query = appState?.pendingSearchQuery, !query.isEmpty else { return }
+        appState?.pendingSearchQuery = nil
+        viewModel.searchQuery = query
+        viewModel.performSearch(query: query)
     }
 
     private var discovery: some View {

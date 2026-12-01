@@ -137,7 +137,9 @@ extension AskAIAssistantSheet {
             isRefining: item.phase == .refining,
             currentMeetingID: meeting?.id,
             isWriting: item.phase == .refining && item.tier == .generated,
-            completedTaskKeys: item.completedTaskKeys)
+            completedTaskKeys: item.completedTaskKeys,
+            tryInstead: item.kind == .notFound && item.phase == .done
+                ? VidurTryInstead.make(for: item.prompt, seriesName: meeting?.seriesName) : [])
         return VidurConversationRow(
             prompt: item.prompt,
             model: model,
@@ -146,7 +148,21 @@ extension AskAIAssistantSheet {
             onOpenSource: { openSource($0) },
             onOpenTask: { openTask($0) },
             onToggleTask: { requestCompletion($0, in: item.id) },
-            onAsk: { submit($0) })
+            onAsk: { submit($0) },
+            onTryInstead: { action in
+                switch action {
+                case .ask(let question): submit(question)
+                case .search(let term): openSearch(term)
+                }
+            })
+    }
+
+    /// Closes Vidur and searches every transcript for `term` in the Search tab (Figma R8).
+    @MainActor
+    private func openSearch(_ term: String) {
+        appState?.pendingSearchQuery = term
+        appState?.activeTab = .search
+        onDismiss()
     }
 
     private func isCurrentMeeting(_ citation: VidurCitation) -> Bool {

@@ -450,11 +450,11 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift files, 2731 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift files, 2735 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
-- **AppState.swift** (122 lines) · types: `AppSheet`, `AppAlert`, `AppState`
+- **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
 - **MeetMindApp.swift** (440 lines) · types: `MeetMindAppDelegate`, `MeetMindApp`, `ProfileVisualFixture`, `MeetingFixtureState`, `AppDiagnostics`
   functions: `application`, `trackGPUAvailability`, `userNotificationCenter`, `startupFailureReference`, `resumeDeletion`, `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`, `requested`
@@ -868,12 +868,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift 
   functions: `turns`, `activeSegmentID`, `makeTurn`, `isActive`, `matches`, `matchingLineCount`, `highlighted`
 - **WhiteboardDetailModal.swift** (44 lines) · types: `WhiteboardDetailModal`
 
-### `MeetMind/Views/Detail/Components/AskAI/` — 2 files, 31 functions
+### `MeetMind/Views/Detail/Components/AskAI/` — 2 files, 32 functions
 
 - **AskAIAssistantSheet+Asking.swift** (288 lines)
   functions: `submit`, `appendNote`, `run`, `pendingBinding`, `confirmPending`, `cancelPending`, `openRecorder`, `open`, `send`, `apply`, `settlePendingItems`, `conversationHistory`, `widerScopes`, `otherMeetingFacts`, `sourceMeetings`
-- **AskAIAssistantSheet+Conversation.swift** (240 lines)
-  functions: `activateConversation`, `persistConversation`, `newChat`, `startPrewarm`, `loadPersistedHistory`, `refreshAssistant`, `conversationRow`, `answerRow`, `isCurrentMeeting`, `canPlay`, `openSource`, `openTask`, `meetingExists`, `requestCompletion`, `confirmCompletion`, `sendTyped`
+- **AskAIAssistantSheet+Conversation.swift** (256 lines)
+  functions: `activateConversation`, `persistConversation`, `newChat`, `startPrewarm`, `loadPersistedHistory`, `refreshAssistant`, `conversationRow`, `answerRow`, `openSearch`, `isCurrentMeeting`, `canPlay`, `openSource`, `openTask`, `meetingExists`, `requestCompletion`, `confirmCompletion`, `sendTyped`
 
 ### `MeetMind/Views/Detail/MoM/` — 7 files, 37 functions
 
@@ -1058,10 +1058,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift 
   functions: `saveSeries`
 - **OfflinePipelineSmokeView.swift** (116 lines) · types: `OfflinePipelineSmokeView`
 
-### `MeetMind/Views/Search/` — 1 files, 3 functions
+### `MeetMind/Views/Search/` — 1 files, 4 functions
 
-- **SearchConsoleView.swift** (190 lines) · types: `SearchConsoleView`
-  functions: `domainSuggestionRow`, `suggestionRow`, `suggestionLabel`
+- **SearchConsoleView.swift** (201 lines) · types: `SearchConsoleView`
+  functions: `takePendingQuery`, `domainSuggestionRow`, `suggestionRow`, `suggestionLabel`
 
 ### `MeetMind/Views/Search/Components/` — 1 files, 6 functions
 
@@ -1134,7 +1134,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift 
 - **ScheduleMeetingView.swift** (538 lines) · types: `ScheduleMeetingView`, `CustomRepeatSheet`, `RepeatPickerSheet`
   functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`, `optionRow`
 
-### `MeetMind/Views/Vidur/` — 5 files, 31 functions
+### `MeetMind/Views/Vidur/` — 5 files, 33 functions
 
 - **MinutesApprovalView.swift** (262 lines) · types: `MinutesApprovalView`, `MailComposeView`, `Coordinator`, `ActivityShareSheet`
   functions: `submit`, `recordSent`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`, `mailComposeController`
@@ -1142,8 +1142,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 363 Swift 
   functions: `pickerRow`, `applyDefaults`, `compare`, `dateText`, `openLatest`, `chip`, `card`, `group`
 - **VidurActionViews.swift** (268 lines) · types: `VidurPromptBubble`, `VidurActionCard`
   functions: `row`, `scheduleEditor`, `peopleBinding`
-- **VidurAnswerViews.swift** (580 lines) · types: `VidurFigma`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
-  functions: `sizeThatFits`, `placeSubviews`, `chipTitle`, `resultRows`, `detail`, `taskRows`, `row`
+- **VidurAnswerViews.swift** (664 lines) · types: `VidurFigma`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
+  functions: `sizeThatFits`, `placeSubviews`, `make`, `keyTerm`, `chipTitle`, `resultRows`, `detail`, `taskRows`, `row`
 - **VidurChatModels.swift** (76 lines) · types: `VidurConversationItem`, `Phase`, `VidurTaskKey`, `VidurSessionStore`
   functions: `key`, `items`, `save`, `clear`
 

@@ -325,7 +325,7 @@ Code: `Views/Detail/People/` (`MeetingPeopleScreen`, `MeetingPersonScreen`, `Mee
 
 ## 07b · When something goes wrong
 
-Code: `Views/Recording/RecordingNoticesModifier.swift`, `RecordingNoticeSheet.swift`, `Services/Audio/RecordingConditionsMonitor.swift`, `Views/Navigation/RootView.swift` (R4), `MeetingProcessingView` (R5), `MeetingTranscriptScreen` (R6); R8 is answered by Vidur's not-found text but has no "Try instead" rows yet
+Code: `Views/Recording/RecordingNoticesModifier.swift`, `RecordingNoticeSheet.swift`, `Services/Audio/RecordingConditionsMonitor.swift`, `Views/Navigation/RootView.swift` (R4), `MeetingProcessingView` (R5), `MeetingTranscriptScreen` (R6), R8 "Try instead" in `Views/Vidur/VidurAnswerViews.swift` (`VidurTryInstead`)
 
 - R7 · Recording notice (`2661:16257`)
 - R1 · Paused for a call (`2661:16301`)

@@ -66,6 +66,9 @@ public final class AppState {
     
     public var activeSheet: AppSheet? = nil
     public var activeAlert: AppAlert? = nil
+    /// Text another screen wants searched, e.g. Vidur's "Search transcripts for …" (Figma R8).
+    /// The Search tab fills its field with it and clears it.
+    public var pendingSearchQuery: String? = nil
     
     public var onScrollToTopRequested: (() -> Void)? = nil
     
