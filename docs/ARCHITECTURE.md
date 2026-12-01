@@ -925,7 +925,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 
 ### `MeetMind/Views/Detail/Transcript/` — 5 files, 42 functions
 
-- **MeetingTranscriptScreen.swift** (529 lines) · types: `MeetingTranscriptScreen`, `TranscriptRevision`, `TranscriptCardView`
+- **MeetingTranscriptScreen.swift** (535 lines) · types: `MeetingTranscriptScreen`, `TranscriptRevision`, `TranscriptCardView`
   functions: `circleButton`, `toggleSearch`, `transcriptList`, `cardRow`, `emptyState`, `rebuildCards`, `refreshProcessing`, `configureAudio`, `loadAudio`, `speaker`, `availableSpeakers`, `correction`, `saveEdits`, `reassign`, `persist`
 - **TranscriptAudioController.swift** (195 lines) · types: `TranscriptAudioController`
   functions: `load`, `unload`, `toggle`, `play`, `pause`, `seek`, `skip`, `cycleRate`, `startTimer`, `stopTimer`, `sync`, `activateSession`, `restoreSession`, `audioPlayerDidFinishPlaying`, `finished`
@@ -933,7 +933,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `binding`
 - **TranscriptCards.swift** (178 lines) · types: `TranscriptCardLine`, `TranscriptCard`, `TranscriptClock`, `TranscriptCardBuilder`, `TranscriptSegmentRef`, `TranscriptUsage`
   functions: `text`, `spoken`, `build`, `flush`, `activeCardID`, `usedSegmentIDs`, `isCited`, `evidenceTurnIDs`, `add`, `root`
-- **TranscriptPlayerBar.swift** (121 lines) · types: `TranscriptPlayerBar`, `TranscriptAudioUnavailableBar`
+- **TranscriptPlayerBar.swift** (123 lines) · types: `TranscriptPlayerBar`, `TranscriptAudioUnavailableBar`
 
 ### `MeetMind/Views/Home/` — 3 files, 20 functions
 

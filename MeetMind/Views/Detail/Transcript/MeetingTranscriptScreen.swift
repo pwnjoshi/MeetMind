@@ -215,7 +215,7 @@ public struct MeetingTranscriptScreen: View {
     private func transcriptList(_ shown: [TranscriptCard]) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: Spacing.md) {
+                LazyVStack(spacing: 10) {
                     if isProcessing {
                         Label("Editing is unavailable while the transcript is being processed.", systemImage: "hourglass")
                             .font(.footnote)
@@ -479,46 +479,52 @@ private struct TranscriptCardView: View {
     @AppStorage(HindiScriptPreference.key) private var hindiScript = HindiScriptStyle.devanagari.rawValue
 
     private var background: Color {
-        card.isUsedInMinutes ? Theme.Colors.manentAccent.opacity(0.12) : Theme.Colors.cardBackground
+        card.isUsedInMinutes ? Theme.Colors.manentAccent.opacity(0.07) : Theme.Colors.cardBackground
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(spacing: Spacing.sm) {
-                Circle()
-                    .fill(Color(hex: card.colorHex))
-                    .frame(width: 28, height: 28)
-                    .overlay(
-                        Text(card.initials)
-                            .scaledFont(size: 10, weight: .bold, maximumScale: 1.2)
-                            .foregroundStyle(.white)
-                            .minimumScaleFactor(0.6)
-                    )
-                Text(card.speakerName)
-                    .font(.subheadline.weight(.semibold))
+        HStack(alignment: .top, spacing: 8) {
+            Circle()
+                .fill(Color(hex: card.colorHex))
+                .frame(width: 26, height: 26)
+                .overlay(
+                    Text(card.initials)
+                        .scaledFont(size: 11, weight: .semibold, maximumScale: 1.2)
+                        .foregroundStyle(.white)
+                        .minimumScaleFactor(0.6)
+                )
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: Spacing.sm) {
+                    Text(card.speakerName)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.Colors.textPrimary)
+                        .lineLimit(1)
+                    Spacer(minLength: Spacing.sm)
+                    Text(card.timeText)
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                }
+                .frame(minHeight: 26)
+                Text(TranscriptSearch.highlighted(HindiScriptPreference.display(card.text, raw: hindiScript), query: query))
+                    .font(.callout)
                     .foregroundStyle(Theme.Colors.textPrimary)
-                    .lineLimit(1)
-                Spacer(minLength: Spacing.sm)
-                Text(card.timeText)
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(Theme.Colors.textSecondary)
-            }
-            Text(TranscriptSearch.highlighted(HindiScriptPreference.display(card.text, raw: hindiScript), query: query))
-                .font(.body)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            if card.isUsedInMinutes {
-                Text("Used in minutes")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.Colors.manentAccent)
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.xs)
-                    .background(Capsule().fill(Theme.Colors.manentAccent.opacity(0.16)))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                if card.isUsedInMinutes {
+                    Text("Used in minutes")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(Theme.Colors.manentAccent)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Theme.Colors.manentAccent.opacity(0.12)))
+                        .padding(.top, 2)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.lg)
+        .padding(.horizontal, 14)
+        .padding(.top, 14)
+        .padding(.bottom, 16)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(background))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)

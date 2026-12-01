@@ -7,7 +7,7 @@ struct TranscriptPlayerBar: View {
     @State private var scrubValue: Double = 0
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 2) {
             if let message = audio.message {
                 Text(message)
                     .font(.footnote)
@@ -26,11 +26,12 @@ struct TranscriptPlayerBar: View {
             .accessibilityHidden(true)
             controls
         }
-        .padding(.horizontal, Spacing.lg)
-        .padding(.vertical, Spacing.md)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 32, style: .continuous)
+            RoundedRectangle(cornerRadius: 30, style: .continuous)
                 .stroke(Color.white.opacity(0.55), lineWidth: 1)
         )
         .shadow(color: Color.black.opacity(0.12), radius: 16, x: 0, y: 6)
@@ -62,10 +63,10 @@ struct TranscriptPlayerBar: View {
 
     private var controls: some View {
         ZStack {
-            HStack(spacing: Spacing.xl) {
+            HStack(spacing: 30) {
                 Button { audio.skip(by: -15) } label: {
                     Image(systemName: "gobackward.15")
-                        .font(.title2)
+                        .font(.title3)
                         .foregroundStyle(Theme.Colors.textPrimary)
                         .frame(minWidth: 44, minHeight: 44)
                 }
@@ -73,16 +74,17 @@ struct TranscriptPlayerBar: View {
 
                 Button { audio.toggle() } label: {
                     Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.title2)
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.white)
-                        .frame(width: 56, height: 56)
-                        .background(Circle().fill(Theme.Colors.manentAccent))
+                        .frame(width: 44, height: 40)
+                        .background(Capsule().fill(Theme.Colors.manentAccent))
+                        .frame(minHeight: 44)
                 }
                 .accessibilityLabel(audio.isPlaying ? "Pause" : "Play")
 
                 Button { audio.skip(by: 15) } label: {
                     Image(systemName: "goforward.15")
-                        .font(.title2)
+                        .font(.title3)
                         .foregroundStyle(Theme.Colors.textPrimary)
                         .frame(minWidth: 44, minHeight: 44)
                 }
@@ -92,7 +94,7 @@ struct TranscriptPlayerBar: View {
                 Spacer()
                 Button { audio.cycleRate() } label: {
                     Text(StickyAudioPlayerBar.rateLabel(audio.rate))
-                        .font(.headline)
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.Colors.manentAccent)
                         .frame(minWidth: 44, minHeight: 44)
                 }
