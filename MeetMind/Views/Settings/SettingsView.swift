@@ -328,6 +328,10 @@ public struct SettingsView: View {
                 SettingsRowLabel(title: "Vidur", systemImage: "sparkles",
                                  color: ProfilePalette.accent, value: "On this iPhone")
             }
+            NavigationLink { VoicesSettingsView() } label: {
+                SettingsRowLabel(title: "Voices", systemImage: "waveform.circle.fill", color: ProfilePalette.pink,
+                                 value: VoiceMemoryPreferences.isOn() ? "Remembered" : "Off")
+            }
         } header: {
             ProfileSectionHeader("Vidur and Speakers")
         }

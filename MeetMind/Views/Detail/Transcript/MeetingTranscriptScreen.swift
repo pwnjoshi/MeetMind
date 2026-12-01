@@ -216,6 +216,8 @@ public struct MeetingTranscriptScreen: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
+                    let unclear = unclearCount
+                    if unclear > 0 { unclearBanner(count: unclear) }
                     if isProcessing {
                         Label("Editing is unavailable while the transcript is being processed.", systemImage: "hourglass")
                             .font(.footnote)
@@ -254,7 +256,8 @@ public struct MeetingTranscriptScreen: View {
             guard audioAvailable else { return }
             audio.play(from: card.start)
         } label: {
-            TranscriptCardView(card: card, isActive: card.id == activeCardID, query: query)
+            TranscriptCardView(card: card, isActive: card.id == activeCardID, query: query,
+                               isUnclear: isUnclear(card))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -286,6 +289,31 @@ public struct MeetingTranscriptScreen: View {
             Button { reassigningCard = card } label: { Label("Change speaker", systemImage: "person.2") }
                 .disabled(isProcessing || speakerChoices.isEmpty)
         }
+    }
+
+    // MARK: Unclear passages (Figma R6)
+
+    /// True when the speech engine's audio retry could not confirm a line of this card.
+    private func isUnclear(_ card: TranscriptCard) -> Bool {
+        guard let (_, correction) = correction(for: card) else { return false }
+        return correction.replacement == nil
+    }
+
+    private var unclearCount: Int { cards.filter(isUnclear).count }
+
+    private func unclearBanner(count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(count == 1 ? "1 passage may be wrong" : "\(count) passages may be wrong")
+                .font(.subheadline.weight(.semibold))
+            Text("Crosstalk or low volume. Tap a highlighted line to listen, and press and hold it to correct it.")
+                .font(.footnote)
+                .foregroundStyle(Theme.Colors.textSecondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color.yellow.opacity(0.18), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Empty states
@@ -476,10 +504,13 @@ private struct TranscriptCardView: View {
     let card: TranscriptCard
     let isActive: Bool
     let query: String
+    /// The line may be wrong (crosstalk or low volume); drawn in yellow with "Unclear · tap to listen".
+    var isUnclear = false
     @AppStorage(HindiScriptPreference.key) private var hindiScript = HindiScriptStyle.devanagari.rawValue
 
     private var background: Color {
-        card.isUsedInMinutes ? Theme.Colors.manentAccent.opacity(0.07) : Theme.Colors.cardBackground
+        if isUnclear { return Color.yellow.opacity(0.16) }
+        return card.isUsedInMinutes ? Theme.Colors.manentAccent.opacity(0.07) : Theme.Colors.cardBackground
     }
 
     var body: some View {
@@ -510,14 +541,24 @@ private struct TranscriptCardView: View {
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                if card.isUsedInMinutes {
-                    Text("Used in minutes")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.Colors.manentAccent)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(Theme.Colors.manentAccent.opacity(0.12)))
-                        .padding(.top, 2)
+                if card.isUsedInMinutes || isUnclear {
+                    HStack(spacing: 8) {
+                        if card.isUsedInMinutes {
+                            Text("Used in minutes")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(Theme.Colors.manentAccent)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 4)
+                                .background(Capsule().fill(Theme.Colors.manentAccent.opacity(0.12)))
+                        }
+                        Spacer(minLength: 0)
+                        if isUnclear {
+                            Label("Unclear \u{00B7} tap to listen", systemImage: "exclamationmark.triangle.fill")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.orange)
+                        }
+                    }
+                    .padding(.top, 2)
                 }
             }
         }
@@ -528,7 +569,8 @@ private struct TranscriptCardView: View {
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(background))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Theme.Colors.manentAccent, lineWidth: isActive ? 2 : 0)
+                .stroke(isActive ? Theme.Colors.manentAccent : Color.yellow.opacity(0.6),
+                        lineWidth: isActive ? 2 : (isUnclear ? 1 : 0))
         )
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }

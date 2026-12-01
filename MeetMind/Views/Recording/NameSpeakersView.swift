@@ -40,6 +40,8 @@ struct NameSpeakersView: View {
     @State private var errorMessage: String?
     /// Voices the user named or confirmed here. Only these teach the voice profiles.
     @State private var confirmedLabels = Set<String>()
+    /// "Remember Voices?" (Figma M1), asked once, the first time someone names voices.
+    @State private var showsRememberPrompt = false
 
     private var voices: [MeetingVoiceRow] {
         MeetingPeopleEditor.voices(in: meeting, record: store.record(for: meeting.id))
@@ -80,10 +82,7 @@ struct NameSpeakersView: View {
             }
             .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
-                Button {
-                    samplePlayer.stop()
-                    dismiss()
-                } label: {
+                Button { finish() } label: {
                     Text("Done").font(.headline).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -109,10 +108,17 @@ struct NameSpeakersView: View {
                 }
             }
             .recordErrorAlert("Could Not Update People", message: $errorMessage)
+            .sheet(isPresented: $showsRememberPrompt, onDismiss: { dismiss() }) {
+                RememberVoicesSheet(count: confirmedLabels.count) { remember in
+                    VoiceMemoryPreferences.set(remember ? .on : .off)
+                    showsRememberPrompt = false
+                }
+            }
             .onDisappear {
                 samplePlayer.stop()
                 let labels = confirmedLabels
-                guard !labels.isEmpty else { return }
+                // Voices are learned only after the person agreed to remember them.
+                guard !labels.isEmpty, VoiceMemoryPreferences.isOn() else { return }
                 let meeting = meeting
                 Task { await SpeakerVoiceNaming.learn(labels: labels, meeting: meeting) }
             }
@@ -121,6 +127,16 @@ struct NameSpeakersView: View {
                 errorMessage = message
                 samplePlayer.errorMessage = nil
             }
+        }
+    }
+
+    /// Asks about remembering voices the first time, otherwise closes.
+    private func finish() {
+        samplePlayer.stop()
+        if VoiceMemoryPreferences.state() == .notAsked && !confirmedLabels.isEmpty {
+            showsRememberPrompt = true
+        } else {
+            dismiss()
         }
     }
 

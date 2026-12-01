@@ -55,6 +55,20 @@ public struct RootView: View {
             Text(recordingRecovery.pending?.reason.message ?? "The interrupted recording needs attention.")
         }
         .alert(
+            "Recording Saved",
+            isPresented: Binding(
+                get: { recordingRecovery.notice != nil },
+                set: { if !$0 { recordingRecovery.dismissNotice() } }
+            ),
+            presenting: recordingRecovery.notice
+        ) { notice in
+            Button("Write Minutes") { openRecovered(notice, writeMinutes: true) }
+            Button("Open Meeting") { openRecovered(notice, writeMinutes: false) }
+            Button("Later", role: .cancel) { recordingRecovery.dismissNotice() }
+        } message: { notice in
+            Text(recoveredMessage(for: notice))
+        }
+        .alert(
             "Delete interrupted recording?",
             isPresented: Bindable(recordingRecovery).isShowingDeleteConfirmation
         ) {
@@ -81,24 +95,7 @@ public struct RootView: View {
     
     @ViewBuilder
     private var recordingRecoveryBanner: some View {
-        if let notice = recordingRecovery.notice {
-            Button {
-                appState.activeTab = .home
-                router.homePath = [.meetingDetail(id: notice.meetingID)]
-                recordingRecovery.dismissNotice()
-            } label: {
-                Label("Recovered a recording that was interrupted", systemImage: "waveform.badge.checkmark")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(.regularMaterial, in: Capsule())
-                    .shadow(radius: 8, y: 3)
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 8)
-            .accessibilityHint("Opens the recovered meeting")
-        } else if recordingRecovery.pending != nil {
+        if recordingRecovery.pending != nil, recordingRecovery.notice == nil {
             Button {
                 recordingRecovery.presentPendingPrompt()
             } label: {
@@ -113,6 +110,25 @@ public struct RootView: View {
             .buttonStyle(.plain)
             .padding(.top, 8)
         }
+    }
+
+    /// "Manent closed while recording Design review. The first 32 minutes are safe on this iPhone." (Figma R4)
+    private func recoveredMessage(for notice: RecoveredRecordingNotice) -> String {
+        let id = notice.meetingID
+        var descriptor = FetchDescriptor<Meeting>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        let title = (try? modelContext.fetch(descriptor).first?.title) ?? "a meeting"
+        let minutes = Int((notice.duration / 60).rounded(.down))
+        let safe = minutes >= 1 ? "The first \(minutes == 1 ? "minute is" : "\(minutes) minutes are")" : "What was recorded is"
+        return "Manent closed while recording \(title). \(safe) safe on this iPhone."
+    }
+
+    /// Opens the recovered meeting, and starts writing its minutes when asked.
+    private func openRecovered(_ notice: RecoveredRecordingNotice, writeMinutes: Bool) {
+        if writeMinutes { ProcessingAutoStart.shared.request(meetingID: notice.meetingID) }
+        appState.activeTab = .home
+        router.homePath = [.meetingDetail(id: notice.meetingID)]
+        recordingRecovery.dismissNotice()
     }
 
     @ViewBuilder

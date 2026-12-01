@@ -17,6 +17,11 @@ public struct LiveRecordingView: View {
     @State private var showsLiveTranscript = true
     @State private var showsMicrophonePrimer = false
     @State private var cardTab: LiveCardTab = .transcript
+    /// Microphone, silence, battery and storage watch for the notices in `RecordingNoticesModifier`.
+    @State private var conditions = RecordingConditionsMonitor()
+    /// "Let Everyone Know" before the first take (Figma R7).
+    @State private var showsNotice = false
+    @State private var noticeSpeaker = RecordingNoticeSpeaker()
     @ScaledMetric(relativeTo: .largeTitle) private var timerSize = 76
     public let meetingId: UUID
     private let automaticallyStartsSession: Bool
@@ -138,10 +143,33 @@ public struct LiveRecordingView: View {
             .presentationBackground(Color(uiColor: .secondarySystemBackground))
             .preferredColorScheme(.dark)
         }
-        .alert("Short Recording", isPresented: $viewModel.isShowingShortRecordingAlert) {
-            Button("Discard", role: .destructive) { viewModel.confirmDiscard(); dismiss() }
-            Button("Save Anyway") { proceedToProcessing() }
-        } message: { Text(viewModel.shortRecordingPrompt) }
+        .sheet(isPresented: $showsNotice) {
+            RecordingNoticeSheet(
+                meetingTitle: viewModel.meetingTitle,
+                onStart: { playNotice in
+                    showsNotice = false
+                    if playNotice {
+                        noticeSpeaker.speak(RecordingNoticeSheet.noticeText) { beginRecording() }
+                    } else {
+                        beginRecording()
+                    }
+                },
+                onCancel: {
+                    showsNotice = false
+                    leaveWithoutRecording()
+                }
+            )
+        }
+        .modifier(RecordingNoticesModifier(
+            viewModel: viewModel,
+            conditions: conditions,
+            onFinish: { proceedToProcessing() },
+            onKeepAsVoiceNote: { proceedToProcessing(writesMinutes: false) },
+            onDelete: {
+                viewModel.confirmDiscard()
+                dismiss()
+            }
+        ))
         .fullScreenCover(isPresented: Binding(
             get: { viewModel.isMicrophoneUnavailable },
             set: { if !$0 { viewModel.isMicrophoneUnavailable = false } }
@@ -185,10 +213,10 @@ public struct LiveRecordingView: View {
             do {
                 try viewModel.prepareSession(context: modelContext, settings: settings)
                 if automaticallyStartsSession, viewModel.recordingState == .idle {
-                    if AVAudioApplication.shared.recordPermission == .undetermined {
-                        showsMicrophonePrimer = true
+                    if RecordingNoticePreferences.shouldAsk(forTitle: viewModel.meetingTitle) {
+                        showsNotice = true
                     } else {
-                        viewModel.startSession()
+                        beginRecording()
                     }
                 }
             } catch { viewModel.errorMessage = error.localizedDescription }
@@ -264,22 +292,6 @@ public struct LiveRecordingView: View {
                 Button("Retry Save") { retrySave() }
                     .buttonStyle(.borderedProminent)
                     .tint(Theme.Colors.manentAccent)
-            }
-            .padding(.top, 8)
-        } else if viewModel.recordingState == .interrupted {
-            VStack(spacing: 8) {
-                Text(viewModel.interruptionCanResume
-                     ? "Audio was interrupted. Resume this recording or finish with the audio already captured."
-                     : "Audio was interrupted. You can finish safely now; Resume appears when the audio session is available.")
-                    .font(.footnote)
-                    .foregroundStyle(.white.opacity(0.75))
-                    .multilineTextAlignment(.center)
-                HStack {
-                    Button("Resume") { viewModel.resumeSession() }
-                        .disabled(!viewModel.interruptionCanResume)
-                    Button("Finish") { proceedToProcessing() }
-                }
-                .buttonStyle(.bordered)
             }
             .padding(.top, 8)
         }
@@ -434,10 +446,18 @@ public struct LiveRecordingView: View {
         }
     }
 
-    private func handleStop() {
-        if viewModel.isDurationUnderThreshold(seconds: 3.0) {
-            viewModel.requestStop()
+    /// Starts the take, first asking for microphone access when iOS has not asked yet.
+    private func beginRecording() {
+        if AVAudioApplication.shared.recordPermission == .undetermined {
+            showsMicrophonePrimer = true
         } else {
+            viewModel.startSession()
+        }
+    }
+
+    /// Short takes ask what to do (R10); longer ones ask to confirm finishing.
+    private func handleStop() {
+        if !viewModel.requestStop() {
             isFinishConfirmationPresented = true
         }
     }
@@ -456,7 +476,9 @@ public struct LiveRecordingView: View {
         }
     }
 
-    private func proceedToProcessing() {
+    /// Saves the recording and opens the meeting. With `writesMinutes` false (Keep as Voice Note)
+    /// the minutes are not started; the person can still generate them later from the meeting.
+    private func proceedToProcessing(writesMinutes: Bool = true) {
         guard !isFinishing else { return }
         isFinishing = true
         Task {
@@ -464,7 +486,7 @@ public struct LiveRecordingView: View {
             do {
                 _ = try await viewModel.finishSession()
                 // Finishing is the person's action; the processing screen starts the run itself.
-                ProcessingAutoStart.shared.request(meetingID: meetingId)
+                if writesMinutes { ProcessingAutoStart.shared.request(meetingID: meetingId) }
                 showMeetingDetail()
             } catch { viewModel.errorMessage = error.localizedDescription }
         }

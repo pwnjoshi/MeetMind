@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0E62CEE000100000001 /* VoiceMemoryPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */; };
+		1A00C0E82CEE000100000001 /* VoicesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */; };
+		1A00C03C2CEE000100000001 /* RecordingConditionsMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */; };
+		1A00C0E22CEE000100000001 /* RecordingNoticeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E32CEE000100000001 /* RecordingNoticeSheet.swift */; };
+		1A00C0E42CEE000100000001 /* RecordingNoticesModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0E52CEE000100000001 /* RecordingNoticesModifier.swift */; };
 		1A00C0C42CEE000100000001 /* MeetingAttendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C52CEE000100000001 /* MeetingAttendance.swift */; };
 		1A00C0D22CEE000100000001 /* MeetingPeopleEditor+Fixes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */; };
 		1A00C0D42CEE000100000001 /* MeetingPeopleComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */; };
@@ -381,6 +386,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/VoiceMemoryPreferences.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/VoicesSettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/RecordingConditionsMonitor.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E32CEE000100000001 /* RecordingNoticeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/RecordingNoticeSheet.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0E52CEE000100000001 /* RecordingNoticesModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/RecordingNoticesModifier.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C52CEE000100000001 /* MeetingAttendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingAttendance.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingPeopleEditor+Fixes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPeopleComponents.swift"; sourceTree = SOURCE_ROOT; };
@@ -778,6 +788,11 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0E72CEE000100000001 /* VoiceMemoryPreferences.swift */,
+				1B00C0E92CEE000100000001 /* VoicesSettingsView.swift */,
+				1B00C03D2CEE000100000001 /* RecordingConditionsMonitor.swift */,
+				1B00C0E32CEE000100000001 /* RecordingNoticeSheet.swift */,
+				1B00C0E52CEE000100000001 /* RecordingNoticesModifier.swift */,
 				1B00C0C52CEE000100000001 /* MeetingAttendance.swift */,
 				1B00C0D32CEE000100000001 /* MeetingPeopleEditor+Fixes.swift */,
 				1B00C0D52CEE000100000001 /* MeetingPeopleComponents.swift */,
@@ -1452,6 +1467,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0E62CEE000100000001 /* VoiceMemoryPreferences.swift in Sources */,
+				1A00C0E82CEE000100000001 /* VoicesSettingsView.swift in Sources */,
+				1A00C03C2CEE000100000001 /* RecordingConditionsMonitor.swift in Sources */,
+				1A00C0E22CEE000100000001 /* RecordingNoticeSheet.swift in Sources */,
+				1A00C0E42CEE000100000001 /* RecordingNoticesModifier.swift in Sources */,
 				1A00C0C42CEE000100000001 /* MeetingAttendance.swift in Sources */,
 				1A00C0D22CEE000100000001 /* MeetingPeopleEditor+Fixes.swift in Sources */,
 				1A00C0D42CEE000100000001 /* MeetingPeopleComponents.swift in Sources */,

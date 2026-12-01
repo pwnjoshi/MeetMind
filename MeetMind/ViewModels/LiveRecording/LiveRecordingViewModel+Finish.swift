@@ -8,11 +8,23 @@ extension LiveRecordingViewModel {
         return elapsedDuration < seconds
     }
     
-    public func requestStop() {
-        if isDurationUnderThreshold(seconds: 3.0) {
-            isShowingShortRecordingAlert = true
-            shortRecordingPrompt = "Recording is very short (\(String(format: "%.1f", elapsedDuration))s). Save or Discard?"
-        }
+    /// Recordings shorter than this rarely make useful minutes (Figma R10 · Very short recording).
+    public static let shortRecordingLimit: TimeInterval = 60
+
+    /// Shows the short-recording choice (keep as a voice note, delete, keep recording) when the take is
+    /// under `shortRecordingLimit`. Returns false for longer takes, which go to the normal finish confirmation.
+    @discardableResult
+    public func requestStop() -> Bool {
+        guard isDurationUnderThreshold(seconds: Self.shortRecordingLimit) else { return false }
+        isShowingShortRecordingAlert = true
+        shortRecordingPrompt = Self.shortRecordingTitle(for: elapsedDuration)
+        return true
+    }
+
+    /// "Only 40 Seconds Recorded".
+    public static func shortRecordingTitle(for duration: TimeInterval) -> String {
+        let seconds = max(1, Int(duration.rounded()))
+        return seconds == 1 ? "Only 1 Second Recorded" : "Only \(seconds) Seconds Recorded"
     }
     
     public func stopSession() async throws -> URL {

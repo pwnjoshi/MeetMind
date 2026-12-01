@@ -126,6 +126,41 @@ public final class VoiceProfileStore: @unchecked Sendable {
         locked { snapshot.meetings[meetingID.uuidString] != nil }
     }
 
+    // MARK: Remembered voices (Settings › Voices)
+
+    /// Ids of everyone whose voice is remembered, whatever model revision built the profile.
+    public func rememberedPersonIDs() -> [UUID] {
+        locked { snapshot.profiles.values.map(\.personID) }
+    }
+
+    /// How many meetings taught the person's profile.
+    public func meetingCount(for personID: UUID) -> Int {
+        locked { snapshot.meetings.values.filter { $0.learned.values.contains(personID) }.count }
+    }
+
+    /// Forgets one person's voice: their profile and every meeting's record that it was learned.
+    public func forget(personID: UUID) throws {
+        try locked {
+            let previous = snapshot
+            snapshot.profiles[personID.uuidString] = nil
+            for key in snapshot.meetings.keys {
+                snapshot.meetings[key]?.learned = snapshot.meetings[key]?.learned.filter { $0.value != personID } ?? [:]
+            }
+            do { try persist() } catch { snapshot = previous; throw error }
+        }
+    }
+
+    /// Forgets every remembered voice. Per-meeting voice records stay, so a meeting's own speaker
+    /// clusters still work; they only stop pointing at remembered people.
+    public func forgetAllVoices() throws {
+        try locked {
+            let previous = snapshot
+            snapshot.profiles = [:]
+            for key in snapshot.meetings.keys { snapshot.meetings[key]?.learned = [:] }
+            do { try persist() } catch { snapshot = previous; throw error }
+        }
+    }
+
     /// Deletes the file and forgets everything in memory.
     public func eraseAll() throws {
         try locked {

@@ -271,6 +271,11 @@ public struct MeetingProcessingView: View {
             }
     }
 
+    /// True when the last run stopped with an error (Figma R5).
+    private var isFailed: Bool {
+        viewModel.jobSnapshot?.failure != nil || meeting?.analysisState == "failed"
+    }
+
     private var runningProgress: Double {
         if downloading { return downloadProgress?.fraction ?? 0 }
         if busy { return max(0, min(1, viewModel.overallProgress)) }
@@ -399,11 +404,7 @@ public struct MeetingProcessingView: View {
                     .buttonStyle(.borderedProminent)
             }
         } else if let failure = viewModel.jobSnapshot?.failure {
-            panel {
-                Text("Processing needs attention").font(.title3.bold())
-                Text(failure.message).foregroundStyle(.secondary)
-                recoveryButton(for: failure)
-            }
+            failurePanel(message: failure.message) { recoveryButton(for: failure) }
         } else if viewModel.jobSnapshot?.state == .speakerReview || meeting?.analysisState == "speakerReview" {
             panel {
                 Text("Who said what?").font(.title3.bold())
@@ -420,25 +421,59 @@ public struct MeetingProcessingView: View {
                     .buttonStyle(.borderedProminent)
             }
         } else {
-            panel {
-                if meeting?.analysisState == "failed" || meeting?.analysisState == "paused" {
-                    Text(meeting?.analysisState == "failed" ? "Processing needs attention" : "Processing paused")
-                        .font(.title3.bold())
-                    Text(processingError ?? "Your audio is saved. You can continue from the last completed step.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("Recording saved").font(.title3.bold())
-                    Text("Your audio is saved on this iPhone. Generate minutes when you are ready.")
-                        .foregroundStyle(.secondary)
+            if meeting?.analysisState == "failed" {
+                failurePanel(message: processingError ?? "Something stopped the minutes from being written.") {
+                    EmptyView()
                 }
-                if meeting?.analysisState != "speakerReview" && meeting?.analysisState != "completed" {
-                    Button("Detect Voices", systemImage: "waveform") {
-                        if modelsRequired { requestDownload(speakersOnly: true) }
-                        else { start(speakersOnly: true) }
+            } else {
+                panel {
+                    if meeting?.analysisState == "paused" {
+                        Text("Processing paused")
+                            .font(.title3.bold())
+                        Text(processingError ?? "Your audio is saved. You can continue from the last completed step.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Recording saved").font(.title3.bold())
+                        Text("Your audio is saved on this iPhone. Generate minutes when you are ready.")
+                            .foregroundStyle(.secondary)
+                    }
+                    if meeting?.analysisState != "speakerReview" && meeting?.analysisState != "completed" {
+                        Button("Detect Voices", systemImage: "waveform") {
+                            if modelsRequired { requestDownload(speakersOnly: true) }
+                            else { start(speakersOnly: true) }
+                        }
                     }
                 }
             }
         }
+    }
+
+    /// Red "Couldn't finish the minutes" card (Figma R5). The recording and transcript stay safe;
+    /// the bottom button tries again and Open Transcript is offered when there is one.
+    private func failurePanel<Extra: View>(message: String, @ViewBuilder extra: () -> Extra) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.red)
+                    .accessibilityHidden(true)
+                Text("Couldn\u{2019}t finish the minutes")
+                    .font(.headline)
+                    .foregroundStyle(.red)
+            }
+            Text("The recording and transcript are safe. \(message)")
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+            extra()
+            if !(meeting?.transcriptSegments.isEmpty ?? true) {
+                Button("Open Transcript") { showsTranscript = true }
+                    .font(.subheadline.weight(.semibold))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 16)
+        .background(Color.red.opacity(0.10), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .accessibilityElement(children: .contain)
     }
 
     @ViewBuilder
@@ -632,7 +667,7 @@ public struct MeetingProcessingView: View {
                 } label: {
                     Text(isReadyForReview ? "Open Minutes" :
                          (modelsRequired ? "Download & Continue" :
-                          (queued ? "Resume Processing" : "Generate Minutes")))
+                          (isFailed ? "Try Again" : (queued ? "Resume Processing" : "Generate Minutes"))))
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }

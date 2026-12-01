@@ -447,7 +447,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift files, 2693 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 361 Swift files, 2727 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -523,7 +523,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **HindiPipelineSmokeView.swift** (343 lines) · types: `HindiScriptLine`, `HindiScript`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
   functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
 
-### `MeetMind/Services/Audio/` — 9 files, 67 functions
+### `MeetMind/Services/Audio/` — 10 files, 74 functions
 
 - **AudioPlaybackService.swift** (215 lines) · types: `AudioPlaybackService`
   functions: `loadAudio`, `play`, `pause`, `stop`, `seek`, `addTimeObserver`, `removeTimeObserver`, `startPolling`, `stopPolling`, `notifyObservers`, `audioPlayerDidFinishPlaying`
@@ -537,6 +537,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
   functions: `validate`
 - **RecordingChunkPump.swift** (108 lines) · types: `RecordingChunkPump`
   functions: `start`, `finishAfterSourceEnds`, `cancelAndDiscard`, `offerForPreprocessing`
+- **RecordingConditionsMonitor.swift** (143 lines) · types: `RecordingConditionsMonitor`, `Banner`, `Decision`
+  functions: `start`, `stop`, `dismissBanner`, `observe`, `routeChanged`, `checkBattery`, `checkStorage`
 - **RecordingMetrics.swift** (90 lines) · types: `RecordingMetrics`, `RecordingMetricsCollector`
   functions: `recordElapsed`, `recordCanonicalAudio`, `recordChunkSealed`, `recordPreprocessed`, `recordPreprocessingSkipped`, `recordPreprocessingFailure`, `recordStopLatency`, `recordInterruption`, `recordWriteFailure`, `logSummary`, `recordingWithLock`
 - **RecordingPreprocessingWorker.swift** (169 lines) · types: `RecordingChunkPreprocessing`, `RecordingPreAnalysisContext`, `PipelineRecordingChunkPreprocessor`, `RecordingPreprocessingWorker`
@@ -695,12 +697,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
   functions: `bytes`, `timecode`, `clock`, `wholeSeconds`
 - **PersistenceKeys.swift** (53 lines) · types: `PersistenceKeys`
 
-### `MeetMind/Services/Speakers/` — 2 files, 20 functions
+### `MeetMind/Services/Speakers/` — 3 files, 27 functions
 
 - **SpeakerVoiceNaming.swift** (168 lines) · types: `SpeakerVoiceNaming`
   functions: `apply`, `learn`, `match`, `person`, `sameVoices`, `currentUser`, `enrollSamples`, `withoutVoiceEmbeddings`
-- **VoiceProfileStore.swift** (159 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
-  functions: `storeURL`, `defaultFileURL`, `profiles`, `profile`, `learn`, `record`, `setRecord`, `removeMeeting`, `hasMeeting`, `eraseAll`, `locked`, `persist`
+- **VoiceMemoryPreferences.swift** (30 lines) · types: `VoiceMemoryPreferences`, `State`
+  functions: `state`, `set`, `isOn`
+- **VoiceProfileStore.swift** (194 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
+  functions: `storeURL`, `defaultFileURL`, `profiles`, `profile`, `learn`, `record`, `setRecord`, `removeMeeting`, `hasMeeting`, `rememberedPersonIDs`, `meetingCount`, `forget`, `forgetAllVoices`, `eraseAll`, `locked`, `persist`
 
 ### `MeetMind/Services/Tasks/` — 4 files, 27 functions
 
@@ -780,14 +784,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **SettingsViewModel.swift** (455 lines) · types: `ThemeMode`, `ColorSchemePreference`, `SummaryStyle`, `ColorPalette`, `TypographyTokens`, `LanguageOption`, `SavedRecordingLanguage`, `SettingsViewModel`
   functions: `loadSavedPreferences`, `setThemeMode`, `setHighContrastEnabled`, `setAudioQuality`, `toggleNoiseSuppression`, `setSpeechLanguageLocale`, `setSavedRecordingLanguage`, `toggleOnDeviceRecognition`, `setSummaryStyle`, `recalculateStorageUsage`, `setSimulatedCacheSize`, `clearTemporaryCache`, `toggleICloudSync`, `resetToDefaults`, `clampedFontScale`, `calculateContrastRatio`, `notifyRecordingSessionActive`, `simulateNetworkStatus`, `loadUserProfile`, `saveUserProfile`
 
-### `MeetMind/ViewModels/LiveRecording/` — 3 files, 28 functions
+### `MeetMind/ViewModels/LiveRecording/` — 3 files, 29 functions
 
 - **LiveRecordingModels.swift** (127 lines) · types: `LiveTranscriptSegmentItem`, `NoteItem`, `BookmarkItem`, `SpeakerItem`, `PhotoAttachmentItem`, `LiveCaptureItem`, `Kind`, `InterruptionType`, `RecordingMeetingSaving`, `RecordingSaveError`
   functions: `saveRecording`
 - **LiveRecordingViewModel+Captures.swift** (163 lines)
   functions: `openNoteDock`, `saveNote`, `addLiveNote`, `addBookmark`, `resetBookmarkHighlight`, `switchSpeaker`, `switchActiveSpeaker`, `clearActiveSpeaker`, `addNewSpeaker`, `attachPhoto`, `captureWhiteboardPhoto`, `updateCapture`, `deleteCapture`, `handleCameraPermissionDenied`
-- **LiveRecordingViewModel+Finish.swift** (249 lines)
-  functions: `isDurationUnderThreshold`, `requestStop`, `stopSession`, `finishSession`, `retrySave`, `persistStoppedRecording`, `markOwnershipPersistedAndClearJournal`, `canonicalValidationCode`, `syncMetrics`, `requestDiscard`, `cancelDiscard`, `confirmDiscard`
+- **LiveRecordingViewModel+Finish.swift** (261 lines)
+  functions: `isDurationUnderThreshold`, `requestStop`, `shortRecordingTitle`, `stopSession`, `finishSession`, `retrySave`, `persistStoppedRecording`, `markOwnershipPersistedAndClearJournal`, `canonicalValidationCode`, `syncMetrics`, `requestDiscard`, `cancelDiscard`, `confirmDiscard`
 
 ### `MeetMind/ViewModels/MeetingDetail/` — 4 files, 44 functions
 
@@ -943,10 +947,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **MinutesShareOutcome.swift** (165 lines) · types: `MinutesShareOutcome`, `MinutesSentState`, `MinutesSendPlan`, `MinutesFollowUpDraft`
   functions: `fromMail`, `fromActivity`, `make`, `sentMessage`, `nameList`, `sendSheetNotice`, `candidates`, `defaultSelection`, `buttonTitle`, `accessibilityLabel`, `disabledReason`
 
-### `MeetMind/Views/Detail/Transcript/` — 5 files, 42 functions
+### `MeetMind/Views/Detail/Transcript/` — 5 files, 44 functions
 
-- **MeetingTranscriptScreen.swift** (535 lines) · types: `MeetingTranscriptScreen`, `TranscriptRevision`, `TranscriptCardView`
-  functions: `circleButton`, `toggleSearch`, `transcriptList`, `cardRow`, `emptyState`, `rebuildCards`, `refreshProcessing`, `configureAudio`, `loadAudio`, `speaker`, `availableSpeakers`, `correction`, `saveEdits`, `reassign`, `persist`
+- **MeetingTranscriptScreen.swift** (577 lines) · types: `MeetingTranscriptScreen`, `TranscriptRevision`, `TranscriptCardView`
+  functions: `circleButton`, `toggleSearch`, `transcriptList`, `cardRow`, `isUnclear`, `unclearBanner`, `emptyState`, `rebuildCards`, `refreshProcessing`, `configureAudio`, `loadAudio`, `speaker`, `availableSpeakers`, `correction`, `saveEdits`, `reassign`, `persist`
 - **TranscriptAudioController.swift** (195 lines) · types: `TranscriptAudioController`
   functions: `load`, `unload`, `toggle`, `play`, `pause`, `seek`, `skip`, `cycleRate`, `startTimer`, `stopTimer`, `sync`, `activateSession`, `restoreSession`, `audioPlayerDidFinishPlaying`, `finished`
 - **TranscriptCardEditSheet.swift** (78 lines) · types: `TranscriptCardEditSheet`
@@ -975,15 +979,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **MinutesStudioView.swift** (134 lines) · types: `MinutesStudioRoute`, `MinutesStudioView`, `MinutesValueRow`, `MinutesChoiceRow`
   functions: `destination`
 
-### `MeetMind/Views/Navigation/` — 4 files, 3 functions
+### `MeetMind/Views/Navigation/` — 4 files, 5 functions
 
 - **MainTabView.swift** (83 lines) · types: `MainTabView`
   functions: `destinationView`
 - **RootAlertModifier.swift** (34 lines) · types: `RootAlertModifier`
   functions: `body`
 - **RootSheetViews.swift** (107 lines) · types: `RootEditActionItemSheet`, `RootExportMinutesSheet`, `RootAskAISheet`
-- **RootView.swift** (154 lines) · types: `RootView`
-  functions: `sheetDestination`
+- **RootView.swift** (170 lines) · types: `RootView`
+  functions: `recoveredMessage`, `openRecovered`, `sheetDestination`
 
 ### `MeetMind/Views/Onboarding/` — 5 files, 3 functions
 
@@ -1003,7 +1007,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **PermissionRowView.swift** (93 lines) · types: `PermissionRowView`
 - **PrivacyGuaranteeCard.swift** (29 lines) · types: `PrivacyGuaranteeCard`
 
-### `MeetMind/Views/Recording/` — 16 files, 62 functions
+### `MeetMind/Views/Recording/` — 18 files, 74 functions
 
 - **LiveCapturesPanel.swift** (248 lines) · types: `LiveCapturesPanel`, `LiveCaptureTime`, `LiveCaptureImageLoader`, `LiveCaptureThumbnail`, `LiveCapturePhotoViewer`
   functions: `photoTile`, `noteRow`, `beginEditing`, `format`, `load`
@@ -1017,21 +1021,25 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
   functions: `formattedTimecode`
 - **LiveRecordingBackdrop.swift** (67 lines) · types: `LiveRecordingBackdrop`
   functions: `glow`, `updateAnimation`
-- **LiveRecordingView.swift** (531 lines) · types: `LiveRecordingView`
-  functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
+- **LiveRecordingView.swift** (553 lines) · types: `LiveRecordingView`
+  functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `beginRecording`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`
-- **MeetingProcessingView.swift** (650 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
-  functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
+- **MeetingProcessingView.swift** (685 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
+  functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MicrophonePermissionView.swift** (54 lines) · types: `MicrophonePermissionView`
 - **MicrophoneUnavailableView.swift** (109 lines) · types: `MicrophoneUnavailableView`
   functions: `optionRow`
-- **NameSpeakersView.swift** (292 lines) · types: `NameSpeakerSuggestion`, `NameSpeakersView`
-  functions: `parse`, `voiceCard`, `chips`, `chip`, `voiceMenu`, `voiceMatch`, `likelyPerson`, `matchedByVoice`, `displayName`, `run`
+- **NameSpeakersView.swift** (308 lines) · types: `NameSpeakerSuggestion`, `NameSpeakersView`
+  functions: `parse`, `finish`, `voiceCard`, `chips`, `chip`, `voiceMenu`, `voiceMatch`, `likelyPerson`, `matchedByVoice`, `displayName`, `run`
 - **NotesOnlyMinutes.swift** (215 lines) · types: `NotesOnlyActionDraft`, `NotesOnlyDraft`, `NotesOnlyMinutesError`, `NotesOnlyMinutesBuilder`
   functions: `discussionParagraphs`, `discussionPoints`, `stripMarker`, `save`
 - **NotesOnlyView.swift** (251 lines) · types: `NotesOnlyView`, `DecisionLine`, `NotesOnlyActionSheet`
   functions: `section`, `removeDecision`, `actionDetail`, `save`
+- **RecordingNoticeSheet.swift** (142 lines) · types: `RecordingNoticePreferences`, `RecordingNoticeSheet`, `RecordingNoticeSpeaker`
+  functions: `shouldAsk`, `setSkip`, `key`, `choiceRow`, `speak`, `speechSynthesizer`, `finish`
+- **RecordingNoticesModifier.swift** (168 lines) · types: `RecordingNoticesModifier`, `RecordingNoticeBanner`
+  functions: `body`
 - **WaveformBarView.swift** (39 lines) · types: `WaveformBarView`
 - **WaveformVisualizerView.swift** (48 lines) · types: `WaveformVisualizerView`
 
@@ -1053,7 +1061,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
 - **SearchResultSectionsView.swift** (141 lines) · types: `SearchPresentedScopeBar`, `SearchResultSectionsView`
   functions: `card`, `rowChrome`, `meetingRow`, `transcriptRow`, `actionRow`, `clock`
 
-### `MeetMind/Views/Settings/` — 19 files, 92 functions
+### `MeetMind/Views/Settings/` — 20 files, 95 functions
 
 - **AboutAndLicensesView.swift** (89 lines) · types: `AboutAndLicensesView`, `Component`
 - **ContactsDirectoryView.swift** (217 lines) · types: `ContactsDirectory`, `ContactsDirectoryView`, `ContactDraft`, `ContactEditSheet`
@@ -1081,13 +1089,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 356 Swift 
   functions: `load`, `togglePlayback`, `skip`, `seek`, `sync`, `stop`, `rateTitle`
 - **SettingsComponents.swift** (378 lines) · types: `ProfilePalette`, `ProfileFormatting`, `ProfileStatistics`, `SettingsIconTile`, `SettingsRowLabel`, `SettingsMenuRow`, `ProfileSectionHeader`, `SettingsBanner`, `SettingsStatTile`, `SettingsProfileAvatar`
   functions: `profileSectionRows`, `cleaned`, `isValidName`, `shownOnMinutes`, `recordedDurationText`
-- **SettingsView.swift** (474 lines) · types: `SettingsView`
+- **SettingsView.swift** (478 lines) · types: `SettingsView`
   functions: `verticalProfileMetadata`, `refreshNotificationStatus`, `eraseEverything`
 - **SignatureSettingsView.swift** (122 lines) · types: `SignatureSettingsView`
   functions: `loadSaved`, `saveSignature`, `removeSignature`
 - **TestMicrophoneView.swift** (252 lines) · types: `MicrophoneTestModel`, `Phase`, `TestMicrophoneView`
   functions: `start`, `beginRecording`, `startMetering`, `stopRecording`, `play`, `stopPlayback`, `audioPlayerDidFinishPlaying`, `finish`, `cleanUpFile`
 - **VidurSettingsView.swift** (94 lines) · types: `VidurSettingsView`
+- **VoicesSettingsView.swift** (147 lines) · types: `RememberVoicesSheet`, `VoicesSettingsView`
+  functions: `point`, `forget`, `forgetAll`
 
 ### `MeetMind/Views/Settings/Components/` — 5 files, 0 functions
 

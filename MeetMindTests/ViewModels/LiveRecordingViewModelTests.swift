@@ -759,7 +759,7 @@ final class LiveRecordingViewModelTests: XCTestCase {
         
         sut.requestStop()
         XCTAssertTrue(sut.isShowingShortRecordingAlert)
-        XCTAssertEqual(sut.shortRecordingPrompt, "Recording is very short (1.5s). Save or Discard?")
+        XCTAssertEqual(sut.shortRecordingPrompt, "Only 2 Seconds Recorded")
     }
     
     /// Tier 2: Feature 37 - Validates stop recording while paused successfully finalizes file.
