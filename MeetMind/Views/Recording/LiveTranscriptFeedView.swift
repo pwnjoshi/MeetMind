@@ -24,18 +24,18 @@ struct LiveTranscriptFeedView: View {
         ScrollViewReader { proxy in
             ZStack(alignment: .bottom) {
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 14) {
+                    LazyVStack(alignment: .leading, spacing: 18) {
                         if segments.isEmpty && bookmarks.isEmpty && interimText.isEmpty {
                             emptyState
                         }
                         ForEach(segments) { segment in
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("\(segment.speakerName) \u{00B7} \(Self.timecode(segment.startTime))")
-                                    .font(.caption)
-                                    .foregroundStyle(.white.opacity(0.6))
+                                    .font(.footnote)
+                                    .foregroundStyle(Color(hex: "#8A8A8E"))
                                 Text(HindiScriptPreference.display(segment.text, raw: hindiScript))
-                                    .font(.body)
-                                    .foregroundStyle(.white.opacity(0.92))
+                                    .font(.callout)
+                                    .foregroundStyle(.white)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityElement(children: .combine)
@@ -43,10 +43,10 @@ struct LiveTranscriptFeedView: View {
                         ForEach(Array(bookmarks.enumerated()), id: \.element.id) { index, mark in
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Bookmark \u{00B7} \(Self.timecode(mark.timestamp))")
-                                    .font(.caption)
+                                    .font(.footnote)
                                     .foregroundStyle(Theme.Colors.warmAmber)
                                 Text("Bookmark \(index + 1)")
-                                    .font(.body)
+                                    .font(.callout)
                                     .foregroundStyle(Theme.Colors.warmAmber)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -54,7 +54,7 @@ struct LiveTranscriptFeedView: View {
                         }
                         if !interimText.isEmpty {
                             Text(HindiScriptPreference.display(interimText, raw: hindiScript))
-                                .font(.body)
+                                .font(.callout)
                                 .foregroundStyle(.white.opacity(0.6))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }

@@ -997,7 +997,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `formattedTimecode`
 - **LiveRecordingBackdrop.swift** (67 lines) · types: `LiveRecordingBackdrop`
   functions: `glow`, `updateAnimation`
-- **LiveRecordingView.swift** (517 lines) · types: `LiveRecordingView`
+- **LiveRecordingView.swift** (531 lines) · types: `LiveRecordingView`
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`

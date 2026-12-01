@@ -17,7 +17,7 @@ public struct LiveRecordingView: View {
     @State private var showsLiveTranscript = true
     @State private var showsMicrophonePrimer = false
     @State private var cardTab: LiveCardTab = .transcript
-    @ScaledMetric(relativeTo: .largeTitle) private var timerSize = 60
+    @ScaledMetric(relativeTo: .largeTitle) private var timerSize = 76
     public let meetingId: UUID
     private let automaticallyStartsSession: Bool
     
@@ -42,14 +42,14 @@ public struct LiveRecordingView: View {
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 18)
+                    .padding(.top, 16)
 
                 Spacer(minLength: 24)
 
                 recordingStatus
                 recoveryControls
                 Text(viewModel.formattedDuration)
-                    .font(.system(size: timerSize, weight: .medium, design: .default))
+                    .font(.system(size: timerSize, weight: .light, design: .default))
                     .monospacedDigit()
                     .foregroundStyle(.white)
                     .minimumScaleFactor(0.6)
@@ -63,17 +63,23 @@ public struct LiveRecordingView: View {
                     isRecording: viewModel.isRecording && !viewModel.isPaused,
                     showsBackground: false
                 )
-                .frame(height: 86)
+                .frame(height: 64)
                 .padding(.top, 8)
 
-                liveTranscriptCard(height: min(268, max(196, proxy.size.height * 0.31)))
-                    .padding(.top, 8)
+                liveTranscriptCard(height: min(262, max(196, proxy.size.height * 0.30)))
+                    .padding(.horizontal, -4)
+                    .padding(.top, 18)
 
                 Spacer(minLength: 20)
                 recordingControls
+                Text("Saved on this iPhone as you record")
+                    .font(.footnote)
+                    .foregroundStyle(Color(hex: "#8A8A8E"))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 20)
                     .padding(.bottom, 6)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal, 20)
             .padding(.top, 12)
             .padding(.bottom, 10)
         }
@@ -197,9 +203,9 @@ public struct LiveRecordingView: View {
         HStack(spacing: 12) {
             Button(action: viewModel.requestDiscard) {
                 Image(systemName: "xmark")
-                    .scaledFont(size: 23, weight: .regular, maximumScale: 1.3)
+                    .scaledFont(size: 20, weight: .medium, maximumScale: 1.3)
                     .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
+                    .frame(width: 44, height: 44)
                     .background(Color.white.opacity(0.12), in: Circle())
                     .overlay(Circle().stroke(Color.white.opacity(0.45), lineWidth: 0.75))
             }
@@ -209,13 +215,13 @@ public struct LiveRecordingView: View {
             Spacer()
 
             HStack(spacing: 0) {
-                captureTool("Add live note", icon: "text.bubble") { viewModel.openNoteDock() }
+                captureTool("Add live note", icon: "square.and.pencil") { viewModel.openNoteDock() }
                 captureTool("Insert image", icon: "photo") { isPhotoSheetPresented = true }
             }
-            .background(Color(hex: "#1D1D20"), in: Capsule())
-            .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 0.75))
+            .background(Color.white.opacity(0.12), in: Capsule())
+            .overlay(Capsule().stroke(Color.white.opacity(0.18), lineWidth: 0.75))
         }
-        .frame(height: 50)
+        .frame(height: 44)
     }
 
     private var recordingStatus: some View {
@@ -227,15 +233,24 @@ public struct LiveRecordingView: View {
         case .stoppedUnsaved: ("Stopped, Not Saved", "externaldrive.badge.exclamationmark", .orange)
         case .saveFailed: ("Save Failed", "exclamationmark.circle.fill", .red)
         case .saved: ("Saved", "checkmark.circle.fill", .green)
-        default: ("Recording", "circle.fill", Theme.Colors.coralRed)
+        default: ("Recording", "circle.fill", Color(hex: "#FF6961"))
         }
-        return Label(presentation.title, systemImage: presentation.icon)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(presentation.color)
-            .padding(.horizontal, 13)
-            .padding(.vertical, 7)
-            .background(presentation.color.opacity(0.20), in: Capsule())
-            .accessibilityLabel(presentation.title)
+        let isLive = presentation.title == "Recording"
+        return HStack(spacing: 6) {
+            if isLive {
+                BulletDot(color: presentation.color)
+            } else {
+                Image(systemName: presentation.icon).font(.footnote.weight(.semibold))
+            }
+            Text(presentation.title)
+        }
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(presentation.color)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .background((isLive ? Color(hex: "#FF3B30") : presentation.color).opacity(0.20), in: Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(presentation.title)
     }
 
     @ViewBuilder
@@ -288,18 +303,18 @@ public struct LiveRecordingView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .padding(18)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 16)
         .frame(height: height, alignment: .top)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.white.opacity(0.08), lineWidth: 0.75))
+        .background(Color(hex: "#1C1C1E"), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     private var transcriptContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Live transcript")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
                 Spacer()
                 Toggle("Live transcript", isOn: $showsLiveTranscript)
                     .labelsHidden()
@@ -329,14 +344,13 @@ public struct LiveRecordingView: View {
         }
     }
     private var recordingControls: some View {
-        HStack(spacing: 36) {
+        HStack(spacing: 41) {
             Button { viewModel.addBookmark() } label: {
                 Image(systemName: viewModel.isBookmarkButtonHighlighted ? "flag.fill" : "flag")
                     .scaledFont(size: 22, weight: .medium, maximumScale: 1.3)
                     .foregroundStyle(viewModel.isBookmarkButtonHighlighted ? Theme.Colors.warmAmber : .white)
                     .frame(width: 56, height: 56)
-                    .background(Color.white.opacity(0.16), in: Circle())
-                    .overlay(Circle().stroke(Color.white.opacity(0.65), lineWidth: 0.75))
+                    .background(Color.white.opacity(0.14), in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Add bookmark at \(viewModel.formattedDuration)")
@@ -346,18 +360,18 @@ public struct LiveRecordingView: View {
                 Image(systemName: viewModel.isPaused ? "play.fill" : "pause.fill")
                     .scaledFont(size: 27, weight: .bold, maximumScale: 1.3)
                     .foregroundStyle(.black)
-                    .frame(width: 70, height: 70)
+                    .frame(width: 72, height: 72)
                     .background(.white, in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(viewModel.isPaused ? "Resume recording" : "Pause recording")
 
             Button(action: handleStop) {
-                Image(systemName: "stop.fill")
-                    .scaledFont(size: 18, weight: .bold, maximumScale: 1.3)
-                    .foregroundStyle(.white)
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .fill(.white)
+                    .frame(width: 18, height: 18)
                     .frame(width: 56, height: 56)
-                    .background(Theme.Colors.coralRed, in: Circle())
+                    .background(Color(hex: "#FF3B30"), in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Finish recording")
@@ -368,9 +382,9 @@ public struct LiveRecordingView: View {
     private func captureTool(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .scaledFont(size: 18, weight: .semibold, maximumScale: 1.3)
+                .scaledFont(size: 20, weight: .medium, maximumScale: 1.3)
                 .foregroundStyle(Color(hex: "#A9A2FF"))
-                .frame(width: 46, height: 48)
+                .frame(width: 62, height: 44)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
