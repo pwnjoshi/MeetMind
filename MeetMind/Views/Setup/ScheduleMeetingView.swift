@@ -132,9 +132,9 @@ public struct ScheduleMeetingView: View {
         titleField
         PrepCard {
             dateSection
-            Divider().padding(.leading, 16)
+            Divider().padding(.leading, 68)
             repeatRow
-            Divider().padding(.leading, 16)
+            Divider().padding(.leading, 68)
             followUpRow
         }
         agendaSection
@@ -155,11 +155,11 @@ public struct ScheduleMeetingView: View {
                 dismissKeyboard()
                 withAnimation(.snappy) { dateExpanded.toggle() }
             } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: 16) {
                     Image(systemName: "calendar")
                         .font(.body)
                         .foregroundStyle(Color.red)
-                        .frame(width: 24)
+                        .frame(width: 36)
                         .accessibilityHidden(true)
                     Text("Date & Time")
                         .foregroundStyle(.primary)
@@ -285,11 +285,11 @@ public struct ScheduleMeetingView: View {
                 .font(.footnote)
             PrepCard {
                 Toggle(isOn: $viewModel.isImportant) {
-                    HStack(spacing: 12) {
+                    HStack(spacing: 16) {
                         Image(systemName: "star.fill")
                             .font(.body)
                             .foregroundStyle(Color.orange)
-                            .frame(width: 24)
+                            .frame(width: 36)
                             .accessibilityHidden(true)
                         Text("Important")
                     }
@@ -297,7 +297,7 @@ public struct ScheduleMeetingView: View {
                 .tint(Theme.Colors.manentAccent)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 52)
-                Divider().padding(.leading, 16)
+                Divider().padding(.leading, 68)
                 NavigationLink {
                     AppleCalendarAccessView()
                 } label: {
@@ -314,12 +314,12 @@ public struct ScheduleMeetingView: View {
     }
 
     private func rowLabel(_ title: String, icon: (String, Color)? = nil, value: String, chevron: String, valueLineLimit: Int? = 1) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 16) {
             if let icon {
                 Image(systemName: icon.0)
                     .font(.body)
                     .foregroundStyle(icon.1)
-                    .frame(width: 24)
+                    .frame(width: 36)
                     .accessibilityHidden(true)
             }
             Text(title)
@@ -360,15 +360,23 @@ public struct ScheduleMeetingView: View {
                                 viewModel.removeParticipant(person)
                             }
                         }
+                    Divider().padding(.leading, 68)
                 }
                 Button {
                     dismissKeyboard()
                     showsPeople = true
                 } label: {
-                    Label("Add People", systemImage: "plus")
-                        .foregroundStyle(Theme.Colors.manentAccent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(16)
+                    HStack(spacing: 16) {
+                        Image(systemName: "plus")
+                            .font(.title3)
+                            .frame(width: 36)
+                            .accessibilityHidden(true)
+                        Text("Add People")
+                    }
+                    .foregroundStyle(Theme.Colors.manentAccent)
+                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .contentShape(Rectangle())
                 }
             }
         }

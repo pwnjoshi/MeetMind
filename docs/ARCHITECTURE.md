@@ -1090,11 +1090,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **NewMeetingSheet.swift** (84 lines) · types: `NewMeetingSheet`
 - **PrepAgendaEditor.swift** (416 lines) · types: `AgendaPoints`, `AgendaPointItem`, `AgendaRowHeightKey`, `PrepAgendaEditor`, `AgendaPointRow`
   functions: `cleaned`, `parse`, `join`, `splitSentences`, `splitEdit`, `reduce`, `loadIfNeeded`, `commit`, `reloadIfChangedElsewhere`, `binding`, `handleEdit`, `submit`, `addPoint`, `remove`, `move`, `pruneBlankPoints`, `isBlank`, `focus`, `dragChanged`, `dragEnded`
-- **PrepComponents.swift** (131 lines) · types: `PrepStyle`, `PrepCard`, `PrepSectionLabel`, `PrepConfirmButton`, `PrepCloseButton`, `PrepAvatar`, `PrepPersonRow`
+- **PrepComponents.swift** (132 lines) · types: `PrepStyle`, `PrepCard`, `PrepSectionLabel`, `PrepConfirmButton`, `PrepCloseButton`, `PrepAvatar`, `PrepPersonRow`
   functions: `styled`
 - **PrepSchedulingComponents.swift** (251 lines) · types: `PrepKeyboard`, `PrepPill`, `PrepDateTimeValue`, `MeetingDateTimeEditor`, `MeetingDateTimeSheet`, `FollowUpPickerSheet`
   functions: `dismiss`, `timeRow`, `lengthText`, `optionRow`
-- **ScheduleMeetingView.swift** (530 lines) · types: `ScheduleMeetingView`, `CustomRepeatSheet`, `RepeatPickerSheet`
+- **ScheduleMeetingView.swift** (538 lines) · types: `ScheduleMeetingView`, `CustomRepeatSheet`, `RepeatPickerSheet`
   functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`, `optionRow`
 
 ### `MeetMind/Views/Vidur/` — 5 files, 31 functions

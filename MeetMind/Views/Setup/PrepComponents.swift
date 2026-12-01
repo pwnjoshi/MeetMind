@@ -17,7 +17,7 @@ struct PrepCard<Content: View>: View {
     var body: some View {
         VStack(spacing: 0) { content }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 }
 
@@ -28,7 +28,7 @@ struct PrepSectionLabel: View {
         Text(text)
             .font(.body)
             .foregroundStyle(PrepStyle.secondaryText)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 16)
     }
 }
 
@@ -111,7 +111,7 @@ struct PrepPersonRow: View {
     var trailing: String?
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 20) {
             PrepAvatar(name: speaker.name, initials: speaker.initials, colorHex: speaker.avatarColorHex)
             VStack(alignment: .leading, spacing: 2) {
                 Text(speaker.name).foregroundStyle(.primary)
@@ -126,6 +126,7 @@ struct PrepPersonRow: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 9)
+        .frame(minHeight: 68)
         .accessibilityElement(children: .combine)
     }
 }
