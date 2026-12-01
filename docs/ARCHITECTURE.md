@@ -896,7 +896,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
   functions: `recordCard`, `initials`, `clock`, `normalized`, `discussion`, `decision`, `openIssue`, `moments`, `firstTime`, `why`, `status`, `toggle`
 - **MeetingRecordHeader.swift** (278 lines) · types: `MeetingRecordStatus`, `MeetingRecordHeader`, `MeetingPeopleRow`
   functions: `segmentLabel`, `label`, `metaLine`
-- **MeetingRecordPages.swift** (234 lines) · types: `MeetingDecisionsList`, `MeetingTranscriptAudioPage`
+- **MeetingRecordPages.swift** (244 lines) · types: `MeetingDecisionsList`, `MeetingTranscriptAudioPage`
   functions: `addButton`, `decidedLine`, `row`, `syncPlayback`
 - **MeetingTaskReviewViews.swift** (117 lines) · types: `MeetingTaskReviewView`, `SuggestedTaskEditor`
   functions: `save`

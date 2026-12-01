@@ -16,27 +16,32 @@ struct MeetingDecisionsList: View {
         let hasMinutes = viewModel.summary != nil
         let analysis = viewModel.meeting?.offlineAnalysis
         VStack(alignment: .leading, spacing: 12) {
+            // P3 · Meeting record · Decisions: a title-3 header with the count, one card per decision, then
+            // Add Decision as its own card.
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Decisions")
+                    .font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                if !decisions.isEmpty {
+                    Text("\(decisions.count)").font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 4)
             if decisions.isEmpty {
                 Text("No decisions were recorded.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .recordCard()
-            } else {
-                VStack(spacing: 0) {
-                    ForEach(decisions) { decision in
-                        row(decision, analysis: analysis)
-                        Divider().padding(.leading, 16)
-                    }
-                    addButton(enabled: hasMinutes)
-                }
-                .background(Color(uiColor: .secondarySystemGroupedBackground),
-                            in: RoundedRectangle(cornerRadius: 26, style: .continuous))
             }
-            if decisions.isEmpty {
-                addButton(enabled: hasMinutes)
+            ForEach(decisions) { decision in
+                row(decision, analysis: analysis)
                     .background(Color(uiColor: .secondarySystemGroupedBackground),
                                 in: RoundedRectangle(cornerRadius: 26, style: .continuous))
             }
+            addButton(enabled: hasMinutes)
+                .background(Color(uiColor: .secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: 26, style: .continuous))
             if !hasMinutes {
                 Text("Decisions can be added once the minutes are ready.")
                     .font(.footnote)
@@ -69,10 +74,15 @@ struct MeetingDecisionsList: View {
         Button {
             composing = true
         } label: {
-            Label("Add Decision", systemImage: "plus.circle.fill")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(enabled ? Theme.Colors.manentAccent : Color.secondary)
-                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            HStack(spacing: 10) {
+                Image(systemName: "plus")
+                    .font(.title3.weight(.medium))
+                    .accessibilityHidden(true)
+                Text("Add Decision")
+                    .font(.body.weight(.medium))
+            }
+            .foregroundStyle(enabled ? Theme.Colors.manentAccent : Color.secondary)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                 .padding(.horizontal, 16)
                 .contentShape(Rectangle())
         }
@@ -96,22 +106,22 @@ struct MeetingDecisionsList: View {
         return NavigationLink {
             MeetingDecisionDetail(viewModel: viewModel, index: decision.index)
         } label: {
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(decision.text)
-                        .font(.body)
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
+                        .lineSpacing(2)
                     RecordChip(title: status.title, tint: status.tint)
                     if let line {
-                        Text(line).font(.subheadline).foregroundStyle(.secondary)
+                        Text(line).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
-                Spacer(minLength: 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
-                    .padding(.top, 6)
                     .accessibilityHidden(true)
             }
             .padding(16)
