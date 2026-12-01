@@ -16,8 +16,9 @@ extension View {
     }
 }
 
-/// "Minutes" segment: one white card with Summary, Agenda, Present / Absent, Decisions,
-/// Next meeting. Empty sections are left out. Every section is derived from `MeetingMinutesContent`,
+/// "Minutes" segment: one white card with Summary, Agenda, Present / Absent, Discussion, Decisions,
+/// Open issues and Next meeting, in the order of the design (P1 · Meeting record · Minutes). Empty sections are
+/// left out. Every section is derived from `MeetingMinutesContent`,
 /// so edits made in the other tabs, the People sheet or Edit Minutes appear here at once.
 /// A dotted underline marks a point that has a quote in the recording; tapping it shows the quote and can play it.
 @MainActor
@@ -38,8 +39,9 @@ struct MeetingMinutesView: View {
         let analysis = meeting.offlineAnalysis
         let names = MeetingSpeakerNames(meeting: meeting, record: record)
         let isEmpty = content.summary.isEmpty && content.agenda.isEmpty && content.present.isEmpty
-            && content.absent.isEmpty && content.decisions.isEmpty
-        VStack(alignment: .leading, spacing: 22) {
+            && content.absent.isEmpty && content.discussion.isEmpty && content.decisions.isEmpty
+            && content.openIssues.isEmpty
+        VStack(alignment: .leading, spacing: 20) {
             if analysis?.transcriptCorrections?.contains(where: { $0.replacement == nil }) == true {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Some wording needs review", systemImage: "text.bubble")
@@ -62,7 +64,9 @@ struct MeetingMinutesView: View {
                 summarySection(content, languageNote: analysis?.minutes?.languageNote)
                 agendaSection(content)
                 peopleSection(content)
+                discussionSection(content, analysis: analysis, names: names)
                 decisionsSection(content, analysis: analysis, names: names)
+                openIssuesSection(content, analysis: analysis, names: names)
                 nextMeetingSection(analysis)
             }
         }
@@ -74,7 +78,7 @@ struct MeetingMinutesView: View {
     // MARK: Sections
 
     private func section<Inner: View>(_ title: String, @ViewBuilder content: () -> Inner) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
@@ -87,7 +91,11 @@ struct MeetingMinutesView: View {
     private func summarySection(_ content: MeetingMinutesContent, languageNote: String?) -> some View {
         if !content.summary.isEmpty {
             section("Summary") {
-                Text(content.summary).font(.body).textSelection(.enabled)
+                Text(content.summary)
+                    .font(.subheadline)
+                    .foregroundStyle(Color(.label).opacity(0.82))
+                    .lineSpacing(3)
+                    .textSelection(.enabled)
                 if let languageNote, !languageNote.isEmpty {
                     Text(languageNote).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -101,11 +109,10 @@ struct MeetingMinutesView: View {
             section("Agenda") {
                 ForEach(Array(content.agenda.enumerated()), id: \.offset) { entry in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text("\(entry.offset + 1)")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                        Text("\(entry.offset + 1).")
+                            .font(.subheadline)
                             .frame(minWidth: 18, alignment: .leading)
-                        Text(entry.element).font(.body).textSelection(.enabled)
+                        Text(entry.element).font(.subheadline).textSelection(.enabled)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -131,11 +138,39 @@ struct MeetingMinutesView: View {
     }
 
     private func personRow(_ person: MeetingMinutesContent.Person) -> some View {
-        HStack(spacing: 12) {
-            Circle().fill(Color(hex: person.colorHex)).frame(width: 12, height: 12)
-            Text(person.label).font(.body)
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            BulletDot(color: Color(hex: person.colorHex))
+            Text(person.label).font(.subheadline)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func discussionSection(_ content: MeetingMinutesContent, analysis: MeetingAnalysisCheckpoint?,
+                                   names: MeetingSpeakerNames) -> some View {
+        if !content.discussion.isEmpty {
+            section("Discussion") {
+                ForEach(Array(content.discussion.enumerated()), id: \.offset) { entry in
+                    let evidence = MeetingEvidence.discussion(entry.element, in: analysis)
+                    pointRow(key: "d|\(entry.element)", text: entry.element, dot: Color(.label).opacity(0.8),
+                             moments: quotes(evidence, analysis, names))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func openIssuesSection(_ content: MeetingMinutesContent, analysis: MeetingAnalysisCheckpoint?,
+                                   names: MeetingSpeakerNames) -> some View {
+        if !content.openIssues.isEmpty {
+            section("Open issues") {
+                ForEach(Array(content.openIssues.enumerated()), id: \.offset) { entry in
+                    let evidence = MeetingEvidence.openIssue(entry.element, in: analysis)
+                    pointRow(key: "o|\(entry.element)", text: entry.element, dot: .orange,
+                             moments: quotes(evidence, analysis, names))
+                }
+            }
+        }
     }
 
     @ViewBuilder
@@ -145,7 +180,8 @@ struct MeetingMinutesView: View {
             section("Decisions") {
                 ForEach(content.decisions) { decision in
                     let evidence = MeetingEvidence.decision(decision.text, in: analysis)
-                    pointRow(key: "x|\(decision.text)", text: decision.text,
+                    let agreed = MeetingEvidence.status(of: decision.text, in: analysis) == .agreed
+                    pointRow(key: "x|\(decision.text)", text: decision.text, dot: agreed ? .green : .orange,
                              moments: quotes(evidence, analysis, names))
                 }
             }
@@ -156,7 +192,7 @@ struct MeetingMinutesView: View {
         section("Next meeting") {
             let text = nextMeetingText(analysis)
             Text(text)
-                .font(.body)
+                .font(.subheadline)
                 .foregroundStyle(text == "Not set" ? Color.secondary : Color.primary)
         }
     }
@@ -179,16 +215,13 @@ struct MeetingMinutesView: View {
         return MeetingEvidence.moments(from: evidence, result: analysis, meeting: meeting, names: names)
     }
 
-    private func pointRow(key: String, text: String, moments: [EvidenceMoment]) -> some View {
+    private func pointRow(key: String, text: String, dot: Color, moments: [EvidenceMoment]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(Color(red: 0.13, green: 0.55, blue: 0.24))
-                    .accessibilityHidden(true)
+                BulletDot(color: dot)
                 if moments.isEmpty {
                     Text(text)
-                        .font(.body)
+                        .font(.subheadline)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
@@ -197,7 +230,7 @@ struct MeetingMinutesView: View {
                     } label: {
                         Text(text)
                             .underline(true, pattern: .dot, color: Theme.Colors.manentAccent)
-                            .font(.body)
+                            .font(.subheadline)
                             .foregroundStyle(.primary)
                             .multilineTextAlignment(.leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -226,6 +259,20 @@ struct MeetingMinutesView: View {
     private func togglePlay(_ moment: EvidenceMoment) {
         guard let viewModel else { return }
         RecordPlayback.toggle(moment, playing: &playingTurnID, viewModel: viewModel)
+    }
+}
+
+/// The 8 pt bullet dot used by the minutes sections. It sits on the first text baseline and scales with the text.
+struct BulletDot: View {
+    let color: Color
+    @ScaledMetric(relativeTo: .subheadline) private var size: CGFloat = 8
+
+    var body: some View {
+        Text(" ")
+            .font(.subheadline)
+            .frame(width: size)
+            .overlay(Circle().fill(color).frame(width: size, height: size))
+            .accessibilityHidden(true)
     }
 }
 

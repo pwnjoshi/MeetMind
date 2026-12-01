@@ -447,7 +447,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift files, 2642 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift files, 2644 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -877,7 +877,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **PrepareMeetingSupport.swift** (132 lines) · types: `PrepareMeetingFormat`, `PrepareGlassIcon`, `PrepareSectionHeader`, `PrepareAvatarStack`
   functions: `subtitle`, `dayText`, `timeRange`, `agendaItems`, `due`, `peopleSummary`
 
-### `MeetMind/Views/Detail/Record/` — 17 files, 99 functions
+### `MeetMind/Views/Detail/Record/` — 17 files, 101 functions
 
 - **EditSavedMinutesSheet.swift** (183 lines) · types: `EditSavedMinutesSheet`, `EditableDecision`
   functions: `personRow`, `decisionField`, `decider`, `save`
@@ -888,8 +888,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **MeetingDecisionViews.swift** (327 lines) · types: `MeetingDecisionDetail`, `MeetingDecisionEditSheet`
   functions: `dayText`, `evidenceSection`, `deciderSection`, `historySection`, `setDecider`, `save`, `remove`
 - **MeetingDetailsSheet.swift** (64 lines) · types: `MeetingDetailsSheet`
-- **MeetingMinutesView.swift** (296 lines) · types: `MeetingMinutesView`, `SuggestedTaskRow`
-  functions: `recordErrorAlert`, `section`, `summarySection`, `agendaSection`, `peopleSection`, `personRow`, `decisionsSection`, `nextMeetingSection`, `nextMeetingText`, `quotes`, `pointRow`, `togglePlay`, `pending`, `accept`, `discard`
+- **MeetingMinutesView.swift** (343 lines) · types: `MeetingMinutesView`, `BulletDot`, `SuggestedTaskRow`
+  functions: `recordErrorAlert`, `section`, `summarySection`, `agendaSection`, `peopleSection`, `personRow`, `discussionSection`, `openIssuesSection`, `decisionsSection`, `nextMeetingSection`, `nextMeetingText`, `quotes`, `pointRow`, `togglePlay`, `pending`, `accept`, `discard`
 - **MeetingPeopleSheet.swift** (252 lines) · types: `MeetingPeopleSheet`
   functions: `attendeeRow`, `voiceRow`, `voiceMenu`, `displayName`, `run`
 - **MeetingRecordComponents.swift** (229 lines) · types: `RecordAvatar`, `RecordChip`, `RecordDecisionStatus`, `EvidenceMoment`, `MeetingEvidence`, `RecordPlayback`, `EvidenceQuoteRow`
