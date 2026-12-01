@@ -104,6 +104,9 @@ jobs:
             if build_app SWIFT_ENABLE_EXPLICIT_MODULES=NO; then exit 0; fi
             dump_crashes
           fi
+          # Surface compiler errors as annotations so they are readable from the run summary.
+          grep -E '^/.*:[0-9]+:[0-9]+: error: ' build/xcodebuild-app.log | sort -u | head -30 |
+            sed -E 's#^.*/(MeetMind/[^:]+|MeetMindTests/[^:]+):([0-9]+):([0-9]+): error: (.*)$#::error file=\1,line=\2,col=\3::\4#' || true
           exit 1
 
       - name: Validate compiled app privacy keys
