@@ -143,8 +143,10 @@ public final class VoiceProfileStore: @unchecked Sendable {
         try locked {
             let previous = snapshot
             snapshot.profiles[personID.uuidString] = nil
-            for key in snapshot.meetings.keys {
-                snapshot.meetings[key]?.learned = snapshot.meetings[key]?.learned.filter { $0.value != personID } ?? [:]
+            for key in Array(snapshot.meetings.keys) {
+                guard var record = snapshot.meetings[key] else { continue }
+                record.learned = record.learned.filter { $0.value != personID }
+                snapshot.meetings[key] = record
             }
             do { try persist() } catch { snapshot = previous; throw error }
         }
