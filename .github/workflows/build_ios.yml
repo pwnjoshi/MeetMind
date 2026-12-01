@@ -137,7 +137,8 @@ jobs:
         run: |
           DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for runtime,devices in d["devices"].items() if "iOS" in runtime for x in devices if x["name"].startswith("iPhone")))')
           echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
-          xcodebuild test \
+          set -o pipefail
+          if xcodebuild test \
             -project MeetMind.xcodeproj \
             -scheme MeetMind \
             -destination "platform=iOS Simulator,id=$DEVICE_ID" \
@@ -147,7 +148,11 @@ jobs:
             -test-timeouts-enabled YES \
             -default-test-execution-time-allowance 20 \
             -maximum-test-execution-time-allowance 30 \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/xcodebuild-test.log; then exit 0; fi
+          # Surface failing tests and compiler errors as annotations so they are readable from the run summary.
+          grep -E ': error: ' build/xcodebuild-test.log | sort -u | head -30 |
+            sed -E 's#^.*/(MeetMind/[^:]+|MeetMindTests/[^:]+):([0-9]+):([0-9]+)?:? ?error: (.*)$#::error file=\1,line=\2::\4#' || true
+          exit 1
 
       - name: Smoke test onboarding and repeated main-tab launches
         timeout-minutes: 8
