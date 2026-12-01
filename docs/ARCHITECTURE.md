@@ -862,7 +862,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 ### `MeetMind/Views/Detail/MoM/` — 6 files, 36 functions
 
 - **MoMComponents.swift** (213 lines) · types: `MoMSectionTitle`, `MoMCaption`, `MoMCard`, `MoMStatusPill`, `MoMAvatar`, `MoMPersonRowView`, `MoMOutcomeBox`, `MoMTopicCard`, `MoMActionTable`
-- **MoMDocumentScreen.swift** (520 lines) · types: `MoMDocumentScreen`
+- **MoMDocumentScreen.swift** (526 lines) · types: `MoMDocumentScreen`
   functions: `header`, `formatMenu`, `detailCard`, `detailRow`, `personDetailRow`, `colorHex`, `chips`, `attendance`, `personGroup`, `mentions`, `previous`, `agenda`, `actions`, `simpleSection`, `nextMeeting`, `signOff`, `signatureArea`, `play`, `open`, `setStyle`, `toggle`, `addMention`, `dismissMention`, `sign`, `removeSignature`, `ensureReference`
 - **MoMEditMinutesSheet.swift** (250 lines) · types: `MoMTopicEditor`, `MoMAttendanceChoice`, `MoMEditMinutesSheet`
   functions: `choiceBinding`, `load`, `save`

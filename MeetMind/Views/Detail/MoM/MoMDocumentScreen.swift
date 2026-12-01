@@ -123,13 +123,13 @@ struct MoMDocumentScreen: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("MINUTES OF MEETING")
-                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.Colors.manentAccent)
+                    .font(.caption.bold()).foregroundStyle(Theme.Colors.manentAccent)
                 Spacer()
-                Text(doc.reference).font(.caption).foregroundStyle(.secondary)
+                Text(doc.reference).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     .accessibilityLabel("Reference \(doc.reference)")
             }
             Button(action: onRename) {
-                Text(doc.title).font(.largeTitle.bold()).multilineTextAlignment(.leading)
+                Text(doc.title).font(.title.bold()).multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
             .accessibilityHint("Rename this meeting")
@@ -201,9 +201,9 @@ struct MoMDocumentScreen: View {
             Image(systemName: icon).foregroundStyle(tint).frame(width: 32)
             Text(label).font(.body)
             Spacer(minLength: 8)
-            Text(value).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+            Text(value).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
         }
-        .padding(.horizontal, 16).frame(minHeight: 48)
+        .padding(.horizontal, 16).frame(minHeight: 52)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -217,9 +217,9 @@ struct MoMDocumentScreen: View {
             }
             Text(label).font(.body)
             Spacer(minLength: 8)
-            Text(value).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+            Text(value).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
         }
-        .padding(.horizontal, 16).frame(minHeight: 48)
+        .padding(.horizontal, 16).frame(minHeight: 52)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -232,14 +232,20 @@ struct MoMDocumentScreen: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(MoMDocumentModel.sectionTitles, id: \.id) { section in
-                    Button(section.title) {
+                    Button {
                         withAnimation { proxy.scrollTo(section.id == "decisions" ? decisionAnchor : section.id, anchor: .top) }
+                    } label: {
+                        Text(section.title)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(section.id == "attendance" ? Color.white : Color.primary)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(section.id == "attendance" ? Theme.Colors.manentAccent
+                                        : Color(uiColor: .tertiarySystemFill), in: Capsule())
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(section.id == "attendance" ? Color.white : Color.primary)
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(section.id == "attendance" ? Theme.Colors.manentAccent : Color(uiColor: .tertiarySystemFill),
-                                in: Capsule())
+                    .buttonStyle(.plain)
                     .accessibilityHint("Scrolls to \(section.title)")
                 }
             }
