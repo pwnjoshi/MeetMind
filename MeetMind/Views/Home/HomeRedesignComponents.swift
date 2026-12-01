@@ -40,25 +40,25 @@ struct UpNextMeetingCard: View {
                     if meeting.isFavorite { ImportantBadge(style: .onDark) }
                 }
                 Text(meeting.title)
-                    .scaledFont(size: 30, weight: .bold, design: .rounded)
+                    .font(.title.bold())
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.78)
                 Text(timeLine)
-                    .font(.body)
+                    .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.88))
                     .lineLimit(2)
                 HStack(spacing: 10) {
                     HomeAvatarStack(people: meeting.namedAttendees, lightBorder: true)
                     Text(attendeeSummary)
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.82))
+                        .font(.footnote)
+                        .foregroundStyle(.white.opacity(0.88))
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                         .layoutPriority(1)
                     Spacer(minLength: 4)
                     Image(systemName: "chevron.right")
-                        .font(.title2.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.8))
                         .accessibilityHidden(true)
                 }
@@ -67,9 +67,9 @@ struct UpNextMeetingCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
             .background { UpNextBackground() }
-            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
             .shadow(color: Color(hex: 0x4F46E5).opacity(0.18), radius: 20, y: 10)
-            .importantGlowBorder(meeting.isFavorite, cornerRadius: 26, lineWidth: 3, glowRadius: 14, glowOpacity: 0.5)
+            .importantGlowBorder(meeting.isFavorite, cornerRadius: 28, lineWidth: 3, glowRadius: 14, glowOpacity: 0.5)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -134,16 +134,16 @@ struct WeekMeetingCard: View {
                 HStack {
                     Text((meeting.scheduledStartTime ?? meeting.createdAt)
                         .formatted(date: .omitted, time: .shortened))
-                        .font(.body)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Circle()
                         .fill(accentColor)
-                        .frame(width: 11, height: 11)
+                        .frame(width: 10, height: 10)
                 }
             }
             .padding(16)
-            .frame(width: 154, height: 138, alignment: .leading)
+            .frame(width: 162, height: 124, alignment: .leading)
             .background(.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .importantGlowBorder(meeting.isFavorite, cornerRadius: 22, lineWidth: 2.5, glowRadius: 10)
         }
@@ -193,24 +193,24 @@ struct RecentMeetingsCard: View {
                         Spacer(minLength: 4)
                         if meeting.isFavorite { ImportantBadge(iconOnly: true) }
                         Image(systemName: "chevron.right")
-                            .font(.body.weight(.semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)
                     }
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, 16)
                     .padding(.vertical, 10)
-                    .frame(minHeight: 64)
+                    .frame(minHeight: 68)
                     .contentShape(Rectangle())
                     .importantGlowBorder(meeting.isFavorite, cornerRadius: 16, lineWidth: 1.5, glowRadius: 0, inset: 4)
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Opens meeting")
                 if index < meetings.count - 1 {
-                    Divider().padding(.leading, 72).padding(.trailing, 16)
+                    Divider().padding(.leading, 70).padding(.trailing, 16)
                 }
             }
         }
-        .background(.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(.background, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 }
 
@@ -218,15 +218,16 @@ struct HomeDateTile: View {
     let date: Date
 
     var body: some View {
-        VStack(spacing: -1) {
+        VStack(spacing: 0) {
             Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                .scaledFont(size: 10, weight: .semibold, maximumScale: 1.2)
+                .scaledFont(size: 11, weight: .semibold, maximumScale: 1.2)
+                .tracking(0.44)
                 .foregroundStyle(.red)
             Text(date.formatted(.dateTime.day()))
-                .scaledFont(size: 19, weight: .medium, design: .rounded, maximumScale: 1.2)
+                .scaledFont(size: 17, weight: .semibold, maximumScale: 1.2)
         }
-        .frame(width: 44, height: 44)
-        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .frame(width: 38, height: 42)
+        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .accessibilityLabel(date.formatted(date: .complete, time: .omitted))
     }
 }

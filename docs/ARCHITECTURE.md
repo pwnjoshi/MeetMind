@@ -939,7 +939,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 
 - **HomeDashboardView.swift** (505 lines) · types: `HomeDashboardView`, `MeetingDateTile`, `LocalSeriesTimeline`
   functions: `startQuickMeeting`, `thisWeekMeetings`, `openMeeting`, `meetingRow`, `recentLine`, `recentSubtitle`, `recentStatusColor`, `seriesSubtitle`, `renameSeries`, `row`
-- **HomeRedesignComponents.swift** (462 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
+- **HomeRedesignComponents.swift** (463 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
   functions: `body`, `filtered`, `row`, `detail`
 - **RecentMeetingPresenter.swift** (108 lines) · types: `RecentMeetingTone`, `RecentMeetingLine`, `RecentMeetingPresenter`, `StatusPart`
   functions: `title`, `line`, `durationText`, `statusPart`, `processingPart`, `completedPart`
