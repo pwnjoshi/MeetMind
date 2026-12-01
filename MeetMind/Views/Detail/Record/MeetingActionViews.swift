@@ -40,11 +40,9 @@ struct MeetingActionsList: View {
         let analysis = meeting.offlineAnalysis
         return VStack(alignment: .leading, spacing: 20) {
             if !content.suggestions.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Suggested from the meeting")
-                        .font(.headline)
-                        .padding(.horizontal, 4)
-                        .accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: 12) {
+                    sectionHeader("Suggested from the meeting",
+                                  count: "\(content.suggestions.count) to review")
                     ForEach(content.suggestions) { suggestion in
                         SuggestedActionCard(
                             meeting: meeting,
@@ -54,39 +52,50 @@ struct MeetingActionsList: View {
                     }
                 }
             }
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 if !content.suggestions.isEmpty || !content.actions.isEmpty {
-                    Text("Actions")
-                        .font(.headline)
-                        .padding(.horizontal, 4)
-                        .accessibilityAddTraits(.isHeader)
+                    sectionHeader("Actions", count: content.actions.isEmpty ? nil : "\(content.actions.count)")
                 }
-                VStack(alignment: .leading, spacing: 0) {
-                    if content.actions.isEmpty && content.suggestions.isEmpty {
-                        Text("No actions were found in this meeting.")
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                            .padding(16)
-                    }
-                    ForEach(content.actions) { action in
-                        actionRow(action, meeting: meeting, analysis: analysis)
-                        Divider().padding(.leading, 56)
-                    }
-                    Button {
-                        target = ActionEditTarget(item: nil)
-                    } label: {
-                        Label("Add Action", systemImage: "plus.circle.fill")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.Colors.manentAccent)
-                            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-                            .padding(.horizontal, 16)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
+                if content.actions.isEmpty && content.suggestions.isEmpty {
+                    Text("No actions were found in this meeting.")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground),
+                                    in: RoundedRectangle(cornerRadius: 26, style: .continuous))
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(uiColor: .secondarySystemGroupedBackground),
-                            in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                if !content.actions.isEmpty {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(content.actions.enumerated()), id: \.element.id) { entry in
+                            actionRow(entry.element, meeting: meeting, analysis: analysis)
+                            if entry.offset < content.actions.count - 1 {
+                                Divider().padding(.leading, 52)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                }
+                Button {
+                    target = ActionEditTarget(item: nil)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "plus")
+                            .font(.title3.weight(.medium))
+                            .accessibilityHidden(true)
+                        Text("Add Action")
+                            .font(.body.weight(.medium))
+                    }
+                    .foregroundStyle(Theme.Colors.manentAccent)
+                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
             if !content.actions.isEmpty {
                 Button(action: onSyncReminders) {
@@ -103,6 +112,26 @@ struct MeetingActionsList: View {
             MeetingActionEditSheet(meeting: meeting, item: current.item)
         }
         .recordErrorAlert("Could Not Update Action", message: $errorMessage)
+    }
+
+    /// "Actions  1": a title-3 header with the count in secondary text.
+    private func sectionHeader(_ title: String, count: String?) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .font(.title3.weight(.semibold))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+            if let count {
+                Text(count).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 4)
+    }
+
+    private func ownerColor(_ name: String?, in meeting: Meeting) -> String {
+        guard let name else { return "#8E8E93" }
+        return meeting.participants.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame })?
+            .avatarColorHex ?? "#8E8E93"
     }
 
     private func isDueSoon(_ action: MeetingMinutesContent.ActionLine) -> Bool {
@@ -128,7 +157,7 @@ struct MeetingActionsList: View {
             Button { toggle(item) } label: {
                 Image(systemName: action.isCompleted ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(action.isCompleted ? Theme.Colors.manentAccent : Color.secondary)
+                    .foregroundStyle(action.isCompleted ? Theme.Colors.manentAccent : Color(uiColor: .systemGray3))
                     .frame(width: 52, height: 52)
                     .contentShape(Rectangle())
             }
@@ -138,24 +167,32 @@ struct MeetingActionsList: View {
                 if let item { target = ActionEditTarget(item: item) }
             } label: {
                 HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(action.title)
-                            .font(.body)
+                            .font(.body.weight(.semibold))
                             .strikethrough(action.isCompleted)
                             .foregroundStyle(action.isCompleted ? Color.secondary : Color.primary)
                             .multilineTextAlignment(.leading)
                         if let contextLine {
-                            Text(contextLine).font(.subheadline).foregroundStyle(.secondary)
+                            Text(contextLine).font(.footnote).foregroundStyle(.secondary)
                         }
-                        HStack(spacing: 4) {
-                            Text(action.ownerName)
-                                .foregroundStyle(.secondary)
-                            if let due {
-                                Text("\u{00B7}").foregroundStyle(.secondary)
-                                Text(due).foregroundStyle(isDueSoon(action) ? Color.orange : Color.secondary)
+                        HStack(spacing: 6) {
+                            if action.owner != nil {
+                                RecordAvatar(initials: RecordAvatar.initials(from: action.ownerName),
+                                             colorHex: ownerColor(action.owner, in: meeting), size: 18)
                             }
+                            HStack(spacing: 0) {
+                                Text(action.ownerName)
+                                if let due {
+                                    Text(" \u{00B7} ")
+                                    Text(due)
+                                        .fontWeight(.semibold)
+                                        .foregroundStyle(isDueSoon(action) ? Color.orange : Color.secondary)
+                                }
+                            }
+                            .font(.footnote)
                         }
-                        .font(.subheadline)
+                        .padding(.top, 2)
                     }
                     Spacer(minLength: 4)
                     Image(systemName: "chevron.right")
@@ -200,49 +237,65 @@ struct SuggestedActionCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(suggestion.title).font(.body.weight(.semibold))
-            Text(contextLine ?? suggestion.category)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            HStack(spacing: 8) {
-                if let owner = suggestion.owner {
-                    RecordAvatar(initials: RecordAvatar.initials(from: owner), colorHex: ownerColor, size: 24)
-                    Text(owner).font(.subheadline)
-                } else {
-                    Image(systemName: "person.crop.circle.badge.questionmark")
+            // The design has no Edit button: tapping the suggestion opens it for editing.
+            Button { editing = pending() } label: {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(suggestion.title)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.leading)
+                    Text(contextLine ?? suggestion.category)
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
-                        .accessibilityHidden(true)
-                    Text("No owner").font(.subheadline).foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        if let owner = suggestion.owner {
+                            RecordAvatar(initials: RecordAvatar.initials(from: owner), colorHex: ownerColor, size: 24)
+                            Text(owner).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+                        } else {
+                            Image(systemName: "person.crop.circle.badge.questionmark")
+                                .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
+                            Text("No owner").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        if let due = suggestion.deadlineText, !due.isEmpty {
+                            Text("Due \(due)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color(uiColor: .systemGray))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 3)
+                                .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                        }
+                        Spacer(minLength: 0)
+                    }
                 }
-                Spacer(minLength: 4)
-                if let due = suggestion.deadlineText, !due.isEmpty {
-                    RecordChip(title: due, tint: Color.orange)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityHint("Edit this suggested action")
             HStack(spacing: 8) {
                 Button { accept() } label: {
                     Text("Accept")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 36)
                         .background(Theme.Colors.manentAccent, in: Capsule())
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Accept suggested action \(suggestion.title)")
                 Button { discard() } label: {
                     Text("Dismiss")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.Colors.manentAccent)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(Theme.Colors.manentAccent.opacity(0.1), in: Capsule())
+                        .foregroundStyle(.primary)
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 36)
+                        .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Dismiss suggested action \(suggestion.title)")
-                Button { editing = pending() } label: {
-                    Text("Edit")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.Colors.manentAccent)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel("Edit suggested action \(suggestion.title)")
             }
             .buttonStyle(.plain)
         }

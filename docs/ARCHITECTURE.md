@@ -447,7 +447,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift files, 2645 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift files, 2647 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -877,12 +877,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-01: 349 Swift 
 - **PrepareMeetingSupport.swift** (132 lines) · types: `PrepareMeetingFormat`, `PrepareGlassIcon`, `PrepareSectionHeader`, `PrepareAvatarStack`
   functions: `subtitle`, `dayText`, `timeRange`, `agendaItems`, `due`, `peopleSummary`
 
-### `MeetMind/Views/Detail/Record/` — 17 files, 102 functions
+### `MeetMind/Views/Detail/Record/` — 17 files, 104 functions
 
 - **EditSavedMinutesSheet.swift** (183 lines) · types: `EditSavedMinutesSheet`, `EditableDecision`
   functions: `personRow`, `decisionField`, `decider`, `save`
-- **MeetingActionViews.swift** (441 lines) · types: `ActionEditTarget`, `MeetingActionContext`, `MeetingActionsList`, `SuggestedActionCard`, `MeetingActionEditSheet`
-  functions: `line`, `page`, `isDueSoon`, `dueText`, `actionRow`, `toggle`, `pending`, `accept`, `discard`, `save`, `remove`
+- **MeetingActionViews.swift** (494 lines) · types: `ActionEditTarget`, `MeetingActionContext`, `MeetingActionsList`, `SuggestedActionCard`, `MeetingActionEditSheet`
+  functions: `line`, `page`, `sectionHeader`, `ownerColor`, `isDueSoon`, `dueText`, `actionRow`, `toggle`, `pending`, `accept`, `discard`, `save`, `remove`
 - **MeetingAddPersonSheet.swift** (201 lines) · types: `MeetingAddPersonSheet`, `MeetingPersonForm`, `MeetingPersonEditSheet`
   functions: `candidateRow`, `detail`, `add`, `save`
 - **MeetingDecisionViews.swift** (327 lines) · types: `MeetingDecisionDetail`, `MeetingDecisionEditSheet`
