@@ -52,3 +52,19 @@ workflow.
 Only synthetic data belongs in the repository. Never commit real recordings, transcripts or the names
 of real meeting participants, in tests, fixtures, scripts or commit messages. Use invented names and
 wording.
+
+## Testing a real meeting on a connected iPhone without tapping
+
+Development builds (Debug, or the CI IPA built with `MEETMIND_DIAGNOSTICS`) can open, and optionally reprocess, a
+meeting by title when launched from a PC. The App Store build ignores this.
+
+```
+build/device-tools/Scripts/python.exe -m pymobiledevice3 developer dvt launch com.meetmind.app.<team> \
+    --env "MANENT_DIAG_MEETING=<part of the title>" --env MANENT_DIAG_REPROCESS=1
+```
+
+The app reprocesses the newest matching meeting exactly as More > Reprocess Minutes does, then opens it on the
+Meetings tab. Read the screen with `pymobiledevice3 developer dvt screenshot` or the accessibility inspector
+(`developer accessibility list-items`). The log says only whether the meeting was found and whether reprocessing
+worked; it never records the title or content. Screenshots of real meetings stay on the PC and never go into the
+repository.

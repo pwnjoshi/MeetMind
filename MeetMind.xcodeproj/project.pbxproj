@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0F52CEE000100000001 /* DiagnosticMeetingLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F62CEE000100000001 /* DiagnosticMeetingLauncher.swift */; };
+		1A00C0F72CEE000100000001 /* DiagnosticMeetingLauncherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F82CEE000100000001 /* DiagnosticMeetingLauncherTests.swift */; };
 		1A00C0F22CEE000100000001 /* NextMeetingFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F32CEE000100000001 /* NextMeetingFormatting.swift */; };
 		1A00C0F42CEE000100000001 /* NextMeetingFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F52CEE000100000001 /* NextMeetingFormattingTests.swift */; };
 		1A00C0F12CEE000100000001 /* SendReminderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F22CEE000100000001 /* SendReminderSheet.swift */; };
@@ -394,6 +396,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0F62CEE000100000001 /* DiagnosticMeetingLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Diagnostics/DiagnosticMeetingLauncher.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0F82CEE000100000001 /* DiagnosticMeetingLauncherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/DiagnosticMeetingLauncherTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F32CEE000100000001 /* NextMeetingFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MinutesStudio/NextMeetingFormatting.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F52CEE000100000001 /* NextMeetingFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/MinutesStudio/NextMeetingFormattingTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F22CEE000100000001 /* SendReminderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/ActionItems/SendReminderSheet.swift"; sourceTree = SOURCE_ROOT; };
@@ -804,6 +808,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0F62CEE000100000001 /* DiagnosticMeetingLauncher.swift */,
 				1B00C0F32CEE000100000001 /* NextMeetingFormatting.swift */,
 				1B00C0F22CEE000100000001 /* SendReminderSheet.swift */,
 				1B00C0EB2CEE000100000001 /* TextLineDiff.swift */,
@@ -1133,6 +1138,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0F82CEE000100000001 /* DiagnosticMeetingLauncherTests.swift */,
 				1B00C0F52CEE000100000001 /* NextMeetingFormattingTests.swift */,
 				1B00C0F42CEE000100000001 /* SendReminderTests.swift */,
 				1B00C0F12CEE000100000001 /* VidurTryInsteadTests.swift */,
@@ -1491,6 +1497,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0F52CEE000100000001 /* DiagnosticMeetingLauncher.swift in Sources */,
 				1A00C0F22CEE000100000001 /* NextMeetingFormatting.swift in Sources */,
 				1A00C0F12CEE000100000001 /* SendReminderSheet.swift in Sources */,
 				1A00C0EA2CEE000100000001 /* TextLineDiff.swift in Sources */,
@@ -1786,6 +1793,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0F72CEE000100000001 /* DiagnosticMeetingLauncherTests.swift in Sources */,
 				1A00C0F42CEE000100000001 /* NextMeetingFormattingTests.swift in Sources */,
 				1A00C0F32CEE000100000001 /* SendReminderTests.swift in Sources */,
 				1A00C0F02CEE000100000001 /* VidurTryInsteadTests.swift in Sources */,

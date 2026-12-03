@@ -156,6 +156,10 @@ struct MeetMindApp: App {
                     if deletionRecoveryComplete {
                         OfflineAnalysisBackgroundScheduler.useApplicationContainer(container)
                         recordingRecovery.run(modelContext: container.mainContext)
+                        // Development builds: a PC can open or reprocess a meeting by launching the app with
+                        // MANENT_DIAG_MEETING (see DiagnosticMeetingLauncher).
+                        await DiagnosticMeetingLauncher.runIfRequested(container: container, appState: appState,
+                                                                       router: router)
                     }
                 }
                 .environment(appState)

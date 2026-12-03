@@ -450,13 +450,13 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-02: 367 Swift files, 2759 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift files, 2762 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
 - **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
-- **MeetMindApp.swift** (440 lines) · types: `MeetMindAppDelegate`, `MeetMindApp`, `ProfileVisualFixture`, `MeetingFixtureState`, `AppDiagnostics`
+- **MeetMindApp.swift** (444 lines) · types: `MeetMindAppDelegate`, `MeetMindApp`, `ProfileVisualFixture`, `MeetingFixtureState`, `AppDiagnostics`
   functions: `application`, `trackGPUAvailability`, `userNotificationCenter`, `startupFailureReference`, `resumeDeletion`, `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`, `requested`
 - **NavigationRouter.swift** (116 lines) · types: `NavigationRestorationSnapshot`, `NavigationRouter`
   functions: `push`, `navigate`, `pop`, `popToRoot`, `handleDeepLink`, `createRestorationSnapshot`, `restore`
@@ -575,6 +575,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-02: 367 Swift 
 
 - **ConnectivityMonitor.swift** (94 lines) · types: `ConnectivityKind`, `ConnectivitySnapshot`, `DownloadNetworkDecision`, `DownloadAccessPolicy`, `ConnectivityMonitor`
   functions: `map`, `decision`
+
+### `MeetMind/Services/Diagnostics/` — 1 files, 3 functions
+
+- **DiagnosticMeetingLauncher.swift** (68 lines) · types: `DiagnosticMeetingLauncher`, `Request`
+  functions: `request`, `newestMeeting`, `runIfRequested`
 
 ### `MeetMind/Services/Evaluation/` — 2 files, 9 functions
 

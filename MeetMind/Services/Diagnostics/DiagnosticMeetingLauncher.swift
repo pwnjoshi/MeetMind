@@ -1,0 +1,68 @@
+import Foundation
+import OSLog
+import SwiftData
+import OfflineEngineKit
+
+/// Lets a connected PC test a real meeting without anyone tapping the phone. Development builds only (Debug, or the
+/// CI IPA built with `MEETMIND_DIAGNOSTICS`); an App Store build ignores it.
+///
+/// Launch the app with environment variables, for example with pymobiledevice3:
+///
+///     pymobiledevice3 developer dvt launch com.meetmind.app.<team> \
+///         --env "MANENT_DIAG_MEETING=Sachin sir" --env MANENT_DIAG_REPROCESS=1
+///
+/// - `MANENT_DIAG_MEETING`: part of a meeting title, any case. The newest matching meeting is opened on the
+///   Meetings tab.
+/// - `MANENT_DIAG_REPROCESS=1`: rewrite that meeting's minutes first, exactly as More > Reprocess Minutes does.
+///
+/// The log says only whether a meeting was found and whether reprocessing succeeded; it never writes the title or any
+/// meeting content.
+@MainActor
+enum DiagnosticMeetingLauncher {
+    struct Request: Equatable {
+        let titleFragment: String
+        let reprocess: Bool
+    }
+
+    private static let log = Logger(subsystem: "com.meetmind.app", category: "diagnostics")
+
+    /// The request in `environment`, or nil when there is none or the build does not allow diagnostics.
+    static func request(environment: [String: String] = ProcessInfo.processInfo.environment,
+                        isAvailable: Bool = AppDiagnostics.isAvailable) -> Request? {
+        guard isAvailable else { return nil }
+        let title = environment["MANENT_DIAG_MEETING"]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !title.isEmpty else { return nil }
+        return Request(titleFragment: title, reprocess: environment["MANENT_DIAG_REPROCESS"] == "1")
+    }
+
+    /// The newest meeting whose title contains the fragment, ignoring case.
+    static func newestMeeting(matching fragment: String, in meetings: [Meeting]) -> Meeting? {
+        meetings.filter { $0.title.localizedCaseInsensitiveContains(fragment) }
+            .max { ($0.scheduledStartTime ?? $0.createdAt) < ($1.scheduledStartTime ?? $1.createdAt) }
+    }
+
+    /// Runs the request once the store is open: optionally reprocesses, then opens the meeting.
+    static func runIfRequested(container: ModelContainer, appState: AppState, router: NavigationRouter) async {
+        guard let request = request() else { return }
+        let context = container.mainContext
+        let meetings = (try? context.fetch(FetchDescriptor<Meeting>())) ?? []
+        guard let meeting = newestMeeting(matching: request.titleFragment, in: meetings) else {
+            log.notice("diagnostic launch: no matching meeting")
+            return
+        }
+        let id = meeting.id
+        if request.reprocess {
+            log.notice("diagnostic launch: reprocessing")
+            do {
+                try await AnalysisCoordinator(context: context).reprocessMinutes(meetingID: id, model: VidurModel.selected)
+                log.notice("diagnostic launch: reprocess finished")
+            } catch {
+                log.error("diagnostic launch: reprocess failed")
+            }
+        }
+        // Give the root view a moment to restore its own navigation first, so it does not replace this one.
+        try? await Task.sleep(for: .seconds(1))
+        appState.activeTab = .home
+        router.homePath = [.meetingDetail(id: id)]
+    }
+}
