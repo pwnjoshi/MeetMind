@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 381 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 383 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -760,7 +760,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 381 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 10 files, 80 functions
+### `MeetMind/Services/Vidur/` — 12 files, 80 functions
 
 - **AppleIntelligenceAnswerer.swift** (52 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
@@ -768,12 +768,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 381 Swift 
   functions: `assistantContext`, `isMine`, `start`, `pendingCompletion`, `prepare`, `defaultMeeting`, `resolveMeeting`, `perform`, `describe`, `recurrence`, `matchSpeaker`, `schedule`, `fetchMeeting`, `addAction`, `complete`, `setImportant`, `startRecording`
 - **VidurAnswerService.swift** (164 lines) · types: `VidurSourceTurn`, `VidurSourceMeeting`, `VidurCitation`, `VidurTimecode`, `VidurAnswerKind`, `VidurAnswer`, `VidurAnswerService`
   functions: `make`, `string`, `withNotice`, `isModelInstalled`
+- **VidurContextSnippets.swift** (190 lines) · types: `VidurContextSnippet`, `Kind`, `VidurSnippetBuilder`
+  functions: `pinned`, `displayName`, `clip`, `dateFormatter`, `dateText`, `minutes`, `add`, `transcript`, `corpus`
 - **VidurFastAnswerer.swift** (31 lines) · types: `VidurFastAnswerer`
   functions: `bestSentence`
 - **VidurGroundedAnswer.swift** (111 lines) · types: `VidurDeepAnswerSetting`, `VidurGroundingError`, `VidurGroundedAnswerBuilder`, `VidurDeadline`, `Gate`
   functions: `citation`, `build`, `add`, `claim`, `run`
-- **VidurGroundedRetrieval.swift** (467 lines) · types: `VidurContextSnippet`, `Kind`, `VidurSnippetBuilder`, `VidurTransliteration`, `VidurGroundedRetriever`, `SynonymGroup`, `NameIndex`
-  functions: `pinned`, `displayName`, `clip`, `dateFormatter`, `dateText`, `minutes`, `add`, `transcript`, `corpus`, `skeleton`, `push`, `isDevanagari`, `terms`, `key`, `keys`, `retrievalQuery`, `select`, `take`
+- **VidurGroundedRetriever.swift** (210 lines) · types: `VidurGroundedRetriever`, `SynonymGroup`, `NameIndex`
+  functions: `terms`, `key`, `keys`, `retrievalQuery`, `select`, `take`
 - **VidurLatencyProbe.swift** (40 lines) · types: `VidurLatencyProbe`
   functions: `tierName`, `elapsedMs`, `observe`
 - **VidurRecordAdapter.swift** (45 lines) · types: `VidurRecordAdapter`
@@ -782,6 +784,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 381 Swift 
   functions: `make`, `checkpointTurn`, `line`, `merged`, `cleanAgendaLine`, `locate`, `parseEvidence`, `durationText`
 - **VidurTieredAnswerService.swift** (528 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`, `VidurTieredAnswerService`, `Searched`
   functions: `withScopeNote`, `shouldEmit`, `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
+- **VidurTransliteration.swift** (66 lines) · types: `VidurTransliteration`
+  functions: `skeleton`, `push`, `isDevanagari`
 
 ### `MeetMind/ViewModels/` — 9 files, 164 functions
 
