@@ -548,7 +548,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **OfflineAnalysisBackgroundScheduler.swift** (273 lines) · types: `OfflineAnalysisBackgroundScheduler`
   functions: `useApplicationContainer`, `stage`, `isRunning`, `status`, `scheduleInitialSetup`, `register`, `schedule`, `remove`, `submit`, `queuedJobsRequireNetwork`, `handle`, `legacyMeetingIDs`, `importLegacyQueueIfNeeded`, `persistSchedulerFailure`, `refreshCache`, `postCompletionNotification`
 
-### `MeetMind/Services/Calendar/` — 6 files, 37 functions
+### `MeetMind/Services/Calendar/` — 7 files, 45 functions
 
 - **AppleCalendarService.swift** (107 lines) · types: `CalendarAccess`, `CalendarServiceError`, `CalendarServicing`, `AppleCalendarService`
   functions: `requestFullAccess`, `upsertEvent`
@@ -562,6 +562,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `removeStaleOccurrence`
 - **PlannedAgenda.swift** (62 lines) · types: `PlannedAgenda`
   functions: `planned`, `derivedAgenda`, `isCopiedFromSeries`, `repairCopiedAgendas`, `normalized`
+- **SeriesDiff.swift** (245 lines) · types: `SeriesActionSnapshot`, `SeriesMeetingSnapshot`, `SeriesDiffEntry`, `SeriesDiff`, `SeriesDiffEngine`
+  functions: `make`, `normalize`, `agendaItems`, `compare`, `entry`, `present`, `unique`, `uniqueActions`
 
 ### `MeetMind/Services/Connectivity/` — 1 files, 2 functions
 
@@ -580,42 +582,35 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **EvaluationRunner.swift** (186 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
 
-### `MeetMind/Services/Export/` — 9 files, 88 functions
+### `MeetMind/Services/Export/` — 2 files, 16 functions
 
 - **ExportService.swift** (260 lines) · types: `DocumentSnapshot`, `Section`, `Action`, `TranscriptLine`, `ExportService`
   functions: `make`, `withoutTranscript`, `currentRecord`, `generatePDFReport`, `renderPDF`, `startNewPage`, `drawSection`, `generateMarkdown`, `generatePlainText`
 - **ExportServiceProtocol.swift** (31 lines) · types: `ExportError`, `ExportServiceProtocol`
   functions: `generatePDFReport`, `generateMarkdown`, `generatePlainText`
-- **MeetingMinutesContent.swift** (261 lines) · types: `OpenIssueDetector`, `MeetingMinutesContent`, `Person`, `Decision`, `ActionLine`, `Suggestion`
-  functions: `isOpenIssue`, `partition`, `explicitOpenIssues`, `collect`, `uniqueTrimmed`, `containsWholePhrase`, `make`, `decisionLine`, `readableSummary`, `clean`
-- **MeetingPeopleEditor.swift** (428 lines) · types: `MeetingVoiceRow`, `MeetingPeopleError`, `MeetingPeopleEditor`
-  functions: `voices`, `assign`, `rename`, `keepUnknown`, `merge`, `normalizedName`, `sameName`, `optionalText`, `isGenericVoice`, `richness`, `candidates`, `knownSpeaker`, `existingOrNewSpeaker`, `ownerChoices`, `addAttendee`, `addNewAttendee`, `canRemove`, `removeAttendee`, `updatePerson`, `isAbsent`, `setAbsent`, `moveSegments`, `repointActions`, `replaceTranscript`, `speakerForLabel`, `findPerson`, `retireIfUnused`
-- **MeetingRecordEditor.swift** (243 lines) · types: `MeetingRecordEditError`, `DecisionEdit`, `MeetingRecordEditor`
-  functions: `addDecision`, `updateDecision`, `setDecider`, `deleteDecision`, `applyDecisionEdits`, `commitDecisions`, `addAction`, `updateAction`, `setCompleted`, `deleteAction`, `acceptSuggestion`, `discardSuggestion`
-- **MeetingRecordStore.swift** (237 lines) · types: `SharedMinutesRecipient`, `SharedMinutesEntry`, `Channel`, `VoiceAssignment`, `MeetingRecordData`, `CodingKeys`, `MeetingRecordFormatting`, `MeetingRecordStore`
-  functions: `receivesMinutes`, `decider`, `setDecider`, `removeDecision`, `remapDeciders`, `firstName`, `joinedNames`, `defaultFileURL`, `record`, `update`, `remove`, `eraseAll`, `persist`
-- **MeetingSpeakerNames.swift** (43 lines) · types: `MeetingSpeakerNames`
-  functions: `name`
-- **MeetingVoiceSamples.swift** (115 lines) · types: `MeetingVoiceSample`, `MeetingVoiceStats`, `MeetingVoiceSamples`
-  functions: `samples`, `stats`, `longest`
-- **MoMEditor.swift** (84 lines) · types: `MoMEditor`, `MoMEditError`
-  functions: `edit`, `sign`, `clearSignature`, `dismissMention`, `addMention`
 
 ### `MeetMind/Services/Integration/` — 1 files, 4 functions
 
 - **RemindersSyncServiceProtocol.swift** (85 lines) · types: `RemindersAuthorizationStatus`, `RemindersSyncServiceProtocol`, `SystemRemindersSyncService`
   functions: `requestAuthorization`, `syncActionItems`
 
-### `MeetMind/Services/LocalInbox/` — 3 files, 33 functions
+### `MeetMind/Services/LocalInbox/` — 2 files, 12 functions
 
-- **LocalDataEraser.swift** (595 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`, `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
-  functions: `remove`, `eraseAll`, `live`, `meetingDirectories`, `meetingFiles`, `deleteMeeting`, `resumePendingDeletionIfNeeded`, `makeJournal`, `execute`, `attempt`, `deleteMeetings`, `deleteAllSwiftData`, `verify`, `write`, `enumeratedLoosePrivateFiles`, `regularFiles`, `isOwned`, `uniqueOwned`, `unique`, `deduplicated`
 - **LocalInbox.swift** (192 lines) · types: `LocalInboxKind`, `LocalInboxItem`, `LocalInboxMeetingInput`, `LocalInboxTaskInput`, `LocalInboxBuilder`, `LocalInboxReadStore`
   functions: `items`, `markRead`, `markAllRead`, `unreadCount`, `reset`, `remove`
 - **LocalRecordingStorage.swift** (72 lines) · types: `LocalRecordingFile`, `LocalRecordingStorage`
   functions: `fileSize`, `totalBytes`, `newestFirst`, `formatted`, `removeAudioFiles`
 
-### `MeetMind/Services/MinutesStudio/` — 10 files, 78 functions
+### `MeetMind/Services/MeetingRecord/` — 3 files, 35 functions
+
+- **MeetingMinutesContent.swift** (261 lines) · types: `OpenIssueDetector`, `MeetingMinutesContent`, `Person`, `Decision`, `ActionLine`, `Suggestion`
+  functions: `isOpenIssue`, `partition`, `explicitOpenIssues`, `collect`, `uniqueTrimmed`, `containsWholePhrase`, `make`, `decisionLine`, `readableSummary`, `clean`
+- **MeetingRecordEditor.swift** (243 lines) · types: `MeetingRecordEditError`, `DecisionEdit`, `MeetingRecordEditor`
+  functions: `addDecision`, `updateDecision`, `setDecider`, `deleteDecision`, `applyDecisionEdits`, `commitDecisions`, `addAction`, `updateAction`, `setCompleted`, `deleteAction`, `acceptSuggestion`, `discardSuggestion`
+- **MeetingRecordStore.swift** (237 lines) · types: `SharedMinutesRecipient`, `SharedMinutesEntry`, `Channel`, `VoiceAssignment`, `MeetingRecordData`, `CodingKeys`, `MeetingRecordFormatting`, `MeetingRecordStore`
+  functions: `receivesMinutes`, `decider`, `setDecider`, `removeDecision`, `remapDeciders`, `firstName`, `joinedNames`, `defaultFileURL`, `record`, `update`, `remove`, `eraseAll`, `persist`
+
+### `MeetMind/Services/MinutesStudio/` — 4 files, 42 functions
 
 - **MinutesDocumentBuilder.swift** (299 lines) · types: `MinutesParticipant`, `MinutesActionLine`, `MinutesMeetingSnapshot`, `MinutesDocument`, `BlockStyle`, `Block`, `MinutesDocumentBuilder`
   functions: `make`, `status`, `confirmedCount`, `absentIDs`, `headerLines`, `dateLine`, `shortDate`, `build`, `block`, `statusFor`
@@ -625,8 +620,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `preferred`, `standard`, `isEnabled`, `setEnabled`, `applyTemplate`
 - **MinutesStudioStore.swift** (292 lines) · types: `MinutesStudioError`, `MinutesStudioStore`
   functions: `templateFileURL`, `letterheadFileURL`, `config`, `save`, `remove`, `eraseAll`, `template`, `letterhead`, `templateName`, `letterheadName`, `saveCurrentSetup`, `importTemplatePDF`, `deleteTemplate`, `addLetterhead`, `deleteLetterhead`, `cleanName`, `copyIn`, `persistLibrary`, `persistConfigs`, `readThrowing`, `write`, `writeThrowing`
+
+### `MeetMind/Services/MoM/` — 7 files, 41 functions
+
 - **MoMDocument.swift** (357 lines) · types: `MoMStatusKind`, `MoMDocumentModel`, `PersonRow`, `ActionRow`, `PreviousMinutes`, `SignOff`, `MoMDocumentBuilder`
   functions: `longDate`, `ordinal`, `seriesMeetings`, `build`, `current`
+- **MoMEditor.swift** (84 lines) · types: `MoMEditor`, `MoMEditError`
+  functions: `edit`, `sign`, `clearSignature`, `dismissMention`, `addMention`
 - **MoMModels.swift** (381 lines) · types: `MoMOutcomeKind`, `MoMTopic`, `MoMSuggestedAttendee`, `MoMNextMeetingHint`, `MoMEngineFields`, `MoMStyle`, `MoMReference`, `MoMSignedVersion`, `MoMSidecar`, `CodingKeys`, `MoMTopicResolver`
   functions: `isGenericSpeakerLabel`, `parse`, `parseTopic`, `seconds`, `parseNextMeeting`, `initials`, `format`, `resolve`
 - **MoMPDFRenderer.swift** (178 lines) · types: `MoMPDFRenderer`
@@ -638,14 +638,20 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **TextLineDiff.swift** (74 lines) · types: `TextLineDiff`, `Change`, `Hunk`
   functions: `changes`, `hunks`, `lines`
 
-### `MeetMind/Services/People/` — 3 files, 28 functions
+### `MeetMind/Services/People/` — 6 files, 60 functions
 
 - **MeetingAttendance.swift** (143 lines) · types: `MeetingAttendance`, `MeetingAttendanceBook`, `MeetingAttendanceError`
   functions: `status`, `set`, `summary`
 - **MeetingPeopleEditor+Corrections.swift** (240 lines) · types: `MeetingPersonOwnership`
   functions: `segments`, `talkTime`, `voiceRow`, `ownership`, `assignmentEffects`, `split`, `removeVoice`, `redactLines`, `reassignWork`, `renameInThisMeeting`, `setReceivesMinutes`, `logChange`
+- **MeetingPeopleEditor.swift** (428 lines) · types: `MeetingVoiceRow`, `MeetingPeopleError`, `MeetingPeopleEditor`
+  functions: `voices`, `assign`, `rename`, `keepUnknown`, `merge`, `normalizedName`, `sameName`, `optionalText`, `isGenericVoice`, `richness`, `candidates`, `knownSpeaker`, `existingOrNewSpeaker`, `ownerChoices`, `addAttendee`, `addNewAttendee`, `canRemove`, `removeAttendee`, `updatePerson`, `isAbsent`, `setAbsent`, `moveSegments`, `repointActions`, `replaceTranscript`, `speakerForLabel`, `findPerson`, `retireIfUnused`
+- **MeetingSpeakerNames.swift** (43 lines) · types: `MeetingSpeakerNames`
+  functions: `name`
 - **MeetingVoiceChecks.swift** (168 lines) · types: `MeetingVoiceChecks`, `AnsweredByOther`, `Line`, `MeetingReplyDismissals`
   functions: `answeredByOther`, `mentions`, `addressedName`, `vocative`, `suggestedName`, `firstName`, `key`, `isDismissed`, `dismiss`, `restore`, `remove`, `eraseAll`
+- **MeetingVoiceSamples.swift** (115 lines) · types: `MeetingVoiceSample`, `MeetingVoiceStats`, `MeetingVoiceSamples`
+  functions: `samples`, `stats`, `longest`
 
 ### `MeetMind/Services/Permissions/` — 3 files, 10 functions
 
@@ -656,14 +662,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **SystemPermissionsService.swift** (150 lines) · types: `SystemPermissionsService`
   functions: `status`, `requestPermission`, `requestAllPermissions`
 
-### `MeetMind/Services/Persistence/` — 2 files, 6 functions
+### `MeetMind/Services/Persistence/` — 3 files, 27 functions
 
+- **LocalDataEraser.swift** (595 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`, `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
+  functions: `remove`, `eraseAll`, `live`, `meetingDirectories`, `meetingFiles`, `deleteMeeting`, `resumePendingDeletionIfNeeded`, `makeJournal`, `execute`, `attempt`, `deleteMeetings`, `deleteAllSwiftData`, `verify`, `write`, `enumeratedLoosePrivateFiles`, `regularFiles`, `isOwned`, `uniqueOwned`, `unique`, `deduplicated`
 - **ModelContainerFactory.swift** (68 lines) · types: `SchemaV1`, `MeetMindMigrationPlan`, `ModelContainerFactory`
   functions: `createInMemoryContainer`, `createProductionContainer`
 - **ModelContextSaving.swift** (62 lines) · types: `PersistenceLog`, `SaveFailureAlert`
   functions: `saveLogged`, `saveUserEdit`, `saveFailed`, `present`
 
-### `MeetMind/Services/Preferences/` — 5 files, 19 functions
+### `MeetMind/Services/Preferences/` — 6 files, 22 functions
 
 - **HindiScriptPreference.swift** (48 lines) · types: `HindiScriptStyle`, `HindiScriptPreference`
   functions: `current`, `set`, `display`
@@ -675,6 +683,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `load`, `save`, `remove`, `eraseAll`
 - **VidurPreferences.swift** (144 lines) · types: `VidurAnswerLength`, `VidurSearchScope`, `VidurHistoryEntry`, `VidurPreferences`, `Key`
   functions: `record`, `history`, `clearHistory`, `remove`, `eraseAll`, `persistHistory`
+- **VoiceMemoryPreferences.swift** (30 lines) · types: `VoiceMemoryPreferences`, `State`
+  functions: `state`, `set`, `isOn`
 
 ### `MeetMind/Services/RecordingRecovery/` — 2 files, 35 functions
 
@@ -683,8 +693,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **RecordingTakeJournal.swift** (367 lines) · types: `RecordingTakeState`, `RecordingTakeJournal`, `RecordingRecoveryError`, `RecordingTakeJournalStore`
   functions: `live`, `journalURL`, `relativeAudioPath`, `audioURL`, `createBeforeRecording`, `load`, `loadAll`, `transition`, `updateDurationIfNeeded`, `recordFailure`, `remove`, `removeAll`, `assertDestinationAvailable`, `quarantineInvalidAudio`, `deleteAudioAndJournal`, `inspectExisting`, `decode`, `write`, `createProtectedDirectory`, `canTransition`, `isSafeRelativePath`, `validationCode`
 
-### `MeetMind/Services/Review/` — 1 files, 10 functions
+### `MeetMind/Services/Review/` — 2 files, 19 functions
 
+- **MinutesApproval.swift** (211 lines) · types: `ApprovalChecklistInput`, `ApprovalCheck`, `Kind`, `ApprovalChecklist`, `MinutesApprovalText`, `MinutesApprovalRecord`, `Channel`, `MinutesApprovalStore`
+  functions: `make`, `evaluate`, `versionTag`, `defaultURL`, `records`, `add`, `remove`, `eraseAll`, `persist`
 - **ReviewStateStore.swift** (175 lines) · types: `ReviewStateRecord`, `ReviewStateStoreError`, `ReviewStateStore`, `Envelope`
   functions: `acknowledgements`, `defaultFileURL`, `record`, `setAcknowledgement`, `finalize`, `bootstrapFinalization`, `remove`, `eraseAll`, `update`, `persist`
 
@@ -696,12 +708,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `bytes`, `timecode`, `clock`, `wholeSeconds`
 - **PersistenceKeys.swift** (53 lines) · types: `PersistenceKeys`
 
-### `MeetMind/Services/Speakers/` — 3 files, 27 functions
+### `MeetMind/Services/Speakers/` — 2 files, 24 functions
 
 - **SpeakerVoiceNaming.swift** (168 lines) · types: `SpeakerVoiceNaming`
   functions: `apply`, `learn`, `match`, `person`, `sameVoices`, `currentUser`, `enrollSamples`, `withoutVoiceEmbeddings`
-- **VoiceMemoryPreferences.swift** (30 lines) · types: `VoiceMemoryPreferences`, `State`
-  functions: `state`, `set`, `isOn`
 - **VoiceProfileStore.swift** (196 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
   functions: `storeURL`, `defaultFileURL`, `profiles`, `profile`, `learn`, `record`, `setRecord`, `removeMeeting`, `hasMeeting`, `rememberedPersonIDs`, `meetingCount`, `forget`, `forgetAllVoices`, `eraseAll`, `locked`, `persist`
 
@@ -737,14 +747,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 12 files, 97 functions
+### `MeetMind/Services/Vidur/` — 10 files, 80 functions
 
 - **AppleIntelligenceAnswerer.swift** (52 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
-- **MinutesApproval.swift** (211 lines) · types: `ApprovalChecklistInput`, `ApprovalCheck`, `Kind`, `ApprovalChecklist`, `MinutesApprovalText`, `MinutesApprovalRecord`, `Channel`, `MinutesApprovalStore`
-  functions: `make`, `evaluate`, `versionTag`, `defaultURL`, `records`, `add`, `remove`, `eraseAll`, `persist`
-- **SeriesDiff.swift** (245 lines) · types: `SeriesActionSnapshot`, `SeriesMeetingSnapshot`, `SeriesDiffEntry`, `SeriesDiff`, `SeriesDiffEngine`
-  functions: `make`, `normalize`, `agendaItems`, `compare`, `entry`, `present`, `unique`, `uniqueActions`
 - **VidurActions.swift** (345 lines) · types: `VidurPendingAction`, `Kind`, `VidurPendingState`, `VidurPrepared`, `VidurActionResult`, `VidurActions`
   functions: `assistantContext`, `isMine`, `start`, `pendingCompletion`, `prepare`, `defaultMeeting`, `resolveMeeting`, `perform`, `describe`, `recurrence`, `matchSpeaker`, `schedule`, `fetchMeeting`, `addAction`, `complete`, `setImportant`, `startRecording`
 - **VidurAnswerService.swift** (164 lines) · types: `VidurSourceTurn`, `VidurSourceMeeting`, `VidurCitation`, `VidurTimecode`, `VidurAnswerKind`, `VidurAnswer`, `VidurAnswerService`
