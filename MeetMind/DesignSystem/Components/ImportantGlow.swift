@@ -7,6 +7,7 @@ import SwiftUI
 // derived from the timeline date, so the only per-frame state is that angle. Reduce Motion
 // renders the same gradient without rotation.
 
+/// Gradient colours and rotation speed shared by the Important glow and badge star.
 enum ImportantGlowPalette {
     /// Blue, purple, pink, orange and a little cyan, closed back to blue so the loop is seamless.
     static let colors: [Color] = [
@@ -49,6 +50,7 @@ private struct ImportantAngleReader<Content: View>: View {
     }
 }
 
+/// Draws the rotating gradient stroke and soft outer glow; apply it with `importantGlowBorder(_:cornerRadius:)`.
 struct ImportantGlowBorder: ViewModifier {
     let isActive: Bool
     let cornerRadius: CGFloat
@@ -120,6 +122,7 @@ extension View {
 
 /// Small star (and optional "Important" label) shown on Important meetings.
 struct ImportantBadge: View {
+    /// Colour treatment of the badge for the surface it sits on.
     enum Style {
         /// Gradient star and label on a light surface.
         case standard

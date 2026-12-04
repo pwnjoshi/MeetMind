@@ -1,5 +1,6 @@
 import Foundation
 
+/// Stored status of a meeting (scheduled, recording, processing, completed, archived) with its label, colour and icon.
 public enum MeetingStatus: String, Codable, CaseIterable, Sendable {
     case scheduled = "scheduled"
     case recording = "recording"
@@ -37,7 +38,7 @@ public enum MeetingStatus: String, Codable, CaseIterable, Sendable {
         }
     }
 
-    /// State machine transition invariants (validates scenario S24)
+    /// Whether the status may change to `next`; keeping the same status is always allowed.
     public func canTransition(to next: MeetingStatus) -> Bool {
         switch (self, next) {
         case (.scheduled, .recording), (.scheduled, .processing), (.scheduled, .archived):

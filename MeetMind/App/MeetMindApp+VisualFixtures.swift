@@ -4,6 +4,7 @@ import SwiftData
 #if targetEnvironment(simulator)
 /// Simulator-only screens filled with sample data, opened by `--ui-*` launch arguments for screenshots.
 extension MeetMindApp {
+    /// In-memory store, settings and defaults behind the profile screenshot screen.
     struct ProfileVisualFixture {
         let store: ModelContainer
         let settings: SettingsViewModel
@@ -95,6 +96,7 @@ extension MeetMindApp {
         return store
     }
 
+    /// Which stage the sample meeting is shown in: speaker review, draft minutes or finalized minutes.
     enum MeetingFixtureState: Hashable { case review, draft, finalized }
 
     @MainActor static var fixtureStores: [MeetingFixtureState: (ModelContainer, UUID)] = [:]

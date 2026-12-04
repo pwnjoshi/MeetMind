@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// MeetMind Authoritative Design System Theme Tokens
-/// Extracted directly from Figma Specification (Node 8:2)
+/// Design tokens for the app's colours.
 public enum Theme {
     
     // MARK: - Brand Core Colors
+    /// Named colours used across the app, most of them adapting to Light and Dark Mode.
     public struct Colors {
         public static let manentAccent = Color(uiColor: UIColor { traits in
             if traits.userInterfaceStyle == .dark {

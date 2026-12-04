@@ -2,6 +2,7 @@ import Foundation
 import SwiftData
 
 // MARK: - Action Priority
+/// How urgent an action item is, from low to urgent, with its label, colour and icon.
 public enum ActionPriority: String, Codable, CaseIterable, Comparable, Sendable {
     case low = "low"
     case medium = "medium"
@@ -52,6 +53,7 @@ public enum ActionPriority: String, Codable, CaseIterable, Comparable, Sendable 
 public typealias ActionItemPriority = ActionPriority
 
 // MARK: - Action Item SwiftData Entity
+/// A task from a meeting: title, priority, due date, assignee and completion, plus the evidence it came from.
 @Model
 public final class ActionItem: Identifiable {
     @Attribute(.unique) public var id: UUID

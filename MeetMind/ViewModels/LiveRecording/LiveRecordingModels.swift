@@ -86,6 +86,7 @@ public struct PhotoAttachmentItem: Identifiable, Sendable, Equatable {
 /// One note or photo captured during the current recording, shown in the live
 /// "Notes & photos" list. `id` matches the persisted `Note.id`.
 public struct LiveCaptureItem: Identifiable, Sendable, Equatable {
+    /// Whether the item is a typed note or a photo.
     public enum Kind: Sendable, Equatable { case note, photo }
     public let id: UUID
     public let kind: Kind
@@ -115,6 +116,7 @@ public protocol RecordingMeetingSaving: AnyObject {
     func saveRecording(meeting: Meeting, audioURL: URL, duration: TimeInterval) throws
 }
 
+/// Failure to save the meeting record after recording; the audio file itself is kept.
 public enum RecordingSaveError: LocalizedError {
     case persistenceFailed(String)
 

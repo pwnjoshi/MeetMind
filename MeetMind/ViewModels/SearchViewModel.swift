@@ -61,7 +61,7 @@ public struct SearchResultItem: Identifiable, Sendable, Equatable {
     }
 }
 
-/// The four segments shown by the Search screen (Figma: All, Meetings, Transcripts, Actions).
+/// The four segments shown by the Search screen (All, Meetings, Transcripts, Actions).
 public enum SearchPresentedScope: String, CaseIterable, Identifiable, Sendable {
     case all, meetings, transcripts, actions
 
@@ -86,6 +86,7 @@ public enum SearchPresentedScope: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// A ready-made query offered on the empty Search screen.
 public enum SearchSuggestion: String, Sendable, Equatable {
     case decisionsThisWeek
     case actionsAssignedToMe

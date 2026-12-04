@@ -1,5 +1,6 @@
 import Foundation
 
+/// Errors from meeting edits: a disallowed status change, a missing meeting, an empty title or a bad duration.
 public enum MeetingError: LocalizedError, Sendable, Equatable {
     case invalidStateTransition(from: MeetingStatus, to: MeetingStatus)
     case meetingNotFound

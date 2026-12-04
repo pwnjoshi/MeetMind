@@ -1,6 +1,7 @@
 import SwiftUI
 
 // MARK: - Primary Button
+/// Full-width filled button with optional icon; shows a spinner while loading and dims when disabled.
 public struct PrimaryButton: View {
     public let title: String
     public var icon: String? = nil
@@ -49,6 +50,7 @@ public struct PrimaryButton: View {
 }
 
 // MARK: - Ghost Button
+/// Borderless text button with an optional icon, for secondary actions.
 public struct GhostButton: View {
     public let title: String
     public var icon: String? = nil

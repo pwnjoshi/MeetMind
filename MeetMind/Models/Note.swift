@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// A note or bookmark taken during a meeting, stamped with its time in the recording.
 @Model
 public final class Note: Identifiable {
     @Attribute(.unique) public var id: UUID

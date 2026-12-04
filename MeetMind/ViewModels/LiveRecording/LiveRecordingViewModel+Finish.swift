@@ -8,7 +8,7 @@ extension LiveRecordingViewModel {
         return elapsedDuration < seconds
     }
     
-    /// Recordings shorter than this rarely make useful minutes (Figma R10 · Very short recording).
+    /// Recordings shorter than this rarely make useful minutes.
     public static let shortRecordingLimit: TimeInterval = 60
 
     /// Shows the short-recording choice (keep as a voice note, delete, keep recording) when the take is

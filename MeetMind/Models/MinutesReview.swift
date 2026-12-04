@@ -1,11 +1,13 @@
 import Foundation
 
+/// What the minutes were written from: a transcript, typed notes, or nothing yet.
 public enum MinutesSourceKind: String, Codable, Sendable {
     case transcript
     case typedNotes
     case missing
 }
 
+/// A checklist confirmation the person has given, e.g. agenda reviewed or no decisions made.
 public enum ReviewAcknowledgement: String, Codable, CaseIterable, Sendable {
     case acceptUnknownVoices
     case reviewedAgenda
@@ -16,6 +18,7 @@ public enum ReviewAcknowledgement: String, Codable, CaseIterable, Sendable {
     case acceptNoDecisions
 }
 
+/// One row of the review checklist that must be complete before minutes can be finalized.
 public enum MinutesReviewItem: String, Codable, CaseIterable, Identifiable, Sendable {
     case source
     case speakers
@@ -27,6 +30,7 @@ public enum MinutesReviewItem: String, Codable, CaseIterable, Identifiable, Send
     public var id: String { rawValue }
 }
 
+/// A checklist row's title, explanatory detail and whether it is complete.
 public struct MinutesReviewCheck: Identifiable, Sendable, Equatable {
     public var id: MinutesReviewItem { item }
     public let item: MinutesReviewItem
@@ -35,6 +39,7 @@ public struct MinutesReviewCheck: Identifiable, Sendable, Equatable {
     public let isComplete: Bool
 }
 
+/// The review checklist for a meeting's minutes, built from its content and the acknowledgements given.
 public struct MinutesReviewChecklist: Sendable, Equatable {
     public let checks: [MinutesReviewCheck]
     public var canFinalize: Bool { checks.allSatisfy(\.isComplete) }
@@ -76,6 +81,7 @@ public struct MinutesReviewChecklist: Sendable, Equatable {
 public struct MinutesReviewContentSnapshot: Codable, Sendable, Equatable {
     public static let typedNotesModelVersion = "Typed-Notes-v1"
 
+    /// One transcript segment: start time in milliseconds, speaker name and text.
     public struct TranscriptLine: Codable, Sendable, Equatable {
         public let startMilliseconds: Int64
         public let speaker: String
@@ -87,6 +93,7 @@ public struct MinutesReviewContentSnapshot: Codable, Sendable, Equatable {
             self.text = text
         }
     }
+    /// One typed note with its timestamp in milliseconds.
     public struct NoteLine: Codable, Sendable, Equatable {
         public let timestampMilliseconds: Int64
         public let text: String
@@ -96,6 +103,7 @@ public struct MinutesReviewContentSnapshot: Codable, Sendable, Equatable {
             self.text = text
         }
     }
+    /// One action item: title, owner, due date in milliseconds since 1970 and completion.
     public struct ActionLine: Codable, Sendable, Equatable {
         public let id: String
         public let title: String
@@ -234,7 +242,9 @@ public struct MinutesReviewContentSnapshot: Codable, Sendable, Equatable {
     }
 }
 
+/// The reviewed content hashed for the fingerprint; action IDs are left out so only material edits count.
 private struct MinutesFingerprintPayload: Codable {
+    /// An action item without its ID.
     struct Action: Codable {
         let title: String
         let owner: String

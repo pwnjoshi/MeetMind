@@ -55,6 +55,7 @@ public struct UserProfile: Codable, Sendable, Equatable {
 
     // Old local-only profiles predate `avatarImageData`; decode them without
     // discarding a user's saved name, role, or voice reference during upgrade.
+    /// Keys of the saved profile JSON.
     private enum CodingKeys: String, CodingKey {
         case name, email, role, avatarColorHex, avatarImageData, voiceProfileURL, isCalendarSyncEnabled
     }

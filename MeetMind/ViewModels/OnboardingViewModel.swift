@@ -117,7 +117,7 @@ public final class OnboardingViewModel {
         if currentSlideIndex < totalSlides - 1 {
             currentSlideIndex += 1
         } else {
-            // The next screen preserves the Figma sign-in composition but offers
+            // The next screen keeps the sign-in layout but offers
             // only local entry; profile details remain editable from Settings.
             currentStage = .verifyEmail
         }

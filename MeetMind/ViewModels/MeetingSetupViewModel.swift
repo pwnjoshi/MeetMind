@@ -25,7 +25,7 @@ public final class MeetingSetupViewModel {
     public var followsUpOn: Meeting?
     /// "Important" in the UI. Saved in `Meeting.isFavorite`.
     public var isImportant: Bool = false
-    // MARK: Preparation (Figma section 03)
+    // MARK: Preparation
     public var variant: MeetingPrepVariant = .newMeeting
     /// Repeat choice; nil means Never.
     public var recurrence: MeetingRecurrence?

@@ -4,6 +4,7 @@ import Observation
 import AVFoundation
 import OfflineEngineKit
 
+/// Overall bytes downloaded across the needed models, plus the model currently downloading and its fraction.
 public struct ModelDownloadProgress: Sendable, Equatable {
     public let downloadedBytes: Int64
     public let totalBytes: Int64

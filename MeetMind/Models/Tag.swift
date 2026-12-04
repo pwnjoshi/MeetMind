@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// A coloured label with a unique name that can be attached to many meetings.
 @Model
 public final class Tag: Identifiable {
     @Attribute(.unique) public var id: UUID

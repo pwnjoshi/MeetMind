@@ -1,6 +1,7 @@
 import SwiftUI
 
 // MARK: - Status Badge
+/// Small capsule with an icon and a meeting status word, coloured by status unless a colour is given.
 public struct StatusBadge: View {
     public let statusText: String
     public let statusColor: Color?

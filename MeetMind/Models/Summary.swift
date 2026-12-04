@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// A meeting's generated minutes text: executive summary, key points and decisions, and the model that wrote it.
 @Model
 public final class Summary: Identifiable {
     @Attribute(.unique) public var id: UUID

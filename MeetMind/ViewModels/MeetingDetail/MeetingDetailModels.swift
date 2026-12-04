@@ -3,7 +3,7 @@ import SwiftData
 import Observation
 import OfflineEngineKit
 
-/// Segmented tabs available in the meeting detail cockpit
+/// Segmented tabs available on the meeting detail screen
 public enum MeetingDetailTab: String, CaseIterable, Sendable {
     case summary = "summary"
     case transcript = "transcript"
@@ -20,7 +20,7 @@ public enum MeetingDetailTab: String, CaseIterable, Sendable {
     }
 }
 
-/// Toolbar actions menu options in meeting cockpit
+/// Toolbar actions menu options on the meeting detail screen
 public enum MeetingDetailAction: String, CaseIterable, Sendable {
     case exportMinutes = "exportMinutes"
     case share = "share"

@@ -3,6 +3,7 @@ import SwiftData
 import OfflineEngineKit
 
 // MARK: - Meeting SwiftData Entity
+/// A recorded or scheduled meeting with its audio, transcript, speakers, minutes, notes and action items.
 @Model
 public final class Meeting: Identifiable {
     @Attribute(.unique) public var id: UUID

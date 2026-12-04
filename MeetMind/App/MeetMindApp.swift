@@ -6,6 +6,7 @@ import UIKit
 import UserNotifications
 import OfflineEngineKit
 
+/// App entry point: opens the SwiftData store, runs startup recovery and hosts the root view.
 @main
 struct MeetMindApp: App {
     @UIApplicationDelegateAdaptor(MeetMindAppDelegate.self) private var appDelegate

@@ -26,7 +26,7 @@ public enum SetupOption: String, CaseIterable, Sendable {
     }
 }
 
-/// Which Figma layout the schedule form uses.
+/// Which layout the schedule form uses: a new meeting or a follow-up to an earlier one.
 public enum MeetingPrepVariant: String, Sendable {
     case newMeeting
     case followUp

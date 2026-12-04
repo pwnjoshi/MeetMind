@@ -1,6 +1,7 @@
 import Foundation
 
 // MARK: - Meeting Filter Options
+/// Quick filters for the meeting list (today, this week, with actions, Important) and their matching rule.
 public enum MeetingFilter: String, Codable, CaseIterable, Sendable {
     case all = "all"
     case today = "today"
@@ -49,6 +50,7 @@ public enum MeetingFilter: String, Codable, CaseIterable, Sendable {
 }
 
 // MARK: - Action Item Filter Options
+/// Filters for the action item list; `urgent` matches open items of high or urgent priority.
 public enum ActionItemFilter: String, Codable, CaseIterable, Sendable {
     case all = "all"
     case pending = "pending"
@@ -75,6 +77,7 @@ public enum ActionItemFilter: String, Codable, CaseIterable, Sendable {
 }
 
 // MARK: - Search Scope Options
+/// Which part of a meeting a search looks in: titles, transcripts, summaries, actions or notes.
 public enum SearchScope: String, Codable, CaseIterable, Sendable {
     case all = "all"
     case titles = "titles"

@@ -2,6 +2,7 @@ import Foundation
 import SwiftData
 import OfflineEngineKit
 
+/// A task proposed by offline analysis that the person has not yet accepted or dismissed.
 public struct MeetingTaskSuggestion: Identifiable {
     public let id: String
     public let task: SuggestedTask

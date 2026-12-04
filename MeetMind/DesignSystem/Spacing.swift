@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Spacing scale in points, plus the shared corner radii and card shadow.
 public enum Spacing {
     /// 2pt - micro gap, badge inner spacing
     public static let xxs: CGFloat = 2
@@ -20,6 +21,7 @@ public enum Spacing {
     public static let xl: CGFloat = 24
     
     // MARK: - Corner Radii
+    /// Corner radius scale, from small badges up to sheets and pill capsules.
     public struct Radius {
         /// 6pt - tiny badges and tags
         public static let sm: CGFloat = 6
@@ -38,6 +40,7 @@ public enum Spacing {
     }
     
     // MARK: - Shadows & Elevation
+    /// Named shadows; `card` is the soft shadow under raised cards.
     public struct Elevation {
         public static let card = ShadowConfig(
             color: Color.black.opacity(0.06),
@@ -48,6 +51,7 @@ public enum Spacing {
     }
 }
 
+/// Colour, blur radius and offset of one shadow; apply it with `.applyShadow(_:)`.
 public struct ShadowConfig: Sendable {
     public let color: Color
     public let radius: CGFloat

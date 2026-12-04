@@ -52,6 +52,7 @@ struct MailComposeView: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: MFMailComposeViewController, context: Context) {}
 
+    /// Mail composer delegate that forwards the result to `onFinish` on the main actor.
     final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
         let onFinish: @MainActor (MFMailComposeResult, Error?) -> Void
 

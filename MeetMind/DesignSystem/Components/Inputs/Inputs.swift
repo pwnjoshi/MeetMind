@@ -1,6 +1,7 @@
 import SwiftUI
 
 // MARK: - Custom Text Field
+/// Bordered text or secure field with an optional leading icon and a clear button.
 public struct CustomTextField: View {
     public let placeholder: String
     @Binding public var text: String

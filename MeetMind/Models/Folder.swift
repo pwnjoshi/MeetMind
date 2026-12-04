@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// A named, coloured folder that groups meetings.
 @Model
 public final class Folder: Identifiable {
     @Attribute(.unique) public var id: UUID

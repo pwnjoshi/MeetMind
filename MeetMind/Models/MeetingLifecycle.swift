@@ -26,6 +26,7 @@ public enum MeetingDestination: String, Codable, Sendable, Equatable {
     case finalMinutes
 }
 
+/// The meeting facts the lifecycle resolver needs, copied out so the rule can be tested without SwiftData.
 public struct MeetingLifecycleInput: Sendable, Equatable {
     public var status: MeetingStatus
     public var scheduledStartTime: Date?
@@ -57,6 +58,7 @@ public struct MeetingLifecycleInput: Sendable, Equatable {
     }
 }
 
+/// A meeting's lifecycle state and the screen to open; `isLegacyFinalized` marks minutes finalized before review tracking.
 public struct MeetingLifecycleResolution: Sendable, Equatable {
     public let state: MeetingLifecycleState
     public let destination: MeetingDestination
@@ -69,6 +71,7 @@ public struct MeetingLifecycleResolution: Sendable, Equatable {
     }
 }
 
+/// Works out a meeting's lifecycle state and destination screen from its status, analysis state and review record.
 public enum MeetingLifecycleResolver {
     /// Pure resolver. It performs no persistence, navigation, or service lookup.
     public static func resolve(_ input: MeetingLifecycleInput) -> MeetingLifecycleResolution {

@@ -17,6 +17,7 @@ public struct TypographyStyle {
     }
 }
 
+/// The app's text tokens, from screen titles down to captions; each scales with Dynamic Type.
 public enum Typography {
     
     // MARK: - Display & Screen Titles

@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// A person or detected voice in meetings, with name, contact details, colour and assigned action items.
 @Model
 public final class Speaker: Identifiable {
     @Attribute(.unique) public var id: UUID

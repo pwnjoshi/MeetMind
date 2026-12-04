@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+/// One timed stretch of transcript text with its speaker, recognition confidence and edit flag.
 @Model
 public final class TranscriptSegment: Identifiable {
     @Attribute(.unique) public var id: UUID

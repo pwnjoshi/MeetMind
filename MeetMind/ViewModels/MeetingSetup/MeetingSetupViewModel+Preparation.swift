@@ -4,7 +4,7 @@ import Observation
 import AVFoundation
 
 extension MeetingSetupViewModel {
-    // MARK: - Preparation (Figma section 03)
+    // MARK: - Preparation
 
     /// Stable fingerprint of everything the user can edit on the Meeting details form.
     public var draftSignature: String {

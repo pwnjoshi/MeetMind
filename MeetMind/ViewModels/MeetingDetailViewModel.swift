@@ -5,7 +5,7 @@ import OfflineEngineKit
 
 public typealias LocalQuestionAnswerer = @Sendable (String, [AnalysisTurn]) async throws -> [SupportedPoint]
 
-/// ViewModel coordinating meeting cockpit tabs, playback synchronization, transcript editing, AI Q&A, and exports
+/// ViewModel coordinating meeting detail tabs, playback synchronization, transcript editing, AI Q&A, and exports
 @Observable
 @MainActor
 public final class MeetingDetailViewModel {

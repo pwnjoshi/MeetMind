@@ -1,5 +1,6 @@
 import Foundation
 
+/// Recording quality setting and the AAC bit rate it records at.
 public enum AudioQuality: String, Codable, CaseIterable, Sendable {
     case standard = "standard" // 64 kbps AAC mono, 44.1 kHz
     case high = "high"         // 128 kbps AAC stereo/mono, 44.1 kHz
