@@ -1,5 +1,6 @@
 import Foundation
 
+/// The minutes style chosen for a meeting; maps to a Minutes Studio meeting type and format.
 enum MoMStyle: String, Codable, CaseIterable, Sendable, Identifiable {
     case corporateIndia
     case boardMeeting

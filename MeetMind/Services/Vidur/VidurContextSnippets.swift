@@ -5,6 +5,7 @@ import OfflineEngineKit
 
 /// One numbered piece of meeting text that Vidur may show to the model and cite as a source.
 public struct VidurContextSnippet: Sendable, Equatable {
+    /// Where the snippet came from: a minutes item, a transcript turn or a typed note.
     public enum Kind: String, Sendable, Equatable {
         case summary, agenda, attendance, decision, action, openIssue, discussion, transcript, note
 
@@ -67,6 +68,7 @@ public struct VidurContextSnippet: Sendable, Equatable {
 
 // MARK: - Building snippets from minutes, transcript and notes
 
+/// Turns meeting minutes, transcript turns and notes into numbered `VidurContextSnippet`s.
 public enum VidurSnippetBuilder {
     static let maximumMinutesCharacters = 420
 

@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+/// Errors from saving or importing Minutes Studio templates and letterheads, with user-facing messages.
 enum MinutesStudioError: LocalizedError, Equatable {
     case emptyName
     case notAPDF

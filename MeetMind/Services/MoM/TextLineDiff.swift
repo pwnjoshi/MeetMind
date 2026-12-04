@@ -1,10 +1,11 @@
 import Foundation
 
-/// Line-by-line difference between two texts, used to compare versions of the minutes (Figma V3).
+/// Line-by-line difference between two texts, used to compare versions of the minutes.
 ///
 /// A longest-common-subsequence diff over trimmed, non-empty lines. Minutes are a few hundred lines
 /// at most, so the O(n·m) table is small.
 enum TextLineDiff {
+    /// One line of the diff: kept, taken out or put in.
     enum Change: Equatable {
         case same(String)
         case removed(String)

@@ -1,6 +1,7 @@
 import Foundation
 import OfflineEngineKit
 
+/// Picks the meeting snippets Vidur's model sees for a question, matching across Hindi and English spellings.
 public enum VidurGroundedRetriever {
     public static let maximumTurnCharacters = 420
     public static let defaultLimit = 28
@@ -21,6 +22,7 @@ public enum VidurGroundedRetriever {
 
     // MARK: Synonyms
 
+    /// Words that mean the same thing in a question, and the minutes item kinds they point to.
     private struct SynonymGroup {
         let words: [String]
         let kinds: Set<VidurContextSnippet.Kind>
@@ -54,6 +56,7 @@ public enum VidurGroundedRetriever {
         VidurTokenizer.tokens(text).filter { !devanagariStopWords.contains($0) }
     }
 
+    /// Known people's name tokens and their spelling skeletons, so a name matches in either script.
     struct NameIndex {
         let skeletons: Set<String>
         let exact: Set<String>

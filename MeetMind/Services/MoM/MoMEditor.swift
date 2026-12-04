@@ -73,6 +73,7 @@ enum MoMEditor {
     }
 }
 
+/// Errors from editing the minutes, with user-facing messages.
 enum MoMEditError: LocalizedError {
     case emptySignature
 

@@ -1,6 +1,7 @@
 import Foundation
 import OfflineEngineKit
 
+/// How settled a streamed answer update is: instant, being refined, or final.
 public enum VidurAnswerStage: Sendable, Equatable {
     /// A usable answer that may still be replaced.
     case instant
@@ -9,6 +10,7 @@ public enum VidurAnswerStage: Sendable, Equatable {
     case final
 }
 
+/// Which tier produced an answer.
 public enum VidurAnswerTier: Sendable, Equatable {
     case none
     /// Tier 0: read from the saved minutes, tasks, decisions, people and agenda.
@@ -19,6 +21,7 @@ public enum VidurAnswerTier: Sendable, Equatable {
     case generated
 }
 
+/// One update streamed by `VidurTieredAnswerService`: its stage, tier and the answer so far.
 public struct VidurAnswerUpdate: Sendable, Equatable {
     public let stage: VidurAnswerStage
     public let tier: VidurAnswerTier
@@ -27,6 +30,7 @@ public struct VidurAnswerUpdate: Sendable, Equatable {
 
 /// Meetings Vidur may search when the meeting it was opened from cannot answer: its series first, then the rest.
 public struct VidurWiderScope: Sendable {
+    /// Which wider set this is: the meeting's series or all meetings.
     public enum Kind: Sendable, Equatable { case series, allMeetings }
 
     public let kind: Kind
@@ -48,6 +52,7 @@ extension VidurAnswer {
     }
 }
 
+/// Everything one Vidur question needs: the question, meetings in scope, history and answer settings.
 public struct VidurTieredRequest: Sendable {
     public let question: String
     public let sources: [VidurSourceMeeting]

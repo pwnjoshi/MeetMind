@@ -1,6 +1,7 @@
 import Foundation
 import OfflineEngineKit
 
+/// Answers a Vidur question in tiers: saved minutes and transcript matches first, then an on-device model.
 public enum VidurTieredAnswerService {
     /// Name of the engine Tier 2 will use on this iPhone.
     public static var activeEngineName: String {
@@ -77,7 +78,7 @@ public enum VidurTieredAnswerService {
         let openEnded = VidurRagRouting.isOpenEnded(question)
         let transcriptMatch = found && quick.intent == .topic
         // "Who owns the presentation?" is answered from a saved action or from the request found in the transcript
-        // ("Pawan asked Neha to send it"). The model never second-guesses a found owner.
+        // ("Varun asked Neha to send it"). The model never second-guesses a found owner.
         let ownerAnswered = found && quick.intent == .tasks && VidurRagRouting.isOwnerQuestion(question)
         let needsDeepAnswer = !ownerAnswered && (quick.confidence == .notFound
             || (quick.confidence == .partial && quick.wantsReasoning) || openEnded || transcriptMatch)
@@ -146,6 +147,7 @@ public enum VidurTieredAnswerService {
 
     // MARK: Scope
 
+    /// The meetings that were searched, their records and quick answer, and any wider-scope note.
     private struct Searched {
         let sources: [VidurSourceMeeting]
         let facts: [VidurMeetingFacts]

@@ -3,6 +3,7 @@ import OfflineEngineKit
 
 // MARK: - Value types (Sendable snapshots so no SwiftData object crosses an actor boundary)
 
+/// One transcript turn or typed note that Vidur can search: text, start and end time, and speaker.
 public struct VidurSourceTurn: Sendable, Equatable {
     public let text: String
     public let start: TimeInterval
@@ -17,6 +18,7 @@ public struct VidurSourceTurn: Sendable, Equatable {
     }
 }
 
+/// A meeting's searchable turns, copied out of SwiftData so answering can run off the main actor.
 public struct VidurSourceMeeting: Sendable, Equatable, Identifiable {
     public let id: UUID
     public let title: String
@@ -81,10 +83,12 @@ public struct VidurCitation: Sendable, Equatable, Identifiable {
     public var timecode: String { VidurTimecode.string(timestamp) }
 }
 
+/// Formats a recording offset as the clock time shown next to a citation.
 public enum VidurTimecode {
     public static func string(_ time: TimeInterval) -> String { Formatters.clock(time) }
 }
 
+/// How an answer was produced, or why there is none.
 public enum VidurAnswerKind: Sendable, Equatable {
     /// Produced by the on-device model and validated against transcript quotes.
     case generated
@@ -98,6 +102,7 @@ public enum VidurAnswerKind: Sendable, Equatable {
     case failed
 }
 
+/// A finished Vidur answer: text, cited sources, people, related tasks and follow-up questions.
 public struct VidurAnswer: Sendable, Equatable {
     public let text: String
     public let citations: [VidurCitation]

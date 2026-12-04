@@ -1,5 +1,6 @@
 import Foundation
 
+/// Reduces Roman and Devanagari words to a shared consonant skeleton so spellings in either script match.
 public enum VidurTransliteration {
     private static let devanagari: [UInt32: String] = [
         0x0901: "n", 0x0902: "n",
@@ -13,8 +14,8 @@ public enum VidurTransliteration {
         0x0958: "k", 0x0959: "k", 0x095A: "g", 0x095B: "j", 0x095C: "r", 0x095D: "r", 0x095E: "p", 0x095F: ""
     ]
 
-    /// A coarse consonant skeleton shared by Roman and Devanagari spellings: "Pawan" and its Devanagari
-    /// spelling both give "pvn"; "Rahul" and its Devanagari spelling both give "rl".
+    /// A coarse consonant skeleton shared by Roman and Devanagari spellings: "Varun" and its Devanagari
+    /// spelling both give "vrn"; "Rahul" and its Devanagari spelling both give "rl".
     /// Vowels, h and y are dropped; w=v, f=ph=p, z=j, q=c=k, ch=C, kh/gh/th/dh/bh/sh/jh fold to one letter.
     public static func skeleton(_ word: String) -> String {
         let scalars = Array(word.lowercased().unicodeScalars)

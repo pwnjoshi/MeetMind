@@ -1,5 +1,6 @@
 import Foundation
 
+/// Where the minutes stand (draft, finalized or signed), with the status line shown on the document.
 enum MoMStatusKind: Equatable, Sendable {
     case draft
     case finalized
@@ -16,6 +17,7 @@ enum MoMStatusKind: Equatable, Sendable {
 
 /// One reviewed Minutes of Meeting document. The screen, the PDF and the share text all render this value.
 struct MoMDocumentModel: Equatable, Sendable {
+    /// One attendee row: name, avatar initials and colour, and the role or status shown after the name.
     struct PersonRow: Equatable, Identifiable, Sendable {
         var id: String
         var name: String
@@ -25,6 +27,7 @@ struct MoMDocumentModel: Equatable, Sendable {
         var isLeaveGranted: Bool = false
     }
 
+    /// One row of the action taken report: number, task, owner, target date and done state.
     struct ActionRow: Equatable, Identifiable, Sendable {
         var id: String
         var number: Int
@@ -34,12 +37,14 @@ struct MoMDocumentModel: Equatable, Sendable {
         var isDone: Bool
     }
 
+    /// The previous-minutes line, with an optional link to the earlier meeting in the same series.
     struct PreviousMinutes: Equatable, Sendable {
         var text: String
         var meetingID: UUID?
         var linkTitle: String?
     }
 
+    /// The sign-off block: signer, role, optional signature image, date and place, and who recorded it.
     struct SignOff: Equatable, Sendable {
         var name: String
         var role: String
@@ -149,6 +154,7 @@ struct MoMDocumentModel: Equatable, Sendable {
     }
 }
 
+/// Builds a `MoMDocumentModel` from a meeting, its record and its sidecar edits.
 @MainActor
 enum MoMDocumentBuilder {
     nonisolated static func longDate(_ date: Date) -> String {

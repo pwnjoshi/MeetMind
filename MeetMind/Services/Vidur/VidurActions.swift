@@ -6,6 +6,7 @@ import OfflineEngineKit
 
 /// Something Vidur understood and wants the user to confirm before it changes any data.
 struct VidurPendingAction: Identifiable {
+    /// The change Vidur proposes, with the details needed to carry it out.
     enum Kind {
         case schedule(VidurScheduleDraft)
         case addAction(VidurActionDraft, meetingID: UUID, meetingTitle: String)
@@ -18,6 +19,7 @@ struct VidurPendingAction: Identifiable {
     var kind: Kind
 }
 
+/// Whether a proposed action in the chat is still waiting for the user, was carried out, or was cancelled.
 enum VidurPendingState: Equatable {
     case awaiting, done, cancelled
 }

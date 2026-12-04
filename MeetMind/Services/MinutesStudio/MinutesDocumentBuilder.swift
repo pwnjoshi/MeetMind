@@ -2,12 +2,14 @@ import Foundation
 
 // MARK: - Input snapshot
 
+/// A meeting participant as the minutes document sees them: id, name and optional role.
 struct MinutesParticipant: Equatable, Identifiable, Sendable {
     let id: UUID
     let name: String
     let role: String?
 }
 
+/// One action item for the minutes: title, owner, due date and whether it is done.
 struct MinutesActionLine: Equatable, Sendable {
     let title: String
     let owner: String?
@@ -68,12 +70,15 @@ struct MinutesMeetingSnapshot: Equatable, Sendable {
 
 // MARK: - Output document
 
+/// The finished minutes as plain values: letterhead, title lines and ordered section blocks, ready to draw.
 struct MinutesDocument: Equatable, Sendable {
+    /// How a block's heading is drawn: a full section heading or a small caption.
     enum BlockStyle: Sendable {
         case heading
         case caption
     }
 
+    /// One section of the document: a heading and its text lines.
     struct Block: Equatable, Identifiable, Sendable {
         let id: String
         var heading: String
@@ -94,6 +99,7 @@ struct MinutesDocument: Equatable, Sendable {
 
 // MARK: - Builder
 
+/// Turns a meeting snapshot and a Minutes Studio config into a `MinutesDocument`, and resolves attendance.
 enum MinutesDocumentBuilder {
     static func status(for participantID: UUID, config: MinutesStudioConfig, defaultAbsentIDs: [UUID]) -> MinutesAttendanceStatus {
         if let stored = config.attendance[participantID.uuidString] { return stored }

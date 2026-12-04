@@ -2,6 +2,7 @@ import Foundation
 
 // MARK: - Meeting type
 
+/// Kind of meeting the minutes are for; sets the type line and the suggested template.
 enum MinutesMeetingType: String, Codable, CaseIterable, Sendable, Identifiable {
     case teamProject
     case officeDepartment
@@ -48,6 +49,7 @@ enum MinutesMeetingType: String, Codable, CaseIterable, Sendable, Identifiable {
 
 // MARK: - Format
 
+/// Writing style of the minutes: full corporate, brief note, or numbered office action record.
 enum MinutesFormat: String, Codable, CaseIterable, Sendable, Identifiable {
     case corporateStandard
     case briefNote
@@ -82,6 +84,7 @@ enum MinutesFormat: String, Codable, CaseIterable, Sendable, Identifiable {
 
 // MARK: - Sections
 
+/// A section the user can switch on, off or reorder in the minutes.
 enum MinutesSection: String, Codable, CaseIterable, Sendable, Identifiable {
     case attendance
     case absences
@@ -116,6 +119,7 @@ enum MinutesSection: String, Codable, CaseIterable, Sendable, Identifiable {
 
 // MARK: - Attendance
 
+/// How a participant attended (or did not), as recorded in the attendance and absences sections.
 enum MinutesAttendanceStatus: String, Codable, CaseIterable, Sendable, Identifiable {
     case unconfirmed
     case presentInPerson
@@ -169,6 +173,7 @@ enum MinutesAttendanceStatus: String, Codable, CaseIterable, Sendable, Identifia
 
 // MARK: - Built-in templates and letterheads
 
+/// Templates that ship with the app, each with a document heading, default format and default sections.
 enum MinutesBuiltInTemplate: String, Codable, CaseIterable, Sendable, Identifiable {
     case projectReview
     case departmentFollowUp
@@ -234,6 +239,7 @@ enum MinutesBuiltInTemplate: String, Codable, CaseIterable, Sendable, Identifiab
     }
 }
 
+/// Letterhead styles that ship with the app; they decide which header lines show and whether they are centred.
 enum MinutesBuiltInLetterhead: String, Codable, CaseIterable, Sendable, Identifiable {
     case plain
     case company
@@ -326,7 +332,9 @@ struct MinutesStudioConfig: Codable, Equatable, Sendable {
 
 // MARK: - User-saved library items
 
+/// A template the user saved from a setup or imported as a PDF.
 struct MinutesCustomTemplate: Codable, Equatable, Identifiable, Sendable {
+    /// Where the template came from: a saved setup or an imported PDF.
     enum Kind: String, Codable, Sendable {
         case savedSetup
         case importedPDF
@@ -352,6 +360,7 @@ struct MinutesCustomTemplate: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
+/// A letterhead image or PDF the user imported, stored in the Letterheads folder.
 struct MinutesCustomLetterhead: Codable, Equatable, Identifiable, Sendable {
     var id: UUID
     var name: String
@@ -361,6 +370,7 @@ struct MinutesCustomLetterhead: Codable, Equatable, Identifiable, Sendable {
     var isPDF: Bool
 }
 
+/// The user's saved templates and letterheads, persisted as one JSON file by `MinutesStudioStore`.
 struct MinutesStudioLibrary: Codable, Equatable, Sendable {
     var templates: [MinutesCustomTemplate]
     var letterheads: [MinutesCustomLetterhead]
@@ -368,6 +378,7 @@ struct MinutesStudioLibrary: Codable, Equatable, Sendable {
     static let empty = MinutesStudioLibrary(templates: [], letterheads: [])
 }
 
+/// On-disk wrapper for every meeting's `MinutesStudioConfig`, persisted by `MinutesStudioStore`.
 struct MinutesStudioConfigFile: Codable, Equatable, Sendable {
     /// Keyed by meeting UUID string.
     var configs: [String: MinutesStudioConfig]

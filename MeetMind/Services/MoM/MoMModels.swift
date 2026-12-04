@@ -2,6 +2,7 @@ import Foundation
 
 // MARK: - Topics
 
+/// Outcome of an agenda topic: resolved, deferred or still open, with its label in the minutes.
 enum MoMOutcomeKind: String, Codable, CaseIterable, Sendable {
     case resolved
     case deferred
@@ -60,12 +61,14 @@ struct MoMTopic: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
+/// A person the engine heard mentioned who is not a participant, with an optional quote as evidence.
 struct MoMSuggestedAttendee: Equatable, Identifiable, Sendable {
     var name: String
     var evidence: String?
     var id: String { name.lowercased() }
 }
 
+/// Next-meeting date and/or note the engine picked up, used when the user has not set one.
 struct MoMNextMeetingHint: Equatable, Sendable {
     var date: Date?
     var note: String?
@@ -197,6 +200,7 @@ struct MoMEngineFields: Equatable, Sendable {
 
 // MARK: - Topic fallback
 
+/// Picks the agenda topics for the minutes from user edits, engine output or older minutes content.
 enum MoMTopicResolver {
     /// User edits win, then engine topics. Without either, the topics are built from the existing
     /// discussion, decisions and open issues so older minutes still render as a document.

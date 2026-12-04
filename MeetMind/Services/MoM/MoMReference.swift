@@ -1,5 +1,6 @@
 import Foundation
 
+/// Builds minutes reference numbers in the form "MOM/DR/2026/001".
 enum MoMReference {
     /// Up to two letters from the first words of the series or meeting title: "Design review" gives "DR".
     static func initials(from title: String) -> String {

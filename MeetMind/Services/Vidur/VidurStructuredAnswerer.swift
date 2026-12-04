@@ -4,6 +4,7 @@ import OfflineEngineKit
 
 // MARK: - Facts (Sendable snapshot of one meeting's saved, structured data)
 
+/// One decision or open issue from the saved minutes, with the transcript moment and quote behind it.
 public struct VidurFactLine: Sendable, Equatable {
     public let text: String
     public let timestamp: TimeInterval?
@@ -18,6 +19,7 @@ public struct VidurFactLine: Sendable, Equatable {
     }
 }
 
+/// One task from a meeting: title, owner, due date, completion and the transcript evidence for it.
 public struct VidurTaskFact: Sendable, Equatable {
     public let title: String
     public let owner: String?
@@ -43,6 +45,7 @@ public struct VidurTaskFact: Sendable, Equatable {
     }
 }
 
+/// Everything the saved minutes record about one meeting, copied out of SwiftData for Vidur to search.
 public struct VidurMeetingFacts: Sendable, Equatable {
     public let meetingID: UUID
     public let title: String
@@ -190,6 +193,7 @@ public struct VidurMeetingFacts: Sendable, Equatable {
 
 // MARK: - Duration wording
 
+/// Wording helpers for answers built from saved minutes, such as meeting length ("1 h 5 min").
 public enum VidurStructuredAnswerer {
     static func durationText(_ seconds: TimeInterval) -> String {
         let total = Int(max(0, seconds.isFinite ? seconds : 0))

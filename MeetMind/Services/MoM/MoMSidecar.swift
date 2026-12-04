@@ -1,6 +1,6 @@
 import Foundation
 
-/// A signed version of the minutes, kept exactly as it was signed (Figma V2 · Version history).
+/// A signed version of the minutes, kept exactly as it was signed, for the version history.
 /// Signed versions are never edited or deleted, so the minutes stay auditable.
 struct MoMSignedVersion: Codable, Equatable, Identifiable, Sendable {
     /// 1 for the first signature, 2 for the first amendment, and so on.
@@ -49,6 +49,7 @@ struct MoMSidecar: Codable, Equatable, Sendable {
         return isSigned ? max(latest, 1) : latest + 1
     }
 
+    /// Stored keys; decoding treats every one as optional so older sidecar files still load.
     private enum CodingKeys: String, CodingKey {
         case version, referenceNumber, venue, chairpersonID, minutesBy, style, inviteeIDs, leaveGrantedIDs
         case topics, dismissedMentions, anyOtherBusiness, nextMeetingDate, nextMeetingNote, closure

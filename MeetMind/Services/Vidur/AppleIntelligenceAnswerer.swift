@@ -8,6 +8,7 @@ import FoundationModels
 /// false and Vidur uses the downloaded Qwen model instead. Everything here is compiled out when
 /// the SDK has no FoundationModels framework.
 enum AppleIntelligenceAnswerer {
+    /// Thrown when the on-device Apple model cannot be used on this device.
     enum AnswerError: LocalizedError {
         case unavailable
         var errorDescription: String? { String(localized: "Apple Intelligence is not available on this iPhone.") }

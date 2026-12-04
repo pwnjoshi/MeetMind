@@ -11,6 +11,7 @@ public enum VidurDeepAnswerSetting {
     }
 }
 
+/// Why a model answer was rejected: it could not be tied to the meeting, or it ran past its deadline.
 public enum VidurGroundingError: LocalizedError, Equatable {
     case uncited
     case timedOut
@@ -71,6 +72,7 @@ public enum VidurGroundedAnswerBuilder {
 /// Runs async work against a deadline. The caller gets control back at the deadline even if the work
 /// is slow to notice cancellation; the work is cancelled either way.
 enum VidurDeadline {
+    /// Lets only the first of the timer and the work resume the continuation.
     private final class Gate: @unchecked Sendable {
         private let lock = NSLock()
         private var claimed = false
