@@ -32,6 +32,8 @@ public enum MeetingAnalysisReducer {
                               timeZone: TimeZone = TimeZone.current) -> ReducedMeetingAnalysis {
         let verifiedTurns = checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns)
         // A vocative ("Pawan, ...") names the next voice; a self-introduction names the current one.
+        // Names a person gave to voices, kept apart from the ones inferred below.
+        let confirmedSpeakerNames = speakerNames
         let speakerNames = SpeakerNameInference.infer(turns: verifiedTurns, participants: participants,
                                                       speakerNames: speakerNames)
         let context = ExtractionContext(participants: participants, speakerNames: speakerNames)
@@ -185,7 +187,8 @@ public enum MeetingAnalysisReducer {
             let owners = TaskFindingPlanner.candidateNames(turns: verifiedTurns, participants: participants,
                                                            speakerNames: speakerNames)
             let found = tasksFromFindings(findings, turns: verifiedTurns, floor: floorTasks, owners: owners,
-                                          speakerNames: speakerNames)
+                                          speakerNames: speakerNames,
+                                          confirmedSpeakerNames: confirmedSpeakerNames)
             // A rule task on a sentence the model steps already handled is the same task; the checked finding wins.
             let handled = sentenceKeys(found.flatMap { $0.evidence.prefix(1) }, grounding)
             let remaining = floorTasks.filter { sentenceKeys(Array($0.evidence.prefix(1)), grounding).isDisjoint(with: handled) }

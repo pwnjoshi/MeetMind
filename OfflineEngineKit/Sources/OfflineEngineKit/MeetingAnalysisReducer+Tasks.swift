@@ -7,17 +7,24 @@ extension MeetingAnalysisReducer {
     /// not have been refused or cancelled, the title's object words must come from the sentence, and the owner must
     /// be one of the meeting's names. A rule owner is used when the model chose nobody, or when the rule's name is
     /// spoken in the sentence itself ("Neha, you continue ...").
+    /// - Parameter confirmedSpeakerNames: names a person gave to voices. Unlike `speakerNames`, which also holds names
+    ///   guessed from the conversation, these are certain enough to say who gave an instruction.
     static func tasksFromFindings(_ findings: [TaskFinding], turns: [AnalysisTurn], floor: [SuggestedTask],
-                                          owners: [String], speakerNames: [String: String] = [:]) -> [SuggestedTask] {
+                                          owners: [String], speakerNames: [String: String] = [:],
+                                          confirmedSpeakerNames: [String: String] = [:]) -> [SuggestedTask] {
         let texts = Dictionary(turns.map { ($0.id, $0.text) }, uniquingKeysWith: { first, _ in first })
         let speakers = Dictionary(turns.map { ($0.id, $0.speaker) }, uniquingKeysWith: { first, _ in first })
         var result: [SuggestedTask] = []
         // The line before, by the same speaker, so a sentence the recogniser split in two keeps its owner.
-        var previous: (speaker: String?, owner: String?)?
+        var previous: (label: String?, owner: String?)?
         for finding in findings {
             let sentence = finding.sentence
             let label = speakers[finding.turnID] ?? nil
-            let speakerName = label.map { speakerNames[$0] ?? $0 }
+            // Who said the line, when that is known for sure: a name a person gave the voice, or a voice label that
+            // is already a name. A name only guessed from the conversation is not enough to clear an owner.
+            let speakerName = label.flatMap { value in
+                confirmedSpeakerNames[value] ?? (SpeakerNameInference.isGenericLabel(value) ? nil : value)
+            }
             guard !sentence.isEmpty, let text = texts[finding.turnID], text.contains(sentence) else { continue }
             let evidence = [SourceEvidence(turnID: finding.turnID, quote: sentence)]
             guard !ActionExtractor.isRefusedRequest(evidence: evidence, in: turns) else { continue }
@@ -47,11 +54,11 @@ extension MeetingAnalysisReducer {
             }
             // "and looks for some good designs" continues "I would recommend that Iris goes further on the user flow"
             // when the same person said both: it is the same request, so it has the same owner.
-            if owner == nil, isContinuation(sentence), let previous, previous.speaker == speakerName,
+            if owner == nil, isContinuation(sentence), let previous, label != nil, previous.label == label,
                let inherited = previous.owner {
                 owner = inherited
             }
-            previous = (speakerName, owner)
+            previous = (label, owner)
             guard let title = groundedTitle(finding.title, sentence: sentence, names: owners) ?? rule?.title,
                   isSubstantive(title) else { continue }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline

@@ -24,13 +24,24 @@ final class TaskOwnerSpeakerTests: XCTestCase {
         ]
         let tasks = MeetingAnalysisReducer.tasksFromFindings(findings, turns: turns, floor: [],
                                                              owners: ["Lena", "Iris", "Omar"],
-                                                             speakerNames: ["S1": "Lena"])
+                                                             speakerNames: ["S1": "Lena"],
+                                                             confirmedSpeakerNames: ["S1": "Lena"])
         let byTurn = Dictionary(uniqueKeysWithValues: tasks.compactMap { task in
             task.evidence.first.map { ($0.turnID, task.owner) }
         })
         XCTAssertEqual(byTurn["t2"], .some("Iris"), "the second half of the split request keeps its owner")
         XCTAssertEqual(byTurn["t3"], .some(nil), "an instruction with nobody named has no owner, not the speaker")
         XCTAssertEqual(byTurn["t4"], .some("Lena"), "the speaker's own promise is still theirs")
+    }
+
+    func testANameOnlyGuessedForTheSpeakerDoesNotClearTheOwner() {
+        let turns = [turn("t1", "And make the settings screens feel lighter too.", at: 0)]
+        let findings = [TaskFinding(turnID: "t1", sentence: turns[0].text, title: "make the settings screens feel lighter",
+                                    owner: "Lena")]
+        // "S1" was only guessed to be Lena from the conversation, so the model's choice stands.
+        let tasks = MeetingAnalysisReducer.tasksFromFindings(findings, turns: turns, floor: [], owners: ["Lena", "Omar"],
+                                                             speakerNames: ["S1": "Lena"])
+        XCTAssertEqual(tasks.first?.owner, "Lena")
     }
 
     func testContinuationsAndSameOwner() {
