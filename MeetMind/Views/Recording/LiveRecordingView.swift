@@ -39,6 +39,31 @@ public struct LiveRecordingView: View {
     }
     
     public var body: some View {
+        recordingWithSheets
+        .onAppear {
+            // Keep the screen awake while this page is up and recording.
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .task {
+            do {
+                try viewModel.prepareSession(context: modelContext, settings: settings)
+                if automaticallyStartsSession, viewModel.recordingState == .idle {
+                    if RecordingNoticePreferences.shouldAsk(forTitle: viewModel.meetingTitle) {
+                        showsNotice = true
+                    } else {
+                        beginRecording()
+                    }
+                }
+            } catch { viewModel.errorMessage = error.localizedDescription }
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+            if automaticallyStartsSession { viewModel.leaveSession() }
+        }
+    }
+
+    /// Title, status, timer, waveform, live transcript and controls, top to bottom.
+    private var recordingLayout: some View {
         GeometryReader { proxy in
             VStack(spacing: 0) {
                 recordingTopBar
@@ -88,6 +113,11 @@ public struct LiveRecordingView: View {
             .padding(.top, 12)
             .padding(.bottom, 10)
         }
+    }
+
+    /// The layout on the dark backdrop, with the note bar, microphone primer and finish confirmation.
+    private var recordingScreen: some View {
+        recordingLayout
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if viewModel.isNoteSheetPresented {
                 LiveNoteComposeBar(
@@ -128,6 +158,11 @@ public struct LiveRecordingView: View {
         } message: {
             Text("Your recording will be saved on this iPhone.")
         }
+    }
+
+    /// Photo capture, delete confirmation, recording notice, interruption notices and microphone fallbacks.
+    private var recordingWithSheets: some View {
+        recordingScreen
         .sheet(isPresented: $isPhotoSheetPresented) {
             LiveMediaCaptureSheet(timestamp: viewModel.elapsedDuration, onAttach: { data, caption in
                 viewModel.captureWhiteboardPhoto(data: data, caption: caption)
@@ -205,26 +240,6 @@ public struct LiveRecordingView: View {
         )) {
             Button("OK") { viewModel.errorMessage = nil }
         } message: { Text(viewModel.errorMessage ?? "") }
-        .onAppear {
-            // Keep the screen awake while this page is up and recording.
-            UIApplication.shared.isIdleTimerDisabled = true
-        }
-        .task {
-            do {
-                try viewModel.prepareSession(context: modelContext, settings: settings)
-                if automaticallyStartsSession, viewModel.recordingState == .idle {
-                    if RecordingNoticePreferences.shouldAsk(forTitle: viewModel.meetingTitle) {
-                        showsNotice = true
-                    } else {
-                        beginRecording()
-                    }
-                }
-            } catch { viewModel.errorMessage = error.localizedDescription }
-        }
-        .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = false
-            if automaticallyStartsSession { viewModel.leaveSession() }
-        }
     }
     
     private var recordingTopBar: some View {

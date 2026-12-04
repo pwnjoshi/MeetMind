@@ -1084,7 +1084,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
   functions: `placeholder`, `save`
 - **LiveRecordingBackdrop.swift** (67 lines) · types: `LiveRecordingBackdrop`
   functions: `glow`, `updateAnimation`
-- **LiveRecordingView.swift** (553 lines) · types: `LiveRecordingView`
+- **LiveRecordingView.swift** (568 lines) · types: `LiveRecordingView`
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `beginRecording`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`
