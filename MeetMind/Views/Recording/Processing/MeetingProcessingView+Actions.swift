@@ -180,57 +180,7 @@ extension MeetingProcessingView {
         // The run belongs to the app, not this screen: leaving the screen or the app
         // does not stop it. Pause, or Stop in the iOS Live Activity, does.
         let work: @MainActor () async -> Bool = {
-            defer {
-                busy = false
-                preparingSpeakers = false
-                downloading = false
-                UIApplication.shared.isIdleTimerDisabled = false
-            }
-            do {
-                try viewModel.prepareForProduction(context: modelContext, settings: settings)
-                missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
-                if !missingModels.isEmpty {
-                    guard download else { return false }
-                    downloading = true
-                    downloadPaused = false
-                    downloadProgress = nil
-                    try await viewModel.downloadAndContinueModels(speakersOnly: speakersOnly) { aggregate in
-                        Task { @MainActor in
-                            guard aggregate.downloadedBytes >= (downloadProgress?.downloadedBytes ?? 0) else { return }
-                            downloadProgress = aggregate
-                        }
-                    }
-                    missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
-                    storageCapacity = try? await viewModel.modelStorageCapacity(speakersOnly: speakersOnly)
-                    downloading = false
-                }
-                try Task.checkCancellation()
-                if speakersOnly {
-                    try await viewModel.prepareSpeakerReview()
-                    showsNameSpeakers = true
-                } else {
-                    try await viewModel.startPipeline()
-                }
-                return true
-            } catch is CancellationError {
-                downloadPaused = downloading
-                if downloading { viewModel.markModelDownloadPaused() }
-                processingError = "Paused. Your audio, completed steps, and partial model downloads are saved. Tap Resume when you return."
-            } catch {
-                if downloading && isNetworkInterruption(error) {
-                    downloadPaused = true
-                    viewModel.markModelDownloadPaused()
-                    processingError = connectivity.snapshot.kind == .offline
-                        ? "Connect to the internet, then tap Retry. Your partial downloads are saved."
-                        : "The network connection was interrupted. Tap Resume; your partial downloads are saved."
-                } else {
-                    processingError = viewModel.jobSnapshot?.failure?.message
-                        ?? (error as? AnalysisCoordinatorError)?.errorDescription
-                        ?? (error as? AnalysisJobStoreError)?.errorDescription
-                        ?? error.localizedDescription
-                }
-            }
-            return false
+            await runAnalysis(download: download, speakersOnly: speakersOnly)
         }
         guard let task = ContinuedAnalysisRun.shared.start(meetingID: id, title: meeting?.title ?? "Meeting minutes",
                                                           work: work) else {
@@ -241,5 +191,74 @@ extension MeetingProcessingView {
             return
         }
         operation = task
+    }
+
+    /// One processing run: check the models, download them when allowed, then name the voices or
+    /// write the minutes. Returns false when the run stopped early (models missing, paused or failed).
+    @MainActor
+    private func runAnalysis(download: Bool, speakersOnly: Bool) async -> Bool {
+        defer {
+            busy = false
+            preparingSpeakers = false
+            downloading = false
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        do {
+            try viewModel.prepareForProduction(context: modelContext, settings: settings)
+            missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
+            if !missingModels.isEmpty {
+                guard download else { return false }
+                try await downloadMissingModels(speakersOnly: speakersOnly)
+            }
+            try Task.checkCancellation()
+            if speakersOnly {
+                try await viewModel.prepareSpeakerReview()
+                showsNameSpeakers = true
+            } else {
+                try await viewModel.startPipeline()
+            }
+            return true
+        } catch is CancellationError {
+            downloadPaused = downloading
+            if downloading { viewModel.markModelDownloadPaused() }
+            processingError = "Paused. Your audio, completed steps, and partial model downloads are saved. Tap Resume when you return."
+        } catch {
+            reportRunFailure(error)
+        }
+        return false
+    }
+
+    /// Downloads the missing models, showing progress, then checks what is still missing.
+    @MainActor
+    private func downloadMissingModels(speakersOnly: Bool) async throws {
+        downloading = true
+        downloadPaused = false
+        downloadProgress = nil
+        try await viewModel.downloadAndContinueModels(speakersOnly: speakersOnly) { aggregate in
+            Task { @MainActor in
+                guard aggregate.downloadedBytes >= (downloadProgress?.downloadedBytes ?? 0) else { return }
+                downloadProgress = aggregate
+            }
+        }
+        missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
+        storageCapacity = try? await viewModel.modelStorageCapacity(speakersOnly: speakersOnly)
+        downloading = false
+    }
+
+    /// Shows why a run failed: a paused download after a network drop, or the job's own failure message.
+    @MainActor
+    private func reportRunFailure(_ error: Error) {
+        if downloading && isNetworkInterruption(error) {
+            downloadPaused = true
+            viewModel.markModelDownloadPaused()
+            processingError = connectivity.snapshot.kind == .offline
+                ? "Connect to the internet, then tap Retry. Your partial downloads are saved."
+                : "The network connection was interrupted. Tap Resume; your partial downloads are saved."
+        } else {
+            processingError = viewModel.jobSnapshot?.failure?.message
+                ?? (error as? AnalysisCoordinatorError)?.errorDescription
+                ?? (error as? AnalysisJobStoreError)?.errorDescription
+                ?? error.localizedDescription
+        }
     }
 }
