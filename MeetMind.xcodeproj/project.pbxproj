@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C10F2CEE000100000001 /* PageHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1102CEE000100000001 /* PageHeader.swift */; };
+		1A00C1112CEE000100000001 /* MoMReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1122CEE000100000001 /* MoMReference.swift */; };
+		1A00C1132CEE000100000001 /* MoMSidecar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1142CEE000100000001 /* MoMSidecar.swift */; };
+		1A00C1152CEE000100000001 /* MoMStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1162CEE000100000001 /* MoMStyle.swift */; };
+		1A00C1172CEE000100000001 /* MeetingPersonNameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1182CEE000100000001 /* MeetingPersonNameScreen.swift */; };
+		1A00C1192CEE000100000001 /* MeetingPersonSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11A2CEE000100000001 /* MeetingPersonSheets.swift */; };
+		1A00C11B2CEE000100000001 /* MeetingVoiceMergeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11C2CEE000100000001 /* MeetingVoiceMergeScreen.swift */; };
+		1A00C11D2CEE000100000001 /* MeetingVoiceSplitScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11E2CEE000100000001 /* MeetingVoiceSplitScreen.swift */; };
+		1A00C11F2CEE000100000001 /* MeetingActionEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1202CEE000100000001 /* MeetingActionEditSheet.swift */; };
+		1A00C1212CEE000100000001 /* SuggestedActionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1222CEE000100000001 /* SuggestedActionCard.swift */; };
+		1A00C1232CEE000100000001 /* AllMeetingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1242CEE000100000001 /* AllMeetingsView.swift */; };
 		1A00C10E2CEE000100000001 /* UserContentInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10F2CEE000100000001 /* UserContentInventory.swift */; };
 		1A00C10D2CEE000100000001 /* AnalysisPipelineRunning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */; };
 		1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */; };
@@ -413,6 +424,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1102CEE000100000001 /* PageHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/PageHeader.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1122CEE000100000001 /* MoMReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MoM/MoMReference.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1142CEE000100000001 /* MoMSidecar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MoM/MoMSidecar.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1162CEE000100000001 /* MoMStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MoM/MoMStyle.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1182CEE000100000001 /* MeetingPersonNameScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPersonNameScreen.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11A2CEE000100000001 /* MeetingPersonSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingPersonSheets.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11C2CEE000100000001 /* MeetingVoiceMergeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingVoiceMergeScreen.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11E2CEE000100000001 /* MeetingVoiceSplitScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingVoiceSplitScreen.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1202CEE000100000001 /* MeetingActionEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingActionEditSheet.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1222CEE000100000001 /* SuggestedActionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/SuggestedActionCard.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1242CEE000100000001 /* AllMeetingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Home/AllMeetingsView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10F2CEE000100000001 /* UserContentInventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/UserContentInventory.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/AnalysisPipelineRunning.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurTieredTypes.swift"; sourceTree = SOURCE_ROOT; };
@@ -842,6 +864,17 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1102CEE000100000001 /* PageHeader.swift */,
+				1B00C1122CEE000100000001 /* MoMReference.swift */,
+				1B00C1142CEE000100000001 /* MoMSidecar.swift */,
+				1B00C1162CEE000100000001 /* MoMStyle.swift */,
+				1B00C1182CEE000100000001 /* MeetingPersonNameScreen.swift */,
+				1B00C11A2CEE000100000001 /* MeetingPersonSheets.swift */,
+				1B00C11C2CEE000100000001 /* MeetingVoiceMergeScreen.swift */,
+				1B00C11E2CEE000100000001 /* MeetingVoiceSplitScreen.swift */,
+				1B00C1202CEE000100000001 /* MeetingActionEditSheet.swift */,
+				1B00C1222CEE000100000001 /* SuggestedActionCard.swift */,
+				1B00C1242CEE000100000001 /* AllMeetingsView.swift */,
 				1B00C10F2CEE000100000001 /* UserContentInventory.swift */,
 				1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */,
 				1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */,
@@ -1550,6 +1583,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C10F2CEE000100000001 /* PageHeader.swift in Sources */,
+				1A00C1112CEE000100000001 /* MoMReference.swift in Sources */,
+				1A00C1132CEE000100000001 /* MoMSidecar.swift in Sources */,
+				1A00C1152CEE000100000001 /* MoMStyle.swift in Sources */,
+				1A00C1172CEE000100000001 /* MeetingPersonNameScreen.swift in Sources */,
+				1A00C1192CEE000100000001 /* MeetingPersonSheets.swift in Sources */,
+				1A00C11B2CEE000100000001 /* MeetingVoiceMergeScreen.swift in Sources */,
+				1A00C11D2CEE000100000001 /* MeetingVoiceSplitScreen.swift in Sources */,
+				1A00C11F2CEE000100000001 /* MeetingActionEditSheet.swift in Sources */,
+				1A00C1212CEE000100000001 /* SuggestedActionCard.swift in Sources */,
+				1A00C1232CEE000100000001 /* AllMeetingsView.swift in Sources */,
 				1A00C10E2CEE000100000001 /* UserContentInventory.swift in Sources */,
 				1A00C10D2CEE000100000001 /* AnalysisPipelineRunning.swift in Sources */,
 				1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */,
