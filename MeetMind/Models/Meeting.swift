@@ -180,9 +180,6 @@ public enum AudioQuality: String, Codable, CaseIterable, Sendable {
     case standard = "standard" // 64 kbps AAC mono, 44.1 kHz
     case high = "high"         // 128 kbps AAC stereo/mono, 44.1 kHz
     
-    public static let standard64k: AudioQuality = .standard
-    public static let high128k: AudioQuality = .high
-    
     public var displayName: String {
         switch self {
         case .standard: return "Standard (64 kbps)"
@@ -277,16 +274,6 @@ public final class Meeting: Identifiable {
         set { audioQualityRaw = newValue.rawValue }
     }
     
-    public var isStarred: Bool {
-        get { isFavorite }
-        set { isFavorite = newValue }
-    }
-    
-    public var speakers: [Speaker] {
-        get { participants }
-        set { participants = newValue }
-    }
-    
     public init(
         id: UUID = UUID(),
         title: String,
@@ -333,56 +320,6 @@ public final class Meeting: Identifiable {
     public var formattedDate: String {
         let date = scheduledStartTime ?? createdAt
         return Self.cachedDateFormatter.string(from: date)
-    }
-    
-    private static let figmaDateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "d MMMM · h:mm a"
-        return formatter
-    }()
-    
-    public var figmaFormattedSubtitle: String {
-        let date = scheduledStartTime ?? createdAt
-        let dateStr = Self.figmaDateFormatter.string(from: date)
-        if status == .scheduled && templateName?.contains("Series") == true {
-            return "Next: \(dateStr)"
-        }
-        return dateStr
-    }
-    
-    public var figmaBadgeText: String {
-        if status == .processing {
-            switch analysisState {
-            case "speakerReview": return "Needs speaker review"
-            case "transcription": return "Creating transcript"
-            case "speakers": return "Identifying speakers"
-            case "analysis": return "Generating minutes"
-            case "paused": return "Processing paused"
-            case "failed": return "Processing needs attention"
-            default: return "Processing"
-            }
-        }
-        if status == .completed {
-            if minutesNeedFinalization == true { return "Minutes ready for review" }
-            if summary == nil, audioFileURL != nil { return "Minutes pending" }
-            return "Finalized"
-        }
-        if let templateName = templateName, !templateName.isEmpty {
-            return templateName
-        }
-        if status == .scheduled {
-            return "Scheduled"
-        } else {
-            return status.displayName
-        }
-    }
-    
-    public var figmaBadgeColorHex: String {
-        if status == .completed {
-            return "#0068D9"
-        } else {
-            return "#5F636B"
-        }
     }
     
     public var fullTranscriptText: String {

@@ -20,10 +20,8 @@ public struct TypographyStyle {
 public enum Typography {
     
     // MARK: - Display & Screen Titles
-    public static let largeTitle = TypographyStyle(size: 34, weight: .bold, relativeTo: .largeTitle)
     public static let title1 = TypographyStyle(size: 28, weight: .bold, relativeTo: .title)
     public static let title2 = TypographyStyle(size: 22, weight: .bold, relativeTo: .title2)
-    public static let title3 = TypographyStyle(size: 20, weight: .semibold, relativeTo: .title3)
     
     // MARK: - Headers & Cards
     public static let headline = TypographyStyle(size: 17, weight: .semibold, relativeTo: .headline)
@@ -37,9 +35,7 @@ public enum Typography {
     public static let caption2 = TypographyStyle(size: 11, relativeTo: .caption2)
     
     // MARK: - Numeric & Timecodes
-    public static let timer = TypographyStyle(size: 36, weight: .bold, design: .monospaced, relativeTo: .largeTitle)
     public static let timecode = TypographyStyle(size: 14, weight: .semibold, design: .monospaced, relativeTo: .subheadline)
-    public static let speedIndicator = TypographyStyle(size: 13, weight: .bold, design: .rounded, relativeTo: .footnote)
 
     /// The text style whose Dynamic Type curve a size follows, for one-off sizes outside the tokens.
     static func textStyle(forPointSize size: CGFloat) -> Font.TextStyle {

@@ -41,6 +41,3 @@ public struct CustomTextField: View {
         )
     }
 }
-
-// MARK: - Search Bar
-// MARK: - Filter Chip

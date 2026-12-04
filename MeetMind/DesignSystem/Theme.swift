@@ -15,9 +15,6 @@ public enum Theme {
         /// Primary brand slate dark forest green (#1E2E28)
         public static let primarySlate = Color(hex: 0x1E2E28)
         
-        /// Secondary header slate (#243830)
-        public static let secondarySlate = Color(hex: 0x243830)
-        
         /// Warm amber for meeting setup, warnings, and starred items (#F59E0B)
         public static let warmAmber = Color(hex: 0xF59E0B)
         
@@ -99,15 +96,11 @@ public extension Color {
     }
     
     init(hex: String) {
-        self.init(hexString: hex)
-    }
-    
-    init(hexString: String) {
-        let hex = hexString.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        let digits = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
         var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
+        Scanner(string: digits).scanHexInt64(&int)
         let a, r, g, b: UInt64
-        switch hex.count {
+        switch digits.count {
         case 3: // RGB (12-bit)
             (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
         case 6: // RGB (24-bit)
@@ -124,9 +117,5 @@ public extension Color {
             blue: Double(b) / 255,
             opacity: Double(a) / 255
         )
-    }
-    
-    static var theme: Theme.Colors.Type {
-        Theme.Colors.self
     }
 }

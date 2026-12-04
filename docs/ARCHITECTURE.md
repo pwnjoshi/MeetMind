@@ -464,10 +464,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 
 ### `MeetMind/DesignSystem/` — 3 files, 5 functions
 
-- **Spacing.swift** (95 lines) · types: `Spacing`, `Radius`, `Elevation`, `ShadowConfig`
+- **Spacing.swift** (69 lines) · types: `Spacing`, `Radius`, `Elevation`, `ShadowConfig`
   functions: `applyShadow`
-- **Theme.swift** (132 lines) · types: `Theme`, `Colors`
-- **Typography.swift** (101 lines) · types: `TypographyStyle`, `Typography`, `ScaledSystemFont`
+- **Theme.swift** (121 lines) · types: `Theme`, `Colors`
+- **Typography.swift** (97 lines) · types: `TypographyStyle`, `Typography`, `ScaledSystemFont`
   functions: `textStyle`, `body`, `typography`, `scaledFont`
 
 ### `MeetMind/DesignSystem/Components/` — 2 files, 14 functions
@@ -483,11 +483,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 
 ### `MeetMind/DesignSystem/Components/Buttons/` — 1 files, 0 functions
 
-- **Buttons.swift** (88 lines) · types: `PrimaryButton`, `GhostButton`
+- **Buttons.swift** (84 lines) · types: `PrimaryButton`, `GhostButton`
 
 ### `MeetMind/DesignSystem/Components/Inputs/` — 1 files, 0 functions
 
-- **Inputs.swift** (46 lines) · types: `CustomTextField`
+- **Inputs.swift** (43 lines) · types: `CustomTextField`
 
 ### `MeetMind/Models/` — 11 files, 27 functions
 
@@ -496,7 +496,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 - **FilterOptions.swift** (96 lines) · types: `MeetingFilter`, `ActionItemFilter`, `SearchScope`
   functions: `matches`
 - **Folder.swift** (34 lines) · types: `Folder`
-- **Meeting.swift** (501 lines) · types: `MeetingStatus`, `MeetingTaskSuggestion`, `MeetingError`, `AudioQuality`, `Meeting`
+- **Meeting.swift** (438 lines) · types: `MeetingStatus`, `MeetingTaskSuggestion`, `MeetingError`, `AudioQuality`, `Meeting`
   functions: `canTransition`, `reviewTask`, `relocated`, `setAudioFileURL`, `relativeAudioPath`, `addParticipant`, `removeParticipant`, `toggleFavorite`, `transition`, `addTranscriptSegment`, `addActionItem`, `addNote`
 - **MeetingLifecycle.swift** (405 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`, `MinutesSourceKind`, `ReviewAcknowledgement`, `MinutesReviewItem`, `MinutesReviewCheck`, `MinutesReviewChecklist`, `MinutesReviewContentSnapshot`, `TranscriptLine`, `NoteLine`, `ActionLine`, `MinutesFingerprintPayload`, `Action`
   functions: `resolve`, `reviewDisplayStatus`, `evaluate`, `actionSortKey`, `make`, `decisionLines`, `milliseconds`, `clean`

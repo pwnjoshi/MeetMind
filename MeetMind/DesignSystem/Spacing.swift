@@ -19,18 +19,6 @@ public enum Spacing {
     /// 24pt - section separation, modal header margin
     public static let xl: CGFloat = 24
     
-    /// 32pt - major vertical spacing, hero offset
-    public static let xxl: CGFloat = 32
-    
-    /// 48pt - empty state vertical spacing
-    public static let xxxl: CGFloat = 48
-    
-    /// Card content padding alias (16pt)
-    public static let cardPadding: CGFloat = Spacing.lg
-    
-    /// Card corner radius alias (16pt)
-    public static let cardCornerRadius: CGFloat = Spacing.Radius.lg
-    
     // MARK: - Corner Radii
     public struct Radius {
         /// 6pt - tiny badges and tags
@@ -56,20 +44,6 @@ public enum Spacing {
             radius: 8,
             x: 0,
             y: 2
-        )
-        
-        public static let floating = ShadowConfig(
-            color: Color.black.opacity(0.14),
-            radius: 16,
-            x: 0,
-            y: 6
-        )
-        
-        public static let recordingGlow = ShadowConfig(
-            color: Theme.Colors.coralRed.opacity(0.35),
-            radius: 12,
-            x: 0,
-            y: 0
         )
     }
 }

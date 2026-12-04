@@ -48,7 +48,6 @@ public struct PrimaryButton: View {
     }
 }
 
-// MARK: - Secondary Button
 // MARK: - Ghost Button
 public struct GhostButton: View {
     public let title: String
@@ -83,6 +82,3 @@ public struct GhostButton: View {
         }
     }
 }
-
-// MARK: - Destructive Button
-// MARK: - Record Pill Button
