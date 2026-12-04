@@ -191,7 +191,7 @@ struct NameSpeakersView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .recordCardBackground()
     }
 
     @ViewBuilder

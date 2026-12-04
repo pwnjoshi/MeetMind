@@ -27,8 +27,7 @@ struct MeetingPersonNameScreen: View {
                     .onSubmit(save)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 52)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .recordCardBackground()
                 PeopleSectionTitle(text: "Apply to")
                 PeopleCard {
                     scopeRow("This Meeting Only", detail: nil, selected: !everywhere) { everywhere = false }

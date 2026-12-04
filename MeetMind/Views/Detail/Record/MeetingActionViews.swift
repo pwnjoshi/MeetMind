@@ -64,8 +64,7 @@ struct MeetingActionsList: View {
                         .foregroundStyle(.secondary)
                         .padding(16)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground),
-                                    in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .recordCardBackground()
                 }
                 if !content.actions.isEmpty {
                     VStack(alignment: .leading, spacing: 0) {
@@ -77,8 +76,7 @@ struct MeetingActionsList: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .recordCardBackground()
                 }
                 Button {
                     target = ActionEditTarget(item: nil)
@@ -93,8 +91,7 @@ struct MeetingActionsList: View {
                     .foregroundStyle(Theme.Colors.manentAccent)
                     .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                     .padding(.horizontal, 16)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .recordCardBackground()
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

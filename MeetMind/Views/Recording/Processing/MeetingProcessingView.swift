@@ -588,7 +588,7 @@ public struct MeetingProcessingView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .recordCardBackground()
         }
     }
 
@@ -625,7 +625,7 @@ public struct MeetingProcessingView: View {
                         .disabled(busy)
                     }
                 }
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                .recordCardBackground()
             }
         }
     }

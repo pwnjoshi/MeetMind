@@ -122,8 +122,7 @@ struct MeetingDecisionDetail: View {
                     }
                 }
                 .padding(.vertical, 4)
-                .background(Color(uiColor: .secondarySystemGroupedBackground),
-                            in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                .recordCardBackground()
             }
         }
     }

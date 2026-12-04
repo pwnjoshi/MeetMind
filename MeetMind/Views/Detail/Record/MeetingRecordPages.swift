@@ -36,12 +36,10 @@ struct MeetingDecisionsList: View {
             }
             ForEach(decisions) { decision in
                 row(decision, analysis: analysis)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .recordCardBackground()
             }
             addButton(enabled: hasMinutes)
-                .background(Color(uiColor: .secondarySystemGroupedBackground),
-                            in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                .recordCardBackground()
             if !hasMinutes {
                 Text("Decisions can be added once the minutes are ready.")
                     .font(.footnote)

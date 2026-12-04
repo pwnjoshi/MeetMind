@@ -65,8 +65,7 @@ struct PeopleCard<Content: View>: View {
         VStack(spacing: 0) {
             content
         }
-        .background(Color(uiColor: .secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .recordCardBackground()
     }
 }
 

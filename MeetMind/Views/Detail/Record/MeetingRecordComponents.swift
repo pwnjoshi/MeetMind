@@ -4,13 +4,18 @@ import OfflineEngineKit
 // Shared building blocks of the v5.1 meeting record: cards, avatars, chips, evidence quotes.
 
 extension View {
-    /// White v5 card (radius 26) on the grouped background.
+    /// Padded, full-width card on the grouped background.
     func recordCard(padding: CGFloat = 16) -> some View {
         self
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .recordCardBackground()
+    }
+
+    /// The card fill used across the meeting record: grouped-background colour, 26 pt continuous corners.
+    func recordCardBackground() -> some View {
+        background(Color(uiColor: .secondarySystemGroupedBackground),
+                   in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 }
 
