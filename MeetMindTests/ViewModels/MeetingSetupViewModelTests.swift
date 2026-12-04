@@ -30,7 +30,6 @@ final class MeetingSetupViewModelTests: XCTestCase {
     private var context: ModelContext!
     private var sut: MeetingSetupViewModel!
     private var mockTranscription: MockSpeechTranscriptionService!
-    private var mockSummarizer: MockSummarizationService!
     private var mockRecorder: MockAudioRecordingService!
     private var tempDirectoryURL: URL!
     
@@ -41,7 +40,6 @@ final class MeetingSetupViewModelTests: XCTestCase {
         modelContainer = try ModelContainer(for: ModelContainerFactory.schema, configurations: [configuration])
         context = ModelContext(modelContainer)
         mockTranscription = MockSpeechTranscriptionService()
-        mockSummarizer = MockSummarizationService()
         mockRecorder = MockAudioRecordingService()
         
         let tempDir = FileManager.default.temporaryDirectory
@@ -52,7 +50,6 @@ final class MeetingSetupViewModelTests: XCTestCase {
         sut = MeetingSetupViewModel(
             modelContext: context,
             transcriptionService: mockTranscription,
-            summarizationService: mockSummarizer,
             audioRecordingService: mockRecorder,
             temporaryDirectory: tempDirectoryURL
         )
@@ -65,7 +62,6 @@ final class MeetingSetupViewModelTests: XCTestCase {
         }
         sut = nil
         mockTranscription = nil
-        mockSummarizer = nil
         mockRecorder = nil
         context = nil
         modelContainer = nil

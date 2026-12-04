@@ -169,7 +169,6 @@ public final class MeetingDetailViewModel {
     var originalSegmentTexts: [UUID: (text: String, isEdited: Bool)] = [:]
     var modelContext: ModelContext?
     let playbackService: AudioPlaybackServiceProtocol?
-    private let summarizationService: SummarizationServiceProtocol?
     let exportService: ExportServiceProtocol?
     private let remindersService: RemindersSyncServiceProtocol?
     
@@ -178,7 +177,6 @@ public final class MeetingDetailViewModel {
         meetingId: UUID? = nil,
         modelContext: ModelContext? = nil,
         playbackService: AudioPlaybackServiceProtocol? = nil,
-        summarizationService: SummarizationServiceProtocol? = nil,
         exportService: ExportServiceProtocol? = nil,
         remindersService: RemindersSyncServiceProtocol? = nil,
         questionAnswerer: LocalQuestionAnswerer? = nil
@@ -189,7 +187,6 @@ public final class MeetingDetailViewModel {
         }
         self.modelContext = modelContext
         self.playbackService = playbackService ?? AudioPlaybackService()
-        self.summarizationService = summarizationService ?? NaturalLanguageSummarizationService()
         self.exportService = exportService ?? ExportService()
         self.remindersService = remindersService
         
@@ -255,43 +252,6 @@ public final class MeetingDetailViewModel {
         }
         add("Action Items", actionLines)
         return blocks.joined(separator: "\n\n")
-    }
-    
-    public func regenerateSummary(completion: @escaping (Result<Summary, Error>) -> Void) {
-        Task {
-            do {
-                let updated = try await regenerateSummary()
-                completion(.success(updated))
-            } catch {
-                completion(.failure(error))
-            }
-        }
-    }
-    
-    public func regenerateSummary() async throws -> Summary {
-        guard let summarizationService = summarizationService else {
-            throw SummarizationError.serviceUnavailable
-        }
-        let transcriptText = meeting?.fullTranscriptText ?? ""
-        let response = try await summarizationService.generateSummary(from: transcriptText)
-        
-        let newSummary: Summary
-        if let existing = meeting?.summary {
-            existing.executiveSummary = response.executiveSummary
-            existing.keyPoints = response.keyDiscussionPoints
-            existing.keyDecisions = response.keyDecisions
-            newSummary = existing
-        } else {
-            newSummary = Summary(
-                executiveSummary: response.executiveSummary,
-                keyPoints: response.keyDiscussionPoints,
-                keyDecisions: response.keyDecisions,
-                meeting: meeting
-            )
-            meeting?.summary = newSummary
-        }
-        modelContext?.saveLogged("detail.summary")
-        return newSummary
     }
     
     public func syncReviewedTasksToReminders() async throws {

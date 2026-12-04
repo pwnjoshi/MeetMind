@@ -64,7 +64,6 @@
 		1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */; };
 		1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C32CEE000100000001 /* MockExportService.swift */; };
 		1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */; };
-		1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C92CEE000100000001 /* MockSummarizationService.swift */; };
 		1A00C0652CEE000100000001 /* NavigationTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0662CEE000100000001 /* NavigationTypes.swift */; };
 		1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */; };
 		1A00C0B52CEE000100000001 /* ModelContextSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B62CEE000100000001 /* ModelContextSaving.swift */; };
@@ -280,8 +279,6 @@
 		1A0000172CEE000100000001 /* AudioPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000172CEE000100000001 /* AudioPlaybackService.swift */; };
 		1A00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift */; };
 		1A00001B2CEE000100000001 /* SpeechTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001B2CEE000100000001 /* SpeechTranscriptionService.swift */; };
-		1A00001D2CEE000100000001 /* SummarizationServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */; };
-		1A00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */; };
 		1A0000212CEE000100000001 /* ExportServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000212CEE000100000001 /* ExportServiceProtocol.swift */; };
 		1A0000222CEE000100000001 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000222CEE000100000001 /* ExportService.swift */; };
 		1A0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000302CEE000100000001 /* RemindersSyncServiceProtocol.swift */; };
@@ -300,7 +297,6 @@
 		1A00003F2CEE000100000001 /* AudioRecordingServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00003F2CEE000100000001 /* AudioRecordingServiceTests.swift */; };
 		1A0000402CEE000100000001 /* ExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000402CEE000100000001 /* ExportServiceTests.swift */; };
 		1A0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift */; };
-		1A0000422CEE000100000001 /* SummarizationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000422CEE000100000001 /* SummarizationServiceTests.swift */; };
 		1A0000432CEE000100000001 /* ActionItemsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000432CEE000100000001 /* ActionItemsViewModelTests.swift */; };
 		1A0000452CEE000100000001 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000452CEE000100000001 /* HomeViewModelTests.swift */; };
 		1A0000462CEE000100000001 /* LiveRecordingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000462CEE000100000001 /* LiveRecordingViewModelTests.swift */; };
@@ -453,7 +449,6 @@
 		1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockAudioRecordingService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C32CEE000100000001 /* MockExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockExportService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0C92CEE000100000001 /* MockSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Mocks/MockSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0662CEE000100000001 /* NavigationTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/NavigationTypes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Persistence/SchemaVersioningTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B62CEE000100000001 /* ModelContextSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/ModelContextSaving.swift"; sourceTree = SOURCE_ROOT; };
@@ -671,8 +666,6 @@
 		1B0000172CEE000100000001 /* AudioPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Audio/AudioPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechTranscriptionServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B00001B2CEE000100000001 /* SpeechTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechTranscriptionService.swift"; sourceTree = SOURCE_ROOT; };
-		1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Intelligence/SummarizationServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
-		1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Intelligence/NaturalLanguageSummarizationService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000212CEE000100000001 /* ExportServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportServiceProtocol.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000222CEE000100000001 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportService.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000242CEE000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Resources/Info.plist"; sourceTree = SOURCE_ROOT; };
@@ -692,7 +685,6 @@
 		1B00003F2CEE000100000001 /* AudioRecordingServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/AudioRecordingServiceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000402CEE000100000001 /* ExportServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/ExportServiceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/SpeechTranscriptionServiceTests.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000422CEE000100000001 /* SummarizationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Services/SummarizationServiceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000432CEE000100000001 /* ActionItemsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/ActionItemsViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000452CEE000100000001 /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/HomeViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000462CEE000100000001 /* LiveRecordingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/ViewModels/LiveRecordingViewModelTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -1102,8 +1094,6 @@
 		1D00000D2CEE000100000001 /* Intelligence */ = {
 			isa = PBXGroup;
 			children = (
-				1B00001D2CEE000100000001 /* SummarizationServiceProtocol.swift */,
-				1B00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift */,
 			);
 			path = Intelligence;
 			sourceTree = "<group>";
@@ -1153,7 +1143,6 @@
 				1B00C0C12CEE000100000001 /* MockAudioRecordingService.swift */,
 				1B00C0C32CEE000100000001 /* MockExportService.swift */,
 				1B00C0C72CEE000100000001 /* MockSpeechTranscriptionService.swift */,
-				1B00C0C92CEE000100000001 /* MockSummarizationService.swift */,
 				1B00C0BD2CEE000100000001 /* SchemaVersioningTests.swift */,
 				1B00C0B42CEE000100000001 /* RecordingRecoveryTests.swift */,
 				1B00C05F2CEE000100000001 /* ModelDownloadUXTests.swift */,
@@ -1251,7 +1240,6 @@
 				1B00003F2CEE000100000001 /* AudioRecordingServiceTests.swift */,
 				1B0000402CEE000100000001 /* ExportServiceTests.swift */,
 				1B0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift */,
-				1B0000422CEE000100000001 /* SummarizationServiceTests.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -1729,8 +1717,6 @@
 				1A0000172CEE000100000001 /* AudioPlaybackService.swift in Sources */,
 				1A00001A2CEE000100000001 /* SpeechTranscriptionServiceProtocol.swift in Sources */,
 				1A00001B2CEE000100000001 /* SpeechTranscriptionService.swift in Sources */,
-				1A00001D2CEE000100000001 /* SummarizationServiceProtocol.swift in Sources */,
-				1A00001E2CEE000100000001 /* NaturalLanguageSummarizationService.swift in Sources */,
 				1A0000212CEE000100000001 /* ExportServiceProtocol.swift in Sources */,
 				1A0000222CEE000100000001 /* ExportService.swift in Sources */,
 				1A0000602CEE000100000001 /* UserProfile.swift in Sources */,
@@ -1807,7 +1793,6 @@
 				1A00C0C02CEE000100000001 /* MockAudioRecordingService.swift in Sources */,
 				1A00C0C22CEE000100000001 /* MockExportService.swift in Sources */,
 				1A00C0C62CEE000100000001 /* MockSpeechTranscriptionService.swift in Sources */,
-				1A00C0C82CEE000100000001 /* MockSummarizationService.swift in Sources */,
 				1A00C0BC2CEE000100000001 /* SchemaVersioningTests.swift in Sources */,
 				1A00C0B32CEE000100000001 /* RecordingRecoveryTests.swift in Sources */,
 				1A00C05E2CEE000100000001 /* ModelDownloadUXTests.swift in Sources */,
@@ -1853,7 +1838,6 @@
 				1A00003F2CEE000100000001 /* AudioRecordingServiceTests.swift in Sources */,
 				1A0000402CEE000100000001 /* ExportServiceTests.swift in Sources */,
 				1A0000412CEE000100000001 /* SpeechTranscriptionServiceTests.swift in Sources */,
-				1A0000422CEE000100000001 /* SummarizationServiceTests.swift in Sources */,
 				1A0000432CEE000100000001 /* ActionItemsViewModelTests.swift in Sources */,
 				1A0000452CEE000100000001 /* HomeViewModelTests.swift in Sources */,
 				1A0000462CEE000100000001 /* LiveRecordingViewModelTests.swift in Sources */,

@@ -25,7 +25,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
     private var context: ModelContext!
     private var sut: MeetingDetailViewModel!
     private var mockPlaybackService: MockAudioPlaybackService!
-    private var mockSummarizationService: MockSummarizationService!
     private var mockExportService: MockExportService!
     private var initialMeeting: Meeting!
     private var meetingId: UUID!
@@ -38,7 +37,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
         modelContainer = try ModelContainer(for: ModelContainerFactory.schema, configurations: [configuration])
         context = ModelContext(modelContainer)
         mockPlaybackService = MockAudioPlaybackService()
-        mockSummarizationService = MockSummarizationService()
         mockExportService = MockExportService()
         
         meetingId = UUID()
@@ -109,7 +107,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
             meeting: initialMeeting,
             modelContext: context,
             playbackService: mockPlaybackService,
-            summarizationService: mockSummarizationService,
             exportService: mockExportService
         )
         sut.setPlaybackRate(1.0)
@@ -120,7 +117,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
         sut = nil
         initialMeeting = nil
         mockPlaybackService = nil
-        mockSummarizationService = nil
         mockExportService = nil
         context = nil
         modelContainer = nil
@@ -208,23 +204,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
         XCTAssertTrue(copied.contains("Key Decisions"))
         XCTAssertFalse(copied.contains("Key Points"))
         XCTAssertFalse(copied.contains("Open Issues"))
-    }
-    
-    /// Tier 1: Feature 41 - Validates regenerate summary updates summary content in store.
-    func test_tier1_feature41_regenerateSummaryUpdatesContent() throws {
-        let expectation = expectation(description: "Regenerate Summary")
-        
-        sut.regenerateSummary { result in
-            switch result {
-            case .success(let updated):
-                XCTAssertNotNil(updated)
-                expectation.fulfill()
-            case .failure(let err):
-                XCTFail("Regeneration failed: \(err)")
-            }
-        }
-        
-        waitForExpectations(timeout: 2.0)
     }
     
     // MARK: - Tier 1: Feature 42 (Diarized Transcript Feed)
@@ -492,24 +471,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
     
     // MARK: - Tier 2: Boundary & Corner Cases (Feature 41: Summary Regeneration Failures)
     
-    /// Tier 2: Feature 41 - Validates summary regeneration failure displays user-friendly alert.
-    func test_tier2_feature41_regenerateSummaryFailureDisplaysAlert() throws {
-        mockSummarizationService.shouldThrowError = .serviceUnavailable
-        let expectation = expectation(description: "Regenerate Summary Failure")
-        
-        sut.regenerateSummary { result in
-            switch result {
-            case .success:
-                XCTFail("Should have failed")
-            case .failure(let err):
-                XCTAssertNotNil(err)
-                expectation.fulfill()
-            }
-        }
-        
-        waitForExpectations(timeout: 2.0)
-    }
-    
     /// Tier 2: Feature 41 - Validates empty summary string renders placeholder rather than blank space.
     func test_tier2_feature41_emptySummaryDisplaysPlaceholderCard() throws {
         sut.simulateEmptySummaryText()
@@ -723,7 +684,6 @@ final class MeetingDetailViewModelTests: XCTestCase {
             meeting: initialMeeting,
             modelContext: context,
             playbackService: mockPlaybackService,
-            summarizationService: mockSummarizationService,
             exportService: mockExportService
         )
         XCTAssertEqual(newSut.playbackRate, 1.5)

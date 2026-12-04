@@ -68,7 +68,6 @@ public final class MeetingSetupViewModel {
     var modelContext: ModelContext?
     private var ownedContainer: ModelContainer?
     let transcriptionService: SpeechTranscriptionServiceProtocol?
-    let summarizationService: SummarizationServiceProtocol?
     private let audioRecordingService: AudioRecordingServiceProtocol?
     private let temporaryDirectory: URL
     
@@ -107,13 +106,11 @@ public final class MeetingSetupViewModel {
     public init(
         modelContext: ModelContext? = nil,
         transcriptionService: SpeechTranscriptionServiceProtocol? = nil,
-        summarizationService: SummarizationServiceProtocol? = nil,
         audioRecordingService: AudioRecordingServiceProtocol? = nil,
         temporaryDirectory: URL? = nil
     ) {
         self.modelContext = modelContext
         self.transcriptionService = transcriptionService
-        self.summarizationService = summarizationService
         self.audioRecordingService = audioRecordingService
         self.temporaryDirectory = temporaryDirectory ?? FileManager.default.temporaryDirectory
         

@@ -257,35 +257,7 @@ extension MeetingSetupViewModel {
             }
         }
         
-        if let summarizationService = summarizationService, !meeting.transcriptSegments.isEmpty {
-            let fullText = meeting.fullTranscriptText
-            if let summaryResponse = try? await summarizationService.generateSummary(from: fullText) {
-                let summary = Summary(
-                    executiveSummary: summaryResponse.executiveSummary,
-                    keyPoints: summaryResponse.keyDiscussionPoints,
-                    keyDecisions: summaryResponse.keyDecisions,
-                    meeting: meeting
-                )
-                meeting.summary = summary
-                
-                var actionItemsList: [ActionItem] = []
-                for item in summaryResponse.actionItems {
-                    let ai = ActionItem(
-                        title: item.title,
-                        assigneeName: item.assignee,
-                        dueDate: item.dueDate,
-                        priority: ActionItemPriority(rawValue: item.priority) ?? .medium,
-                        meeting: meeting
-                    )
-                    actionItemsList.append(ai)
-                    if let context = modelContext {
-                        context.insert(ai)
-                    }
-                }
-                meeting.actionItems = actionItemsList
-                meeting.status = .completed
-            }
-        } else if transcriptionService != nil && !meeting.transcriptSegments.isEmpty {
+        if transcriptionService != nil && !meeting.transcriptSegments.isEmpty {
             meeting.status = .completed
         }
         
