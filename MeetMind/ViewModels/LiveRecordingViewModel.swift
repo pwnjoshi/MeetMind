@@ -118,7 +118,8 @@ public final class LiveRecordingViewModel {
     private let updatesFromRecordingClock: Bool
     let recoveryStore: RecordingTakeJournalStore
     private var lastJournalDurationCheckpoint: TimeInterval = 0
-    var dataStore: Any?
+    /// Saves the finished recording in place of the model context; tests inject a failing saver.
+    var meetingSaver: RecordingMeetingSaving?
     
     public init(
         meeting: Meeting? = nil,
@@ -128,7 +129,7 @@ public final class LiveRecordingViewModel {
         transcriptionService: SpeechTranscriptionServiceProtocol? = nil,
         audioService: AudioRecordingServiceProtocol? = nil,
         speechService: SpeechTranscriptionServiceProtocol? = nil,
-        dataStore: Any? = nil,
+        meetingSaver: RecordingMeetingSaving? = nil,
         destinationAudioURL: URL? = nil,
         recoveryStore: RecordingTakeJournalStore? = nil,
         updatesFromRecordingClock: Bool = true,
@@ -143,7 +144,7 @@ public final class LiveRecordingViewModel {
         self.modelContext = modelContext
         self.recordingService = recordingService ?? audioService
         self.transcriptionService = transcriptionService ?? speechService
-        self.dataStore = dataStore
+        self.meetingSaver = meetingSaver
         self.destinationAudioURL = destinationAudioURL
         if let recoveryStore {
             self.recoveryStore = recoveryStore

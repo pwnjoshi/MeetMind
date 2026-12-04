@@ -36,7 +36,6 @@ public final class HomeViewModel {
     private var inMemoryMeetings: [Meeting] = []
     private var modelContext: ModelContext?
     private var ownedContainer: ModelContainer?
-    private var dataStore: Any?
     
     public var meetings: [Meeting] {
         var list = upcomingMeetings + recentMeetings
@@ -111,10 +110,9 @@ public final class HomeViewModel {
         "No meetings found for '\(selectedFilter.title)'"
     }
     
-    public init(modelContext: ModelContext? = nil, dataStore: Any? = nil) {
+    public init(modelContext: ModelContext? = nil) {
         self.modelContext = modelContext
-        self.dataStore = dataStore
-        if modelContext == nil && dataStore == nil {
+        if modelContext == nil {
             if let container = try? ModelContainerFactory.createInMemoryContainer() {
                 self.ownedContainer = container
                 self.modelContext = container.mainContext
@@ -142,17 +140,6 @@ public final class HomeViewModel {
             } catch {
                 loadingErrorMessage = "Your saved meetings could not be loaded. Try again; no meeting data was changed."
                 return
-            }
-        }
-        
-        // If dataStore was provided, attempt reflection/dynamic fetch or use existing inMemoryMeetings
-        if let dataStore = dataStore {
-            let mirror = Mirror(reflecting: dataStore)
-            for child in mirror.children {
-                if let meetingsList = child.value as? [Meeting] {
-                    partitionMeetings(meetingsList)
-                    return
-                }
             }
         }
         

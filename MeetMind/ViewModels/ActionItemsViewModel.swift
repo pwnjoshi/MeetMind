@@ -219,18 +219,15 @@ public final class ActionItemsViewModel {
     // ModelContext does not own the store lifetime. Retain any container we create.
     private var ownedContainer: ModelContainer?
     private let remindersService: RemindersSyncServiceProtocol?
-    private var dataStore: Any?
     
     public init(
         modelContext: ModelContext? = nil,
-        remindersService: RemindersSyncServiceProtocol? = nil,
-        dataStore: Any? = nil
+        remindersService: RemindersSyncServiceProtocol? = nil
     ) {
         self.modelContext = modelContext
         self.remindersService = remindersService
-        self.dataStore = dataStore
         
-        if modelContext == nil && dataStore == nil {
+        if modelContext == nil {
             if let container = try? ModelContainerFactory.createInMemoryContainer() {
                 self.ownedContainer = container
                 self.modelContext = container.mainContext
@@ -248,17 +245,6 @@ public final class ActionItemsViewModel {
             if let items = try? context.fetch(desc) {
                 allActionItems = items
                 return
-            }
-        }
-        
-        // DataStore fallback via reflection if present
-        if let dataStore = dataStore {
-            let mirror = Mirror(reflecting: dataStore)
-            for child in mirror.children {
-                if let items = child.value as? [ActionItem] {
-                    allActionItems = items
-                    return
-                }
             }
         }
     }

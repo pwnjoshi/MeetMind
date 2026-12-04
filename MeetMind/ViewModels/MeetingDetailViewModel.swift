@@ -172,7 +172,6 @@ public final class MeetingDetailViewModel {
     private let summarizationService: SummarizationServiceProtocol?
     let exportService: ExportServiceProtocol?
     private let remindersService: RemindersSyncServiceProtocol?
-    private var dataStore: Any?
     
     public init(
         meeting: Meeting? = nil,
@@ -182,8 +181,7 @@ public final class MeetingDetailViewModel {
         summarizationService: SummarizationServiceProtocol? = nil,
         exportService: ExportServiceProtocol? = nil,
         remindersService: RemindersSyncServiceProtocol? = nil,
-        questionAnswerer: LocalQuestionAnswerer? = nil,
-        dataStore: Any? = nil
+        questionAnswerer: LocalQuestionAnswerer? = nil
     ) {
         self.meeting = meeting
         self.questionAnswerer = questionAnswerer ?? { question, turns in
@@ -194,7 +192,6 @@ public final class MeetingDetailViewModel {
         self.summarizationService = summarizationService ?? NaturalLanguageSummarizationService()
         self.exportService = exportService ?? ExportService()
         self.remindersService = remindersService
-        self.dataStore = dataStore
         
         self.playbackRate = Self.sessionPlaybackRate
         

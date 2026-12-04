@@ -141,15 +141,13 @@ public final class SearchViewModel {
     
     private var modelContext: ModelContext?
     private var indexedMeetings: [Meeting] = []
-    private var dataStore: Any?
     private var activeSuggestion: SearchSuggestion?
     private var suggestionLocalUserName = ""
     private var suggestionDate = Date()
     private var suggestionCalendar = Calendar.current
     
-    public init(modelContext: ModelContext? = nil, dataStore: Any? = nil) {
+    public init(modelContext: ModelContext? = nil) {
         self.modelContext = modelContext
-        self.dataStore = dataStore
     }
     
     public func setModelContext(_ context: ModelContext) {

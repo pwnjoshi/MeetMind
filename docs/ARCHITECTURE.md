@@ -773,21 +773,21 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift 
 
 ### `MeetMind/ViewModels/` — 9 files, 166 functions
 
-- **ActionItemsViewModel.swift** (489 lines) · types: `ActionItemFilterScope`, `ActionItemGrouping`, `SheetMode`, `ActionItemGroupSection`, `ActionItemsViewModel`
+- **ActionItemsViewModel.swift** (475 lines) · types: `ActionItemFilterScope`, `ActionItemGrouping`, `SheetMode`, `ActionItemGroupSection`, `ActionItemsViewModel`
   functions: `isWaitingOnOthers`, `availableMeetings`, `createAction`, `presentCreateSheet`, `fetchActionItems`, `loadActionItems`, `toggleCompletion`, `hasStrikethrough`, `badgeColorHex`, `assigneeDisplayName`, `formatDueDate`, `isOverdue`, `dueDateBadgeColorHex`, `openCreateSheet`, `openEditSheet`, `saveActionItem`, `syncAllToAppleReminders`, `deleteActionItem`, `setModelContext`, `cancelSheet`, `destinationForTask`, `syncPendingToAppleReminders`, `syncToAppleReminders`, `setFilterScope`, `setGrouping`, `bulkComplete`
-- **HomeViewModel.swift** (408 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
+- **HomeViewModel.swift** (395 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
   functions: `setModelContext`, `fetchMeetings`, `partitionMeetings`, `addMeeting`, `recencyDate`, `savedRecordingDate`, `setFilter`, `setSearchText`, `clearFiltersAndSearch`, `toggleFavorite`, `starColorToken`, `requestDeleteConfirmation`, `cancelDeleteConfirmation`, `confirmDelete`, `deleteMeeting`, `moveMeetingToFolder`, `moveMeeting`, `addTag`, `removeTag`, `meetings`, `transitionStatus`, `formatMeetingDuration`, `generateSharePayload`, `badgeConfiguration`, `beginSwipeGesture`, `cancelSwipeGesture`
-- **LiveRecordingViewModel.swift** (566 lines) · types: `LiveRecordingViewModel`
+- **LiveRecordingViewModel.swift** (567 lines) · types: `LiveRecordingViewModel`
   functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `simulateAudioPowerUpdate`, `updateWaveformLevels`, `simulateSilenceDecay`, `simulateRouteChange`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`, `simulateNetworkDrop`, `simulateAppDidEnterBackground`, `simulateAppWillEnterForeground`
-- **MeetingDetailViewModel.swift** (325 lines) · types: `MeetingDetailViewModel`
+- **MeetingDetailViewModel.swift** (322 lines) · types: `MeetingDetailViewModel`
   functions: `loadMeeting`, `selectTab`, `renameMeeting`, `generateCopyableSummaryText`, `formattedMinutes`, `add`, `regenerateSummary`, `syncReviewedTasksToReminders`, `deleteMeeting`, `setPlaybackRate`
-- **MeetingSetupViewModel.swift** (216 lines) · types: `MeetingSetupViewModel`
+- **MeetingSetupViewModel.swift** (213 lines) · types: `MeetingSetupViewModel`
   functions: `setModelContext`, `populateDefaultTemplates`, `presentSheet`, `dismissSheet`, `selectSetupOption`
 - **OnboardingViewModel.swift** (235 lines) · types: `OnboardingViewModel`, `OnboardingStage`, `OnboardingSlide`
   functions: `continueLocally`, `advanceSlide`, `regressSlide`, `skipCarousel`, `saveProfileAndContinue`, `skipProfileSetup`, `startVoiceBaselineRecording`, `stopVoiceBaselineRecording`, `skipVoiceBaseline`, `permissionStatus`, `isPermissionGranted`, `refreshPermissions`, `requestPermission`, `requestAllPermissions`, `completeOnboarding`
 - **ProcessingPipelineViewModel.swift** (385 lines) · types: `ModelDownloadProgress`, `ModelDownloadProgressAccumulator`, `PipelineStatus`, `StageExecutionState`, `PipelineStep`, `ProcessingStage`, `ProcessingPipelineViewModel`
   functions: `initialProgress`, `update`, `makeProgress`, `friendlyName`, `preparePipeline`, `startPipeline`, `prepareSpeakerReview`, `prepareForProduction`, `refreshAnalysisState`, `missingOfflineModels`, `modelStorageCapacity`, `downloadAndContinueModels`, `markModelDownloadPaused`, `applyModelDownloadProgress`, `updateOfflineStage`, `runOfflinePipeline`
-- **SearchViewModel.swift** (456 lines) · types: `SearchResultCategory`, `SearchResultItem`, `SearchPresentedScope`, `SearchSuggestion`, `MeetingSearchHit`, `SearchViewModel`
+- **SearchViewModel.swift** (454 lines) · types: `SearchResultCategory`, `SearchResultItem`, `SearchPresentedScope`, `SearchSuggestion`, `MeetingSearchHit`, `SearchViewModel`
   functions: `setModelContext`, `indexMeetings`, `activateSuggestion`, `setPresentedScope`, `setScope`, `destination`, `performSearch`, `search`, `suggestionMatches`, `formatSnippet`, `actionDetail`, `calculateHighlight`, `clearSearch`, `clearHistory`, `clearRecentSearches`
 - **SettingsViewModel.swift** (422 lines) · types: `ThemeMode`, `ColorSchemePreference`, `SummaryStyle`, `ColorPalette`, `TypographyTokens`, `LanguageOption`, `SavedRecordingLanguage`, `SettingsViewModel`
   functions: `loadSavedPreferences`, `setThemeMode`, `setHighContrastEnabled`, `setAudioQuality`, `toggleNoiseSuppression`, `setSpeechLanguageLocale`, `setSavedRecordingLanguage`, `toggleOnDeviceRecognition`, `setSummaryStyle`, `recalculateStorageUsage`, `setSimulatedCacheSize`, `clearTemporaryCache`, `toggleICloudSync`, `resetToDefaults`, `clampedFontScale`, `calculateContrastRatio`, `notifyRecordingSessionActive`, `simulateNetworkStatus`, `loadUserProfile`, `saveUserProfile`

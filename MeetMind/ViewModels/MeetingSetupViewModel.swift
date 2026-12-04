@@ -71,7 +71,6 @@ public final class MeetingSetupViewModel {
     let summarizationService: SummarizationServiceProtocol?
     private let audioRecordingService: AudioRecordingServiceProtocol?
     private let temporaryDirectory: URL
-    private var dataStore: Any?
     
     public var areDatesValid: Bool {
         startDate < endDate
@@ -110,17 +109,15 @@ public final class MeetingSetupViewModel {
         transcriptionService: SpeechTranscriptionServiceProtocol? = nil,
         summarizationService: SummarizationServiceProtocol? = nil,
         audioRecordingService: AudioRecordingServiceProtocol? = nil,
-        temporaryDirectory: URL? = nil,
-        dataStore: Any? = nil
+        temporaryDirectory: URL? = nil
     ) {
         self.modelContext = modelContext
         self.transcriptionService = transcriptionService
         self.summarizationService = summarizationService
         self.audioRecordingService = audioRecordingService
         self.temporaryDirectory = temporaryDirectory ?? FileManager.default.temporaryDirectory
-        self.dataStore = dataStore
         
-        if modelContext == nil && dataStore == nil {
+        if modelContext == nil {
             if let container = try? ModelContainerFactory.createInMemoryContainer() {
                 self.ownedContainer = container
                 self.modelContext = container.mainContext

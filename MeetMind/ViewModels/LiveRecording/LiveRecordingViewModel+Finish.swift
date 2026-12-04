@@ -158,7 +158,7 @@ extension LiveRecordingViewModel {
         meeting.duration = duration
         meeting.status = .processing
         meeting.analysisState = "ready"
-        if let saver = dataStore as? RecordingMeetingSaving {
+        if let saver = meetingSaver {
             try saver.saveRecording(meeting: meeting, audioURL: url, duration: duration)
         } else {
             try modelContext?.save()

@@ -851,7 +851,7 @@ final class LiveRecordingViewModelTests: XCTestCase {
             modelContext: context,
             recordingService: mockAudioService,
             transcriptionService: mockSpeechService,
-            dataStore: saver,
+            meetingSaver: saver,
             destinationAudioURL: testAudioURL,
             updatesFromRecordingClock: false
         )
