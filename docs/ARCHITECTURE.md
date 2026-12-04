@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 385 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 386 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -671,14 +671,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 385 Swift 
 - **SystemPermissionsService.swift** (150 lines) · types: `SystemPermissionsService`
   functions: `status`, `requestPermission`, `requestAllPermissions`
 
-### `MeetMind/Services/Persistence/` — 3 files, 27 functions
+### `MeetMind/Services/Persistence/` — 4 files, 27 functions
 
-- **LocalDataEraser.swift** (595 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`, `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
-  functions: `remove`, `eraseAll`, `live`, `meetingDirectories`, `meetingFiles`, `deleteMeeting`, `resumePendingDeletionIfNeeded`, `makeJournal`, `execute`, `attempt`, `deleteMeetings`, `deleteAllSwiftData`, `verify`, `write`, `enumeratedLoosePrivateFiles`, `regularFiles`, `isOwned`, `uniqueOwned`, `unique`, `deduplicated`
+- **DeletionCoordinator.swift** (493 lines) · types: `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
+  functions: `deleteMeeting`, `eraseAll`, `resumePendingDeletionIfNeeded`, `makeJournal`, `execute`, `attempt`, `deleteMeetings`, `deleteAllSwiftData`, `verify`, `write`, `enumeratedLoosePrivateFiles`, `regularFiles`, `isOwned`, `uniqueOwned`, `unique`, `deduplicated`
 - **ModelContainerFactory.swift** (68 lines) · types: `SchemaV1`, `MeetMindMigrationPlan`, `ModelContainerFactory`
   functions: `createInMemoryContainer`, `createProductionContainer`
 - **ModelContextSaving.swift** (62 lines) · types: `PersistenceLog`, `SaveFailureAlert`
   functions: `saveLogged`, `saveUserEdit`, `saveFailed`, `present`
+- **UserContentInventory.swift** (103 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`
+  functions: `remove`, `eraseAll`, `live`, `meetingDirectories`, `meetingFiles`
 
 ### `MeetMind/Services/Preferences/` — 6 files, 22 functions
 

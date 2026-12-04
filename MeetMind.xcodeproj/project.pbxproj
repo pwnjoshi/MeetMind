@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C10E2CEE000100000001 /* UserContentInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10F2CEE000100000001 /* UserContentInventory.swift */; };
 		1A00C10D2CEE000100000001 /* AnalysisPipelineRunning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */; };
 		1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */; };
 		1A00C1072CEE000100000001 /* VidurGroundedRetriever.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */; };
@@ -218,7 +219,7 @@
 		1A00C0082CEE000100000001 /* MeetingRecurrence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0092CEE000100000001 /* MeetingRecurrence.swift */; };
 		1A00C00A2CEE000100000001 /* MeetingPeopleEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00B2CEE000100000001 /* MeetingPeopleEditor.swift */; };
 		1A00C00C2CEE000100000001 /* MeetingRecordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00D2CEE000100000001 /* MeetingRecordStore.swift */; };
-		1A00C00E2CEE000100000001 /* LocalDataEraser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00F2CEE000100000001 /* LocalDataEraser.swift */; };
+		1A00C00E2CEE000100000001 /* DeletionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00F2CEE000100000001 /* DeletionCoordinator.swift */; };
 		1A00C0102CEE000100000001 /* LocalInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0112CEE000100000001 /* LocalInbox.swift */; };
 		1A00C0122CEE000100000001 /* LocalRecordingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0132CEE000100000001 /* LocalRecordingStorage.swift */; };
 		1A00C0142CEE000100000001 /* MinutesDocumentBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0152CEE000100000001 /* MinutesDocumentBuilder.swift */; };
@@ -412,6 +413,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C10F2CEE000100000001 /* UserContentInventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/UserContentInventory.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/AnalysisPipelineRunning.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurTieredTypes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurGroundedRetriever.swift"; sourceTree = SOURCE_ROOT; };
@@ -623,7 +625,7 @@
 		1B00C0092CEE000100000001 /* MeetingRecurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Calendar/MeetingRecurrence.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C00B2CEE000100000001 /* MeetingPeopleEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingPeopleEditor.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C00D2CEE000100000001 /* MeetingRecordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MeetingRecord/MeetingRecordStore.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C00F2CEE000100000001 /* LocalDataEraser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/LocalDataEraser.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C00F2CEE000100000001 /* DeletionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Persistence/DeletionCoordinator.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0112CEE000100000001 /* LocalInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/LocalInbox/LocalInbox.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0132CEE000100000001 /* LocalRecordingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/LocalInbox/LocalRecordingStorage.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0152CEE000100000001 /* MinutesDocumentBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MinutesStudio/MinutesDocumentBuilder.swift"; sourceTree = SOURCE_ROOT; };
@@ -840,6 +842,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C10F2CEE000100000001 /* UserContentInventory.swift */,
 				1B00C10E2CEE000100000001 /* AnalysisPipelineRunning.swift */,
 				1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */,
 				1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */,
@@ -1010,7 +1013,7 @@
 				1B00C0092CEE000100000001 /* MeetingRecurrence.swift */,
 				1B00C00B2CEE000100000001 /* MeetingPeopleEditor.swift */,
 				1B00C00D2CEE000100000001 /* MeetingRecordStore.swift */,
-				1B00C00F2CEE000100000001 /* LocalDataEraser.swift */,
+				1B00C00F2CEE000100000001 /* DeletionCoordinator.swift */,
 				1B00C0112CEE000100000001 /* LocalInbox.swift */,
 				1B00C0132CEE000100000001 /* LocalRecordingStorage.swift */,
 				1B00C0152CEE000100000001 /* MinutesDocumentBuilder.swift */,
@@ -1547,6 +1550,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C10E2CEE000100000001 /* UserContentInventory.swift in Sources */,
 				1A00C10D2CEE000100000001 /* AnalysisPipelineRunning.swift in Sources */,
 				1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */,
 				1A00C1072CEE000100000001 /* VidurGroundedRetriever.swift in Sources */,
@@ -1717,7 +1721,7 @@
 				1A00C0082CEE000100000001 /* MeetingRecurrence.swift in Sources */,
 				1A00C00A2CEE000100000001 /* MeetingPeopleEditor.swift in Sources */,
 				1A00C00C2CEE000100000001 /* MeetingRecordStore.swift in Sources */,
-				1A00C00E2CEE000100000001 /* LocalDataEraser.swift in Sources */,
+				1A00C00E2CEE000100000001 /* DeletionCoordinator.swift in Sources */,
 				1A00C0102CEE000100000001 /* LocalInbox.swift in Sources */,
 				1A00C0122CEE000100000001 /* LocalRecordingStorage.swift in Sources */,
 				1A00C0142CEE000100000001 /* MinutesDocumentBuilder.swift in Sources */,
