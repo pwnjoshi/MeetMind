@@ -10,7 +10,7 @@ struct HindiScriptLine {
     let text: String
 }
 
-enum HindiScript {
+enum HindiSmokeDialogue {
     /// The scripted Neha/Pawan dialogue (public synthetic text, Devanagari with English words).
     static let lines: [HindiScriptLine] = [
         HindiScriptLine(speaker: 0, text: "\u{0939}\u{093E}\u{092F} \u{092A}\u{0935}\u{0928}, \u{091A}\u{0932}\u{094B} \u{0906}\u{091C} \u{0915}\u{0940} \u{092E}\u{0940}\u{091F}\u{093F}\u{0902}\u{0917} \u{0936}\u{0941}\u{0930}\u{0942} \u{0915}\u{0930}\u{0924}\u{0947} \u{0939}\u{0948}\u{0902}\u{0964} \u{0906}\u{091C} \u{0939}\u{092E}\u{0947}\u{0902} launch \u{0914}\u{0930} budget \u{092A}\u{0930} \u{092C}\u{093E}\u{0924} \u{0915}\u{0930}\u{0928}\u{0940} \u{0939}\u{0948}\u{0964}"),
@@ -225,7 +225,7 @@ enum HindiSpeechFixture {
         print("MEETMIND_HINDI voices neha=\(nehaName) pawan=\(pawanName)"); fflush(stdout)
         var output: [Float] = [Float](repeating: 0, count: Int(sampleRate * 0.3))
         let gap = [Float](repeating: 0, count: Int(sampleRate * 0.6))
-        for line in HindiScript.lines {
+        for line in HindiSmokeDialogue.lines {
             try Task.checkCancellation()
             let isNeha = line.speaker == 0
             let voice = isNeha ? voices.neha : voices.pawan
