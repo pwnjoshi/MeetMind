@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift files, 2788 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift files, 2781 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -737,7 +737,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 12 files, 106 functions
+### `MeetMind/Services/Vidur/` — 12 files, 99 functions
 
 - **AppleIntelligenceAnswerer.swift** (52 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
@@ -747,8 +747,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `make`, `normalize`, `agendaItems`, `compare`, `entry`, `present`, `unique`, `uniqueActions`
 - **VidurActions.swift** (345 lines) · types: `VidurPendingAction`, `Kind`, `VidurPendingState`, `VidurPrepared`, `VidurActionResult`, `VidurActions`
   functions: `assistantContext`, `isMine`, `start`, `pendingCompletion`, `prepare`, `defaultMeeting`, `resolveMeeting`, `perform`, `describe`, `recurrence`, `matchSpeaker`, `schedule`, `fetchMeeting`, `addAction`, `complete`, `setImportant`, `startRecording`
-- **VidurAnswerService.swift** (315 lines) · types: `VidurSourceTurn`, `VidurSourceMeeting`, `VidurCitation`, `VidurTimecode`, `VidurAnswerKind`, `VidurAnswer`, `VidurAnswerService`
-  functions: `make`, `string`, `withNotice`, `isModelInstalled`, `answer`, `modelTurns`, `validatedAnswer`, `maximumPoints`, `fallback`, `queryTerms`, `extractiveCitations`
+- **VidurAnswerService.swift** (164 lines) · types: `VidurSourceTurn`, `VidurSourceMeeting`, `VidurCitation`, `VidurTimecode`, `VidurAnswerKind`, `VidurAnswer`, `VidurAnswerService`
+  functions: `make`, `string`, `withNotice`, `isModelInstalled`
 - **VidurFastAnswerer.swift** (31 lines) · types: `VidurFastAnswerer`
   functions: `bestSentence`
 - **VidurGroundedAnswer.swift** (111 lines) · types: `VidurDeepAnswerSetting`, `VidurGroundingError`, `VidurGroundedAnswerBuilder`, `VidurDeadline`, `Gate`

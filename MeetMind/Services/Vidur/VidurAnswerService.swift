@@ -147,13 +147,12 @@ public struct VidurAnswer: Sendable, Equatable {
     }
 }
 
-// MARK: - Service
+// MARK: - Model availability
 
+/// Whether Vidur's downloaded model can write answers, and the limits the tiered answer service applies.
 public enum VidurAnswerService {
     public static let unavailableHint = "Download a model in Settings \u{2192} Vidur."
     public static let maximumQuestionBytes = 300
-
-    public typealias ModelCall = @Sendable (String, [AnalysisTurn]) async throws -> [SupportedPoint]
 
     /// True when the selected Vidur model has been downloaded and verified on this iPhone.
     public static func isModelInstalled() async -> Bool {
@@ -161,155 +160,5 @@ public enum VidurAnswerService {
         guard let profiles = try? OfflineModelStore.profiles(),
               let profile = profiles.first(where: { $0.id == identifier }) else { return false }
         return await OfflineModelStore.shared.isInstalled(profile)
-    }
-
-    /// Answers a question from the supplied transcripts using the existing local model path.
-    /// The closures exist so tests can run without a model.
-    public static func answer(
-        question rawQuestion: String,
-        sources: [VidurSourceMeeting],
-        length: VidurAnswerLength,
-        modelIsInstalled: (@Sendable () async -> Bool)? = nil,
-        modelCall: ModelCall? = nil
-    ) async -> VidurAnswer {
-        let question = rawQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !question.isEmpty else {
-            return VidurAnswer(text: "Ask a question first.", kind: .failed)
-        }
-        guard question.utf8.count <= maximumQuestionBytes else {
-            return VidurAnswer(text: "Ask a shorter question (300 characters or fewer).", kind: .failed)
-        }
-        guard sources.contains(where: { !$0.turns.isEmpty }) else {
-            return VidurAnswer(text: "There is no saved transcript to search yet.", kind: .notFound)
-        }
-
-        let installed: Bool
-        if let modelIsInstalled {
-            installed = await modelIsInstalled()
-        } else {
-            installed = await isModelInstalled()
-        }
-        guard installed else {
-            return fallback(question: question, sources: sources, length: length,
-                            reason: "Vidur's local model is not downloaded. " + unavailableHint,
-                            emptyKind: .unavailable)
-        }
-
-        let (turns, index) = modelTurns(for: sources)
-
-
-        let points: [SupportedPoint]
-        do {
-            if let modelCall {
-                points = try await modelCall(question, turns)
-            } else {
-                points = try await MeetingAnalysisPipeline.shared.answer(
-                    question: question, turns: turns, model: VidurModel.selected)
-            }
-        } catch {
-            return fallback(question: question, sources: sources, length: length,
-                            reason: error.localizedDescription, emptyKind: .failed)
-        }
-
-        return validatedAnswer(points: points, index: index, length: length)
-    }
-
-    typealias TurnIndex = [String: (meeting: VidurSourceMeeting, turn: VidurSourceTurn)]
-
-    /// Flattens sources into model turns ("m0t3") plus the lookup used to validate evidence.
-    static func modelTurns(for sources: [VidurSourceMeeting]) -> (turns: [AnalysisTurn], index: TurnIndex) {
-        var turns: [AnalysisTurn] = []
-        var index: TurnIndex = [:]
-        for (meetingIndex, meeting) in sources.enumerated() {
-            for (turnIndex, turn) in meeting.turns.enumerated() {
-                let id = "m\(meetingIndex)t\(turnIndex)"
-                turns.append(AnalysisTurn(id: id, text: turn.text, start: turn.start, end: turn.end,
-                                          speaker: turn.speaker))
-                index[id] = (meeting, turn)
-            }
-        }
-        return (turns, index)
-    }
-
-    /// Keeps only points whose quotes really occur in the cited transcript turn.
-    static func validatedAnswer(points: [SupportedPoint], index: TurnIndex, length: VidurAnswerLength) -> VidurAnswer {
-        let limit = maximumPoints(for: length)
-        var keptText: [String] = []
-        var citations: [VidurCitation] = []
-        var seen = Set<String>()
-        for point in points {
-            guard keptText.count < limit else { break }
-            var pointCitations: [VidurCitation] = []
-            for evidence in point.evidence where !evidence.quote.isEmpty {
-                let root = evidence.turnID.split(separator: ".").first.map(String.init) ?? evidence.turnID
-                guard let hit = index[evidence.turnID] ?? index[root], hit.turn.text.contains(evidence.quote) else { continue }
-                pointCitations.append(VidurCitation(meetingID: hit.meeting.id, meetingTitle: hit.meeting.title,
-                                                    timestamp: hit.turn.start, quote: evidence.quote,
-                                                    speaker: hit.turn.speaker))
-            }
-            guard !pointCitations.isEmpty else { continue }
-            keptText.append(point.text)
-            for citation in pointCitations where seen.insert("\(citation.meetingID?.uuidString ?? "")|\(citation.timestamp)|\(citation.quote)").inserted {
-                citations.append(citation)
-            }
-        }
-        guard !keptText.isEmpty else {
-            return VidurAnswer(text: "Not discussed in the transcripts searched.", kind: .notFound)
-        }
-        return VidurAnswer(text: keptText.joined(separator: "\n"), citations: citations, kind: .generated)
-    }
-    static func maximumPoints(for length: VidurAnswerLength) -> Int {
-        max(1, length.maxTokens / 110)
-    }
-
-    private static func fallback(question: String, sources: [VidurSourceMeeting], length: VidurAnswerLength,
-                                 reason: String, emptyKind: VidurAnswerKind) -> VidurAnswer {
-        let matches = extractiveCitations(question: question, sources: sources, limit: maximumPoints(for: length) + 1)
-        guard !matches.isEmpty else {
-            return VidurAnswer(text: "Vidur could not answer this question.", kind: emptyKind, notice: reason)
-        }
-        let lines = matches.map { citation -> String in
-            let who = citation.speaker.map { "\($0): " } ?? ""
-            return "\u{2022} [\(citation.timecode)] \(who)\(citation.quote)"
-        }
-        let text = "Closest transcript lines (matched by keyword, not generated):\n" + lines.joined(separator: "\n")
-        return VidurAnswer(text: text, citations: matches, kind: .extractive, notice: reason)
-    }
-
-    // MARK: Extractive matching (no model)
-
-    static let stopWords: Set<String> = [
-        "the", "and", "for", "are", "was", "were", "what", "when", "where", "which", "who", "whom", "why", "how",
-        "did", "does", "has", "have", "had", "this", "that", "these", "those", "with", "from", "about", "into",
-        "our", "your", "their", "there", "been", "will", "would", "should", "could", "can", "any", "all", "not"
-    ]
-
-    public static func queryTerms(_ question: String) -> [String] {
-        question.lowercased()
-            .split { !$0.isLetter && !$0.isNumber }
-            .map(String.init)
-            .filter { $0.count > 2 && !stopWords.contains($0) }
-    }
-
-    /// Transcript lines that contain the question's words, best match first. Quotes whole lines only.
-    public static func extractiveCitations(question: String, sources: [VidurSourceMeeting], limit: Int) -> [VidurCitation] {
-        let terms = Set(queryTerms(question))
-        guard !terms.isEmpty, limit > 0 else { return [] }
-        var scored: [(score: Int, order: Int, citation: VidurCitation)] = []
-        var order = 0
-        for meeting in sources {
-            for turn in meeting.turns {
-                order += 1
-                let lower = turn.text.lowercased()
-                var score = 0
-                for term in terms where lower.contains(term) { score += 1 }
-                guard score > 0 else { continue }
-                let citation = VidurCitation(meetingID: meeting.id, meetingTitle: meeting.title,
-                                             timestamp: turn.start, quote: turn.text, speaker: turn.speaker)
-                scored.append((score, order, citation))
-            }
-        }
-        let ranked = scored.sorted { $0.score != $1.score ? $0.score > $1.score : $0.order < $1.order }
-        return ranked.prefix(limit).map { $0.citation }
     }
 }

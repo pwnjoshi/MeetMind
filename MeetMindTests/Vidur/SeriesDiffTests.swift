@@ -97,38 +97,4 @@ final class SeriesDiffTests: XCTestCase {
         XCTAssertEqual(diff.changedCount, 0)
         XCTAssertEqual(diff.stillOpenCount, 0)
     }
-
-    func testExtractiveCitationsOnlyQuoteMatchingLines() {
-        let meeting = VidurSourceMeeting(id: UUID(), title: "Budget sync", date: Date(), turns: [
-            VidurSourceTurn(text: "Lunch is at noon.", start: 5, end: 8, speaker: nil),
-            VidurSourceTurn(text: "The budget approval waits for Finance.", start: 62, end: 70, speaker: "Asha")
-        ])
-        let matches = VidurAnswerService.extractiveCitations(question: "Was the budget approved?", sources: [meeting], limit: 3)
-        XCTAssertEqual(matches.count, 1)
-        XCTAssertEqual(matches.first?.quote, "The budget approval waits for Finance.")
-        XCTAssertEqual(matches.first?.timecode, "01:02")
-    }
-
-    func testAnswerWithoutModelIsLabelledAndNeverGenerated() async {
-        let meeting = VidurSourceMeeting(id: UUID(), title: "Sync", date: Date(), turns: [
-            VidurSourceTurn(text: "We agreed the launch moves to November.", start: 12, end: 20, speaker: nil)
-        ])
-        let answer = await VidurAnswerService.answer(
-            question: "When does the launch move?", sources: [meeting], length: .standard,
-            modelIsInstalled: { false })
-        XCTAssertEqual(answer.kind, .extractive)
-        XCTAssertTrue(answer.notice?.contains("Settings") ?? false)
-        XCTAssertEqual(answer.citations.count, 1)
-    }
-
-    func testAnswerWithoutModelAndNoMatchIsUnavailable() async {
-        let meeting = VidurSourceMeeting(id: UUID(), title: "Sync", date: Date(), turns: [
-            VidurSourceTurn(text: "Hello everyone.", start: 0, end: 2, speaker: nil)
-        ])
-        let answer = await VidurAnswerService.answer(
-            question: "Who owns the estimate?", sources: [meeting], length: .brief,
-            modelIsInstalled: { false })
-        XCTAssertEqual(answer.kind, .unavailable)
-        XCTAssertTrue(answer.citations.isEmpty)
-    }
 }
