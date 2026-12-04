@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 376 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 377 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -735,7 +735,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 376 Swift 
 - **TaskResponseStore.swift** (135 lines) · types: `TaskResponseKind`, `TaskResponse`, `TaskResponseStore`
   functions: `shareText`, `defaultFileURL`, `response`, `record`, `remove`, `eraseAll`, `load`, `persist`
 
-### `MeetMind/Services/Transcription/` — 10 files, 123 functions
+### `MeetMind/Services/Transcription/` — 11 files, 123 functions
 
 - **CaptionAudioPipeline.swift** (216 lines) · types: `CaptionAudioSource`, `CaptionAudioRouter`, `CaptionResultSink`, `CaptionAssembler`, `CaptionAudioConverter`
   functions: `attach`, `release`, `detach`, `send`, `finish`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `notice`, `convert`
@@ -747,14 +747,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 376 Swift 
   functions: `wordSet`, `isDevanagari`, `containsDevanagari`, `containsLatinLetter`, `isTransliteratedEnglish`, `englishSkeleton`, `devanagariSkeleton`
 - **LiveCaptionPlanning.swift** (161 lines) · types: `LiveCaptionLanguage`, `LiveCaptionLocalePlan`, `LiveCaptionDualPlan`, `LiveCaptionLocalePlanner`, `LiveCaptionNotice`, `LiveCaptionContext`
   functions: `stored`, `normalized`, `plan`, `dualPlan`, `isEnglish`, `displayName`, `unavailable`, `downloading`, `contextualStrings`, `add`
+- **LiveCaptionSession.swift** (361 lines) · types: `LiveCaptionSession`, `Configuration`, `CaptionChannelSetup`, `CaptionChannelInput`, `DualPreparation`, `CaptionAudioStreamHandle`
+  functions: `stop`, `registerPump`, `run`, `captionWords`, `prepareDual`, `makeSetup`, `installInBackground`, `runDual`, `runChannel`, `runSFSpeech`, `runModern`, `makeOnDeviceRecognizer`
 - **LiveCaptionStitcher.swift** (213 lines) · types: `CaptionWord`, `LiveCaptionStitcher`, `AutoCommitPolicy`
   functions: `shifted`, `words`, `updateOpen`, `clearOpen`, `commit`, `record`, `trimmed`, `splitIndex`, `endsSentence`, `chunk`
 - **SFSpeechCaptionEngine.swift** (293 lines) · types: `SFSpeechCaptionEngine`, `Slot`, `RingEntry`
   functions: `run`, `setClock`, `feed`, `makeSlotLocked`, `receive`, `promoteLocked`, `commitLastOpen`, `apply`, `isBenign`, `endAllAudio`, `discardRemainingSlots`
 - **SpeechAnalyzerCaptionEngine.swift** (220 lines) · types: `ModernCaptionChoice`, `Kind`, `ModernCaptionResolver`, `SpeechAnalyzerCaptionEngine`
   functions: `resolve`, `installState`, `installAssets`, `run`, `deliver`, `confidence`
-- **SpeechTranscriptionService.swift** (551 lines) · types: `SpeechTranscriptionService`, `LiveCaptionSession`, `Configuration`, `CaptionChannelSetup`, `CaptionChannelInput`, `DualPreparation`, `CaptionAudioStreamHandle`
-  functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`, `resumeOnce`, `stop`, `registerPump`, `run`, `captionWords`, `prepareDual`, `makeSetup`, `installInBackground`, `runDual`, `runChannel`, `runSFSpeech`, `runModern`, `makeOnDeviceRecognizer`
+- **SpeechTranscriptionService.swift** (192 lines) · types: `SpeechTranscriptionService`
+  functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`, `resumeOnce`
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
