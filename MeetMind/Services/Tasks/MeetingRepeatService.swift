@@ -44,45 +44,6 @@ public enum MeetingRepeatService {
     public static func scheduleNextOccurrence(of meeting: Meeting, now: Date = Date(), context: ModelContext) throws -> Meeting {
         let base = meeting.scheduledStartTime ?? meeting.createdAt
         let next = nextOccurrenceDate(after: base, now: now)
-
-        let hadSeries = meeting.seriesID != nil
-        let previousName = meeting.seriesName
-        let seriesID = meeting.seriesID ?? UUID()
-        if !hadSeries {
-            meeting.seriesID = seriesID
-            meeting.seriesName = meeting.title
-        }
-
-        let all = try context.fetch(FetchDescriptor<Meeting>())
-        if let existing = all.first(where: { $0.seriesID == seriesID && $0.scheduledStartTime == next && $0.id != meeting.id }) {
-            return existing
-        }
-
-        let occurrence = Meeting(
-            title: meeting.title,
-            createdAt: now,
-            scheduledStartTime: next,
-            duration: meeting.duration,
-            status: .scheduled,
-            audioQuality: meeting.audioQuality,
-            templateName: meeting.templateName,
-            folder: meeting.folder
-        )
-        occurrence.seriesID = seriesID
-        occurrence.seriesName = meeting.seriesName ?? meeting.title
-        occurrence.agendaText = PlannedAgenda.planned(meeting) // never the previous meeting's derived topics
-        context.insert(occurrence)
-        occurrence.participants = meeting.participants
-        do {
-            try context.save()
-        } catch {
-            context.delete(occurrence)
-            if !hadSeries {
-                meeting.seriesID = nil
-                meeting.seriesName = previousName
-            }
-            throw error
-        }
-        return occurrence
+        return try MeetingOccurrenceScheduler.insertOccurrence(of: meeting, startingAt: next, now: now, context: context).occurrence
     }
 }

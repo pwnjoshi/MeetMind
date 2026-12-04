@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift files, 2772 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift files, 2773 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -566,14 +566,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 - **OfflineAnalysisBackgroundScheduler.swift** (273 lines) · types: `OfflineAnalysisBackgroundScheduler`
   functions: `useApplicationContainer`, `stage`, `isRunning`, `status`, `scheduleInitialSetup`, `register`, `schedule`, `remove`, `submit`, `queuedJobsRequireNetwork`, `handle`, `legacyMeetingIDs`, `importLegacyQueueIfNeeded`, `persistSchedulerFailure`, `refreshCache`, `postCompletionNotification`
 
-### `MeetMind/Services/Calendar/` — 7 files, 45 functions
+### `MeetMind/Services/Calendar/` — 7 files, 46 functions
 
 - **AppleCalendarService.swift** (107 lines) · types: `CalendarAccess`, `CalendarServiceError`, `CalendarServicing`, `AppleCalendarService`
   functions: `requestFullAccess`, `upsertEvent`
 - **MeetingFollowUpLink.swift** (127 lines) · types: `MeetingFollowUpLink`, `Series`
   functions: `isRecorded`, `date`, `series`, `stamp`, `apply`, `previousRecorded`, `candidates`, `isSimilarTitle`, `normalizedTitle`, `isSimilar`, `significantWords`, `shortDate`, `pillText`
-- **MeetingPrepStore.swift** (187 lines) · types: `MeetingPrepRecord`, `MeetingPrepStore`, `MeetingOccurrenceScheduler`
-  functions: `record`, `recurrence`, `coordinatorID`, `update`, `remove`, `eraseAll`, `repeatSummary`, `persist`, `scheduleNext`, `generateDueOccurrences`
+- **MeetingPrepStore.swift** (195 lines) · types: `MeetingPrepRecord`, `MeetingPrepStore`, `MeetingOccurrenceScheduler`
+  functions: `record`, `recurrence`, `coordinatorID`, `update`, `remove`, `eraseAll`, `repeatSummary`, `persist`, `scheduleNext`, `insertOccurrence`, `generateDueOccurrences`
 - **MeetingRecurrence.swift** (84 lines) · types: `MeetingRecurrence`, `Unit`
   functions: `title`, `nextOccurrence`, `step`
 - **MeetingRepeatEditing.swift** (47 lines) · types: `MeetingRepeatEditing`
@@ -745,7 +745,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
   functions: `speaker`, `create`, `apply`
 - **ActionListLogic.swift** (158 lines) · types: `ActionOwnerScope`, `ActionSortOrder`, `ActionDueInfo`, `ActionListSections`, `ActionListLogic`
   functions: `normalized`, `isAssignedToLocalUser`, `isWaitingOnOthers`, `apply`, `sorted`, `dueOrder`, `sections`, `dueInfo`, `shortDate`, `ownerOptions`, `add`
-- **MeetingRepeatService.swift** (88 lines) · types: `MeetingRepeatOption`, `MeetingRepeatService`
+- **MeetingRepeatService.swift** (49 lines) · types: `MeetingRepeatOption`, `MeetingRepeatService`
   functions: `weeklySubtitle`, `nextOccurrenceDate`, `scheduleNextOccurrence`
 - **TaskResponseStore.swift** (135 lines) · types: `TaskResponseKind`, `TaskResponse`, `TaskResponseStore`
   functions: `shareText`, `defaultFileURL`, `response`, `record`, `remove`, `eraseAll`, `load`, `persist`

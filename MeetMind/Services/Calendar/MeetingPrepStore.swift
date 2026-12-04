@@ -115,7 +115,20 @@ public enum MeetingOccurrenceScheduler {
     ) throws -> Meeting {
         let base = meeting.scheduledStartTime ?? meeting.createdAt
         let nextStart = recurrence.nextOccurrence(after: base, now: now, calendar: calendar)
+        let (occurrence, isNew) = try insertOccurrence(of: meeting, startingAt: nextStart, now: now, context: context)
+        guard isNew else { return occurrence }
+        let coordinator = store.coordinatorID(for: meeting.id)
+        store.update(occurrence.id) {
+            $0.recurrence = recurrence
+            $0.coordinatorID = coordinator
+        }
+        return occurrence
+    }
 
+    /// Saves a scheduled copy of `meeting` at `start` in the same series (creating the series if needed),
+    /// or returns the copy already scheduled for that slot. On a failed save nothing is left changed.
+    static func insertOccurrence(of meeting: Meeting, startingAt start: Date, now: Date,
+                                 context: ModelContext) throws -> (occurrence: Meeting, isNew: Bool) {
         let hadSeries = meeting.seriesID != nil
         let previousName = meeting.seriesName
         let seriesID = meeting.seriesID ?? UUID()
@@ -125,14 +138,14 @@ public enum MeetingOccurrenceScheduler {
         }
 
         let all = try context.fetch(FetchDescriptor<Meeting>())
-        if let existing = all.first(where: { $0.seriesID == seriesID && $0.scheduledStartTime == nextStart && $0.id != meeting.id }) {
-            return existing
+        if let existing = all.first(where: { $0.seriesID == seriesID && $0.scheduledStartTime == start && $0.id != meeting.id }) {
+            return (existing, false)
         }
 
         let occurrence = Meeting(
             title: meeting.title,
             createdAt: now,
-            scheduledStartTime: nextStart,
+            scheduledStartTime: start,
             duration: meeting.duration,
             status: .scheduled,
             audioQuality: meeting.audioQuality,
@@ -154,12 +167,7 @@ public enum MeetingOccurrenceScheduler {
             }
             throw error
         }
-        let coordinator = store.coordinatorID(for: meeting.id)
-        store.update(occurrence.id) {
-            $0.recurrence = recurrence
-            $0.coordinatorID = coordinator
-        }
-        return occurrence
+        return (occurrence, true)
     }
 
     /// Generates the next occurrence for every repeating meeting whose slot has started.
