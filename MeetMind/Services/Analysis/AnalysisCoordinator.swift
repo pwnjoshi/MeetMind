@@ -3,7 +3,6 @@ import SwiftData
 import OfflineEngineKit
 import OSLog
 import AVFoundation
-import CryptoKit
 
 /// The single production path for preparation, readiness, execution, checkpoint
 /// commits, and final SwiftData commits. SwiftData values never leave MainActor.
@@ -501,7 +500,7 @@ public final class AnalysisCoordinator {
         let size = (attributes[.size] as? NSNumber)?.int64Value ?? -1
         let modified = (attributes[.modificationDate] as? Date)?.timeIntervalSinceReferenceDate ?? 0
         let source = "\(size)|\(modified)|\(meetingDate.timeIntervalSinceReferenceDate)|\(timezone)|\(languageCode ?? "auto")|\(profiles.map { "\($0.id):\($0.revision)" }.joined(separator: ","))|\(MeetingAnalysisPipeline.checkpointFormatVersion)"
-        return SHA256.hash(data: Data(source.utf8)).map { String(format: "%02x", $0) }.joined()
+        return Data(source.utf8).sha256Hex
     }
 
     private func requiredSnapshot(_ meetingID: UUID) async throws -> AnalysisJobRecord {

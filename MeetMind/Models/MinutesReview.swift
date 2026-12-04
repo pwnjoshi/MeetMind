@@ -1,5 +1,4 @@
 import Foundation
-import CryptoKit
 
 public enum MinutesSourceKind: String, Codable, Sendable {
     case transcript
@@ -161,7 +160,7 @@ public struct MinutesReviewContentSnapshot: Codable, Sendable, Equatable {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let data = (try? encoder.encode(payload)) ?? Data()
-        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        return data.sha256Hex
     }
 
     private func actionSortKey(_ action: MinutesFingerprintPayload.Action) -> String {

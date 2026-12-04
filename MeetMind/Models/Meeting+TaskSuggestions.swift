@@ -1,6 +1,5 @@
 import Foundation
 import SwiftData
-import CryptoKit
 import OfflineEngineKit
 
 public struct MeetingTaskSuggestion: Identifiable {
@@ -32,7 +31,7 @@ extension Meeting {
                 $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             }.joined(separator: "\u{0}")
             let data = Data(identity.utf8)
-            let id = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+            let id = data.sha256Hex
             guard seen.insert(id).inserted,
                   !actionItems.contains(where: { $0.sourceSuggestionID == id }) else { return nil }
             return MeetingTaskSuggestion(id: id, task: task)

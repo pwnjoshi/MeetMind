@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift files, 2772 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift files, 2772 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -507,7 +507,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift 
 - **FilterOptions.swift** (96 lines) · types: `MeetingFilter`, `ActionItemFilter`, `SearchScope`
   functions: `matches`
 - **Folder.swift** (34 lines) · types: `Folder`
-- **Meeting+TaskSuggestions.swift** (98 lines) · types: `MeetingTaskSuggestion`
+- **Meeting+TaskSuggestions.swift** (97 lines) · types: `MeetingTaskSuggestion`
   functions: `reviewTask`
 - **Meeting.swift** (229 lines) · types: `Meeting`
   functions: `relocated`, `setAudioFileURL`, `relativeAudioPath`, `addParticipant`, `removeParticipant`, `toggleFavorite`, `canTransition`, `transition`, `addTranscriptSegment`, `addActionItem`, `addNote`
@@ -516,7 +516,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift 
   functions: `resolve`, `reviewDisplayStatus`
 - **MeetingStatus.swift** (57 lines) · types: `MeetingStatus`
   functions: `canTransition`
-- **MinutesReview.swift** (253 lines) · types: `MinutesSourceKind`, `ReviewAcknowledgement`, `MinutesReviewItem`, `MinutesReviewCheck`, `MinutesReviewChecklist`, `MinutesReviewContentSnapshot`, `TranscriptLine`, `NoteLine`, `ActionLine`, `MinutesFingerprintPayload`, `Action`
+- **MinutesReview.swift** (252 lines) · types: `MinutesSourceKind`, `ReviewAcknowledgement`, `MinutesReviewItem`, `MinutesReviewCheck`, `MinutesReviewChecklist`, `MinutesReviewContentSnapshot`, `TranscriptLine`, `NoteLine`, `ActionLine`, `MinutesFingerprintPayload`, `Action`
   functions: `evaluate`, `actionSortKey`, `make`, `decisionLines`, `milliseconds`, `clean`
 - **Note.swift** (39 lines) · types: `Note`
 - **Speaker.swift** (106 lines) · types: `Speaker`
@@ -529,7 +529,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift 
 
 ### `MeetMind/Services/Analysis/` — 3 files, 66 functions
 
-- **AnalysisCoordinator.swift** (544 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
+- **AnalysisCoordinator.swift** (543 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
   functions: `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `run`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
 - **AnalysisJobStore.swift** (386 lines) · types: `AnalysisJobState`, `AnalysisStage`, `AnalysisExecutionOwner`, `AnalysisRecoveryAction`, `AnalysisFailureCode`, `AnalysisFailure`, `AnalysisModelRequirement`, `AnalysisJobRecord`, `AnalysisJobLease`, `AnalysisJobStoreError`, `AnalysisJobStore`, `Envelope`
   functions: `stable`, `all`, `get`, `upsert`, `enqueue`, `claim`, `transition`, `setState`, `release`, `complete`, `fail`, `pause`, `remove`, `eraseAll`, `isEmpty`, `mutateLease`, `load`, `save`
@@ -716,15 +716,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift 
 
 ### `MeetMind/Services/Review/` — 2 files, 19 functions
 
-- **MinutesApproval.swift** (211 lines) · types: `ApprovalChecklistInput`, `ApprovalCheck`, `Kind`, `ApprovalChecklist`, `MinutesApprovalText`, `MinutesApprovalRecord`, `Channel`, `MinutesApprovalStore`
+- **MinutesApproval.swift** (209 lines) · types: `ApprovalChecklistInput`, `ApprovalCheck`, `Kind`, `ApprovalChecklist`, `MinutesApprovalText`, `MinutesApprovalRecord`, `Channel`, `MinutesApprovalStore`
   functions: `make`, `evaluate`, `versionTag`, `defaultURL`, `records`, `add`, `remove`, `eraseAll`, `persist`
 - **ReviewStateStore.swift** (175 lines) · types: `ReviewStateRecord`, `ReviewStateStoreError`, `ReviewStateStore`, `Envelope`
   functions: `acknowledgements`, `defaultFileURL`, `record`, `setAcknowledgement`, `finalize`, `bootstrapFinalization`, `remove`, `eraseAll`, `update`, `persist`
 
-### `MeetMind/Services/Shared/` — 3 files, 5 functions
+### `MeetMind/Services/Shared/` — 4 files, 5 functions
 
 - **AppInfo.swift** (28 lines) · types: `AppInfo`, `AppLog`, `Brand`
   functions: `string`
+- **Data+SHA256.swift** (9 lines)
 - **Formatters.swift** (35 lines) · types: `Formatters`
   functions: `bytes`, `timecode`, `clock`, `wholeSeconds`
 - **PersistenceKeys.swift** (53 lines) · types: `PersistenceKeys`

@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import CryptoKit
 
 // MARK: - Review checklist
 
@@ -88,8 +87,7 @@ public struct ApprovalChecklist: Equatable, Sendable {
 public enum MinutesApprovalText {
     /// Short fingerprint of the exact text that was sent.
     public static func versionTag(for text: String) -> String {
-        let digest = SHA256.hash(data: Data(text.utf8))
-        return digest.prefix(4).map { String(format: "%02x", $0) }.joined()
+        String(Data(text.utf8).sha256Hex.prefix(8))
     }
 }
 
