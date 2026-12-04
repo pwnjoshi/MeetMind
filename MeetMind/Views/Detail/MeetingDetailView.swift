@@ -21,14 +21,11 @@ public struct MeetingDetailView: View {
     @State private var startSharing = false
     @State private var showKeepPrivate = false
     @State private var showAskAISheet: Bool = false
-    @State private var showPhotoModal: String? = nil
-    @State private var showSpeakerReassign: TranscriptSegment? = nil
     @State private var showReprocessConfirmation = false
     @State private var isReprocessing = false
     @State private var showReprocessSuccess = false
     @State private var showDeleteConfirmation = false
     @State private var deletionError: String?
-    @State private var showNoteSheet = false
     @State private var showPeople = false
     @State private var showCorrection = false
     /// Set by Send Correction; the Send sheet opens once the correction sheet has finished closing.
@@ -308,27 +305,6 @@ public struct MeetingDetailView: View {
                 externalShare = request
             }
         ))
-        .sheet(isPresented: $showNoteSheet) {
-            LiveNoteTakingSheet(timestamp: viewModel.currentPlayheadTime) { text in
-                if let meeting = viewModel.meeting {
-                    meeting.addNote(Note(content: text, timestamp: viewModel.currentPlayheadTime))
-                    do { try modelContext.save() } catch { deletionError = error.localizedDescription }
-                }
-                showNoteSheet = false
-            }
-        }
-        .sheet(item: $showSpeakerReassign) { segment in
-            SpeakerReassignSheet(availableSpeakers: viewModel.meeting?.participants ?? [], currentSpeaker: segment.speaker, onSelect: { speaker in
-                do { try viewModel.reassignSpeaker(segment: segment, newSpeaker: speaker) }
-                catch { deletionError = error.localizedDescription }
-                showSpeakerReassign = nil
-            }, onDismiss: { showSpeakerReassign = nil })
-        }
-        .sheet(isPresented: Binding(get: { showPhotoModal != nil }, set: { if !$0 { showPhotoModal = nil } })) {
-            if let path = showPhotoModal {
-                WhiteboardDetailModal(photoPath: path, onDismiss: { showPhotoModal = nil })
-            }
-        }
         .task {
             while !Task.isCancelled {
                 viewModel.refreshPlaybackPosition()

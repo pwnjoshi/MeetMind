@@ -179,23 +179,3 @@ struct MeetingPersonForm: View {
         }
     }
 }
-
-/// Sheet wrapper for editing an existing attendee.
-@MainActor
-struct MeetingPersonEditSheet: View {
-    let meeting: Meeting
-    let person: Speaker
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            MeetingPersonForm(meeting: meeting, person: person)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly)
-                    }
-                }
-        }
-        .presentationDetents([.medium, .large])
-    }
-}

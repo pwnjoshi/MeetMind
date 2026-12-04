@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift files, 2804 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift files, 2803 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -851,12 +851,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift 
 
 - **MeetingDetailContainerView.swift** (94 lines) · types: `MeetingDetailContainerView`
   functions: `loadReviewState`, `destination`
-- **MeetingDetailView.swift** (626 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
+- **MeetingDetailView.swift** (602 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
   functions: `sharedPeopleCount`, `correctedText`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
 - **ScheduledMeetingDetailView.swift** (663 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
   functions: `content`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
 
-### `MeetMind/Views/Detail/Components/` — 11 files, 14 functions
+### `MeetMind/Views/Detail/Components/` — 10 files, 14 functions
 
 - **ActionItemEditModal.swift** (100 lines) · types: `ActionItemEditModal`
 - **AskAIAssistantSheet.swift** (241 lines) · types: `VidurTaskCompletion`, `AskAIAssistantSheet`
@@ -873,7 +873,6 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift 
 - **TranscriptSegmentRowView.swift** (61 lines) · types: `TranscriptSegmentRowView`
 - **TranscriptTurns.swift** (122 lines) · types: `TranscriptTurn`, `TranscriptTurnGrouper`, `TranscriptSearch`
   functions: `turns`, `activeSegmentID`, `makeTurn`, `isActive`, `matches`, `matchingLineCount`, `highlighted`
-- **WhiteboardDetailModal.swift** (44 lines) · types: `WhiteboardDetailModal`
 
 ### `MeetMind/Views/Detail/Components/AskAI/` — 2 files, 32 functions
 
@@ -919,7 +918,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift 
   functions: `personRow`, `decisionField`, `decider`, `save`
 - **MeetingActionViews.swift** (497 lines) · types: `ActionEditTarget`, `MeetingActionContext`, `MeetingActionsList`, `SuggestedActionCard`, `MeetingActionEditSheet`
   functions: `line`, `page`, `sectionHeader`, `ownerColor`, `isDueSoon`, `dueText`, `actionRow`, `toggle`, `pending`, `accept`, `discard`, `save`, `remove`
-- **MeetingAddPersonSheet.swift** (201 lines) · types: `MeetingAddPersonSheet`, `MeetingPersonForm`, `MeetingPersonEditSheet`
+- **MeetingAddPersonSheet.swift** (181 lines) · types: `MeetingAddPersonSheet`, `MeetingPersonForm`
   functions: `candidateRow`, `detail`, `add`, `save`
 - **MeetingDecisionViews.swift** (327 lines) · types: `MeetingDecisionDetail`, `MeetingDecisionEditSheet`
   functions: `dayText`, `evidenceSection`, `deciderSection`, `historySection`, `setDecider`, `save`, `remove`
@@ -1021,7 +1020,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift 
 - **PermissionRowView.swift** (93 lines) · types: `PermissionRowView`
 - **PrivacyGuaranteeCard.swift** (29 lines) · types: `PrivacyGuaranteeCard`
 
-### `MeetMind/Views/Recording/` — 18 files, 77 functions
+### `MeetMind/Views/Recording/` — 17 files, 76 functions
 
 - **LiveCapturesPanel.swift** (248 lines) · types: `LiveCapturesPanel`, `LiveCaptureTime`, `LiveCaptureImageLoader`, `LiveCaptureThumbnail`, `LiveCapturePhotoViewer`
   functions: `photoTile`, `noteRow`, `beginEditing`, `format`, `load`
@@ -1031,8 +1030,6 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift 
   functions: `setPhoto`, `launchCamera`, `formattedTimecode`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`, `imagePickerController`, `imagePickerControllerDidCancel`
 - **LiveNoteComposeBar.swift** (71 lines) · types: `LiveNoteComposeBar`
   functions: `placeholder`, `save`
-- **LiveNoteTakingSheet.swift** (62 lines) · types: `LiveNoteTakingSheet`
-  functions: `formattedTimecode`
 - **LiveRecordingBackdrop.swift** (67 lines) · types: `LiveRecordingBackdrop`
   functions: `glow`, `updateAnimation`
 - **LiveRecordingView.swift** (553 lines) · types: `LiveRecordingView`

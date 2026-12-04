@@ -344,7 +344,6 @@
 		1A0000972CEE000100000001 /* LiveRecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000972CEE000100000001 /* LiveRecordingView.swift */; };
 		1A00009A2CEE000100000001 /* WaveformVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00009A2CEE000100000001 /* WaveformVisualizerView.swift */; };
 		1A00009B2CEE000100000001 /* WaveformBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00009B2CEE000100000001 /* WaveformBarView.swift */; };
-		1A0000A22CEE000100000001 /* LiveNoteTakingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000A22CEE000100000001 /* LiveNoteTakingSheet.swift */; };
 		1A0000A32CEE000100000001 /* LiveMediaCaptureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000A32CEE000100000001 /* LiveMediaCaptureSheet.swift */; };
 		1A0000A52CEE000100000001 /* MeetingProcessingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000A52CEE000100000001 /* MeetingProcessingView.swift */; };
 		1A0000F02CEE000100000001 /* OfflineAnalysisBackgroundScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000F02CEE000100000001 /* OfflineAnalysisBackgroundScheduler.swift */; };
@@ -362,7 +361,6 @@
 		1A0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift */; };
 		1A0000BE2CEE000100000001 /* TranscriptEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BE2CEE000100000001 /* TranscriptEditSheet.swift */; };
 		1A0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift */; };
-		1A0000C02CEE000100000001 /* WhiteboardDetailModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C02CEE000100000001 /* WhiteboardDetailModal.swift */; };
 		1A0000C12CEE000100000001 /* RootAlertModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C12CEE000100000001 /* RootAlertModifier.swift */; };
 		1A0000C32CEE000100000001 /* SearchConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C32CEE000100000001 /* SearchConsoleView.swift */; };
 		1A0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift */; };
@@ -738,7 +736,6 @@
 		1B0000972CEE000100000001 /* LiveRecordingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/LiveRecordingView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00009A2CEE000100000001 /* WaveformVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/WaveformVisualizerView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00009B2CEE000100000001 /* WaveformBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/WaveformBarView.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000A22CEE000100000001 /* LiveNoteTakingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/LiveNoteTakingSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000A32CEE000100000001 /* LiveMediaCaptureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/LiveMediaCaptureSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000A52CEE000100000001 /* MeetingProcessingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/MeetingProcessingView.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000F02CEE000100000001 /* OfflineAnalysisBackgroundScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Background/OfflineAnalysisBackgroundScheduler.swift"; sourceTree = SOURCE_ROOT; };
@@ -756,7 +753,6 @@
 		1B0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/StickyAudioPlayerBar.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000BE2CEE000100000001 /* TranscriptEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/TranscriptEditSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/TranscriptSegmentRowView.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000C02CEE000100000001 /* WhiteboardDetailModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/WhiteboardDetailModal.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C12CEE000100000001 /* RootAlertModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Navigation/RootAlertModifier.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C32CEE000100000001 /* SearchConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Search/SearchConsoleView.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Views/ActionItemsConsoleViewTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -1329,7 +1325,6 @@
 				1B0000972CEE000100000001 /* LiveRecordingView.swift */,
 				1B00009A2CEE000100000001 /* WaveformVisualizerView.swift */,
 				1B00009B2CEE000100000001 /* WaveformBarView.swift */,
-				1B0000A22CEE000100000001 /* LiveNoteTakingSheet.swift */,
 				1B0000A32CEE000100000001 /* LiveMediaCaptureSheet.swift */,
 				1B0000A52CEE000100000001 /* MeetingProcessingView.swift */,
 			);
@@ -1762,7 +1757,6 @@
 				1A0000972CEE000100000001 /* LiveRecordingView.swift in Sources */,
 				1A00009A2CEE000100000001 /* WaveformVisualizerView.swift in Sources */,
 				1A00009B2CEE000100000001 /* WaveformBarView.swift in Sources */,
-				1A0000A22CEE000100000001 /* LiveNoteTakingSheet.swift in Sources */,
 				1A0000A32CEE000100000001 /* LiveMediaCaptureSheet.swift in Sources */,
 				1A0000A52CEE000100000001 /* MeetingProcessingView.swift in Sources */,
 				1A0000F02CEE000100000001 /* OfflineAnalysisBackgroundScheduler.swift in Sources */,
@@ -1780,7 +1774,6 @@
 				1A0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift in Sources */,
 				1A0000BE2CEE000100000001 /* TranscriptEditSheet.swift in Sources */,
 				1A0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift in Sources */,
-				1A0000C02CEE000100000001 /* WhiteboardDetailModal.swift in Sources */,
 				1A0000C12CEE000100000001 /* RootAlertModifier.swift in Sources */,
 				1A0000C32CEE000100000001 /* SearchConsoleView.swift in Sources */,
 				1A0000CC2CEE000100000001 /* RootSheetViews.swift in Sources */,
