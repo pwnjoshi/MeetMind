@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 366 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -1111,7 +1111,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **SettingsStorageAndCacheSection.swift** (39 lines) · types: `SettingsStorageAndCacheSection`
 - **SettingsThemeAndAppearanceSection.swift** (39 lines) · types: `SettingsThemeAndAppearanceSection`
 
-### `MeetMind/Views/Setup/` — 10 files, 41 functions
+### `MeetMind/Views/Setup/` — 11 files, 41 functions
 
 - **AddPeopleSheet.swift** (207 lines) · types: `AddPeopleSheet`, `NewPersonSheet`
   functions: `isSelected`, `toggle`, `field`, `create`
@@ -1128,8 +1128,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `styled`
 - **PrepSchedulingComponents.swift** (251 lines) · types: `PrepKeyboard`, `PrepPill`, `PrepDateTimeValue`, `MeetingDateTimeEditor`, `MeetingDateTimeSheet`, `FollowUpPickerSheet`
   functions: `dismiss`, `timeRow`, `lengthText`, `optionRow`
-- **ScheduleMeetingView.swift** (538 lines) · types: `ScheduleMeetingView`, `CustomRepeatSheet`, `RepeatPickerSheet`
-  functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`, `optionRow`
+- **RepeatPickerSheets.swift** (107 lines) · types: `CustomRepeatSheet`, `RepeatPickerSheet`
+  functions: `optionRow`
+- **ScheduleMeetingView.swift** (432 lines) · types: `ScheduleMeetingView`
+  functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`
 
 ### `MeetMind/Views/Vidur/` — 6 files, 50 functions
 

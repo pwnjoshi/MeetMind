@@ -118,7 +118,7 @@ Code: `Views/Setup/AudioImportView.swift`
 
 ## 07 · Processing and speakers
 
-Code: `Views/Recording/MeetingProcessingView.swift`, `Views/Recording/NameSpeakersView.swift`
+Code: `Views/Recording/Processing/MeetingProcessingView.swift`, `Views/Recording/NameSpeakersView.swift`
 
 - B4 · Writing minutes (`2479:76132`)
 - B5 · Name speakers (`2479:76174`)
@@ -244,7 +244,7 @@ Code: `Views/ActionItems/` (`ActionItemsConsoleView`, `ActionTaskDetailView`, `N
 
 ## 12 · Search and Vidur
 
-Code: `Views/Search/SearchConsoleView.swift`, `Views/Detail/Components/AskAI/`, `Views/Vidur/`
+Code: `Views/Search/SearchConsoleView.swift`, `Views/Vidur/`
 
 - G1 · Search (`2479:77008`)
 - Search · Focused (`2479:68205`)
