@@ -25,12 +25,12 @@ public struct MeetingDetailView: View {
     @State private var isReprocessing = false
     @State private var showReprocessSuccess = false
     @State private var showDeleteConfirmation = false
-    @State private var deletionError: String?
+    @State private var actionError: String?
     @State private var showPeople = false
     @State private var showCorrection = false
     /// Set by Send Correction; the Send sheet opens once the correction sheet has finished closing.
     @State private var shareAfterCorrection = false
-    @State private var showMinutesEditor = false
+    @State private var showsMoMEditor = false
     @State private var followUpDraft: MeetingSetupViewModel?
     @State private var showFollowUp = false
     @State private var recordSection = "Minutes"
@@ -42,13 +42,13 @@ public struct MeetingDetailView: View {
     @State private var showsReviewChecklist = false
     @State private var externalShare: MinutesShareRequest?
     @State private var showsPDFPreview = false
-    @State private var showClassicEditor = false
+    @State private var showsSavedMinutesEditor = false
     @State private var showKeepDraft = false
     @State private var showDetails = false
     @State private var showsMoM = false
     @State private var showNameSpeakers = false
     /// Presentations waiting for the sheet or page in front of them to finish closing.
-    @State private var opensClassicEditorAfterMinutesEditor = false
+    @State private var opensSavedMinutesEditorAfterMoMEditor = false
     @State private var sharesAfterLeavingFormalMinutes = false
     @State private var externalShareAfterExportSheet: MinutesShareRequest?
     @Query(sort: \Meeting.createdAt) private var allMeetings: [Meeting]
@@ -136,7 +136,7 @@ public struct MeetingDetailView: View {
                         renameText = viewModel.headerTitle
                         showRenameAlert = true
                     },
-                    onEdit: { showMinutesEditor = true },
+                    onEdit: { showsMoMEditor = true },
                     onOpenMeeting: { id in router.navigate(to: .meetingDetail(id: id), in: .home) },
                     onScheduleNext: { beginFollowUp(for: meeting) },
                     onOpenStudio: { showsStudio = true }
@@ -237,7 +237,7 @@ public struct MeetingDetailView: View {
             isStarting: $startSharing,
             externalRequest: $externalShare,
             onBackToMeetings: { router.popToRoot(on: .home) },
-            onError: { deletionError = $0 },
+            onError: { actionError = $0 },
             shareText: { correctedText(viewModel.exportPlainText()) },
             formalText: { correctedText(momDocument()?.plainText ?? viewModel.exportPlainText()) },
             formalPDF: {
@@ -261,21 +261,21 @@ public struct MeetingDetailView: View {
                     .onAppear { viewModel.stopPlayback() }
             }
         }
-        .sheet(isPresented: $showMinutesEditor, onDismiss: {
-            guard opensClassicEditorAfterMinutesEditor else { return }
-            opensClassicEditorAfterMinutesEditor = false
-            showClassicEditor = true
+        .sheet(isPresented: $showsMoMEditor, onDismiss: {
+            guard opensSavedMinutesEditorAfterMoMEditor else { return }
+            opensSavedMinutesEditorAfterMoMEditor = false
+            showsSavedMinutesEditor = true
         }) {
             if let meeting = viewModel.meeting, let document = momDocument() {
                 MoMEditMinutesSheet(meeting: meeting, document: document) {
                     // The sheet dismisses itself; the classic editor opens from onDismiss.
-                    opensClassicEditorAfterMinutesEditor = true
+                    opensSavedMinutesEditorAfterMoMEditor = true
                 }
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
             }
         }
-        .sheet(isPresented: $showClassicEditor) {
+        .sheet(isPresented: $showsSavedMinutesEditor) {
             if let summary = viewModel.summary, let meeting = viewModel.meeting {
                 EditSavedMinutesSheet(meeting: meeting, summary: summary)
                     .presentationDetents([.large])
@@ -294,7 +294,7 @@ public struct MeetingDetailView: View {
             showAskAISheet: $showAskAISheet,
             showRenameAlert: $showRenameAlert,
             renameText: $renameText,
-            onRenameError: { deletionError = $0.localizedDescription },
+            onRenameError: { actionError = $0.localizedDescription },
             onShareFile: { url in
                 externalShareAfterExportSheet = MinutesShareRequest(fileURL: url, text: viewModel.exportPlainText())
                 showExportSheet = false
@@ -322,14 +322,14 @@ public struct MeetingDetailView: View {
             Button("Delete", role: .destructive) {
                 Task { @MainActor in
                     do { try await viewModel.deleteMeeting(); dismiss() }
-                    catch { deletionError = error.localizedDescription }
+                    catch { actionError = error.localizedDescription }
                 }
             }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This deletes the meeting, transcript, notes, and action items.") }
-        .alert("Unable to complete action", isPresented: Binding(get: { deletionError != nil }, set: { if !$0 { deletionError = nil } })) {
-            Button("OK") { deletionError = nil }
-        } message: { Text(deletionError ?? "") }
+        .alert("Unable to complete action", isPresented: Binding(get: { actionError != nil }, set: { if !$0 { actionError = nil } })) {
+            Button("OK") { actionError = nil }
+        } message: { Text(actionError ?? "") }
     }
 
 
@@ -347,7 +347,7 @@ public struct MeetingDetailView: View {
                     })
             }
             if hasMinutes {
-                Button("Edit Minutes", systemImage: "pencil") { showClassicEditor = true }
+                Button("Edit Minutes", systemImage: "pencil") { showsSavedMinutesEditor = true }
                 Button("Formal Minutes (MoM)", systemImage: "doc.richtext") { showsMoM = true }
                 if !isFinalized {
                     Button("Review and Finalize", systemImage: "checkmark.seal") { showsReviewChecklist = true }
@@ -392,7 +392,7 @@ public struct MeetingDetailView: View {
                 try await AnalysisCoordinator(context: modelContext).reprocessMinutes(meetingID: id, model: VidurModel.selected)
                 showReprocessSuccess = true
             } catch {
-                deletionError = error.localizedDescription
+                actionError = error.localizedDescription
             }
         }
     }
@@ -433,7 +433,7 @@ public struct MeetingDetailView: View {
             }
             dismiss()
         } catch {
-            deletionError = error.localizedDescription
+            actionError = error.localizedDescription
         }
     }
 
@@ -508,7 +508,7 @@ public struct MeetingDetailView: View {
                     onOpenPeople: { showPeople = true },
                     onNameVoices: { showNameSpeakers = true },
                     onReview: { recordSection = "Actions" },
-                    onError: { deletionError = $0 }
+                    onError: { actionError = $0 }
                 )
                 if recordSection == "Minutes", let meeting = viewModel.meeting,
                    viewModel.summary == nil, meeting.resolvedAudioFileURL != nil || !meeting.transcriptSegments.isEmpty {
@@ -531,7 +531,7 @@ public struct MeetingDetailView: View {
                         do {
                             try modelContext.save()
                             router.navigate(to: .liveRecording(id: meeting.id), in: .home)
-                        } catch { deletionError = error.localizedDescription }
+                        } catch { actionError = error.localizedDescription }
                     }
                     .buttonStyle(.borderedProminent).padding(.vertical, 8).padding(.horizontal, 16)
                 }
@@ -545,7 +545,7 @@ public struct MeetingDetailView: View {
                         MeetingActionsList(viewModel: viewModel, onSyncReminders: {
                             Task {
                                 do { try await viewModel.syncReviewedTasksToReminders() }
-                                catch { deletionError = error.localizedDescription }
+                                catch { actionError = error.localizedDescription }
                             }
                         })
                     default:

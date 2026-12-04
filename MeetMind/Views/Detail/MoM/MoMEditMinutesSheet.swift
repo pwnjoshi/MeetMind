@@ -59,7 +59,7 @@ private enum MoMAttendanceChoice: String, CaseIterable, Identifiable {
 struct MoMEditMinutesSheet: View {
     let meeting: Meeting
     let document: MoMDocumentModel
-    let onOpenClassicEditor: () -> Void
+    let onOpenSavedMinutesEditor: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @State private var store = MoMSidecarStore.shared
@@ -133,7 +133,7 @@ struct MoMEditMinutesSheet: View {
                 Section {
                     Button("Edit Summary, Decisions and Actions", systemImage: "list.bullet") {
                         dismiss()
-                        onOpenClassicEditor()
+                        onOpenSavedMinutesEditor()
                     }
                 } footer: {
                     Text("Changing the discussion, attendance or closure returns the minutes to Draft and removes the signature.")
