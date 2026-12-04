@@ -22,6 +22,7 @@ public enum CalendarAccess: Equatable, Sendable {
     }
 }
 
+/// Errors when writing a meeting to the calendar: no access, or no calendar that accepts new events.
 public enum CalendarServiceError: LocalizedError, Sendable {
     case notAuthorized
     case noWritableCalendar
@@ -34,6 +35,7 @@ public enum CalendarServiceError: LocalizedError, Sendable {
     }
 }
 
+/// Calendar access and event writing, as used by scheduling screens; `AppleCalendarService` is the real one.
 @MainActor
 public protocol CalendarServicing: AnyObject {
     var access: CalendarAccess { get }

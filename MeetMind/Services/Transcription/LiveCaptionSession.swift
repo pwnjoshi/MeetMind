@@ -6,6 +6,7 @@ import OfflineEngineKit
 /// One live caption run: picks the engine for the language, feeds it the recorder's audio,
 /// and reports captions through the assembler.
 final class LiveCaptionSession: @unchecked Sendable {
+    /// Caption language, preferred locale, names to bias recognition toward and the optional Nemotron model path.
     struct Configuration: Sendable {
         let language: LiveCaptionLanguage
         let preferredLocaleIdentifier: String
@@ -125,6 +126,7 @@ final class LiveCaptionSession: @unchecked Sendable {
         var isReady: Bool { modernInstalled || recognizer != nil }
     }
 
+    /// Everything one recognizer channel needs: its engine setup, output sink, router slot and audio.
     struct CaptionChannelInput: @unchecked Sendable {
         let setup: CaptionChannelSetup
         let sink: CaptionChannelSink
@@ -133,6 +135,7 @@ final class LiveCaptionSession: @unchecked Sendable {
         let startOffset: TimeInterval
     }
 
+    /// Result of preparing English and Hindi: both engines ready, or a fall back to one language.
     enum DualPreparation {
         case dual(english: CaptionChannelSetup, hindi: CaptionChannelSetup, hindiAudio: CaptionAudioStreamHandle)
         case single(LiveCaptionLocalePlan)

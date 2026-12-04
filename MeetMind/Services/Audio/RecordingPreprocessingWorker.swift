@@ -1,6 +1,7 @@
 import Foundation
 import OfflineEngineKit
 
+/// Prepares sealed recording chunks (transcription, optional pre-analysis) while the meeting is still recording.
 public protocol RecordingChunkPreprocessing: Sendable {
     func prepare(
         meetingID: UUID,
@@ -29,6 +30,7 @@ public struct RecordingPreAnalysisContext: Sendable, Equatable {
     }
 }
 
+/// The real chunk preprocessor: hands each chunk to `MeetingAnalysisPipeline.shared`.
 public struct PipelineRecordingChunkPreprocessor: RecordingChunkPreprocessing {
     public init() {}
 

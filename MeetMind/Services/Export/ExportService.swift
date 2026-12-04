@@ -4,11 +4,13 @@ import PDFKit
 
 /// Immutable reviewed content used by PDF, Markdown, plain-text sharing, and approval.
 public struct DocumentSnapshot: Equatable, Sendable {
+    /// A titled block of the minutes as lines of text.
     public struct Section: Equatable, Sendable {
         public let heading: String
         public let lines: [String]
     }
 
+    /// One action item as exported: title, assignee, due date, priority and done state.
     public struct Action: Equatable, Sendable {
         public let title: String
         public let assignee: String
@@ -17,6 +19,7 @@ public struct DocumentSnapshot: Equatable, Sendable {
         public let isCompleted: Bool
     }
 
+    /// One transcript line with its speaker and timestamp.
     public struct TranscriptLine: Equatable, Sendable {
         public let speaker: String
         public let timestamp: String
@@ -85,6 +88,7 @@ public struct DocumentSnapshot: Equatable, Sendable {
     }
 }
 
+/// Turns a meeting or `DocumentSnapshot` into a PDF report, Markdown or plain text for sharing.
 public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
     private let pdfRenderer: (DocumentSnapshot) throws -> Data
 

@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 
+/// Plays a saved recording with AVAudioPlayer: seek, rate 0.5x to 2x and time updates for observers.
 public final class AudioPlaybackService: NSObject, AudioPlaybackServiceProtocol, AVAudioPlayerDelegate, @unchecked Sendable {
     private let lock = NSRecursiveLock()
     private var internalState: PlaybackState = .idle

@@ -4,6 +4,7 @@ import OSLog
 import SwiftData
 import UIKit
 
+/// A notice that an interrupted recording was reattached to its meeting, with the recovered duration.
 public struct RecoveredRecordingNotice: Identifiable, Sendable, Equatable {
     public let id: UUID
     public let meetingID: UUID
@@ -16,6 +17,7 @@ public struct RecoveredRecordingNotice: Identifiable, Sendable, Equatable {
     }
 }
 
+/// Why a leftover recording could not be recovered automatically, with the message shown to the user.
 public enum PendingRecordingRecoveryReason: String, Sendable, Equatable {
     case meetingMissing
     case audioMissing
@@ -33,6 +35,7 @@ public enum PendingRecordingRecoveryReason: String, Sendable, Equatable {
     }
 }
 
+/// A leftover recording journal that needs the user to recover it as a new meeting or delete it.
 public struct PendingRecordingRecovery: Identifiable, Sendable, Equatable {
     public var id: UUID { journal.meetingID }
     public let journal: RecordingTakeJournal
@@ -44,6 +47,7 @@ public struct PendingRecordingRecovery: Identifiable, Sendable, Equatable {
     }
 }
 
+/// The result of a recovery pass: recordings reattached automatically and those still pending.
 public struct RecordingRecoveryReport: Sendable, Equatable {
     public let recovered: [RecoveredRecordingNotice]
     public let pending: [PendingRecordingRecovery]
@@ -54,6 +58,7 @@ public struct RecordingRecoveryReport: Sendable, Equatable {
     }
 }
 
+/// Finds recordings interrupted before they were saved, validates their audio and reattaches them to meetings.
 @MainActor
 public final class RecordingRecoveryCoordinator {
     private let context: ModelContext
@@ -211,6 +216,7 @@ public final class RecordingRecoveryCoordinator {
     }
 }
 
+/// Runs recovery once protected data is available and holds the notice and pending prompt shown by the app.
 @Observable
 @MainActor
 public final class RecordingRecoveryCenter {

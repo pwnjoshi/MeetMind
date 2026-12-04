@@ -17,6 +17,7 @@ public enum MinutesLanguage: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// Reads and writes the chosen `MinutesLanguage`; English when nothing is stored.
 public enum MinutesLanguagePreference {
     public static let key = PersistenceKeys.minutesLanguage
 

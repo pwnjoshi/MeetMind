@@ -15,6 +15,7 @@ public struct RecordingAudioChunk: Codable, Identifiable, Sendable, Equatable {
     public var fileURL: URL { URL(fileURLWithPath: filePath) }
 }
 
+/// The JSON file listing every sealed chunk of a recording, read back after an interruption.
 private struct RecordingAudioChunkManifest: Codable {
     var version = 1
     var chunks: [RecordingAudioChunk]

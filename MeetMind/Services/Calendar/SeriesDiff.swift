@@ -2,6 +2,7 @@ import Foundation
 
 // MARK: - Snapshots
 
+/// One action item of a meeting as the series comparison sees it: title, owner and done state.
 public struct SeriesActionSnapshot: Equatable, Sendable {
     public var title: String
     public var owner: String?
@@ -78,6 +79,7 @@ public struct SeriesDiffEntry: Equatable, Sendable, Identifiable {
     }
 }
 
+/// What changed between two meetings of a series: decisions, actions, agenda items and attendees.
 public struct SeriesDiff: Equatable, Sendable {
     public let earlier: SeriesMeetingSnapshot
     public let later: SeriesMeetingSnapshot
@@ -116,6 +118,7 @@ public struct SeriesDiff: Equatable, Sendable {
 
 // MARK: - Engine
 
+/// Builds a `SeriesDiff` from two meeting snapshots by matching items on normalized text.
 public enum SeriesDiffEngine {
     /// Lowercased, punctuation-free, single-spaced key used to match the same item across meetings.
     public static func normalize(_ text: String) -> String {

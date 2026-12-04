@@ -2,6 +2,7 @@ import Foundation
 import Network
 import Observation
 
+/// The kind of network the device is on, or offline, with a display name.
 public enum ConnectivityKind: String, Sendable, Equatable {
     case offline
     case wifi
@@ -29,6 +30,7 @@ public enum ConnectivityKind: String, Sendable, Equatable {
     }
 }
 
+/// The current network: its kind and whether it is expensive (metered) or constrained (Low Data Mode).
 public struct ConnectivitySnapshot: Sendable, Equatable {
     public let kind: ConnectivityKind
     public let isExpensive: Bool
@@ -43,12 +45,14 @@ public struct ConnectivitySnapshot: Sendable, Equatable {
     public var isOnline: Bool { kind != .offline }
 }
 
+/// Whether a model download may start now, needs a cellular confirmation, or cannot run offline.
 public enum DownloadNetworkDecision: Sendable, Equatable {
     case allow
     case confirmCellular
     case offline
 }
 
+/// Decides whether a download may proceed; downloads over 100 MB on cellular or metered networks need a yes.
 public enum DownloadAccessPolicy {
     public static let largeDownloadThresholdBytes: Int64 = 100_000_000
 
@@ -62,6 +66,7 @@ public enum DownloadAccessPolicy {
     }
 }
 
+/// Publishes the current `ConnectivitySnapshot` from `NWPathMonitor` for views and download checks.
 @Observable
 @MainActor
 public final class ConnectivityMonitor {

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// How one person took part in a meeting (Figma P6f "Attendance" menu).
+/// How one person took part in a meeting, as chosen in the Attendance menu.
 ///
 /// The first five values mean the person was there; the last three mean they were not.
 /// Stored per meeting in `MeetingRecordData.attendance`, keyed by the person's id.
@@ -134,6 +134,7 @@ public enum MeetingAttendanceBook {
     }
 }
 
+/// Raised when an attendance change could not be saved.
 public enum MeetingAttendanceError: LocalizedError {
     case saveFailed
 

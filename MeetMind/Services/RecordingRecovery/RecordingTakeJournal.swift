@@ -1,6 +1,7 @@
 import Foundation
 import OSLog
 
+/// How far a recording take got, from starting to saved on its meeting.
 public enum RecordingTakeState: String, Codable, CaseIterable, Sendable {
     case starting
     case recording
@@ -9,6 +10,7 @@ public enum RecordingTakeState: String, Codable, CaseIterable, Sendable {
     case persisted
 }
 
+/// The on-disk record of one recording in progress, used to recover its audio after a crash.
 public struct RecordingTakeJournal: Codable, Equatable, Sendable, Identifiable {
     public static let currentVersion = 1
 
@@ -43,6 +45,7 @@ public struct RecordingTakeJournal: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
+/// Errors from recording journals: unsafe path, unreadable or unsupported journal, bad state change.
 public enum RecordingRecoveryError: LocalizedError, Sendable, Equatable {
     case unsafeAudioLocation
     case corruptJournal
@@ -66,6 +69,7 @@ public enum RecordingRecoveryError: LocalizedError, Sendable, Equatable {
     }
 }
 
+/// Reads and writes recording journals, moves state forward and quarantines audio that cannot be opened.
 @MainActor
 public final class RecordingTakeJournalStore {
     public let documentsRoot: URL

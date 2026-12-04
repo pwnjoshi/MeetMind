@@ -28,6 +28,7 @@ extension ModelContext {
     }
 }
 
+/// Logs failed saves by operation name and error code only, never with meeting content.
 enum PersistenceLog {
     static let logger = Logger(subsystem: AppLog.subsystem, category: "Persistence")
 

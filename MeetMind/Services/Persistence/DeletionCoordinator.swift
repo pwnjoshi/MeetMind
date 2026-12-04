@@ -3,11 +3,13 @@ import SwiftData
 import UserNotifications
 import OfflineEngineKit
 
+/// One item that could not be erased and why.
 public struct DeletionFailure: Codable, Equatable, Sendable {
     public let artifact: String
     public let reason: String
 }
 
+/// Deletion errors: an unreadable journal, or items left behind that are retried on next launch.
 public enum DeletionCoordinatorError: LocalizedError, Equatable {
     case journalCorrupt
     case incomplete([DeletionFailure])
@@ -27,6 +29,7 @@ public enum DeletionCoordinatorError: LocalizedError, Equatable {
 /// or downloaded public models. The journal is written before any destructive work.
 @MainActor
 public final class DeletionCoordinator {
+    /// What a finished deletion removed, and whether it resumed an interrupted one.
     public struct Report: Equatable, Sendable {
         public let meetingsDeleted: Int
         public let filesDeleted: Int
@@ -34,6 +37,7 @@ public final class DeletionCoordinator {
         public let resumed: Bool
     }
 
+    /// The on-disk plan of a deletion, written first so an interrupted deletion can finish later.
     private struct Journal: Codable, Equatable {
         enum Operation: String, Codable { case meeting, eraseAll }
         let version: Int

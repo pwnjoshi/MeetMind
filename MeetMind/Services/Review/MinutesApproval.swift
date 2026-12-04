@@ -3,6 +3,7 @@ import Observation
 
 // MARK: - Review checklist
 
+/// The meeting counts the approval checklist is judged from, taken from a `Meeting` by `make(from:)`.
 public struct ApprovalChecklistInput: Equatable, Sendable {
     public var minutesNeedFinalization: Bool
     public var participantCount: Int
@@ -27,7 +28,9 @@ public struct ApprovalChecklistInput: Equatable, Sendable {
     }
 }
 
+/// One line of the approval checklist: what is checked, a detail sentence and whether it passed.
 public struct ApprovalCheck: Equatable, Sendable, Identifiable {
+    /// Which check this is: minutes finalized, speakers named or suggested tasks reviewed.
     public enum Kind: String, Sendable { case minutesFinalized, speakersNamed, tasksReviewed }
     public let kind: Kind
     public let title: String
@@ -36,6 +39,7 @@ public struct ApprovalCheck: Equatable, Sendable, Identifiable {
     public var id: String { kind.rawValue }
 }
 
+/// The checks run before minutes are sent for approval; any failure means the minutes need review first.
 public struct ApprovalChecklist: Equatable, Sendable {
     public let checks: [ApprovalCheck]
 
@@ -93,7 +97,9 @@ public enum MinutesApprovalText {
 
 // MARK: - Local record
 
+/// A local note that minutes were sent to a reviewer: who, when, how, and which version of the text.
 public struct MinutesApprovalRecord: Codable, Equatable, Identifiable, Sendable {
+    /// How the minutes were sent: Mail or the share sheet.
     public enum Channel: String, Codable, Sendable { case mail, shareSheet }
 
     public var id: UUID

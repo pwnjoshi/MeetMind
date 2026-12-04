@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 /// What a person is responsible for in one meeting. A person who owns work cannot be removed
-/// until it is given to someone else (Figma P6m "Reassign Maya's Work First").
+/// until it is given to someone else.
 public struct MeetingPersonOwnership: Equatable, Sendable {
     public var actions: Int
     public var decisions: Int
@@ -18,7 +18,7 @@ public struct MeetingPersonOwnership: Equatable, Sendable {
     }
 }
 
-/// Fixes from the People screens (Figma 08b): splitting and removing voices, removing a person's
+/// Fixes from the People screens: splitting and removing voices, removing a person's
 /// lines, renaming for one meeting only, handing work to someone else and the minutes opt-out.
 ///
 /// Every edit that changes who appears in already-shared minutes is also written to
@@ -62,7 +62,7 @@ extension MeetingPeopleEditor {
         return MeetingPersonOwnership(actions: actions, decisions: decisions)
     }
 
-    /// What assigning `row` to `person` will change, for the confirmation alert (Figma P6g).
+    /// What assigning `row` to `person` will change, for the confirmation alert.
     public static func assignmentEffects(of row: MeetingVoiceRow, to person: Speaker,
                                          in meeting: Meeting) -> [String] {
         let lines = row.segmentIDs.count
@@ -78,7 +78,7 @@ extension MeetingPeopleEditor {
 
     // MARK: - Voices
 
-    /// Moves the chosen lines of a voice to `person` (Figma P6i "Split Into Two People").
+    /// Moves the chosen lines of a voice to `person`, splitting one voice into two people.
     public static func split(_ segmentIDs: [UUID], of row: MeetingVoiceRow, to person: Speaker,
                              meeting: Meeting, context: ModelContext, store: MeetingRecordStore) throws {
         let chosen = segmentIDs.filter { row.segmentIDs.contains($0) }
@@ -104,7 +104,7 @@ extension MeetingPeopleEditor {
     }
 
     /// Takes a voice that was not part of the meeting (a TV, someone passing by) out of the transcript
-    /// (Figma P6j). The recording itself is not changed.
+    /// The recording itself is not changed.
     public static func removeVoice(_ row: MeetingVoiceRow, meeting: Meeting,
                                    context: ModelContext, store: MeetingRecordStore) throws {
         let ids = Set(row.segmentIDs)
@@ -129,7 +129,7 @@ extension MeetingPeopleEditor {
         logChange("\(row.label) removed from the transcript", meeting: meeting, store: store)
     }
 
-    /// Replaces every line the person said with `redactedLineText` (Figma P6n).
+    /// Replaces every line the person said with `redactedLineText`.
     /// The recording itself is not changed; minutes written earlier keep their wording until regenerated.
     public static func redactLines(of person: Speaker, meeting: Meeting,
                                    context: ModelContext, store: MeetingRecordStore) throws {
@@ -172,7 +172,7 @@ extension MeetingPeopleEditor {
         logChange("\(person.name)\u{2019}s work moved to \(target.name)", meeting: meeting, store: store)
     }
 
-    /// Renames the person in this meeting only (Figma P6e "This Meeting Only").
+    /// Renames the person in this meeting only.
     ///
     /// The shared contact keeps its name: a copy of the person takes over their lines, actions,
     /// decisions, voice assignment, attendance and minutes choice in this meeting. Returns the copy.

@@ -17,6 +17,7 @@ public struct SharedMinutesRecipient: Codable, Equatable, Hashable, Sendable {
 /// A local record that the user handed the minutes to Mail or the share sheet.
 /// It never says whether anyone received or read the minutes. `bodyText` is the exact text that was handed over.
 public struct SharedMinutesEntry: Codable, Equatable, Hashable, Identifiable, Sendable {
+    /// How the minutes were handed over: Mail or the share sheet.
     public enum Channel: String, Codable, Sendable {
         case mail
         case shareSheet
@@ -77,6 +78,7 @@ public struct MeetingRecordData: Codable, Equatable, Sendable {
 
     public init() {}
 
+    /// JSON keys of the record's stored fields.
     private enum CodingKeys: String, CodingKey {
         case deciderIDs, keptPrivate, keptPrivateAt, shares, voiceAssignments
         case attendance, minutesOptOutIDs, changesSinceShare
@@ -136,6 +138,7 @@ public struct MeetingRecordData: Codable, Equatable, Sendable {
     }
 }
 
+/// Name helpers for record text: first names without titles and "A, B and C" lists.
 public enum MeetingRecordFormatting {
     private static let honorifics: Set<String> = ["dr", "dr.", "mr", "mr.", "ms", "ms.", "mrs", "mrs.", "prof", "prof."]
 

@@ -1,12 +1,14 @@
 import Foundation
 import OfflineEngineKit
 
+/// A model profile paired with whether it is installed and usable on this device.
 public struct AnalysisModelStatus: Sendable, Equatable, Identifiable {
     public var id: String { profile.id }
     public let profile: ModelProfile
     public let readiness: ModelReadiness
 }
 
+/// The on-device analysis pipeline as `AnalysisCoordinator` sees it, so tests can swap in a fake.
 public protocol AnalysisPipelineRunning: Sendable {
     func run(meetingID: UUID, audio: URL, meetingDate: Date, timezone: String, languageCode: String?,
              model: VidurModel, stopAfterSpeakers: Bool, reviewedTurns: [AnalysisTurn],
@@ -68,6 +70,7 @@ extension MeetingAnalysisPipeline: AnalysisPipelineRunning {
     }
 }
 
+/// Errors from `AnalysisCoordinator`: a stable failure, or models that must be downloaded or repaired first.
 public enum AnalysisCoordinatorError: LocalizedError {
     case failed(AnalysisFailure)
     case modelsRequired([AnalysisModelStatus])

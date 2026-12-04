@@ -9,7 +9,7 @@ import OfflineEngineKit
 /// Launch the app with environment variables, for example with pymobiledevice3:
 ///
 ///     pymobiledevice3 developer dvt launch com.meetmind.app.<team> \
-///         --env "MANENT_DIAG_MEETING=Sachin sir" --env MANENT_DIAG_REPROCESS=1
+///         --env "MANENT_DIAG_MEETING=Weekly review" --env MANENT_DIAG_REPROCESS=1
 ///
 /// - `MANENT_DIAG_MEETING`: part of a meeting title, any case. The newest matching meeting is opened on the
 ///   Meetings tab.
@@ -19,6 +19,7 @@ import OfflineEngineKit
 /// meeting content.
 @MainActor
 enum DiagnosticMeetingLauncher {
+    /// The meeting to open, by title fragment, and whether to reprocess its minutes first.
     struct Request: Equatable {
         let titleFragment: String
         let reprocess: Bool

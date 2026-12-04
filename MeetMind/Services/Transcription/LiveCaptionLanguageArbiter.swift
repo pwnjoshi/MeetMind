@@ -22,6 +22,7 @@ public enum CaptionSpeechLanguage: String, Sendable, CaseIterable, Hashable {
 ///
 /// Pure value type, no I/O, safe to unit test.
 public struct LiveCaptionLanguageArbiter: Sendable {
+    /// Thresholds and margins that tune scoring and switching.
     public struct Configuration: Sendable, Equatable {
         /// Score gap that always allows a switch.
         public var switchMargin: Double = 0.30
@@ -39,6 +40,7 @@ public struct LiveCaptionLanguageArbiter: Sendable {
         public init() {}
     }
 
+    /// The scores and word ratios behind one decision, kept for logs and tests.
     public struct Evidence: Sendable, Equatable {
         public var englishScore: Double
         public var hindiScore: Double
@@ -58,6 +60,7 @@ public struct LiveCaptionLanguageArbiter: Sendable {
         public var margin: Double { englishScore - hindiScore }
     }
 
+    /// The chosen language for a phrase, its evidence and whether it switched language.
     public struct Decision: Sendable, Equatable {
         public var language: CaptionSpeechLanguage
         public var evidence: Evidence

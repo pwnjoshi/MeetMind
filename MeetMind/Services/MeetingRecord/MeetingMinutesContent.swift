@@ -101,6 +101,7 @@ public enum OpenIssueDetector {
 /// The Minutes tab, the Actions and Decisions tabs, the exports and the Minutes Studio all build from this
 /// type, and it is always derived from the live models, so it cannot drift from the data.
 public struct MeetingMinutesContent: Equatable, Sendable {
+    /// A person listed in the minutes, with their label, color and initials.
     public struct Person: Equatable, Identifiable, Sendable {
         public let id: UUID
         public let name: String
@@ -109,6 +110,7 @@ public struct MeetingMinutesContent: Equatable, Sendable {
         public let initials: String
     }
 
+    /// One key decision and who made it, if known.
     public struct Decision: Equatable, Identifiable, Sendable {
         /// Position in `Summary.keyDecisions`; the decided-by metadata is keyed by it.
         public let index: Int
@@ -117,6 +119,7 @@ public struct MeetingMinutesContent: Equatable, Sendable {
         public var id: Int { index }
     }
 
+    /// One saved action item: title, owner, due date, priority and done state.
     public struct ActionLine: Equatable, Identifiable, Sendable {
         public let id: UUID
         public let title: String
@@ -130,6 +133,7 @@ public struct MeetingMinutesContent: Equatable, Sendable {
         public var statusText: String { isCompleted ? "Done" : "Open" }
     }
 
+    /// A suggested follow-up from the analysis that has not been turned into an action yet.
     public struct Suggestion: Equatable, Identifiable, Sendable {
         public let id: String
         public let title: String

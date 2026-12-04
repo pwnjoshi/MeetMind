@@ -45,6 +45,7 @@ public struct ActionDraft: Equatable, Sendable {
     public var isValid: Bool { !trimmedTitle.isEmpty }
 }
 
+/// Why an action draft could not be saved: an empty title or no data store.
 public enum ActionDraftError: LocalizedError, Equatable {
     case emptyTitle
     case storeUnavailable

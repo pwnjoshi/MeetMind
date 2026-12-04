@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 
+/// Records the microphone to an AAC file with AVAudioEngine and streams level, buffers and interruptions.
 public final class AudioRecordingService: NSObject, AudioRecordingServiceProtocol, @unchecked Sendable {
     private let lock = NSLock()
     private let bitRate: Int
@@ -325,7 +326,6 @@ public final class AudioRecordingService: NSObject, AudioRecordingServiceProtoco
         lock.unlock()
         guard currentState == .recording else { return }
         
-        // Write audio frame
         do { try targetFile.write(from: buffer) }
         catch {
             lock.lock()

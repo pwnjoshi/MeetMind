@@ -2,6 +2,7 @@ import Foundation
 
 /// How often a prepared meeting repeats. `nil` anywhere in the app means "Never".
 public struct MeetingRecurrence: Codable, Equatable, Hashable, Sendable {
+    /// The repeat period: day, week or month.
     public enum Unit: String, Codable, CaseIterable, Sendable {
         case day
         case week

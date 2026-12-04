@@ -8,6 +8,7 @@ import CoreMedia
 /// Which iOS 26 transcriber to use for a locale.
 @available(iOS 26.0, *)
 struct ModernCaptionChoice: Sendable {
+    /// The transcriber family: speech or dictation.
     enum Kind: Sendable {
         /// `SpeechTranscriber`: Apple's newest on-device model.
         case speech
@@ -20,6 +21,7 @@ struct ModernCaptionChoice: Sendable {
     let isInstalled: Bool
 }
 
+/// Finds which iOS 26 transcriber, if any, can caption a locale plan and whether its model is installed.
 @available(iOS 26.0, *)
 enum ModernCaptionResolver {
     /// First candidate locale that an iOS 26 transcriber supports, preferring `SpeechTranscriber`.
@@ -64,6 +66,7 @@ enum ModernCaptionResolver {
     }
 }
 
+/// Live captions with iOS 26 `SpeechAnalyzer` and the chosen transcriber, sending results to the assembler.
 @available(iOS 26.0, *)
 final class SpeechAnalyzerCaptionEngine: @unchecked Sendable {
     private let choice: ModernCaptionChoice

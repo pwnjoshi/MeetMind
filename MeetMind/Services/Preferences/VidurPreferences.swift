@@ -59,6 +59,7 @@ public struct VidurHistoryEntry: Codable, Sendable, Identifiable, Equatable {
 public final class VidurPreferences {
     public static let shared = VidurPreferences()
 
+    /// UserDefaults keys for each stored preference.
     private enum Key {
         static let answerLength = PersistenceKeys.vidurAnswerLength
         static let searchScope = PersistenceKeys.vidurSearchScope

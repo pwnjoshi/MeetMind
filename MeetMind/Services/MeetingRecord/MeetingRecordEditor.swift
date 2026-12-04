@@ -2,6 +2,7 @@ import Foundation
 import OfflineEngineKit
 import SwiftData
 
+/// Why an edit to a meeting's minutes, decisions or actions was refused.
 public enum MeetingRecordEditError: LocalizedError, Equatable {
     case emptyText
     case duplicateDecision

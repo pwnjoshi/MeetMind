@@ -1,6 +1,7 @@
 import Foundation
 import OfflineEngineKit
 
+/// Where a meeting's analysis job stands, from waiting for models through speaker review to done.
 public enum AnalysisJobState: String, Codable, Sendable {
     case needsModels
     case downloading
@@ -13,6 +14,7 @@ public enum AnalysisJobState: String, Codable, Sendable {
     case completed
 }
 
+/// The step a running analysis job is on, shown as progress.
 public enum AnalysisStage: String, Codable, Sendable {
     case preparing
     case transcription
@@ -22,11 +24,13 @@ public enum AnalysisStage: String, Codable, Sendable {
     case completed
 }
 
+/// Whether the app in the foreground or a background task is running a job.
 public enum AnalysisExecutionOwner: String, Codable, Sendable {
     case foreground
     case background
 }
 
+/// The button offered to the user after an analysis failure.
 public enum AnalysisRecoveryAction: String, Codable, Sendable {
     case retry
     case repairModels
@@ -36,6 +40,7 @@ public enum AnalysisRecoveryAction: String, Codable, Sendable {
     case returnToMeetings
 }
 
+/// Stable reason codes for why an analysis job failed; each maps to a fixed message in `AnalysisFailure`.
 public enum AnalysisFailureCode: String, Codable, Sendable {
     case jobStoreCorrupt
     case sourceUnavailable
@@ -52,6 +57,7 @@ public enum AnalysisFailureCode: String, Codable, Sendable {
     case schedulingFailed
 }
 
+/// A failure saved on a job: code, user-facing message, the suggested recovery action and whether retry helps.
 public struct AnalysisFailure: Codable, Sendable, Equatable {
     public let code: AnalysisFailureCode
     public let message: String
@@ -91,6 +97,7 @@ public struct AnalysisFailure: Codable, Sendable, Equatable {
     }
 }
 
+/// An on-device model a job needs, copied from its `ModelProfile` with name, revision and download size.
 public struct AnalysisModelRequirement: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let name: String
@@ -105,6 +112,7 @@ public struct AnalysisModelRequirement: Codable, Sendable, Equatable, Identifiab
     }
 }
 
+/// The saved analysis job for one meeting: source fingerprint, state, stage, lease, timestamps and failure.
 public struct AnalysisJobRecord: Codable, Sendable, Equatable, Identifiable {
     public var id: UUID { meetingID }
     public let meetingID: UUID
@@ -140,12 +148,14 @@ public struct AnalysisJobRecord: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
+/// Proof that one runner holds a meeting's job, so foreground and background work never run it twice.
 public struct AnalysisJobLease: Codable, Sendable, Equatable {
     public let meetingID: UUID
     public let id: UUID
     public let owner: AnalysisExecutionOwner
 }
 
+/// Errors from `AnalysisJobStore`: unreadable file, lease held or lost, or no job for the meeting.
 public enum AnalysisJobStoreError: LocalizedError, Equatable {
     case corrupt
     case leaseConflict
@@ -165,6 +175,7 @@ public enum AnalysisJobStoreError: LocalizedError, Equatable {
 /// Versioned sidecar storage for analysis orchestration. The whole envelope is
 /// replaced atomically, protected until first unlock, and excluded from backup.
 public actor AnalysisJobStore {
+    /// The file's contents: format version and every job keyed by meeting ID.
     private struct Envelope: Codable {
         let version: Int
         var jobs: [UUID: AnalysisJobRecord]

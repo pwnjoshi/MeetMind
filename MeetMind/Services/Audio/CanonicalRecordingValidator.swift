@@ -1,6 +1,7 @@
 import AVFoundation
 import Foundation
 
+/// Frame count and duration of a meeting's main audio file that passed validation.
 public struct CanonicalRecordingInfo: Sendable, Equatable {
     public let frameCount: Int64
     public let duration: TimeInterval
@@ -11,6 +12,7 @@ public struct CanonicalRecordingInfo: Sendable, Equatable {
     }
 }
 
+/// Why a stopped recording's audio file cannot be trusted: missing, unreadable, empty or with a bad duration.
 public enum CanonicalRecordingValidationError: LocalizedError, Sendable, Equatable {
     case fileMissing
     case unreadableAudio
@@ -31,6 +33,7 @@ public enum CanonicalRecordingValidationError: LocalizedError, Sendable, Equatab
     }
 }
 
+/// Opens a recording's audio file and checks it has frames and a finite duration; used by recording recovery.
 public enum CanonicalRecordingValidator {
     public static func validate(
         _ url: URL,

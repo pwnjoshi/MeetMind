@@ -9,6 +9,7 @@ import CoreMedia
 /// its end, so a word clipped by `endAudio` is never kept. `LiveCaptionStitcher` removes
 /// whatever both requests heard.
 final class SFSpeechCaptionEngine: @unchecked Sendable {
+    /// One recognition request in the rotation, with its audio offset, cutoff and results held for stitching.
     private final class Slot {
         let id: Int
         let startOffset: TimeInterval
@@ -31,6 +32,7 @@ final class SFSpeechCaptionEngine: @unchecked Sendable {
         }
     }
 
+    /// A recent audio buffer kept so a replacement request can replay the last seconds.
     private struct RingEntry {
         let buffer: AVAudioPCMBuffer
         let duration: TimeInterval

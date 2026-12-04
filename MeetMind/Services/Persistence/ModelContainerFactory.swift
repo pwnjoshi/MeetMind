@@ -27,6 +27,7 @@ public enum MeetMindMigrationPlan: SchemaMigrationPlan {
     public static var stages: [MigrationStage] { [] }
 }
 
+/// Builds the app's SwiftData container: on disk in Application Support, or in memory for tests.
 @MainActor
 public final class ModelContainerFactory {
     

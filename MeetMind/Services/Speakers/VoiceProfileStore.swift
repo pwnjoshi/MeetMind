@@ -30,6 +30,7 @@ public final class VoiceProfileStore: @unchecked Sendable {
     public static let shared = VoiceProfileStore()
     static let formatVersion = 1
 
+    /// The whole file in memory: format version, model revision, profiles and per-meeting records.
     private struct Snapshot: Codable, Equatable {
         var version = VoiceProfileStore.formatVersion
         var modelRevision: String?

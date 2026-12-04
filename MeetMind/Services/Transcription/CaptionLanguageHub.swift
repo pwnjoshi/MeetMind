@@ -7,6 +7,7 @@ import OSLog
 /// preview. The downstream stream therefore consists of an immutable committed prefix and, at
 /// most, one mutable phrase whose words are all after `frontier`.
 final class CaptionLanguageHub: @unchecked Sendable {
+    /// One final phrase from a recognizer: its words, audio time span and when it arrived.
     private struct Phrase {
         let words: [CaptionWord]
         let start: TimeInterval
@@ -22,12 +23,14 @@ final class CaptionLanguageHub: @unchecked Sendable {
         }
     }
 
+    /// Overlapping final phrases from both recognizers that are judged together, by queue index per language.
     private struct Unit {
         var start: TimeInterval
         var end: TimeInterval
         var taken: [CaptionSpeechLanguage: [Int]]
     }
 
+    /// The preview language held for a time range while the other recognizer's final is awaited.
     private struct PendingDecision {
         var start: TimeInterval
         var end: TimeInterval

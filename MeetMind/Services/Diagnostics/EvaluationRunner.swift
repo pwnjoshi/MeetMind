@@ -10,6 +10,7 @@ import OfflineEngineKit
 /// Console lines carry the MEETMIND_EVAL prefix and contain no transcript text.
 @MainActor
 enum EvaluationRunner {
+    /// Which recordings to run and which language to force, parsed from launch arguments.
     struct Options {
         /// Only these folder names, from `--eval-only=a,b`. Nil means every folder.
         var only: Set<String>?
@@ -17,6 +18,7 @@ enum EvaluationRunner {
         var language: String?
     }
 
+    /// Attendees, agenda and speech-prompt mode read from a recording's `labels.json`.
     struct LabelContext {
         var participants: [String] = []
         var agenda: String?

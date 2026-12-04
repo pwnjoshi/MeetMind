@@ -1,11 +1,11 @@
 import Foundation
 
-/// Whether Manent may remember people's voices to suggest names in later meetings
-/// (Figma M1 · Remember voices?, M2 · Voices).
+/// Whether Manent may remember people's voices to suggest names in later meetings.
 ///
 /// Voices are only learned after the person agrees. Profiles stay on this iPhone, are never
 /// uploaded or backed up, and can be forgotten one by one or all at once in Settings › Voices.
 enum VoiceMemoryPreferences {
+    /// The person's answer: not asked yet, on or off.
     enum State: String {
         /// Never asked. Voices are not learned until the person answers.
         case notAsked

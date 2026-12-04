@@ -1,6 +1,7 @@
 import Foundation
 import EventKit
 
+/// Copies action items into a named list in the on-device Reminders account; cloud lists are never used.
 public final class SystemRemindersSyncService: RemindersSyncServiceProtocol, @unchecked Sendable {
     private let store = EKEventStore()
     public init() {}

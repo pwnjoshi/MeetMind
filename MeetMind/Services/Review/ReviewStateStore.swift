@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+/// One meeting's review state: acknowledged warnings and finalization, each tied to a content fingerprint.
 public struct ReviewStateRecord: Codable, Sendable, Equatable {
     public var acknowledgements: Set<ReviewAcknowledgement>
     public var acknowledgementFingerprint: String?
@@ -20,6 +21,7 @@ public struct ReviewStateRecord: Codable, Sendable, Equatable {
     }
 }
 
+/// Raised when the review state file is unreadable or from an unsupported version.
 public enum ReviewStateStoreError: LocalizedError, Equatable {
     case corrupt
     case unsupportedVersion(Int)
@@ -39,6 +41,7 @@ public enum ReviewStateStoreError: LocalizedError, Equatable {
 @Observable
 @MainActor
 public final class ReviewStateStore: MeetingSidecarStore {
+    /// The file's contents: format version and records keyed by meeting ID.
     private struct Envelope: Codable {
         let version: Int
         var records: [String: ReviewStateRecord]

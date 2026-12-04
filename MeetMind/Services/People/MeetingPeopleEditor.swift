@@ -12,6 +12,7 @@ public struct MeetingVoiceRow: Identifiable, Equatable, Sendable {
     public let assignedPersonID: UUID?
 }
 
+/// Why a People sheet edit was refused: empty name, missing voice, duplicate person, or a speaker marked absent.
 public enum MeetingPeopleError: LocalizedError, Equatable {
     case emptyName
     case missingTarget

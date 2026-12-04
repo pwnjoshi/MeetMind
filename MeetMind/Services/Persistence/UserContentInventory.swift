@@ -1,5 +1,6 @@
 import Foundation
 
+/// Raised when a per-meeting sidecar file cannot be read, so deletion stops instead of guessing.
 public enum SidecarStoreError: LocalizedError, Equatable {
     case corrupt(String)
 

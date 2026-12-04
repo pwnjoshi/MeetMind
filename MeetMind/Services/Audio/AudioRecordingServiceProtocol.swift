@@ -15,11 +15,13 @@ public enum RecordingState: String, Codable, Sendable, Equatable {
     case saved
 }
 
+/// What interrupted a recording: an audio session interruption or a media services reset.
 public enum RecordingInterruptionCode: String, Codable, Sendable, Equatable {
     case audioSession
     case mediaServicesReset
 }
 
+/// One interruption reported by the recorder, with whether it has ended and recording can resume.
 public struct RecordingInterruptionEvent: Sendable, Equatable {
     public let code: RecordingInterruptionCode
     public let canResume: Bool

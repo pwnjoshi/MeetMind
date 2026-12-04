@@ -17,6 +17,7 @@ import UIKit
 final class ContinuedAnalysisRun {
     static let shared = ContinuedAnalysisRun()
 
+    /// The run in progress: its meeting, task, current stage and the iOS request backing it.
     private struct Active {
         let meetingID: UUID
         let title: String

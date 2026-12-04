@@ -5,13 +5,13 @@ import Observation
 import UIKit
 
 /// Watches the things that can spoil a recording while it runs and turns them into notices for the
-/// recording screen (Figma 07b · When something goes wrong):
+/// recording screen:
 ///
-/// - R9 the microphone changed (for example AirPods disconnected),
-/// - R11 no sound for 30 seconds,
-/// - R2 battery at 10 % or less and not charging,
-/// - R3 storage for less than about 15 minutes of recording,
-/// - R1 whether a pause came from a phone call (`isOnCall`).
+/// - the microphone changed (for example AirPods disconnected),
+/// - no sound for 30 seconds,
+/// - battery at 10 % or less and not charging,
+/// - storage for less than about 15 minutes of recording,
+/// - whether a pause came from a phone call (`isOnCall`).
 ///
 /// Every notice is shown at most once per recording, except "no sound", which can return after
 /// sound has been heard again. The monitor only observes; it never stops or changes the recording.
