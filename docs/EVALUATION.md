@@ -183,8 +183,8 @@ app would use, how many sentences the checks dropped, the expected words present
 checks mirror the Swift ones; keep the two in step. Add a case to `summary_facts.json` (invented names only) for
 every kind of meeting that produced a poor summary.
 
-Baseline (Qwen3 1.7B Q4_K_M, 8 cases): 7/8 paragraphs used (the eighth carries an injected instruction and falls
-back to the template), 6/35 sentences dropped, 22/22 expected words present, 0 forbidden words.
+Baseline (Qwen3 1.7B Q4_K_M, 9 cases): 8/9 paragraphs used (the ninth carries an injected instruction and falls
+back to the template), 5/36 sentences dropped, 27/27 expected words present, 0 forbidden words.
 
 ## Manual full evaluation (simulator, synthetic meetings)
 

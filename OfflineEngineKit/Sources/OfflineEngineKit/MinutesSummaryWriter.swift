@@ -154,7 +154,13 @@ enum MinutesSummaryWriter {
 
     private static let gendered = #"(?i)\b(?:he|she|him|his|her|hers|himself|herself)\b"#
     private static let meta = #"(?i)\b(?:these facts|the facts|the minutes|action list|action items?|json|transcript)\b"#
-    private static let decisionWords = #"(?i)\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*)\b"#
+    /// A claim that something was decided. "did not resolve" and "not yet agreed" are not claims.
+    private static let decisionWords =
+        #"(?i)(?<!not )(?<!n't )(?<!not yet )\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*)\b"#
+    /// Filler that sounds like a summary but says nothing: "Follow-up actions were assigned to each individual, with
+    /// the goal of completing the necessary tasks." Applied only to sentences that name nobody.
+    private static let vague =
+        #"(?i)\b(?:each individual|every individual|individual tasks|the necessary tasks|necessary steps|various tasks|specific tasks|with the goal of|clear division|all necessary|ensure that all|each participant|every participant)\b"#
     private static let calendarWords: Set<String> = [
         "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march",
         "april", "may", "june", "july", "august", "september", "october", "november", "december", "today", "tomorrow",
@@ -174,6 +180,14 @@ enum MinutesSummaryWriter {
               !trimmed.contains("\""), !trimmed.contains("\u{201C}") else { return false }
         guard !MinutesRegex.matches(gendered, in: trimmed), !MinutesRegex.matches(meta, in: trimmed),
               !MinutesRegex.matches(absence, in: trimmed) else { return false }
+        // Filler is dropped only when the sentence names nobody: "assign specific tasks: Lena will ..." still informs.
+        if MinutesRegex.matches(vague, in: trimmed) {
+            let lowered = trimmed.lowercased()
+            let namesSomeone = facts.people.contains { person in
+                person.lowercased().split(separator: " ").contains { lowered.contains($0) }
+            }
+            if !namesSomeone { return false }
+        }
         if facts.decisions.isEmpty, MinutesRegex.matches(decisionWords, in: trimmed) { return false }
         let source = facts.searchableText
         for raw in trimmed.split(whereSeparator: { !$0.isLetter && !$0.isNumber && $0 != "-" && $0 != "'" }) {

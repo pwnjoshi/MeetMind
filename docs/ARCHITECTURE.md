@@ -1233,7 +1233,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift 
   functions: `windows`, `promptLines`, `points`, `stem`, `words`, `isSupported`, `verified`
 - **MinutesNames.swift** (291 lines) · types: `MinutesRegex`, `NameMention`, `Kind`, `NameMentions`, `SpeakerNameInference`, `AttendeeSuggester`, `Entry`
   functions: `replace`, `firstMatch`, `matches`, `isNameToken`, `displayName`, `scan`, `isGenericLabel`, `infer`, `rank`, `suggest`, `record`
-- **MinutesSummaryWriter.swift** (195 lines) · types: `SummaryFacts`, `MinutesSummaryWriter`
+- **MinutesSummaryWriter.swift** (209 lines) · types: `SummaryFacts`, `MinutesSummaryWriter`
   functions: `json`, `make`, `addPerson`, `verify`, `split`, `repeats`, `stem`, `words`, `isSupported`
 - **ModelMemoryAdmission.swift** (67 lines) · types: `LocalModelConfiguration`, `ModelMemoryAdmission`, `DeviceConditions`
   functions: `check`, `footprint`, `checkCurrentFootprint`

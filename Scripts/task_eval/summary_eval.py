@@ -52,7 +52,10 @@ ABSENCE = re.compile(r"(?i)\b(?:did not (?:leave|make|reach|specify|mention)|no 
                      r"(?:items|issues|questions|decisions|details)|were not (?:specified|mentioned))\b")
 GENDERED = re.compile(r"(?i)\b(?:he|she|him|his|her|hers|himself|herself)\b")
 META = re.compile(r"(?i)\b(?:these facts|the facts|the minutes|action list|action items?|json|transcript)\b")
-DECISION = re.compile(r"(?i)\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*)\b")
+DECISION = re.compile(r"(?i)(?<!not )(?<!n't )(?<!not yet )\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*)\b")
+VAGUE = re.compile(r"(?i)\b(?:each individual|every individual|individual tasks|the necessary tasks|necessary steps|"
+                   r"various tasks|specific tasks|with the goal of|clear division|all necessary|ensure that all|"
+                   r"each participant|every participant)\b")
 CALENDAR = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february",
             "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
             "today", "tomorrow", "yesterday", "tonight", "week", "month", "year"}
@@ -97,6 +100,8 @@ def rejection(sentence, facts):
         return "talks about the minutes"
     if ABSENCE.search(s):
         return "comments on missing facts"
+    if VAGUE.search(s) and not any(part.lower() in s.lower() for p in facts.get("people", []) for part in p.split()):
+        return "vague filler"
     if not facts.get("decisions") and DECISION.search(s):
         return "claims a decision"
     source = searchable(facts)

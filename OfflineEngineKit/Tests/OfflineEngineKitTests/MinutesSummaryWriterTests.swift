@@ -41,6 +41,21 @@ final class MinutesSummaryWriterTests: XCTestCase {
                        + "Sara will book the hall, and Dev will send the invitations.")
     }
 
+    func testFillerIsDroppedAndANegatedDecisionIsNotAClaim() {
+        let sparse = SummaryFacts(people: ["Lena", "Omar"], discussion: ["The team reviewed the onboarding flow."],
+                                  followUp: ["Lena will look for good designs", "Omar will continue the research"],
+                                  open: ["Whether to do the processing part"])
+        let draft = "The meeting covered the onboarding flow. "
+            + "Follow-up actions were assigned to each individual, with the goal of completing the necessary tasks. "
+            + "Lena will look for good designs, and Omar will continue the research. "
+            + "The meeting did not resolve whether to do the processing part."
+        XCTAssertEqual(MinutesSummaryWriter.verify(draft, facts: sparse, turns: []),
+                       "The meeting covered the onboarding flow. Lena will look for good designs, and Omar will continue "
+                       + "the research. The meeting did not resolve whether to do the processing part.")
+        // Filler next to names still says who does what, so it stays.
+        XCTAssertTrue(MinutesSummaryWriter.isSupported("The specific tasks went to Lena and Omar.", facts: sparse, turns: []))
+    }
+
     func testTalkAboutTheMinutesAndRepeatsAreDropped() {
         let actions = SummaryFacts(people: ["Sara", "Dev"], topics: ["Workshop"],
                                    followUp: ["Sara will book the hall", "Dev will send the invitations"])
