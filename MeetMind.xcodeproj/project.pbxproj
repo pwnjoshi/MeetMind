@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C1062CEE000100000001 /* VidurChatComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1072CEE000100000001 /* VidurChatComponents.swift */; };
+		1A00C1082CEE000100000001 /* VidurComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1092CEE000100000001 /* VidurComposer.swift */; };
+		1A00C10A2CEE000100000001 /* VidurConversationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10B2CEE000100000001 /* VidurConversationViews.swift */; };
+		1A00C10C2CEE000100000001 /* VidurStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10D2CEE000100000001 /* VidurStyle.swift */; };
 		1A00C1052CEE000100000001 /* LiveCaptionSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1062CEE000100000001 /* LiveCaptionSession.swift */; };
 		1A00C1022CEE000100000001 /* SFSpeechCaptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */; };
 		1A00C1042CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */; };
@@ -404,6 +408,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1072CEE000100000001 /* VidurChatComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurChatComponents.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1092CEE000100000001 /* VidurComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurComposer.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C10B2CEE000100000001 /* VidurConversationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurConversationViews.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C10D2CEE000100000001 /* VidurStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurStyle.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1062CEE000100000001 /* LiveCaptionSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/LiveCaptionSession.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SFSpeechCaptionEngine.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechAnalyzerCaptionEngine.swift"; sourceTree = SOURCE_ROOT; };
@@ -824,6 +832,10 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1072CEE000100000001 /* VidurChatComponents.swift */,
+				1B00C1092CEE000100000001 /* VidurComposer.swift */,
+				1B00C10B2CEE000100000001 /* VidurConversationViews.swift */,
+				1B00C10D2CEE000100000001 /* VidurStyle.swift */,
 				1B00C1062CEE000100000001 /* LiveCaptionSession.swift */,
 				1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */,
 				1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */,
@@ -1523,6 +1535,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1062CEE000100000001 /* VidurChatComponents.swift in Sources */,
+				1A00C1082CEE000100000001 /* VidurComposer.swift in Sources */,
+				1A00C10A2CEE000100000001 /* VidurConversationViews.swift in Sources */,
+				1A00C10C2CEE000100000001 /* VidurStyle.swift in Sources */,
 				1A00C1052CEE000100000001 /* LiveCaptionSession.swift in Sources */,
 				1A00C1022CEE000100000001 /* SFSpeechCaptionEngine.swift in Sources */,
 				1A00C1042CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift in Sources */,

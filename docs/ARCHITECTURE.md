@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 377 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 381 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -1153,7 +1153,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 377 Swift 
 - **ScheduleMeetingView.swift** (432 lines) · types: `ScheduleMeetingView`
   functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`
 
-### `MeetMind/Views/Vidur/` — 6 files, 50 functions
+### `MeetMind/Views/Vidur/` — 10 files, 50 functions
 
 - **AskAIAssistantSheet+Asking.swift** (288 lines)
   functions: `submit`, `appendNote`, `run`, `pendingBinding`, `confirmPending`, `cancelPending`, `openRecorder`, `open`, `send`, `apply`, `settlePendingItems`, `conversationHistory`, `widerScopes`, `otherMeetingFacts`, `sourceMeetings`
@@ -1163,10 +1163,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 377 Swift 
   functions: `closeSheet`
 - **VidurActionViews.swift** (268 lines) · types: `VidurPromptBubble`, `VidurActionCard`
   functions: `row`, `scheduleEditor`, `peopleBinding`
-- **VidurAnswerViews.swift** (664 lines) · types: `VidurStyle`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
-  functions: `sizeThatFits`, `placeSubviews`, `make`, `keyTerm`, `chipTitle`, `resultRows`, `detail`, `taskRows`, `row`
+- **VidurAnswerViews.swift** (337 lines) · types: `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`
+  functions: `make`, `keyTerm`, `chipTitle`, `resultRows`, `detail`, `taskRows`
+- **VidurChatComponents.swift** (96 lines) · types: `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`
+  functions: `sizeThatFits`, `placeSubviews`
 - **VidurChatModels.swift** (76 lines) · types: `VidurConversationItem`, `Phase`, `VidurTaskKey`, `VidurSessionStore`
   functions: `key`, `items`, `save`, `clear`
+- **VidurComposer.swift** (61 lines) · types: `VidurComposer`
+- **VidurConversationViews.swift** (151 lines) · types: `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`
+  functions: `row`
+- **VidurStyle.swift** (27 lines) · types: `VidurStyle`
 
 ### `OfflineEngineKit/` — 55 files, 678 functions
 
