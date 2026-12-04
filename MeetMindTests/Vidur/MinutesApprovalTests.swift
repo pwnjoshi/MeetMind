@@ -34,18 +34,6 @@ final class MinutesApprovalTests: XCTestCase {
         XCTAssertEqual(checklist.failedChecks.map { $0.kind }, [.speakersNamed])
     }
 
-    func testMinutesTextContainsSectionsAndDisclaimer() {
-        let text = MinutesApprovalText.build(ApprovalMinutesInput(
-            title: "Planning", date: Date(timeIntervalSince1970: 0), attendees: ["Asha", "Ravi"],
-            summary: "We planned the launch.", decisions: ["Launch in November"],
-            actions: [SeriesActionSnapshot(title: "Send invoice", owner: "Asha", isCompleted: false)]))
-        XCTAssertTrue(text.contains("Minutes: Planning"))
-        XCTAssertTrue(text.contains("Attendees: Asha, Ravi"))
-        XCTAssertTrue(text.contains("- Launch in November"))
-        XCTAssertTrue(text.contains("- [ ] Send invoice (Asha)"))
-        XCTAssertTrue(text.contains("not approved until the reviewer replies"))
-    }
-
     func testVersionTagIsStableAndSensitiveToText() {
         XCTAssertEqual(MinutesApprovalText.versionTag(for: "a"), MinutesApprovalText.versionTag(for: "a"))
         XCTAssertNotEqual(MinutesApprovalText.versionTag(for: "a"), MinutesApprovalText.versionTag(for: "b"))

@@ -82,77 +82,10 @@ public struct ApprovalChecklist: Equatable, Sendable {
     }
 }
 
-// MARK: - Minutes text
+// MARK: - Sent version
 
-public struct ApprovalMinutesInput: Equatable, Sendable {
-    public var title: String
-    public var date: Date
-    public var attendees: [String]
-    public var summary: String
-    public var decisions: [String]
-    public var actions: [SeriesActionSnapshot]
-
-    public init(title: String, date: Date, attendees: [String], summary: String,
-                decisions: [String], actions: [SeriesActionSnapshot]) {
-        self.title = title
-        self.date = date
-        self.attendees = attendees
-        self.summary = summary
-        self.decisions = decisions
-        self.actions = actions
-    }
-
-    @MainActor
-    public static func make(from meeting: Meeting) -> ApprovalMinutesInput {
-        ApprovalMinutesInput(
-            title: meeting.title, date: meeting.createdAt,
-            attendees: meeting.participants.map { $0.name },
-            summary: meeting.summary?.executiveSummary ?? "",
-            decisions: meeting.summary?.keyDecisions ?? [],
-            actions: meeting.actionItems.map {
-                SeriesActionSnapshot(title: $0.title, owner: $0.assignee?.name, isCompleted: $0.isCompleted)
-            })
-    }
-}
-
+/// Identifies which exact minutes text was sent for approval.
 public enum MinutesApprovalText {
-    private static let defaultDateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.timeStyle = .short
-        return formatter
-    }()
-
-    public static func build(_ input: ApprovalMinutesInput, dateFormatter: DateFormatter? = nil) -> String {
-        let formatter = dateFormatter ?? defaultDateFormatter
-        var lines: [String] = ["Minutes: \(input.title)", formatter.string(from: input.date), ""]
-        if !input.attendees.isEmpty {
-            lines.append("Attendees: " + input.attendees.joined(separator: ", "))
-            lines.append("")
-        }
-        let summary = input.summary.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !summary.isEmpty {
-            lines.append("Summary")
-            lines.append(summary)
-            lines.append("")
-        }
-        if !input.decisions.isEmpty {
-            lines.append("Decisions")
-            lines.append(contentsOf: input.decisions.map { "- \($0)" })
-            lines.append("")
-        }
-        if !input.actions.isEmpty {
-            lines.append("Action items")
-            lines.append(contentsOf: input.actions.map { action in
-                let owner = action.owner.map { " (\($0))" } ?? ""
-                return "- [\(action.isCompleted ? "x" : " ")] \(action.title)\(owner)"
-            })
-            lines.append("")
-        }
-        lines.append("Sent from \(Brand.appName). These minutes are not approved until the reviewer replies.")
-        return lines.joined(separator: "\n")
-    }
-
     /// Short fingerprint of the exact text that was sent.
     public static func versionTag(for text: String) -> String {
         let digest = SHA256.hash(data: Data(text.utf8))
