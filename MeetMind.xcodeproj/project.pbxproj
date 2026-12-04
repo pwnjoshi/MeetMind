@@ -436,7 +436,7 @@
 		1B00C0E42CEE000100000001 /* AskAIAssistantSheet+Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/AskAI/AskAIAssistantSheet+Conversation.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0E62CEE000100000001 /* MeetingProcessingView+Actions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/MeetingProcessingView+Actions.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0E82CEE000100000001 /* MeetingSeriesMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/MeetingSeriesMenu.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0EA2CEE000100000001 /* OfflinePipelineSmokeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/Processing/OfflinePipelineSmokeView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0EA2CEE000100000001 /* OfflinePipelineSmokeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Diagnostics/OfflinePipelineSmokeView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0EC2CEE000100000001 /* OfflineAnalysisModelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OfflineAnalysisModelsView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0EE2CEE000100000001 /* OrganizationDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OrganizationDetailsView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F02CEE000100000001 /* ProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/ProfileEditorView.swift"; sourceTree = SOURCE_ROOT; };
@@ -464,8 +464,8 @@
 		1B00C0B72CEE000100000001 /* SpeakerVoiceNaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/SpeakerVoiceNaming.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B92CEE000100000001 /* VoiceProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/VoiceProfileStore.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0BB2CEE000100000001 /* SpeakerVoiceNamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Speakers/SpeakerVoiceNamingTests.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0B12CEE000100000001 /* EvaluationRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Evaluation/EvaluationRunView.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0B32CEE000100000001 /* EvaluationRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Evaluation/EvaluationRunner.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0B12CEE000100000001 /* EvaluationRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Diagnostics/EvaluationRunView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0B32CEE000100000001 /* EvaluationRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Diagnostics/EvaluationRunner.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B52CEE000100000001 /* HindiScriptPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Preferences/HindiScriptPreference.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0A52CEE000100000001 /* LiveCaptionLanguageArbiter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/LiveCaptionLanguageArbiter.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0A72CEE000100000001 /* CaptionLanguageHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/CaptionLanguageHub.swift"; sourceTree = SOURCE_ROOT; };
@@ -514,7 +514,7 @@
 		1B00C09A2CEE000100000001 /* TestMicrophoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/TestMicrophoneView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C09C2CEE000100000001 /* NameSpeakerSuggestionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Recording/NameSpeakerSuggestionTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C09E2CEE000100000001 /* ProfileFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Settings/ProfileFormattingTests.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C08B2CEE000100000001 /* HindiPipelineSmokeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/HindiPipelineSmokeView.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C08B2CEE000100000001 /* HindiPipelineSmokeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Diagnostics/HindiPipelineSmokeView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0892CEE000100000001 /* MoMTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/MeetingRecord/MoMTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0842CEE000100000001 /* MoMDocumentScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/MoM/MoMDocumentScreen.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0862CEE000100000001 /* MoMEditMinutesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/MoM/MoMEditMinutesSheet.swift"; sourceTree = SOURCE_ROOT; };
@@ -765,7 +765,7 @@
 		1B00D0012CEE000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "MeetMind/Resources/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
 		1B00D0022CEE000100000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "MeetMind/Resources/Localizable.xcstrings"; sourceTree = SOURCE_ROOT; };
 		8336B9012144485AB6650445 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A80000000000000000000004 /* OfflineBenchmarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/OfflineBenchmarkView.swift"; sourceTree = SOURCE_ROOT; };
+		A80000000000000000000004 /* OfflineBenchmarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Diagnostics/OfflineBenchmarkView.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */

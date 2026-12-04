@@ -509,14 +509,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `updateText`
 - **UserProfile.swift** (72 lines) · types: `UserProfile`, `CodingKeys`
 
-### `MeetMind/Services/Analysis/` — 3 files, 79 functions
+### `MeetMind/Services/Analysis/` — 2 files, 66 functions
 
 - **AnalysisCoordinator.swift** (623 lines) · types: `AnalysisModelStatus`, `AnalysisPipelineRunning`, `AnalysisCoordinatorError`, `AnalysisCoordinator`, `MeetingAnalysisRunning`
   functions: `run`, `savedCheckpoint`, `speakerWarning`, `analysisReuseCounts`, `analysisFallbackSummary`, `stageTimings`, `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
 - **AnalysisJobStore.swift** (386 lines) · types: `AnalysisJobState`, `AnalysisStage`, `AnalysisExecutionOwner`, `AnalysisRecoveryAction`, `AnalysisFailureCode`, `AnalysisFailure`, `AnalysisModelRequirement`, `AnalysisJobRecord`, `AnalysisJobLease`, `AnalysisJobStoreError`, `AnalysisJobStore`, `Envelope`
   functions: `stable`, `all`, `get`, `upsert`, `enqueue`, `claim`, `transition`, `setState`, `release`, `complete`, `fail`, `pause`, `remove`, `eraseAll`, `isEmpty`, `mutateLease`, `load`, `save`
-- **HindiPipelineSmokeView.swift** (343 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
-  functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
 
 ### `MeetMind/Services/Audio/` — 10 files, 74 functions
 
@@ -570,15 +568,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **ConnectivityMonitor.swift** (94 lines) · types: `ConnectivityKind`, `ConnectivitySnapshot`, `DownloadNetworkDecision`, `DownloadAccessPolicy`, `ConnectivityMonitor`
   functions: `map`, `decision`
 
-### `MeetMind/Services/Diagnostics/` — 1 files, 3 functions
+### `MeetMind/Services/Diagnostics/` — 2 files, 11 functions
 
 - **DiagnosticMeetingLauncher.swift** (68 lines) · types: `DiagnosticMeetingLauncher`, `Request`
   functions: `request`, `newestMeeting`, `runIfRequested`
-
-### `MeetMind/Services/Evaluation/` — 2 files, 9 functions
-
-- **EvaluationRunView.swift** (38 lines) · types: `EvaluationRunView`
-  functions: `start`
 - **EvaluationRunner.swift** (186 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
 
@@ -971,6 +964,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `text`, `spoken`, `build`, `flush`, `activeCardID`, `usedSegmentIDs`, `isCited`, `evidenceTurnIDs`, `add`, `root`
 - **TranscriptPlayerBar.swift** (123 lines) · types: `TranscriptPlayerBar`, `TranscriptAudioUnavailableBar`
 
+### `MeetMind/Views/Diagnostics/` — 4 files, 31 functions
+
+- **EvaluationRunView.swift** (38 lines) · types: `EvaluationRunView`
+  functions: `start`
+- **HindiPipelineSmokeView.swift** (343 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
+  functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
+- **OfflineBenchmarkView.swift** (617 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
+  functions: `recordingKey`, `selectRecording`, `replayResult`, `compareCaptionEngines`, `runNemotronReplay`, `replayNemotron`, `runAppleReplay`, `replayApple`, `measureReplay`, `refresh`, `begin`, `install`, `run`, `evidence`, `time`, `compare`, `words`
+- **OfflinePipelineSmokeView.swift** (116 lines) · types: `OfflinePipelineSmokeView`
+
 ### `MeetMind/Views/Home/` — 3 files, 17 functions
 
 - **HomeCards.swift** (463 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
@@ -1053,13 +1056,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **WaveformBarView.swift** (39 lines) · types: `WaveformBarView`
 - **WaveformVisualizerView.swift** (48 lines) · types: `WaveformVisualizerView`
 
-### `MeetMind/Views/Recording/Processing/` — 3 files, 10 functions
+### `MeetMind/Views/Recording/Processing/` — 2 files, 10 functions
 
 - **MeetingProcessingView+Actions.swift** (245 lines)
   functions: `formattedBytes`, `recoveryButton`, `saveMeetingTitle`, `queueAnalysis`, `startAutomaticallyIfEligible`, `requestDownload`, `isNetworkInterruption`, `refreshStorageCapacity`, `start`
 - **MeetingSeriesMenu.swift** (57 lines) · types: `MeetingSeriesMenu`
   functions: `saveSeries`
-- **OfflinePipelineSmokeView.swift** (116 lines) · types: `OfflinePipelineSmokeView`
 
 ### `MeetMind/Views/Search/` — 1 files, 4 functions
 
@@ -1071,7 +1073,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **SearchResultSectionsView.swift** (141 lines) · types: `SearchPresentedScopeBar`, `SearchResultSectionsView`
   functions: `card`, `rowChrome`, `meetingRow`, `transcriptRow`, `actionRow`, `clock`
 
-### `MeetMind/Views/Settings/` — 20 files, 93 functions
+### `MeetMind/Views/Settings/` — 19 files, 76 functions
 
 - **AboutAndLicensesView.swift** (89 lines) · types: `AboutAndLicensesView`, `Component`
 - **ContactsDirectoryView.swift** (217 lines) · types: `ContactsDirectory`, `ContactsDirectoryView`, `ContactDraft`, `ContactEditSheet`
@@ -1091,8 +1093,6 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `open`, `dateText`
 - **OfflineAnalysisModelsView.swift** (252 lines) · types: `OfflineAnalysisModelsView`
   functions: `modelTitle`, `modelPurpose`, `formattedBytes`, `statusText`, `statusColor`, `primaryActionTitle`, `canDelete`, `refresh`, `requestDownload`, `performVerification`, `performDownload`, `delete`
-- **OfflineBenchmarkView.swift** (617 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
-  functions: `recordingKey`, `selectRecording`, `replayResult`, `compareCaptionEngines`, `runNemotronReplay`, `replayNemotron`, `runAppleReplay`, `replayApple`, `measureReplay`, `refresh`, `begin`, `install`, `run`, `evidence`, `time`, `compare`, `words`
 - **OrganizationDetailsView.swift** (36 lines) · types: `OrganizationDetailsView`
 - **ProfileEditorView.swift** (15 lines) · types: `ProfileEditorView`
 - **RecordingPlayerView.swift** (215 lines) · types: `RecordingPlayerModel`, `RecordingPlayerView`, `ProgressBars`
