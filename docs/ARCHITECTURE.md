@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 384 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 385 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -523,12 +523,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 384 Swift 
   functions: `updateText`
 - **UserProfile.swift** (72 lines) · types: `UserProfile`, `CodingKeys`
 
-### `MeetMind/Services/Analysis/` — 2 files, 66 functions
+### `MeetMind/Services/Analysis/` — 3 files, 66 functions
 
-- **AnalysisCoordinator.swift** (623 lines) · types: `AnalysisModelStatus`, `AnalysisPipelineRunning`, `AnalysisCoordinatorError`, `AnalysisCoordinator`, `MeetingAnalysisRunning`
-  functions: `run`, `savedCheckpoint`, `speakerWarning`, `analysisReuseCounts`, `analysisFallbackSummary`, `stageTimings`, `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
+- **AnalysisCoordinator.swift** (544 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
+  functions: `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `run`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
 - **AnalysisJobStore.swift** (386 lines) · types: `AnalysisJobState`, `AnalysisStage`, `AnalysisExecutionOwner`, `AnalysisRecoveryAction`, `AnalysisFailureCode`, `AnalysisFailure`, `AnalysisModelRequirement`, `AnalysisJobRecord`, `AnalysisJobLease`, `AnalysisJobStoreError`, `AnalysisJobStore`, `Envelope`
   functions: `stable`, `all`, `get`, `upsert`, `enqueue`, `claim`, `transition`, `setState`, `release`, `complete`, `fail`, `pause`, `remove`, `eraseAll`, `isEmpty`, `mutateLease`, `load`, `save`
+- **AnalysisPipelineRunning.swift** (81 lines) · types: `AnalysisModelStatus`, `AnalysisPipelineRunning`, `AnalysisCoordinatorError`
+  functions: `run`, `savedCheckpoint`, `speakerWarning`, `analysisReuseCounts`, `analysisFallbackSummary`, `stageTimings`
 
 ### `MeetMind/Services/Audio/` — 10 files, 74 functions
 
