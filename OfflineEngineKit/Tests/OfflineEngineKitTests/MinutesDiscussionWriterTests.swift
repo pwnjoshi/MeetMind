@@ -35,6 +35,11 @@ final class MinutesDiscussionWriterTests: XCTestCase {
         XCTAssertFalse(MinutesDiscussionWriter.isSupported("Tara asked Ishaan to check the crash logs today.",
                                                            sources: ["Ishaan, can you check the crash logs today?"],
                                                            speakers: ["Tara"], people: ["Tara", "Ishaan"]))
+        let advice = ["Omar, focus more on models that are suitable and accurate for the app."]
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar was advised to focus more on suitable and accurate models.",
+                                                           sources: advice, speakers: ["Lena"], people: ["Lena", "Omar"]))
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar should focus more on suitable and accurate models.",
+                                                           sources: advice, speakers: ["Lena"], people: ["Lena", "Omar"]))
         XCTAssertFalse(MinutesDiscussionWriter.isSupported(source[0], sources: source, speakers: ["Omar"], people: ["Omar"]),
                        "a line repeated as it was spoken is speech, not a point")
         XCTAssertFalse(MinutesDiscussionWriter.isSupported("We should look at the accuracy of the app with cross interaction.",

@@ -1225,7 +1225,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
   functions: `resolved`, `deferred`, `open`, `replacingSummary`
 - **MinutesDates.swift** (175 lines) · types: `DueDateResolver`, `NextMeetingFinder`
   functions: `resolve`, `shifted`, `dayNumber`, `monthNumber`, `explicitDate`, `pad`, `format`, `isNextMeetingReference`, `find`
-- **MinutesDiscussionWriter.swift** (181 lines) · types: `MinutesDiscussionWriter`, `Line`
+- **MinutesDiscussionWriter.swift** (182 lines) · types: `MinutesDiscussionWriter`, `Line`
   functions: `windows`, `promptLines`, `points`, `stem`, `words`, `isSupported`, `verified`
 - **MinutesNames.swift** (291 lines) · types: `MinutesRegex`, `NameMention`, `Kind`, `NameMentions`, `SpeakerNameInference`, `AttendeeSuggester`, `Entry`
   functions: `replace`, `firstMatch`, `matches`, `isNameToken`, `displayName`, `scan`, `isGenericLabel`, `infer`, `rank`, `suggest`, `record`

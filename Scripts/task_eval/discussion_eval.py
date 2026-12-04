@@ -35,7 +35,7 @@ def system_prompt():
 GENDERED = re.compile(r"(?i)\b(?:he|she|him|his|her|hers|himself|herself)\b")
 PERSON = re.compile(r"(?i)\b(?:we|we're|we'll|our|us|you|your|i|i'm|i'll|me|my)\b")
 OWN_SECTION = re.compile(r"(?i)\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*|chose|chosen|"
-                         r"select\w*|instruct\w*|assign\w*|tasked|task|responsib\w*|request\w*|asked \w+ to|next meeting)\b")
+                         r"select\w*|instruct\w*|assign\w*|tasked|task|responsib\w*|request\w*|asked \w+ to|advis\w*|should|must|needs? to|needed to|told|urg\w*|next meeting)\b")
 FRAMING = set("""reported report reports mentioned mention noted note discussed discuss suggested suggest said talked
 raised explained described considered consider provided details detail shared stated outlined highlighted pointed
 observed added asked about that this these those there their with from into which were was been being have has had

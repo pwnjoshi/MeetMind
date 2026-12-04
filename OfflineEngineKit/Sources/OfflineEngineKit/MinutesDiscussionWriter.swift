@@ -74,9 +74,10 @@ enum MinutesDiscussionWriter {
 
     private static let gendered = #"(?i)\b(?:he|she|him|his|her|hers|himself|herself)\b"#
     private static let firstOrSecondPerson = #"(?i)\b(?:we|we're|we'll|our|us|you|your|i|i'm|i'll|me|my)\b"#
-    /// Decisions, tasks and the next meeting have their own sections.
+    /// Decisions, tasks (including advice and instructions such as "was advised to" or "should") and the next meeting
+    /// have their own sections.
     private static let ownSection =
-        #"(?i)\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*|chose|chosen|select\w*|instruct\w*|assign\w*|tasked|task|responsib\w*|request\w*|asked \p{L}+ to|next meeting)\b"#
+        #"(?i)\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*|chose|chosen|select\w*|instruct\w*|assign\w*|tasked|task|responsib\w*|request\w*|asked \p{L}+ to|advis\w*|should|must|needs? to|needed to|told|urg\w*|next meeting)\b"#
     /// Reporting verbs and other words a rewrite adds around the content; they are not checked against the lines.
     private static let framingWords: Set<String> = [
         "reported", "report", "reports", "mentioned", "mention", "noted", "note", "discussed", "discuss", "suggested",
