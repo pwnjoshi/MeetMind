@@ -1,17 +1,6 @@
 import SwiftUI
 import UIKit
 
-extension Color {
-    /// 0xRRGGBB, used only to define the exported Profile palette.
-    init(settingsHex hex: UInt32) {
-        self.init(
-            red: Double((hex >> 16) & 0xFF) / 255,
-            green: Double((hex >> 8) & 0xFF) / 255,
-            blue: Double(hex & 0xFF) / 255
-        )
-    }
-}
-
 /// Colors and dimensions exported from Figma H1. Semantic surfaces preserve the H1
 /// light appearance while following iOS in Dark Mode and increased-contrast modes.
 enum ProfilePalette {
@@ -22,16 +11,16 @@ enum ProfilePalette {
     static let secondaryText = Color(uiColor: .secondaryLabel)                    // H1 #8A8A8E
     static let sectionHeader = Color(uiColor: .secondaryLabel)
 
-    static let accent = Color(settingsHex: 0x4F46E5)
-    static let avatar = Color(settingsHex: 0x5E5CE6)
-    static let teal = Color(settingsHex: 0x30B0C7)
-    static let indigo = Color(settingsHex: 0x5856D6)
-    static let orange = Color(settingsHex: 0xFF9500)
-    static let blue = Color(settingsHex: 0x007AFF)
-    static let pink = Color(settingsHex: 0xFF2D55)
-    static let red = Color(settingsHex: 0xFF3B30)
-    static let gray = Color(settingsHex: 0x8E8E93)
-    static let green = Color(settingsHex: 0x34C759)
+    static let accent = Color(hex: 0x4F46E5)
+    static let avatar = Color(hex: 0x5E5CE6)
+    static let teal = Color(hex: 0x30B0C7)
+    static let indigo = Color(hex: 0x5856D6)
+    static let orange = Color(hex: 0xFF9500)
+    static let blue = Color(hex: 0x007AFF)
+    static let pink = Color(hex: 0xFF2D55)
+    static let red = Color(hex: 0xFF3B30)
+    static let gray = Color(hex: 0x8E8E93)
+    static let green = Color(hex: 0x34C759)
 
     static let iconTileSize: CGFloat = 30
     static let iconTileCornerRadius: CGFloat = 8

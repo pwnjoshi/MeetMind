@@ -1147,7 +1147,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 - **ProfileEditorView.swift** (15 lines) · types: `ProfileEditorView`
 - **RecordingPlayerView.swift** (215 lines) · types: `RecordingPlayerModel`, `RecordingPlayerView`, `ProgressBars`
   functions: `load`, `togglePlayback`, `skip`, `seek`, `sync`, `stop`, `rateTitle`
-- **SettingsComponents.swift** (378 lines) · types: `ProfilePalette`, `ProfileFormatting`, `ProfileStatistics`, `SettingsIconTile`, `SettingsRowLabel`, `SettingsMenuRow`, `ProfileSectionHeader`, `SettingsBanner`, `SettingsStatTile`, `SettingsProfileAvatar`
+- **SettingsComponents.swift** (367 lines) · types: `ProfilePalette`, `ProfileFormatting`, `ProfileStatistics`, `SettingsIconTile`, `SettingsRowLabel`, `SettingsMenuRow`, `ProfileSectionHeader`, `SettingsBanner`, `SettingsStatTile`, `SettingsProfileAvatar`
   functions: `profileSectionRows`, `cleaned`, `isValidName`, `shownOnMinutes`, `recordedDurationText`
 - **SettingsView.swift** (478 lines) · types: `SettingsView`
   functions: `verticalProfileMetadata`, `refreshNotificationStatus`, `eraseEverything`
