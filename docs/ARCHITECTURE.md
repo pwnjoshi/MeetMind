@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 371 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -489,7 +489,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 
 - **Inputs.swift** (43 lines) · types: `CustomTextField`
 
-### `MeetMind/Models/` — 15 files, 27 functions
+### `MeetMind/Models/` — 16 files, 27 functions
 
 - **ActionItem.swift** (200 lines) · types: `ActionPriority`, `ActionItem`
   functions: `toggleCompleted`
@@ -502,10 +502,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 - **Meeting.swift** (229 lines) · types: `Meeting`
   functions: `relocated`, `setAudioFileURL`, `relativeAudioPath`, `addParticipant`, `removeParticipant`, `toggleFavorite`, `canTransition`, `transition`, `addTranscriptSegment`, `addActionItem`, `addNote`
 - **MeetingError.swift** (21 lines) · types: `MeetingError`
-- **MeetingLifecycle.swift** (405 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`, `MinutesSourceKind`, `ReviewAcknowledgement`, `MinutesReviewItem`, `MinutesReviewCheck`, `MinutesReviewChecklist`, `MinutesReviewContentSnapshot`, `TranscriptLine`, `NoteLine`, `ActionLine`, `MinutesFingerprintPayload`, `Action`
-  functions: `resolve`, `reviewDisplayStatus`, `evaluate`, `actionSortKey`, `make`, `decisionLines`, `milliseconds`, `clean`
+- **MeetingLifecycle.swift** (153 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`
+  functions: `resolve`, `reviewDisplayStatus`
 - **MeetingStatus.swift** (57 lines) · types: `MeetingStatus`
   functions: `canTransition`
+- **MinutesReview.swift** (253 lines) · types: `MinutesSourceKind`, `ReviewAcknowledgement`, `MinutesReviewItem`, `MinutesReviewCheck`, `MinutesReviewChecklist`, `MinutesReviewContentSnapshot`, `TranscriptLine`, `NoteLine`, `ActionLine`, `MinutesFingerprintPayload`, `Action`
+  functions: `evaluate`, `actionSortKey`, `make`, `decisionLines`, `milliseconds`, `clean`
 - **Note.swift** (39 lines) · types: `Note`
 - **Speaker.swift** (106 lines) · types: `Speaker`
   functions: `displayName`
