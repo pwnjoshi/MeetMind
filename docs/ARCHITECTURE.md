@@ -1108,7 +1108,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 
 - **MeetingProcessingView+Actions.swift** (245 lines)
   functions: `formattedBytes`, `recoveryButton`, `saveMeetingTitle`, `queueAnalysis`, `startAutomaticallyIfEligible`, `requestDownload`, `isNetworkInterruption`, `refreshStorageCapacity`, `start`
-- **MeetingProcessingView.swift** (685 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
+- **MeetingProcessingView.swift** (696 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
   functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MeetingSeriesMenu.swift** (57 lines) · types: `MeetingSeriesMenu`
   functions: `saveSeries`

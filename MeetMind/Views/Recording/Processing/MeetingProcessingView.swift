@@ -350,52 +350,7 @@ public struct MeetingProcessingView: View {
                     .foregroundStyle(.secondary)
             }
         } else if modelsRequired {
-            panel {
-                Text(downloadPaused ? "Download Paused" : "Models Required").font(.title3.bold())
-                if connectivity.snapshot.kind == .offline {
-                    Text("Connect to the internet to download or repair the required on-device models.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("Download or repair these on-device models before processing:")
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(viewModel.modelStatuses.filter { $0.readiness != .ready }) { status in
-                    HStack {
-                        Text(ModelDownloadProgressAccumulator.friendlyName(for: status.profile.id))
-                        Spacer()
-                        Text(Formatters.bytes(status.profile.downloadBytes))
-                            .foregroundStyle(.secondary)
-                    }
-                    if case .corrupt(let reason) = status.readiness {
-                        Text(reason).font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-                Text("Total download: \(missingModelSize)")
-                    .font(.subheadline.weight(.semibold))
-                if let storageCapacity {
-                    LabeledContent("Required free space", value: formattedBytes(storageCapacity.requiredFreeBytes))
-                    LabeledContent("Available", value: formattedBytes(storageCapacity.availableBytes))
-                    if !storageCapacity.hasEnoughSpace {
-                        Text("Free exactly \(formattedBytes(storageCapacity.shortageBytes)) before downloading.")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.red)
-                        NavigationLink("Manage Models") { OfflineAnalysisModelsView() }
-                        NavigationLink("Storage and Cache") {
-                            Form { SettingsStorageAndCacheSection(viewModel: settings) }
-                                .navigationTitle("Storage and Cache")
-                        }
-                    }
-                }
-                if connectivity.snapshot.isConstrained {
-                    Text("Low Data Mode is on. iOS may pause this download; verified chunks are saved for Resume.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                Button(connectivity.snapshot.kind == .offline ? "Retry" : (downloadPaused ? "Resume" : "Download & Continue")) {
-                    requestDownload()
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(storageCapacity?.hasEnoughSpace == false)
-            }
+            modelsRequiredPanel
         } else if viewModel.jobSnapshot?.state == .paused {
             panel {
                 Text("Processing paused").font(.title3.bold())
@@ -421,27 +376,83 @@ public struct MeetingProcessingView: View {
                     .buttonStyle(.borderedProminent)
             }
         } else {
-            if meeting?.analysisState == "failed" {
-                failurePanel(message: processingError ?? "Something stopped the minutes from being written.") {
-                    EmptyView()
-                }
+            savedRecordingPanel
+        }
+    }
+
+    /// Which models are missing, how much space they need, and the download button.
+    private var modelsRequiredPanel: some View {
+        panel {
+            Text(downloadPaused ? "Download Paused" : "Models Required").font(.title3.bold())
+            if connectivity.snapshot.kind == .offline {
+                Text("Connect to the internet to download or repair the required on-device models.")
+                    .foregroundStyle(.secondary)
             } else {
-                panel {
-                    if meeting?.analysisState == "paused" {
-                        Text("Processing paused")
-                            .font(.title3.bold())
-                        Text(processingError ?? "Your audio is saved. You can continue from the last completed step.")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("Recording saved").font(.title3.bold())
-                        Text("Your audio is saved on this iPhone. Generate minutes when you are ready.")
-                            .foregroundStyle(.secondary)
+                Text("Download or repair these on-device models before processing:")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(viewModel.modelStatuses.filter { $0.readiness != .ready }) { status in
+                HStack {
+                    Text(ModelDownloadProgressAccumulator.friendlyName(for: status.profile.id))
+                    Spacer()
+                    Text(Formatters.bytes(status.profile.downloadBytes))
+                        .foregroundStyle(.secondary)
+                }
+                if case .corrupt(let reason) = status.readiness {
+                    Text(reason).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Text("Total download: \(missingModelSize)")
+                .font(.subheadline.weight(.semibold))
+            if let storageCapacity {
+                LabeledContent("Required free space", value: formattedBytes(storageCapacity.requiredFreeBytes))
+                LabeledContent("Available", value: formattedBytes(storageCapacity.availableBytes))
+                if !storageCapacity.hasEnoughSpace {
+                    Text("Free exactly \(formattedBytes(storageCapacity.shortageBytes)) before downloading.")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.red)
+                    NavigationLink("Manage Models") { OfflineAnalysisModelsView() }
+                    NavigationLink("Storage and Cache") {
+                        Form { SettingsStorageAndCacheSection(viewModel: settings) }
+                            .navigationTitle("Storage and Cache")
                     }
-                    if meeting?.analysisState != "speakerReview" && meeting?.analysisState != "completed" {
-                        Button("Detect Voices", systemImage: "waveform") {
-                            if modelsRequired { requestDownload(speakersOnly: true) }
-                            else { start(speakersOnly: true) }
-                        }
+                }
+            }
+            if connectivity.snapshot.isConstrained {
+                Text("Low Data Mode is on. iOS may pause this download; verified chunks are saved for Resume.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            Button(connectivity.snapshot.kind == .offline ? "Retry" : (downloadPaused ? "Resume" : "Download & Continue")) {
+                requestDownload()
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(storageCapacity?.hasEnoughSpace == false)
+        }
+    }
+
+    /// The recording is saved but no minutes are being written: failed, paused or not started.
+    @ViewBuilder
+    private var savedRecordingPanel: some View {
+        if meeting?.analysisState == "failed" {
+            failurePanel(message: processingError ?? "Something stopped the minutes from being written.") {
+                EmptyView()
+            }
+        } else {
+            panel {
+                if meeting?.analysisState == "paused" {
+                    Text("Processing paused")
+                        .font(.title3.bold())
+                    Text(processingError ?? "Your audio is saved. You can continue from the last completed step.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Recording saved").font(.title3.bold())
+                    Text("Your audio is saved on this iPhone. Generate minutes when you are ready.")
+                        .foregroundStyle(.secondary)
+                }
+                if meeting?.analysisState != "speakerReview" && meeting?.analysisState != "completed" {
+                    Button("Detect Voices", systemImage: "waveform") {
+                        if modelsRequired { requestDownload(speakersOnly: true) }
+                        else { start(speakersOnly: true) }
                     }
                 }
             }
