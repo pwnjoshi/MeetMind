@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift files, 2809 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 369 Swift files, 2804 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -973,10 +973,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
   functions: `text`, `spoken`, `build`, `flush`, `activeCardID`, `usedSegmentIDs`, `isCited`, `evidenceTurnIDs`, `add`, `root`
 - **TranscriptPlayerBar.swift** (123 lines) · types: `TranscriptPlayerBar`, `TranscriptAudioUnavailableBar`
 
-### `MeetMind/Views/Home/` — 3 files, 20 functions
+### `MeetMind/Views/Home/` — 3 files, 17 functions
 
-- **HomeDashboardView.swift** (505 lines) · types: `HomeDashboardView`, `MeetingDateTile`, `LocalSeriesTimeline`
-  functions: `startQuickMeeting`, `thisWeekMeetings`, `openMeeting`, `meetingRow`, `recentLine`, `recentSubtitle`, `recentStatusColor`, `seriesSubtitle`, `renameSeries`, `row`
+- **HomeDashboardView.swift** (333 lines) · types: `HomeDashboardView`
+  functions: `startQuickMeeting`, `thisWeekMeetings`, `openMeeting`, `recentLine`, `recentSubtitle`, `recentStatusColor`, `seriesSubtitle`
 - **HomeRedesignComponents.swift** (463 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
   functions: `body`, `filtered`, `row`, `detail`
 - **RecentMeetingPresenter.swift** (108 lines) · types: `RecentMeetingTone`, `RecentMeetingLine`, `RecentMeetingPresenter`, `StatusPart`
@@ -1075,7 +1075,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 - **SearchResultSectionsView.swift** (141 lines) · types: `SearchPresentedScopeBar`, `SearchResultSectionsView`
   functions: `card`, `rowChrome`, `meetingRow`, `transcriptRow`, `actionRow`, `clock`
 
-### `MeetMind/Views/Settings/` — 20 files, 95 functions
+### `MeetMind/Views/Settings/` — 20 files, 93 functions
 
 - **AboutAndLicensesView.swift** (89 lines) · types: `AboutAndLicensesView`, `Component`
 - **ContactsDirectoryView.swift** (217 lines) · types: `ContactsDirectory`, `ContactsDirectoryView`, `ContactDraft`, `ContactEditSheet`
@@ -1091,8 +1091,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
   functions: `templateCard`
 - **NameAndTitleView.swift** (196 lines) · types: `NameAndTitleView`, `Field`
   functions: `loadIfNeeded`, `loadPhoto`, `save`
-- **NotificationsInboxView.swift** (152 lines) · types: `NotificationsInboxView`, `NotificationAccessRow`
-  functions: `open`, `dateText`, `refresh`, `change`
+- **NotificationsInboxView.swift** (112 lines) · types: `NotificationsInboxView`
+  functions: `open`, `dateText`
 - **OfflineAnalysisModelsView.swift** (252 lines) · types: `OfflineAnalysisModelsView`
   functions: `modelTitle`, `modelPurpose`, `formattedBytes`, `statusText`, `statusColor`, `primaryActionTitle`, `canDelete`, `refresh`, `requestDownload`, `performVerification`, `performDownload`, `delete`
 - **OfflineBenchmarkView.swift** (617 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
@@ -1113,10 +1113,9 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift 
 - **VoicesSettingsView.swift** (147 lines) · types: `RememberVoicesSheet`, `VoicesSettingsView`
   functions: `point`, `forget`, `forgetAll`
 
-### `MeetMind/Views/Settings/Components/` — 5 files, 0 functions
+### `MeetMind/Views/Settings/Components/` — 4 files, 0 functions
 
 - **SettingsAboutAndDiagnosticsSection.swift** (49 lines) · types: `SettingsAboutAndDiagnosticsSection`
-- **SettingsAudioQualitySection.swift** (45 lines) · types: `SettingsAudioQualitySection`
 - **SettingsSpeechAndAISection.swift** (49 lines) · types: `SettingsSpeechAndAISection`
 - **SettingsStorageAndCacheSection.swift** (39 lines) · types: `SettingsStorageAndCacheSection`
 - **SettingsThemeAndAppearanceSection.swift** (39 lines) · types: `SettingsThemeAndAppearanceSection`

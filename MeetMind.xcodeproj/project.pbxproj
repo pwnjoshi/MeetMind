@@ -377,7 +377,6 @@
 		1A0000D02CEE000100000001 /* PermissionRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D02CEE000100000001 /* PermissionRowView.swift */; };
 		1A0000D12CEE000100000001 /* PrivacyGuaranteeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D12CEE000100000001 /* PrivacyGuaranteeCard.swift */; };
 		1A0000D32CEE000100000001 /* SettingsAboutAndDiagnosticsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D32CEE000100000001 /* SettingsAboutAndDiagnosticsSection.swift */; };
-		1A0000D42CEE000100000001 /* SettingsAudioQualitySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D42CEE000100000001 /* SettingsAudioQualitySection.swift */; };
 		1A0000D52CEE000100000001 /* SettingsSpeechAndAISection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D52CEE000100000001 /* SettingsSpeechAndAISection.swift */; };
 		1A0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift */; };
 		1A0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift */; };
@@ -772,7 +771,6 @@
 		1B0000D02CEE000100000001 /* PermissionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Onboarding/Components/PermissionRowView.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D12CEE000100000001 /* PrivacyGuaranteeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Onboarding/Components/PrivacyGuaranteeCard.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D32CEE000100000001 /* SettingsAboutAndDiagnosticsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsAboutAndDiagnosticsSection.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000D42CEE000100000001 /* SettingsAudioQualitySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsAudioQualitySection.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D52CEE000100000001 /* SettingsSpeechAndAISection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsSpeechAndAISection.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsStorageAndCacheSection.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/Components/SettingsThemeAndAppearanceSection.swift"; sourceTree = SOURCE_ROOT; };
@@ -1792,7 +1790,6 @@
 				1A0000D02CEE000100000001 /* PermissionRowView.swift in Sources */,
 				1A0000D12CEE000100000001 /* PrivacyGuaranteeCard.swift in Sources */,
 				1A0000D32CEE000100000001 /* SettingsAboutAndDiagnosticsSection.swift in Sources */,
-				1A0000D42CEE000100000001 /* SettingsAudioQualitySection.swift in Sources */,
 				1A0000D52CEE000100000001 /* SettingsSpeechAndAISection.swift in Sources */,
 				1A0000D62CEE000100000001 /* SettingsStorageAndCacheSection.swift in Sources */,
 				1A0000D72CEE000100000001 /* SettingsThemeAndAppearanceSection.swift in Sources */,

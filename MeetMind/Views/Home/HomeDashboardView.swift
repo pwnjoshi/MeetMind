@@ -13,8 +13,6 @@ public struct HomeDashboardView: View {
     @State public var viewModel: HomeViewModel
     @State private var reviewStore = ReviewStateStore.shared
     
-    @State private var selectedSeriesID: UUID?
-    @State private var showsSeries = false
     @State private var showsAllUpcoming = false
     @State private var showsAllRecent = false
     @State private var showsVidur = false
@@ -71,11 +69,6 @@ public struct HomeDashboardView: View {
         .navigationBarTitleDisplayMode(.inline)
         // The large title and buttons are drawn by ManentPageHeader (Figma A2); the navigation title stays for back labels.
         .toolbar(.hidden, for: .navigationBar)
-        .sheet(isPresented: $showsSeries) {
-            if let id = selectedSeriesID {
-                NavigationStack { LocalSeriesTimeline(seriesID: id) }
-            }
-        }
         // A4: pushed full screen (back button, no tab bar). "See All" on Upcoming opens the
         // Upcoming tab; "See All" on Recent opens Earlier.
         .navigationDestination(isPresented: $showsAllUpcoming) {
@@ -303,38 +296,6 @@ public struct HomeDashboardView: View {
         [26, 14, 38, 28, 16, 30, 40, 20, 34]
     ]
 
-    private func meetingRow(_ meeting: Meeting, upcoming: Bool) -> some View {
-        NavigationLink(value: NavigationDestination.meetingDetail(id: meeting.id)) {
-            HStack(spacing: 12) {
-                MeetingDateTile(date: upcoming ? (meeting.scheduledStartTime ?? meeting.createdAt) : meeting.createdAt)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(meeting.title).font(.body).foregroundStyle(.primary)
-                    if let subtitle = upcoming ? seriesSubtitle(meeting) : recentSubtitle(meeting) {
-                        Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
-                    }
-                }
-                Spacer(minLength: 8)
-                if upcoming {
-                    Text((meeting.scheduledStartTime ?? meeting.createdAt).formatted(date: .omitted, time: .shortened))
-                        .font(.body).foregroundStyle(.secondary)
-                }
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 66)
-        }
-        .buttonStyle(.plain)
-        .contextMenu {
-            if let id = meeting.seriesID {
-                Button("View Series", systemImage: "calendar") {
-                    selectedSeriesID = id
-                    showsSeries = true
-                }
-            }
-        }
-    }
-
     private func recentLine(_ meeting: Meeting) -> RecentMeetingLine {
         let review = try? reviewStore.record(for: meeting.id)
         let reviewStatus = MeetingLifecycleResolver.reviewDisplayStatus(meeting: meeting, reviewState: review)
@@ -369,137 +330,4 @@ public struct HomeDashboardView: View {
         }
     }
 
-}
-private struct MeetingDateTile: View {
-    let date: Date
-
-    var body: some View {
-        VStack(spacing: 0) {
-            Text(date.formatted(.dateTime.month(.abbreviated)).uppercased())
-                .scaledFont(size: 10, weight: .bold, maximumScale: 1.2).foregroundStyle(.red)
-            Text(date.formatted(.dateTime.day()))
-                .scaledFont(size: 20, weight: .semibold, maximumScale: 1.2).foregroundStyle(.primary)
-        }
-        .frame(width: 40, height: 40)
-        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-        .accessibilityLabel(date.formatted(date: .complete, time: .omitted))
-    }
-}
-
-@MainActor
-private struct LocalSeriesTimeline: View {
-    let seriesID: UUID
-    @Query private var meetings: [Meeting]
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
-    @State private var setup: MeetingSetupViewModel?
-    @State private var showsSchedule = false
-    @State private var showsRename = false
-    @State private var nameDraft = ""
-    @State private var saveError: String?
-    @State private var reviewStore = ReviewStateStore.shared
-
-    private var occurrences: [Meeting] {
-        meetings.filter { $0.seriesID == seriesID }.sorted {
-            ($0.scheduledStartTime ?? $0.createdAt) < ($1.scheduledStartTime ?? $1.createdAt)
-        }
-    }
-
-    var body: some View {
-        List {
-            Section("Upcoming") {
-                if occurrences.allSatisfy({ $0.status != .scheduled }) {
-                    Text("No upcoming meetings").foregroundStyle(.secondary)
-                }
-                ForEach(occurrences.filter { $0.status == .scheduled }) { row($0) }
-            }
-            Section("Past meetings") {
-                if occurrences.allSatisfy({ $0.status == .scheduled }) {
-                    Text("No past meetings").foregroundStyle(.secondary)
-                }
-                ForEach(occurrences.filter { $0.status != .scheduled }.reversed()) { row($0) }
-            }
-        }
-        .listStyle(.insetGrouped)
-        .headerProminence(.increased)
-        .navigationTitle(occurrences.first?.seriesName ?? "Meeting Series")
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                let model = MeetingSetupViewModel(modelContext: modelContext)
-                model.scheduledSeriesID = seriesID
-                model.scheduledSeriesName = occurrences.first?.seriesName
-                model.title = occurrences.first?.seriesName ?? ""
-                setup = model
-                showsSchedule = true
-            } label: {
-                Text("Add Meeting").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .frame(maxWidth: .infinity)
-            .padding()
-        }
-        .sheet(isPresented: $showsSchedule) {
-            if let setup { ScheduleMeetingView(viewModel: setup) }
-        }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("Rename Series") {
-                        nameDraft = occurrences.first?.seriesName ?? ""
-                        showsRename = true
-                    }
-                } label: { Image(systemName: "ellipsis") }
-                .accessibilityLabel("Series options")
-            }
-            ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-        }
-        .alert("Rename Series", isPresented: $showsRename) {
-            TextField("Series name", text: $nameDraft)
-            Button("Cancel", role: .cancel) { }
-            Button("Save") { renameSeries() }
-                .disabled(nameDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-        }
-        .alert("Could Not Save Series", isPresented: Binding(
-            get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
-            Button("OK") { saveError = nil }
-        } message: { Text(saveError ?? "") }
-    }
-
-    private func renameSeries() {
-        let name = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        let previous = occurrences.map { ($0, $0.seriesName) }
-        for meeting in occurrences { meeting.seriesName = name }
-        do { try modelContext.save() }
-        catch {
-            for (meeting, oldName) in previous { meeting.seriesName = oldName }
-            saveError = "The series name could not be saved. Try again."
-        }
-    }
-
-    private func row(_ meeting: Meeting) -> some View {
-        NavigationLink {
-            MeetingDetailContainerView(meetingId: meeting.id)
-        } label: {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(meeting.title).foregroundStyle(.primary)
-                    Text(meeting.status == .scheduled
-                        ? "\((meeting.scheduledStartTime ?? meeting.createdAt).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))) \u{00B7} Scheduled"
-                        : (MeetingLifecycleResolver.reviewDisplayStatus(
-                            meeting: meeting,
-                            reviewState: try? reviewStore.record(for: meeting.id)
-                        ) ?? meeting.figmaBadgeText))
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                Text(meeting.status == .scheduled
-                    ? (meeting.scheduledStartTime ?? meeting.createdAt).formatted(date: .omitted, time: .shortened)
-                    : meeting.createdAt.formatted(.dateTime.day().month(.abbreviated)))
-                    .foregroundStyle(.secondary)
-            }
-            .frame(minHeight: 44)
-        }
-    }
 }
