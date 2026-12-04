@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 383 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 384 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -760,7 +760,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 383 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 12 files, 80 functions
+### `MeetMind/Services/Vidur/` — 13 files, 80 functions
 
 - **AppleIntelligenceAnswerer.swift** (52 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
@@ -782,8 +782,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 383 Swift 
   functions: `records`, `turns`, `record`, `line`
 - **VidurStructuredAnswerer.swift** (201 lines) · types: `VidurFactLine`, `VidurTaskFact`, `VidurMeetingFacts`, `VidurStructuredAnswerer`
   functions: `make`, `checkpointTurn`, `line`, `merged`, `cleanAgendaLine`, `locate`, `parseEvidence`, `durationText`
-- **VidurTieredAnswerService.swift** (528 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`, `VidurTieredAnswerService`, `Searched`
-  functions: `withScopeNote`, `shouldEmit`, `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
+- **VidurTieredAnswerService.swift** (361 lines) · types: `VidurTieredAnswerService`, `Searched`
+  functions: `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
+- **VidurTieredTypes.swift** (169 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`
+  functions: `withScopeNote`, `shouldEmit`
 - **VidurTransliteration.swift** (66 lines) · types: `VidurTransliteration`
   functions: `skeleton`, `push`, `isDevanagari`
 

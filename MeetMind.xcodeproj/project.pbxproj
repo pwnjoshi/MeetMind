@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */; };
 		1A00C1072CEE000100000001 /* VidurGroundedRetriever.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */; };
 		1A00C1092CEE000100000001 /* VidurTransliteration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C10A2CEE000100000001 /* VidurTransliteration.swift */; };
 		1A00C1062CEE000100000001 /* VidurChatComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1072CEE000100000001 /* VidurChatComponents.swift */; };
@@ -410,6 +411,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurTieredTypes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurGroundedRetriever.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C10A2CEE000100000001 /* VidurTransliteration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurTransliteration.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1072CEE000100000001 /* VidurChatComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurChatComponents.swift"; sourceTree = SOURCE_ROOT; };
@@ -836,6 +838,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C10C2CEE000100000001 /* VidurTieredTypes.swift */,
 				1B00C1082CEE000100000001 /* VidurGroundedRetriever.swift */,
 				1B00C10A2CEE000100000001 /* VidurTransliteration.swift */,
 				1B00C1072CEE000100000001 /* VidurChatComponents.swift */,
@@ -1541,6 +1544,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C10B2CEE000100000001 /* VidurTieredTypes.swift in Sources */,
 				1A00C1072CEE000100000001 /* VidurGroundedRetriever.swift in Sources */,
 				1A00C1092CEE000100000001 /* VidurTransliteration.swift in Sources */,
 				1A00C1062CEE000100000001 /* VidurChatComponents.swift in Sources */,
