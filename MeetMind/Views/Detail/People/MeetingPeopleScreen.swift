@@ -26,9 +26,13 @@ struct MeetingPeopleScreen: View {
 
     var body: some View {
         let directory = self.directory
+        let shared = MeetingVoiceChecks.sharedNames(in: meeting, record: store.record(for: meeting.id))
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 header
+                ForEach(shared, id: \.personID) { item in
+                    sharedNameBanner(item)
+                }
                 if !directory.unknownVoices.isEmpty {
                     unnamedBanner(count: directory.unknownVoices.count, first: directory.unknownVoices[0])
                     PeopleSectionTitle(text: directory.unknownVoices.count == 1 ? "Unknown voice" : "Unknown voices")
@@ -125,6 +129,36 @@ struct MeetingPeopleScreen: View {
                         in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    /// "Garima has 2 voices": one person rarely speaks in two voices, so one of them is probably someone else.
+    private func sharedNameBanner(_ item: MeetingVoiceChecks.SharedName) -> some View {
+        Button { openVoice = item.suspect } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "person.2.badge.gearshape")
+                    .font(.title3)
+                    .foregroundStyle(.orange)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(MeetingRecordFormatting.firstName(item.name)) has \(item.voiceCount) voices")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("If one of them is someone else, listen to it and give it the right name.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Opens the voice with fewer lines")
     }
 
     @ViewBuilder

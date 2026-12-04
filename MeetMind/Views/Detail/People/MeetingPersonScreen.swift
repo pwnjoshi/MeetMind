@@ -445,6 +445,8 @@ struct MeetingNewPersonSheet: View {
     let meeting: Meeting
     /// The voice being named, or nil when adding someone who did not speak.
     let voice: MeetingVoiceRow?
+    /// A name to start with, such as the one the meeting addressed this voice by.
+    var suggestedName: String = ""
     let onSaved: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -507,6 +509,7 @@ struct MeetingNewPersonSheet: View {
                 }
             }
             .recordErrorAlert("Could Not Add Person", message: $errorMessage)
+            .onAppear { if name.isEmpty { name = suggestedName } }
         }
     }
 

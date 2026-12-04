@@ -560,22 +560,28 @@ public struct MeetingDetailView: View {
                     .buttonStyle(.borderedProminent).padding(.vertical, 8).padding(.horizontal, 16)
                 }
 
-                switch recordSection {
-                case "Decisions":
-                    MeetingDecisionsList(viewModel: viewModel)
-                case "Actions":
-                    MeetingActionsList(viewModel: viewModel, onSyncReminders: {
-                        Task {
-                            do { try await viewModel.syncReviewedTasksToReminders() }
-                            catch { deletionError = error.localizedDescription }
+                // A short cross-fade between sections, as the system does when a segmented control changes content.
+                Group {
+                    switch recordSection {
+                    case "Decisions":
+                        MeetingDecisionsList(viewModel: viewModel)
+                    case "Actions":
+                        MeetingActionsList(viewModel: viewModel, onSyncReminders: {
+                            Task {
+                                do { try await viewModel.syncReviewedTasksToReminders() }
+                                catch { deletionError = error.localizedDescription }
+                            }
+                        })
+                    default:
+                        if let meeting = viewModel.meeting {
+                            MeetingMinutesView(meeting: meeting, viewModel: viewModel,
+                                               onOpenPeople: { showPeople = true }, onOpenTranscript: openTranscript)
                         }
-                    })
-                default:
-                    if let meeting = viewModel.meeting {
-                        MeetingMinutesView(meeting: meeting, viewModel: viewModel,
-                                           onOpenPeople: { showPeople = true }, onOpenTranscript: openTranscript)
                     }
                 }
+                .id(recordSection)
+                .transition(.opacity)
+                .animation(.easeInOut(duration: 0.2), value: recordSection)
             }
         }
         .recordErrorAlert("Could Not Update Record", message: mutationErrorBinding)

@@ -16,6 +16,8 @@ struct MeetingVoiceSheet: View {
     @State private var pendingAssignee: Speaker?
     @State private var confirmsRemoval = false
     @State private var showsNewPerson = false
+    /// The name "Someone new" opens with: empty, or the suggested name.
+    @State private var newPersonName = ""
     @State private var errorMessage: String?
 
     private var samples: [MeetingVoiceSample] { MeetingVoiceSamples.samples(for: row, in: meeting) }
@@ -57,7 +59,7 @@ struct MeetingVoiceSheet: View {
                 }
             }
             .sheet(isPresented: $showsNewPerson) {
-                MeetingNewPersonSheet(meeting: meeting, voice: row) { close() }
+                MeetingNewPersonSheet(meeting: meeting, voice: row, suggestedName: newPersonName) { close() }
             }
             .alert(assignTitle, isPresented: Binding(get: { pendingAssignee != nil },
                                                      set: { if !$0 { pendingAssignee = nil } })) {
@@ -109,11 +111,63 @@ struct MeetingVoiceSheet: View {
         }
     }
 
+    /// Who was addressed by name right before this voice spoke. Offered only for a voice with no name, or for one
+    /// that shares its name with another voice in this meeting, where a wrong name is likely.
+    private var suggestion: String? {
+        let doubtful = row.assignedPersonID == nil
+            || MeetingVoiceChecks.sharedNames(in: meeting, record: store.record(for: meeting.id))
+                .contains { $0.personID == row.assignedPersonID }
+        return doubtful ? MeetingVoiceChecks.suggestedName(for: row, in: meeting) : nil
+    }
+
+    @ViewBuilder
+    private var suggestionRow: some View {
+        if let name = suggestion {
+            let existing = meeting.namedAttendees.first { person in
+                person.id != row.assignedPersonID
+                    && MeetingRecordFormatting.firstName(person.name).lowercased() == name.lowercased()
+            }
+            Button {
+                if let existing {
+                    pendingAssignee = existing
+                } else {
+                    newPersonName = name
+                    showsNewPerson = true
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "sparkles")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 32, height: 32)
+                        .background(Color.orange, in: Circle())
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Suggested: \(existing?.name ?? name)").font(.body).foregroundStyle(.primary)
+                        Text("Addressed by name just before this voice spoke").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 60)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(existing == nil ? "Adds \(name) to the meeting with this voice" : "Assigns this voice to \(name)")
+            PeopleRowDivider()
+        }
+    }
+
     @ViewBuilder
     private var whoSection: some View {
         PeopleSectionTitle(text: "Who is this?")
         PeopleCard {
-            Button { showsNewPerson = true } label: {
+            suggestionRow
+            Button {
+                newPersonName = ""
+                showsNewPerson = true
+            } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "plus")
                         .font(.footnote.weight(.bold))

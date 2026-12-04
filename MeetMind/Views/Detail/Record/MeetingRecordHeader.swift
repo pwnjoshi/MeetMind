@@ -216,48 +216,20 @@ struct MeetingRecordHeader: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// The system segmented control, so switching sections slides, sounds and reads like any iOS app. Counts are
+    /// part of the segment title ("Actions 5").
     private var segmentedControl: some View {
-        HStack(spacing: 0) {
+        Picker("Section", selection: $section) {
             ForEach(Self.sections, id: \.self) { name in
-                let selected = section == name
-                Button {
-                    section = name
-                } label: {
-                    segmentLabel(name, selected: selected)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .background {
-                            if selected {
-                                Capsule().fill(Color(uiColor: .systemBackground))
-                                    .shadow(color: .black.opacity(0.08), radius: 3, y: 1)
-                            }
-                        }
-                        .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(label(for: name))
-                .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+                Text(label(for: name)).tag(name)
             }
         }
-        .padding(4)
-        .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+        .pickerStyle(.segmented)
+        .controlSize(.large)
         .onChange(of: section) { _, value in
             if value == "Minutes" { viewModel.selectTab(.summary) }
             if value == "Actions" { viewModel.selectTab(.actionItems) }
         }
-    }
-
-    /// "Actions  3": the name, then the count in bold accent colour, as in the design.
-    private func segmentLabel(_ name: String, selected: Bool) -> Text {
-        let count = name == "Actions" ? actionCount : name == "Decisions" ? decisionCount : 0
-        let title = Text(name)
-            .font(.subheadline.weight(selected ? .semibold : .medium))
-            .foregroundStyle(.primary)
-        guard count > 0 else { return title }
-        return title + Text("  ") + Text("\(count)")
-            .font(.subheadline.bold())
-            .foregroundStyle(Theme.Colors.manentAccent)
     }
 
     private func label(for name: String) -> String {

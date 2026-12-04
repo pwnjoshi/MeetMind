@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0F92CEE000100000001 /* MeetingVoiceChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */; };
+		1A00C0FB2CEE000100000001 /* MeetingVoiceChecksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */; };
 		1A00C0F62CEE000100000001 /* ActionCompletionHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F72CEE000100000001 /* ActionCompletionHistory.swift */; };
 		1A00C0F82CEE000100000001 /* ActionCompletionConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0F92CEE000100000001 /* ActionCompletionConfirmation.swift */; };
 		1A00C0FA2CEE000100000001 /* ActionCompletionHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FB2CEE000100000001 /* ActionCompletionHistoryTests.swift */; };
@@ -399,6 +401,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingVoiceChecks.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Speakers/MeetingVoiceChecksTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F72CEE000100000001 /* ActionCompletionHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Tasks/ActionCompletionHistory.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0F92CEE000100000001 /* ActionCompletionConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/ActionItems/ActionCompletionConfirmation.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0FB2CEE000100000001 /* ActionCompletionHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Actions/ActionCompletionHistoryTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -814,6 +818,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */,
 				1B00C0F72CEE000100000001 /* ActionCompletionHistory.swift */,
 				1B00C0F92CEE000100000001 /* ActionCompletionConfirmation.swift */,
 				1B00C0F62CEE000100000001 /* DiagnosticMeetingLauncher.swift */,
@@ -1146,6 +1151,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */,
 				1B00C0FB2CEE000100000001 /* ActionCompletionHistoryTests.swift */,
 				1B00C0F82CEE000100000001 /* DiagnosticMeetingLauncherTests.swift */,
 				1B00C0F52CEE000100000001 /* NextMeetingFormattingTests.swift */,
@@ -1506,6 +1512,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0F92CEE000100000001 /* MeetingVoiceChecks.swift in Sources */,
 				1A00C0F62CEE000100000001 /* ActionCompletionHistory.swift in Sources */,
 				1A00C0F82CEE000100000001 /* ActionCompletionConfirmation.swift in Sources */,
 				1A00C0F52CEE000100000001 /* DiagnosticMeetingLauncher.swift in Sources */,
@@ -1804,6 +1811,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0FB2CEE000100000001 /* MeetingVoiceChecksTests.swift in Sources */,
 				1A00C0FA2CEE000100000001 /* ActionCompletionHistoryTests.swift in Sources */,
 				1A00C0F72CEE000100000001 /* DiagnosticMeetingLauncherTests.swift in Sources */,
 				1A00C0F42CEE000100000001 /* NextMeetingFormattingTests.swift in Sources */,
