@@ -226,10 +226,6 @@ struct MeetingRecordHeader: View {
         }
         .pickerStyle(.segmented)
         .controlSize(.large)
-        .onChange(of: section) { _, value in
-            if value == "Minutes" { viewModel.selectTab(.summary) }
-            if value == "Actions" { viewModel.selectTab(.actionItems) }
-        }
     }
 
     private func label(for name: String) -> String {

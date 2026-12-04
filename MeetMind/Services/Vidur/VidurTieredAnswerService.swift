@@ -392,22 +392,6 @@ public enum VidurTieredAnswerService {
         return await VidurAnswerEngine.shared.isWarm
     }
 
-    static func maximumTokens(for length: VidurAnswerLength) -> Int {
-        switch length {
-        case .brief: return 140
-        case .standard: return 240
-        case .detailed: return 300
-        }
-    }
-
-    static func maximumSentences(for length: VidurAnswerLength) -> Int {
-        switch length {
-        case .brief: return 2
-        case .standard: return 4
-        case .detailed: return 5
-        }
-    }
-
     /// A short follow-up in English ("and Neha?") keeps the language of the previous question.
     static func answerLanguage(question: String, history: [VidurChatTurn]) -> VidurAnswerLanguage {
         let detected = VidurAnswerLanguage.detect(question)

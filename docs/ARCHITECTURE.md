@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift files, 2803 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift files, 2801 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -603,7 +603,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift 
 
 ### `MeetMind/Services/Integration/` — 1 files, 4 functions
 
-- **RemindersSyncServiceProtocol.swift** (108 lines) · types: `RemindersAuthorizationStatus`, `ActionItemPayload`, `RemindersSyncServiceProtocol`, `SystemRemindersSyncService`
+- **RemindersSyncServiceProtocol.swift** (85 lines) · types: `RemindersAuthorizationStatus`, `RemindersSyncServiceProtocol`, `SystemRemindersSyncService`
   functions: `requestAuthorization`, `syncActionItems`
 
 ### `MeetMind/Services/Intelligence/` — 2 files, 3 functions
@@ -744,7 +744,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 12 files, 108 functions
+### `MeetMind/Services/Vidur/` — 12 files, 106 functions
 
 - **AppleIntelligenceAnswerer.swift** (52 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
@@ -768,8 +768,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift 
   functions: `records`, `turns`, `record`, `line`
 - **VidurStructuredAnswerer.swift** (201 lines) · types: `VidurFactLine`, `VidurTaskFact`, `VidurMeetingFacts`, `VidurStructuredAnswerer`
   functions: `make`, `checkpointTurn`, `line`, `merged`, `cleanAgendaLine`, `locate`, `parseEvidence`, `durationText`
-- **VidurTieredAnswerService.swift** (544 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`, `VidurTieredAnswerService`, `Searched`
-  functions: `withScopeNote`, `shouldEmit`, `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `maximumTokens`, `maximumSentences`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
+- **VidurTieredAnswerService.swift** (528 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`, `VidurTieredAnswerService`, `Searched`
+  functions: `withScopeNote`, `shouldEmit`, `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
 
 ### `MeetMind/ViewModels/` — 9 files, 168 functions
 
@@ -927,7 +927,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 367 Swift 
   functions: `recordErrorAlert`, `section`, `summarySection`, `agendaSection`, `peopleSection`, `personRow`, `discussionSection`, `openIssuesSection`, `decisionsSection`, `nextMeetingSection`, `nextMeetingText`, `quotes`, `pointRow`, `togglePlay`, `pending`, `accept`, `discard`
 - **MeetingRecordComponents.swift** (229 lines) · types: `RecordAvatar`, `RecordChip`, `RecordDecisionStatus`, `EvidenceMoment`, `MeetingEvidence`, `RecordPlayback`, `EvidenceQuoteRow`
   functions: `recordCard`, `initials`, `clock`, `normalized`, `discussion`, `decision`, `openIssue`, `moments`, `firstTime`, `why`, `status`, `toggle`
-- **MeetingRecordHeader.swift** (301 lines) · types: `MeetingRecordStatus`, `MeetingRecordHeader`, `MeetingPeopleRow`
+- **MeetingRecordHeader.swift** (297 lines) · types: `MeetingRecordStatus`, `MeetingRecordHeader`, `MeetingPeopleRow`
   functions: `label`, `metaLine`
 - **MeetingRecordPages.swift** (244 lines) · types: `MeetingDecisionsList`, `MeetingTranscriptAudioPage`
   functions: `addButton`, `decidedLine`, `row`, `syncPlayback`
