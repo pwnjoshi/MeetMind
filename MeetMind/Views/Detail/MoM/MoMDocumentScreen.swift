@@ -20,6 +20,8 @@ struct MoMDocumentScreen: View {
     @State private var sidecars = MoMSidecarStore.shared
     @State private var records = MeetingRecordStore.shared
     @State private var errorMessage: String?
+    /// A check mark tap waiting for confirmation (see ActionCompletionConfirmation).
+    @State private var completionRequest: ActionCompletionRequest?
     @State private var showSignature = false
     @State private var showSignHint = false
     @State private var selectedPerson: Speaker?
@@ -144,6 +146,7 @@ struct MoMDocumentScreen: View {
             Text("A signature covers the reviewed text. Review and finalize the minutes first.")
         }
         .recordErrorAlert("Could Not Update Minutes", message: $errorMessage)
+        .confirmsActionCompletion($completionRequest, place: .minutesDocument)
         .task(id: meeting.id) { ensureReference() }
     }
 
@@ -522,10 +525,10 @@ struct MoMDocumentScreen: View {
         }
     }
 
+    /// Every check mark asks first; the confirmation then offers Undo.
     private func toggle(_ row: MoMDocumentModel.ActionRow) {
         guard let item = meeting.actionItems.first(where: { $0.id.uuidString == row.id }) else { return }
-        do { try MeetingRecordEditor.setCompleted(item, !item.isCompleted, context: context) }
-        catch { errorMessage = error.localizedDescription }
+        completionRequest = .toggle(item)
     }
 
     private func addMention(_ name: String) {

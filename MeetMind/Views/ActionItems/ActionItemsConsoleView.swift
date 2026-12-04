@@ -12,8 +12,8 @@ public struct ActionItemsConsoleView: View {
     @State public var viewModel: ActionItemsViewModel
     @State private var syncError: String?
     @State private var selectedTaskID: UUID?
-    @State private var pendingDone: ActionItem?
-    @State private var showsDoneAlert = false
+    /// A check mark tap waiting for confirmation (see ActionCompletionConfirmation).
+    @State private var completionRequest: ActionCompletionRequest?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var documentRaised = false
     @State private var showsVidur = false
@@ -106,15 +106,8 @@ public struct ActionItemsConsoleView: View {
         .onChange(of: localName) { _, newName in
             viewModel.localUserName = newName
         }
-        .alert("Mark as done for \(pendingDone?.assignee?.name ?? "the owner")?", isPresented: $showsDoneAlert) {
-            Button("Mark as Done") {
-                if let item = pendingDone { viewModel.toggleCompletion(for: item) }
-                pendingDone = nil
-            }
-            Button("Cancel", role: .cancel) { pendingDone = nil }
-        } message: {
-            Text("They usually mark this done themselves. Marking it here records it as done on this iPhone.")
-        }
+        .confirmsActionCompletion($completionRequest, place: .actionsList,
+                                  isWaitingOnOthers: { viewModel.isWaitingOnOthers($0) })
         .alert("Reminders sync failed", isPresented: Binding(get: { syncError != nil }, set: { if !$0 { syncError = nil } })) {
             Button("OK") { syncError = nil }
         } message: { Text(syncError ?? "") }
@@ -219,13 +212,9 @@ public struct ActionItemsConsoleView: View {
         }
     }
 
+    /// Every check mark asks first; the confirmation then offers Undo.
     private func handleToggle(_ item: ActionItem) {
-        if !item.isCompleted && viewModel.isWaitingOnOthers(item) {
-            pendingDone = item
-            showsDoneAlert = true
-        } else {
-            viewModel.toggleCompletion(for: item)
-        }
+        completionRequest = .toggle(item)
     }
 
     private var emptyStateView: some View {

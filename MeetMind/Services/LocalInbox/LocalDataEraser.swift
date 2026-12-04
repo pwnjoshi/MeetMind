@@ -162,6 +162,7 @@ public final class DeletionCoordinator {
     private let reviewStates: ReviewStateStore
     private let momSidecars: MoMSidecarStore
     private let voiceProfiles: VoiceProfileStore
+    private let actionHistory: ActionCompletionHistory
     private let clearsSystemNotifications: Bool
     private let clearsLiveAnalysisPipeline: Bool
     private let interruptAfterJournalWrite: Bool
@@ -170,7 +171,7 @@ public final class DeletionCoordinator {
         self.init(context: modelContext, inventory: .live(), defaults: .standard,
                   meetingRecords: .shared, taskResponses: .shared, minutesStudio: .shared,
                   meetingPrep: .shared, approvals: .shared, vidur: .shared, jobs: .shared,
-                  reviewStates: .shared, voiceProfiles: .shared)
+                  reviewStates: .shared, voiceProfiles: .shared, actionHistory: .shared)
     }
 
     init(context: ModelContext, inventory: UserContentInventory, defaults: UserDefaults,
@@ -178,7 +179,8 @@ public final class DeletionCoordinator {
          minutesStudio: MinutesStudioStore, meetingPrep: MeetingPrepStore,
          approvals: MinutesApprovalStore, vidur: VidurPreferences, jobs: AnalysisJobStore,
          reviewStates: ReviewStateStore = .shared, momSidecars: MoMSidecarStore = .shared,
-         voiceProfiles: VoiceProfileStore? = nil, fileManager: FileManager = .default, clearsSystemNotifications: Bool = true,
+         voiceProfiles: VoiceProfileStore? = nil, actionHistory: ActionCompletionHistory? = nil,
+         fileManager: FileManager = .default, clearsSystemNotifications: Bool = true,
          clearsLiveAnalysisPipeline: Bool = true, interruptAfterJournalWrite: Bool = false) {
         self.context = context
         self.inventory = inventory
@@ -195,6 +197,9 @@ public final class DeletionCoordinator {
         // Without an explicit store, voice data is read from this inventory so tests never touch the live file.
         self.voiceProfiles = voiceProfiles ?? VoiceProfileStore(
             fileURL: VoiceProfileStore.storeURL(applicationSupportRoot: inventory.applicationSupportRoot))
+        // Likewise for the done / not done history of tasks.
+        self.actionHistory = actionHistory ?? ActionCompletionHistory(
+            fileURL: ActionCompletionHistory.storeURL(applicationSupportRoot: inventory.applicationSupportRoot))
         self.fileManager = fileManager
         self.clearsSystemNotifications = clearsSystemNotifications
         self.clearsLiveAnalysisPipeline = clearsLiveAnalysisPipeline
@@ -328,6 +333,7 @@ public final class DeletionCoordinator {
                 catch { failures.append(DeletionFailure(artifact: "analysis job \(meetingID)", reason: error.localizedDescription)) }
             }
             attempt("task responses") { try taskResponses.remove(actionItemIDs: journal.actionItemIDs) }
+            attempt("task history") { try actionHistory.remove(actionItemIDs: journal.actionItemIDs) }
         }
 
         for path in journal.ownedFilePaths {
@@ -360,6 +366,7 @@ public final class DeletionCoordinator {
             for meetingID in journal.meetingIDs { OfflineAnalysisBackgroundScheduler.remove(meetingID: meetingID) }
             attempt("meeting records") { try meetingRecords.eraseAll() }
             attempt("task responses") { try taskResponses.eraseAll() }
+            attempt("task history") { try actionHistory.eraseAll() }
             attempt("Minutes Studio library") { try minutesStudio.eraseAll() }
             meetingPrep.eraseAll()
             attempt("approval history") { try approvals.eraseAll() }
@@ -464,6 +471,7 @@ public final class DeletionCoordinator {
         if journal.operation == .eraseAll {
             if !meetingRecords.isEmpty { failures.append(.init(artifact: "meeting records", reason: "Records remain")) }
             if !taskResponses.isEmpty { failures.append(.init(artifact: "task responses", reason: "Responses remain")) }
+            if !actionHistory.isEmpty { failures.append(.init(artifact: "task history", reason: "History remains")) }
             if !minutesStudio.isEmpty { failures.append(.init(artifact: "Minutes Studio", reason: "Library content remains")) }
             if !meetingPrep.isEmpty { failures.append(.init(artifact: "meeting preparation", reason: "Records remain")) }
             if !approvals.isEmpty { failures.append(.init(artifact: "approval history", reason: "Records remain")) }

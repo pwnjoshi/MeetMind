@@ -26,6 +26,8 @@ public struct ScheduledMeetingDetailView: View {
     @State private var notice: PageNotice?
     /// Action items toggled on this page. They stay listed (checked) until the page closes.
     @State private var toggledActionIDs: Set<UUID> = []
+    /// A check mark tap waiting for confirmation (see ActionCompletionConfirmation).
+    @State private var completionRequest: ActionCompletionRequest?
     @FocusState private var titleFocused: Bool
 
     /// Short message shown in an alert (calendar result, duplicate result).
@@ -137,6 +139,9 @@ public struct ScheduledMeetingDetailView: View {
         } message: {
             Text("The meeting, its agenda and its notes are removed from this device. This can\u{2019}t be undone.")
         }
+        // A task changed here stays listed until the page closes, so Undo has something to act on.
+        .confirmsActionCompletion($completionRequest, place: .scheduledMeeting,
+                                  onChange: { toggledActionIDs.insert($0.id) })
         .alert("Couldn\u{2019}t Save Meeting", isPresented: $showsSaveFailed) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -393,19 +398,9 @@ public struct ScheduledMeetingDetailView: View {
         .padding(.vertical, 8)
     }
 
+    /// Every check mark asks first; the confirmation then offers Undo.
     private func toggle(_ item: ActionItem) {
-        let previousCompleted = item.isCompleted
-        let previousCompletedAt = item.completedAt
-        item.isCompleted.toggle()
-        item.completedAt = item.isCompleted ? Date() : nil
-        toggledActionIDs.insert(item.id)
-        do {
-            try context.save()
-        } catch {
-            item.isCompleted = previousCompleted
-            item.completedAt = previousCompletedAt
-            showsSaveFailed = true
-        }
+        completionRequest = .toggle(item)
     }
 
     // MARK: People

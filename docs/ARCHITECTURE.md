@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift files, 2774 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift files, 2790 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -623,7 +623,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
 
 ### `MeetMind/Services/LocalInbox/` — 3 files, 33 functions
 
-- **LocalDataEraser.swift** (585 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`, `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
+- **LocalDataEraser.swift** (593 lines) · types: `SidecarStoreError`, `MeetingSidecarStore`, `UserContentInventory`, `DeletionFailure`, `DeletionCoordinatorError`, `DeletionCoordinator`, `Report`, `Journal`, `Operation`
   functions: `remove`, `eraseAll`, `live`, `meetingDirectories`, `meetingFiles`, `deleteMeeting`, `resumePendingDeletionIfNeeded`, `makeJournal`, `execute`, `attempt`, `deleteMeetings`, `deleteAllSwiftData`, `verify`, `write`, `enumeratedLoosePrivateFiles`, `regularFiles`, `isOwned`, `uniqueOwned`, `unique`, `deduplicated`
 - **LocalInbox.swift** (192 lines) · types: `LocalInboxKind`, `LocalInboxItem`, `LocalInboxMeetingInput`, `LocalInboxTaskInput`, `LocalInboxBuilder`, `LocalInboxReadStore`
   functions: `items`, `markRead`, `markAllRead`, `unreadCount`, `reset`, `remove`
@@ -718,8 +718,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
 - **VoiceProfileStore.swift** (196 lines) · types: `MeetingVoiceRecord`, `VoiceProfileStore`, `Snapshot`
   functions: `storeURL`, `defaultFileURL`, `profiles`, `profile`, `learn`, `record`, `setRecord`, `removeMeeting`, `hasMeeting`, `rememberedPersonIDs`, `meetingCount`, `forget`, `forgetAllVoices`, `eraseAll`, `locked`, `persist`
 
-### `MeetMind/Services/Tasks/` — 4 files, 27 functions
+### `MeetMind/Services/Tasks/` — 5 files, 35 functions
 
+- **ActionCompletionHistory.swift** (125 lines) · types: `ActionCompletionPlace`, `ActionCompletionEvent`, `ActionCompletionHistory`, `ActionCompletion`
+  functions: `storeURL`, `events`, `record`, `remove`, `eraseAll`, `load`, `persist`, `set`
 - **ActionDraft.swift** (145 lines) · types: `ActionDraft`, `ActionDraftError`, `ActionItemWriter`
   functions: `speaker`, `create`, `apply`
 - **ActionListLogic.swift** (158 lines) · types: `ActionOwnerScope`, `ActionSortOrder`, `ActionDueInfo`, `ActionListSections`, `ActionListLogic`
@@ -756,7 +758,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
   functions: `make`, `evaluate`, `build`, `versionTag`, `defaultURL`, `records`, `add`, `remove`, `eraseAll`, `persist`
 - **SeriesDiff.swift** (245 lines) · types: `SeriesActionSnapshot`, `SeriesMeetingSnapshot`, `SeriesDiffEntry`, `SeriesDiff`, `SeriesDiffEngine`
   functions: `make`, `normalize`, `agendaItems`, `compare`, `entry`, `present`, `unique`, `uniqueActions`
-- **VidurActions.swift** (344 lines) · types: `VidurPendingAction`, `Kind`, `VidurPendingState`, `VidurPrepared`, `VidurActionResult`, `VidurActions`
+- **VidurActions.swift** (345 lines) · types: `VidurPendingAction`, `Kind`, `VidurPendingState`, `VidurPrepared`, `VidurActionResult`, `VidurActions`
   functions: `assistantContext`, `isMine`, `start`, `pendingCompletion`, `prepare`, `defaultMeeting`, `resolveMeeting`, `perform`, `describe`, `recurrence`, `matchSpeaker`, `schedule`, `fetchMeeting`, `addAction`, `complete`, `setImportant`, `startRecording`
 - **VidurAnswerService.swift** (315 lines) · types: `VidurSourceTurn`, `VidurSourceMeeting`, `VidurCitation`, `VidurTimecode`, `VidurAnswerKind`, `VidurAnswer`, `VidurAnswerService`
   functions: `make`, `string`, `withNotice`, `isModelInstalled`, `answer`, `modelTurns`, `validatedAnswer`, `maximumPoints`, `fallback`, `queryTerms`, `extractiveCitations`
@@ -825,12 +827,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
 - **MeetingSetupViewModel+Preparation.swift** (134 lines)
   functions: `captureDraftBaseline`, `prepareForEditing`, `setFollowsUp`, `setStart`, `describeAction`, `effectiveAgendaForSave`, `finalizePreparation`
 
-### `MeetMind/Views/ActionItems/` — 6 files, 13 functions
+### `MeetMind/Views/ActionItems/` — 7 files, 21 functions
 
-- **ActionItemsConsoleView.swift** (267 lines) · types: `ActionItemsConsoleView`
+- **ActionCompletionConfirmation.swift** (146 lines) · types: `ActionCompletionRequest`, `ActionCompletionConfirmation`
+  functions: `toggle`, `body`, `title`, `message`, `confirm`, `undo`, `showUndo`, `undoBar`, `confirmsActionCompletion`
+- **ActionItemsConsoleView.swift** (256 lines) · types: `ActionItemsConsoleView`
   functions: `taskDetail`, `handleToggle`
-- **ActionTaskDetailView.swift** (331 lines) · types: `ActionTaskDetailView`
-  functions: `meetingCard`, `save`, `setCompleted`, `remove`
+- **ActionTaskDetailView.swift** (352 lines) · types: `ActionTaskDetailView`
+  functions: `meetingCard`, `save`, `remove`
 - **NewActionSheet.swift** (71 lines) · types: `NewActionSheet`
   functions: `save`
 - **RepeatMeetingSheet.swift** (93 lines) · types: `RepeatMeetingSheet`
@@ -855,7 +859,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
   functions: `loadReviewState`, `destination`
 - **MeetingDetailView.swift** (620 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
   functions: `sharedPeopleCount`, `correctedText`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
-- **ScheduledMeetingDetailView.swift** (668 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
+- **ScheduledMeetingDetailView.swift** (663 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
   functions: `content`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
 
 ### `MeetMind/Views/Detail/Components/` — 11 files, 14 functions
@@ -887,7 +891,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
 ### `MeetMind/Views/Detail/MoM/` — 7 files, 37 functions
 
 - **MoMComponents.swift** (213 lines) · types: `MoMSectionTitle`, `MoMCaption`, `MoMCard`, `MoMStatusPill`, `MoMAvatar`, `MoMPersonRowView`, `MoMOutcomeBox`, `MoMTopicCard`, `MoMActionTable`
-- **MoMDocumentScreen.swift** (559 lines) · types: `MoMDocumentScreen`
+- **MoMDocumentScreen.swift** (562 lines) · types: `MoMDocumentScreen`
   functions: `header`, `formatMenu`, `detailCard`, `detailRow`, `personDetailRow`, `colorHex`, `chips`, `attendance`, `personGroup`, `mentions`, `previous`, `agenda`, `actions`, `simpleSection`, `nextMeeting`, `signOff`, `signatureArea`, `play`, `open`, `setStyle`, `toggle`, `addMention`, `dismissMention`, `sign`, `removeSignature`, `ensureReference`
 - **MoMEditMinutesSheet.swift** (250 lines) · types: `MoMTopicEditor`, `MoMAttendanceChoice`, `MoMEditMinutesSheet`
   functions: `choiceBinding`, `load`, `save`
@@ -919,7 +923,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift 
 
 - **EditSavedMinutesSheet.swift** (183 lines) · types: `EditSavedMinutesSheet`, `EditableDecision`
   functions: `personRow`, `decisionField`, `decider`, `save`
-- **MeetingActionViews.swift** (494 lines) · types: `ActionEditTarget`, `MeetingActionContext`, `MeetingActionsList`, `SuggestedActionCard`, `MeetingActionEditSheet`
+- **MeetingActionViews.swift** (497 lines) · types: `ActionEditTarget`, `MeetingActionContext`, `MeetingActionsList`, `SuggestedActionCard`, `MeetingActionEditSheet`
   functions: `line`, `page`, `sectionHeader`, `ownerColor`, `isDueSoon`, `dueText`, `actionRow`, `toggle`, `pending`, `accept`, `discard`, `save`, `remove`
 - **MeetingAddPersonSheet.swift** (201 lines) · types: `MeetingAddPersonSheet`, `MeetingPersonForm`, `MeetingPersonEditSheet`
   functions: `candidateRow`, `detail`, `add`, `save`

@@ -15,7 +15,10 @@ struct ActionTaskDetailView: View {
     @State private var draft: ActionDraft
     @State private var response: TaskResponse?
     @State private var errorMessage: String?
-    @State private var showsDoneAlert = false
+    /// A done / not done change waiting for confirmation (see ActionCompletionConfirmation).
+    @State private var completionRequest: ActionCompletionRequest?
+    /// This task's done / not done changes, newest first.
+    @State private var history: [ActionCompletionEvent] = []
     @State private var showsDeleteConfirm = false
     @State private var showsResponse = false
     @State private var showsRepeat = false
@@ -72,6 +75,9 @@ struct ActionTaskDetailView: View {
                 }
                 .padding(.top, 8)
                 completionCard
+                if !history.isEmpty {
+                    historyCard
+                }
                 if isWaitingOnOthers {
                     assignmentCard
                 }
@@ -98,6 +104,8 @@ struct ActionTaskDetailView: View {
         }
         .onAppear {
             response = TaskResponseStore.shared.response(for: item.id)
+            isCompleted = item.isCompleted
+            history = ActionCompletionHistory.shared.events(for: item.id)
         }
         .navigationDestination(isPresented: $showsResponse) {
             TaskAssignmentResponseView(item: item, ownerName: ownerName) { recorded in
@@ -112,12 +120,12 @@ struct ActionTaskDetailView: View {
                 RepeatMeetingSheet(meeting: meeting)
             }
         }
-        .alert("Mark as done for \(ownerName)?", isPresented: $showsDoneAlert) {
-            Button("Mark as Done") { setCompleted(true) }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("They usually mark this done themselves. Marking it here records it as done on this iPhone.")
-        }
+        .confirmsActionCompletion($completionRequest, place: .taskDetail,
+                                  isWaitingOnOthers: { _ in isWaitingOnOthers },
+                                  onChange: { _ in
+                                      isCompleted = item.isCompleted
+                                      history = ActionCompletionHistory.shared.events(for: item.id)
+                                  })
         .confirmationDialog("Delete this action?", isPresented: $showsDeleteConfirm, titleVisibility: .visible) {
             Button("Delete Action", role: .destructive) { remove() }
             Button("Cancel", role: .cancel) {}
@@ -207,13 +215,7 @@ struct ActionTaskDetailView: View {
 
     private var completionCard: some View {
         Button {
-            if isCompleted {
-                setCompleted(false)
-            } else if isWaitingOnOthers {
-                showsDoneAlert = true
-            } else {
-                setCompleted(true)
-            }
+            completionRequest = .toggle(item)
         } label: {
             Text(isCompleted ? "Done. Tap to reopen" : "Mark as Done")
                 .frame(maxWidth: .infinity, minHeight: 28)
@@ -223,6 +225,40 @@ struct ActionTaskDetailView: View {
         .controlSize(.large)
         .tint(Theme.Colors.manentAccent)
     }
+    /// "Marked as done, Thu 4 Dec 8:31 AM, from Actions", newest first, so a mistaken tap can be spotted.
+    private var historyCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("History").font(.title3.weight(.semibold)).padding(.horizontal, 2)
+            ActionFormCard {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(history.prefix(8).enumerated()), id: \.offset) { index, event in
+                        if index > 0 { Divider().padding(.leading, 52) }
+                        HStack(spacing: 12) {
+                            Image(systemName: event.done ? "checkmark.circle.fill" : "circle")
+                                .font(.title3)
+                                .foregroundStyle(event.done ? Color.green : Color.secondary)
+                                .frame(width: 28)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(event.done ? "Marked as done" : "Marked as not done")
+                                    .font(.body)
+                                Text(event.at.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)
+                                    .hour().minute()) + " \u{00B7} " + event.place.title)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 56)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+        }
+        .padding(.top, 8)
+    }
+
     private var assignmentCard: some View {
         ActionFormCard {
             VStack(alignment: .leading, spacing: 0) {
@@ -304,21 +340,6 @@ struct ActionTaskDetailView: View {
             try ActionItemWriter.apply(draft, to: item, meetings: meetings, context: context)
             dismiss()
         } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    private func setCompleted(_ done: Bool) {
-        guard item.isCompleted != done else {
-            isCompleted = done
-            return
-        }
-        item.toggleCompleted()
-        do {
-            try context.save()
-            isCompleted = item.isCompleted
-        } catch {
-            item.toggleCompleted()
             errorMessage = error.localizedDescription
         }
     }

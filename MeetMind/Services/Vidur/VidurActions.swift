@@ -302,7 +302,8 @@ enum VidurActions {
             return VidurActionResult(message: String(localized: "I couldn\u{2019}t find that action any more, so nothing changed."), succeeded: false)
         }
         do {
-            try MeetingRecordEditor.setCompleted(item, true, context: modelContext)
+            // Vidur asks the person to confirm first; the change is kept in the task's history like any other.
+            try ActionCompletion.set(item, done: true, place: .vidur, context: modelContext)
             return VidurActionResult(message: String(localized: "Marked \u{201C}\(item.title)\u{201D} as done."), succeeded: true,
                                      meetingID: item.meeting?.id, meetingTitle: item.meeting?.title)
         } catch {

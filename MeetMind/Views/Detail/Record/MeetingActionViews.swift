@@ -29,6 +29,8 @@ struct MeetingActionsList: View {
     @Environment(\.modelContext) private var context
     @State private var target: ActionEditTarget?
     @State private var errorMessage: String?
+    /// A check mark tap waiting for confirmation (see ActionCompletionConfirmation).
+    @State private var completionRequest: ActionCompletionRequest?
 
     var body: some View {
         if let meeting = viewModel.meeting, let content = viewModel.minutesContent {
@@ -112,6 +114,7 @@ struct MeetingActionsList: View {
             MeetingActionEditSheet(meeting: meeting, item: current.item)
         }
         .recordErrorAlert("Could Not Update Action", message: $errorMessage)
+        .confirmsActionCompletion($completionRequest, place: .meetingRecord)
     }
 
     /// "Actions  1": a title-3 header with the count in secondary text.
@@ -211,10 +214,10 @@ struct MeetingActionsList: View {
         }
     }
 
+    /// Every check mark asks first; the confirmation then offers Undo.
     private func toggle(_ item: ActionItem?) {
         guard let item else { return }
-        do { try MeetingRecordEditor.setCompleted(item, !item.isCompleted, context: context) }
-        catch { errorMessage = error.localizedDescription }
+        completionRequest = .toggle(item)
     }
 }
 
