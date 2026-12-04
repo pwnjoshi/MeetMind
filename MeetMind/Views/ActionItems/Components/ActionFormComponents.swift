@@ -162,7 +162,7 @@ struct ActionMeetingMenu: View {
 }
 
 /// Title and notes card plus the Due, Assigned To, and Meeting rows.
-struct ActionFormCards: View {
+struct ActionDraftForm: View {
     @Binding var draft: ActionDraft
     let meetings: [Meeting]
     let localName: String

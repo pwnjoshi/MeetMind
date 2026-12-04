@@ -33,7 +33,7 @@ struct NewActionSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                ActionFormCards(draft: $draft, meetings: meetings, localName: localName, dueFirst: true)
+                ActionDraftForm(draft: $draft, meetings: meetings, localName: localName, dueFirst: true)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
             }

@@ -833,7 +833,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 
 ### `MeetMind/Views/ActionItems/Components/` — 3 files, 6 functions
 
-- **ActionFormComponents.swift** (316 lines) · types: `ActionFormCard`, `ActionDuePill`, `ActionDuePopover`, `ActionOwnerMenu`, `ActionMeetingMenu`, `ActionFormCards`, `ActionSectionLabel`, `ActionNotesCard`
+- **ActionFormComponents.swift** (316 lines) · types: `ActionFormCard`, `ActionDuePill`, `ActionDuePopover`, `ActionOwnerMenu`, `ActionMeetingMenu`, `ActionDraftForm`, `ActionSectionLabel`, `ActionNotesCard`
   functions: `display`, `addPerson`
 - **ActionsListSectionView.swift** (113 lines) · types: `ActionsListSectionView`, `ActionsListRow`
   functions: `dueLabel`

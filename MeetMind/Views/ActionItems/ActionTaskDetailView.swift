@@ -58,7 +58,7 @@ struct ActionTaskDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
-                ActionFormCards(
+                ActionDraftForm(
                     draft: $draft,
                     meetings: meetings,
                     localName: localName,
