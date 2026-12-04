@@ -12,6 +12,12 @@ public enum Theme {
             }
             return UIColor(red: 79.0 / 255, green: 70.0 / 255, blue: 229.0 / 255, alpha: 1)
         })
+        /// Fixed brand indigo (#4F46E5); unlike `manentAccent` it does not lighten in Dark Mode.
+        public static let brandIndigo = Color(hex: 0x4F46E5)
+
+        /// Green for shared minutes and agreed decisions in the meeting record.
+        public static let recordGreen = Color(red: 0.13, green: 0.55, blue: 0.24)
+
         /// Primary brand slate dark forest green (#1E2E28)
         public static let primarySlate = Color(hex: 0x1E2E28)
         

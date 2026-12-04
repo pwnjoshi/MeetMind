@@ -27,7 +27,7 @@ enum MeetingRecordStatus: Equatable {
         case .draft: return Color.orange
         case .finalized: return Theme.Colors.manentAccent
         case .keptPrivate: return Color.secondary
-        case .shared: return Color(red: 0.13, green: 0.55, blue: 0.24)
+        case .shared: return Theme.Colors.recordGreen
         case .editedSinceShared: return Color.orange
         }
     }

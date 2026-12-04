@@ -11,7 +11,7 @@ enum ProfilePalette {
     static let secondaryText = Color(uiColor: .secondaryLabel)                    // H1 #8A8A8E
     static let sectionHeader = Color(uiColor: .secondaryLabel)
 
-    static let accent = Color(hex: 0x4F46E5)
+    static let accent = Theme.Colors.brandIndigo
     static let avatar = Color(hex: 0x5E5CE6)
     static let teal = Color(hex: 0x30B0C7)
     static let indigo = Color(hex: 0x5856D6)

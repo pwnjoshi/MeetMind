@@ -472,7 +472,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 
 - **Spacing.swift** (69 lines) · types: `Spacing`, `Radius`, `Elevation`, `ShadowConfig`
   functions: `applyShadow`
-- **Theme.swift** (121 lines) · types: `Theme`, `Colors`
+- **Theme.swift** (127 lines) · types: `Theme`, `Colors`
 - **Typography.swift** (97 lines) · types: `TypographyStyle`, `Typography`, `ScaledSystemFont`
   functions: `textStyle`, `body`, `typography`, `scaledFont`
 

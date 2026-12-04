@@ -68,7 +68,7 @@ struct UpNextMeetingCard: View {
             .padding(20)
             .background { UpNextBackground() }
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-            .shadow(color: Color(hex: 0x4F46E5).opacity(0.18), radius: 20, y: 10)
+            .shadow(color: Theme.Colors.brandIndigo.opacity(0.18), radius: 20, y: 10)
             .importantGlowBorder(meeting.isFavorite, cornerRadius: 28, lineWidth: 3, glowRadius: 14, glowOpacity: 0.5)
         }
         .buttonStyle(.plain)
@@ -292,7 +292,7 @@ struct UpNextBackground: View {
     private static let meshColors: [Color] = [
         Color(hex: 0x3B2FE0), Color(hex: 0x5B3FF0), Color(hex: 0x8A4DE8),
         Color(hex: 0x4338FF), Color(hex: 0x7545ED), Color(hex: 0xB654D0),
-        Color(hex: 0x4F46E5), Color(hex: 0x7A4BEA), Color(hex: 0xC05EC5)
+        Theme.Colors.brandIndigo, Color(hex: 0x7A4BEA), Color(hex: 0xC05EC5)
     ]
 }
 /// Label of the floating create (+) menu. Pre-iOS 26 it draws its own accent circle;

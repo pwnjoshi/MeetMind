@@ -257,7 +257,7 @@ public struct HomeDashboardView: View {
                 HStack(spacing: 6) {
                     ForEach(0..<9) { index in
                         Capsule()
-                            .fill(Color(hex: "#4F46E5").opacity(0.35 + Double(index) * 0.08125))
+                            .fill(Theme.Colors.brandIndigo.opacity(0.35 + Double(index) * 0.08125))
                             .frame(width: 6, height: waveformHeights[waveformPhase][index])
                     }
                 }

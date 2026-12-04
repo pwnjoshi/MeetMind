@@ -69,7 +69,7 @@ enum RecordDecisionStatus {
 
     var tint: Color {
         switch self {
-        case .agreed: return Color(red: 0.13, green: 0.55, blue: 0.24)
+        case .agreed: return Theme.Colors.recordGreen
         case .deferred: return Color.orange
         case .open: return Color.secondary
         }

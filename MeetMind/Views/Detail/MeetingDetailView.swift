@@ -448,7 +448,7 @@ public struct MeetingDetailView: View {
                     Button { showsSharedMinutes = true } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color(red: 0.13, green: 0.55, blue: 0.24))
+                                .foregroundStyle(Theme.Colors.recordGreen)
                                 .accessibilityHidden(true)
                             Text(people == 0 ? "Minutes shared" : (people == 1 ? "Shared with 1 person" : "Shared with \(people) people"))
                                 .foregroundStyle(.primary)
