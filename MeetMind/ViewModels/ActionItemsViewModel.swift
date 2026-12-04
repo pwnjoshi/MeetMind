@@ -185,10 +185,6 @@ public final class ActionItemsViewModel {
         }
     }
     
-    public var groupedActionItems: [ActionItemGroupSection] {
-        groupedSections
-    }
-    
     public func presentCreateSheet() {
         openCreateSheet()
     }
@@ -375,55 +371,10 @@ public final class ActionItemsViewModel {
         return itemToReturn
     }
     
-    public func createActionItem(
-        title: String,
-        description: String = "",
-        dueDate: Date? = nil,
-        priority: ActionPriority = .medium,
-        assignee: Speaker? = nil
-    ) throws -> ActionItem {
-        let item = ActionItem(
-            title: title,
-            taskDescription: description,
-            priority: priority,
-            dueDate: dueDate,
-            assignee: assignee
-        )
-        if let context = modelContext {
-            context.insert(item)
-            try context.save()
-        }
-        allActionItems.append(item)
-        return item
-    }
-    
-    @discardableResult
-    public func createActionItem(
-        title: String,
-        priority: ActionPriority = .medium,
-        dueDate: Date? = nil,
-        assigneeName: String? = nil
-    ) -> ActionItem {
-        let item = ActionItem(
-            title: title,
-            assigneeName: assigneeName,
-            dueDate: dueDate,
-            priority: priority
-        )
-        item.assignedByLocalUser = true
-        if let context = modelContext {
-            context.insert(item)
-            context.saveUserEdit("action.create")
-        }
-        allActionItems.append(item)
-        return item
-    }
-    
     public func syncAllToAppleReminders() async throws {
         try await syncToAppleReminders()
     }
-    
-    
+
     public func deleteActionItem(_ item: ActionItem) {
         deleteActionItem(id: item.id)
     }

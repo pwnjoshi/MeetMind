@@ -30,10 +30,7 @@ public final class HomeViewModel {
     
     public var isShowingDeleteConfirmationAlert: Bool = false
     public var pendingMeetingToDelete: Meeting? = nil
-    public var deletionErrorMessage: String? = nil
     public private(set) var loadingErrorMessage: String? = nil
-    public var isShowingFolderPickerSheet: Bool = false
-    public var selectedMeetingForFolder: Meeting? = nil
     
     // In-memory fallback meetings list when operating without persistent context
     private var inMemoryMeetings: [Meeting] = []
@@ -88,10 +85,6 @@ public final class HomeViewModel {
             let summaryMatch = meeting.summary?.executiveSummary.lowercased().contains(query) ?? false
             return titleMatch || summaryMatch
         }
-    }
-    
-    public var upcomingMeeting: Meeting? {
-        featuredUpcomingMeeting ?? upcomingMeetings.first
     }
     
     public var isEmptyState: Bool {
@@ -281,12 +274,10 @@ public final class HomeViewModel {
         pendingMeetingToDelete = nil
         isShowingDeleteConfirmationAlert = false
         Task { @MainActor in
-            do { try await deleteMeeting(meeting) }
-            catch { deletionErrorMessage = error.localizedDescription }
+            try? await deleteMeeting(meeting)
         }
     }
-    
-    
+
     public func deleteMeeting(id: UUID) async throws {
         if let meeting = meetings.first(where: { $0.id == id }) {
             try await deleteMeeting(meeting)
@@ -356,10 +347,7 @@ public final class HomeViewModel {
             meeting.tags.contains { $0.name.localizedCaseInsensitiveCompare(tagName) == .orderedSame }
         }
     }
-    
-    
-    
-    
+
     public func transitionStatus(for meeting: Meeting, to nextStatus: MeetingStatus) {
         meeting.status = nextStatus
         modelContext?.saveUserEdit("home.transitionStatus")

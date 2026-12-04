@@ -385,19 +385,10 @@ public final class SettingsViewModel {
     }
     
     // MARK: - Compatibility Properties & Methods for E2E Tests
-    private var _persistentRecordingsBytes: Int64 = 0
-    private var _userProfile: UserProfile? = nil
+    public var userProfile: UserProfile? = nil
     
     public var audioBitrate: Int {
         audioBitrateKbps * 1000
-    }
-    
-    public var isDarkModeActive: Bool {
-        themeMode == .dark
-    }
-    
-    public var temporaryCacheBytes: Int64 {
-        temporaryCacheSizeBytes
     }
     
     public var formattedStorageUsage: String {
@@ -406,47 +397,23 @@ public final class SettingsViewModel {
         }
         return formattedCacheSize
     }
-    
-    
-    public var persistentRecordingsBytes: Int64 {
-        get { _persistentRecordingsBytes }
-        set { _persistentRecordingsBytes = newValue }
-    }
-    
-    
-    public var resolvedColorScheme: ColorSchemePreference? {
-        preferredColorScheme
-    }
-    
-    public var themeBackgroundColorHex: String {
-        switch themeMode {
-        case .dark: return "#1E2E28"
-        case .light: return "#FFFFFF"
-        case .system: return "#FFFFFF"
-        }
-    }
-    
-    public var userProfile: UserProfile? {
-        get { _userProfile }
-        set { _userProfile = newValue }
-    }
 
     private func loadUserProfile() {
         guard let data = userDefaults.data(forKey: PersistenceKeys.userProfile),
               var profile = try? JSONDecoder().decode(UserProfile.self, from: data) else {
-            _userProfile = .defaultProfile
+            userProfile = .defaultProfile
             return
         }
         if ["MeetMind User", "Manent User"].contains(profile.name) {
             profile.name = UserProfile.defaultLocalName
             saveUserProfile(profile)
         } else {
-            _userProfile = profile
+            userProfile = profile
         }
     }
 
     public func saveUserProfile(_ profile: UserProfile) {
-        _userProfile = profile
+        userProfile = profile
         if let data = try? JSONEncoder().encode(profile) {
             userDefaults.set(data, forKey: PersistenceKeys.userProfile)
         }

@@ -162,7 +162,6 @@ public final class ProcessingPipelineViewModel {
     public var isCancelled: Bool { pipelineStatus == .cancelled }
     public var hasFailedStage: Bool { stages.contains { $0.state == .failed } }
     public var hasError: Bool { pipelineStatus == .failed || errorMessage != nil || hasFailedStage }
-    public var progressPercentage: Double { overallProgress * 100.0 }
     
     public var estimatedRemainingTimeText: String {
         let remaining = max(0.0, 1.0 - overallProgress)

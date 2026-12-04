@@ -25,28 +25,6 @@ extension MeetingDetailViewModel {
         return "MEETING MINUTES\nTITLE: \(meeting.title)\n\n\(generateCopyableSummaryText())"
     }
     
-    public func exportMeeting(as format: ExportFormat) throws -> Data {
-        switch format {
-        case .pdf:
-            return try exportPDF()
-        case .markdownText:
-            return Data(exportMarkdown().utf8)
-        case .plainText:
-            return Data(exportPlainText().utf8)
-        }
-    }
-    
-    public func exportMeeting(as format: ExportFormat) throws -> String {
-        switch format {
-        case .pdf:
-            throw ExportError.pdfGenerationFailed("PDF export returns Data, not String")
-        case .markdownText:
-            return exportMarkdown()
-        case .plainText:
-            return exportPlainText()
-        }
-    }
-    
     public func openAskAISheet() {
         isShowingAskAISheet = true
     }

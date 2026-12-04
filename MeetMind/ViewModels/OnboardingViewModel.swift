@@ -54,16 +54,7 @@ public final class OnboardingViewModel {
     
     // MARK: - Voice Baseline Recording State
     public var isRecordingVoiceBaseline: Bool = false
-    public var voiceBaselineDuration: TimeInterval = 0.0
     public var hasVoiceBaseline: Bool = false
-    
-    // MARK: - Sign In & Verification State
-    public var enteredEmail: String = ""
-    public var verificationDigits: [String] = Array(repeating: "", count: 6)
-    public var isResendCodeConfirmationShown: Bool = false
-    
-    
-    
 
     public func continueLocally() {
         name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(100))
@@ -72,8 +63,7 @@ public final class OnboardingViewModel {
         role = ""
         currentStage = .permissionsPrimer
     }
-    
-    
+
     // MARK: - Permissions Primer State
     public var shouldShowSettingsAlert: Bool = false
     public var lastDeniedPermission: PermissionType? = nil
@@ -162,7 +152,6 @@ public final class OnboardingViewModel {
     // MARK: - Voice Baseline Actions
     public func startVoiceBaselineRecording() {
         isRecordingVoiceBaseline = true
-        voiceBaselineDuration = 0.0
     }
     
     public func stopVoiceBaselineRecording(sampleURL: URL? = nil) {

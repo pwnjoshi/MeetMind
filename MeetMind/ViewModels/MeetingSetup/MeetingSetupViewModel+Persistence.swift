@@ -45,10 +45,6 @@ extension MeetingSetupViewModel {
         return meeting
     }
     
-    public func createScheduledMeeting() throws -> Meeting {
-        try saveScheduledMeeting()
-    }
-    
     public func quickStartMeeting() -> Meeting {
         let quickTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? "Quick Meeting - \(Date().formatted(date: .abbreviated, time: .shortened))"
@@ -77,16 +73,13 @@ extension MeetingSetupViewModel {
         dismissSheet()
         return meeting
     }
-    
-    
-    
+
     // MARK: - Audio Import
     public func isExtensionSupported(_ ext: String) -> Bool {
         let clean = ext.trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
         return ["m4a", "mp3", "wav"].contains(clean)
     }
-    
-    
+
     public func setSimulatedAudioDuration(_ duration: TimeInterval) {
         self.simulatedAudioDuration = duration
     }
@@ -117,8 +110,7 @@ extension MeetingSetupViewModel {
             importErrorMessage = "Selected audio file is corrupt or unreadable."
             throw AudioImportError.corruptedFile
         }
-        
-        
+
         if let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
            let fileSize = attrs[.size] as? UInt64, fileSize == 0 {
             hasImportError = true
@@ -239,8 +231,7 @@ extension MeetingSetupViewModel {
             importErrorMessage = "The audio file duration is invalid or zero."
             throw AudioImportError.invalidDuration
         }
-        
-        
+
         let meeting = try importAudioFile(from: url)
         
         if let transcriptionService = transcriptionService {

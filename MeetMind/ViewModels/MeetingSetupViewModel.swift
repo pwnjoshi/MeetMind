@@ -53,8 +53,6 @@ public final class MeetingSetupViewModel {
     public var selectedTags: [Tag] = []
     public var defaultAudioQuality: AudioQuality = .standard
     
-    public var isImportingAudio: Bool = false
-    public var importProgress: Double = 0.0
     public var hasImportError: Bool = false
     public var importErrorMessage: String? = nil
     public var errorMessage: String? = nil
@@ -81,10 +79,6 @@ public final class MeetingSetupViewModel {
     
     public var dateValidationError: String? {
         areDatesValid ? nil : "End time must be after start time."
-    }
-    
-    public var validationErrorMessage: String? {
-        areDatesValid ? nil : "End time must be after start time"
     }
     
     public var hasPastDateWarning: Bool {

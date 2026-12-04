@@ -81,22 +81,6 @@ extension MeetingSetupViewModel {
         return source.actionItems.filter { !$0.isCompleted }
     }
 
-    /// Footnote under the Carry Over toggle.
-    public var carryOverFootnote: String {
-        let open = openActionsToCarry
-        guard !open.isEmpty else { return "There are no unfinished actions to carry over." }
-        let noun = open.count == 1 ? "action" : "actions"
-        let detail = open.prefix(2).map(Self.describeAction).joined(separator: "; ")
-        return "\(open.count) unfinished \(noun) will show under Open From Last Time: \(detail)."
-    }
-
-    private static func describeAction(_ item: ActionItem) -> String {
-        var extras: [String] = []
-        if let name = item.assignee?.name, !name.isEmpty { extras.append(name) }
-        if let due = item.dueDate { extras.append("due " + due.formatted(.dateTime.day().month(.abbreviated))) }
-        return extras.isEmpty ? item.title : "\(item.title) (\(extras.joined(separator: ", ")))"
-    }
-
     /// The agenda exactly as the person wrote it. Open actions of a followed-up meeting are shown
     /// separately ("Open From Last Time") and are never written into the agenda text.
     func effectiveAgendaForSave() -> String {

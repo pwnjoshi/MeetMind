@@ -47,9 +47,7 @@ public enum MeetingTemplateType: String, CaseIterable, Sendable {
     case clientSales = "clientSales"
     case brainstorm = "brainstorm"
     case general = "general"
-    
-    public static let teamStandup: MeetingTemplateType = .standup
-    
+
     public var name: String {
         switch self {
         case .standup: return "Team Standup"

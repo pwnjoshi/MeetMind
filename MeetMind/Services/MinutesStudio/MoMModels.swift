@@ -379,5 +379,3 @@ enum MoMTopicResolver {
         return topics
     }
 }
-
-// MARK: - Share outcome routing

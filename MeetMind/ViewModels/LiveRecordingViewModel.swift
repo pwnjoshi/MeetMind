@@ -12,11 +12,6 @@ public final class LiveRecordingViewModel {
     public var recordingState: RecordingState = .idle
     public var elapsedDuration: TimeInterval = 0.0
     
-    public var elapsedTime: TimeInterval {
-        get { elapsedDuration }
-        set { elapsedDuration = newValue }
-    }
-    
     public var isRecording: Bool { recordingState == .recording }
     public var isPaused: Bool { recordingState == .paused }
     
@@ -26,16 +21,8 @@ public final class LiveRecordingViewModel {
     public var audioRouteBadgeTitle: String = "Built-In Mic"
     
     public var waveformLevels: [Float] = Array(repeating: 0.05, count: 32)
-    public var audioPowerLevels: [Float] {
-        get { waveformLevels }
-        set { waveformLevels = newValue }
-    }
     
     public var interimTranscriptText: String = ""
-    public var interimTranscript: String {
-        get { interimTranscriptText }
-        set { interimTranscriptText = newValue }
-    }
     public var hasInterimText: Bool { !interimTranscriptText.isEmpty }
     
     public var finalTranscriptSegments: [LiveTranscriptSegmentItem] = []
@@ -78,10 +65,6 @@ public final class LiveRecordingViewModel {
     
     public var whiteboardPhotos: [URL] = []
     public var capturedPhotos: [PhotoAttachmentItem] = []
-    public var photoAttachments: [PhotoAttachmentItem] {
-        get { capturedPhotos }
-        set { capturedPhotos = newValue }
-    }
     public var photosCount: Int { capturedPhotos.count }
 
     /// Notes and photos captured in this recording only, in capture order.
@@ -90,17 +73,10 @@ public final class LiveRecordingViewModel {
     public var liveCaptureFeed: [LiveCaptureItem] { Array(sessionCaptures.reversed()) }
     
     public var isShowingDiscardAlert: Bool = false
-    public var showDiscardConfirmationAlert: Bool {
-        get { isShowingDiscardAlert }
-        set { isShowingDiscardAlert = newValue }
-    }
     public var didCompleteDismissal: Bool = false
     
     public var isShowingShortRecordingAlert: Bool = false
     public var shortRecordingPrompt: String = ""
-    public var shouldPromptForShortRecordingDiscard: Bool {
-        elapsedDuration < 3.0
-    }
     
     public var wasInterruptedBySystem: Bool = false
     public var isInterrupted: Bool = false

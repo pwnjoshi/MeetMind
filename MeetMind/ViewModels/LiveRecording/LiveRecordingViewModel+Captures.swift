@@ -32,8 +32,7 @@ extension LiveRecordingViewModel {
         noteCaptureTimestamp = elapsedDuration
         saveNote(text: text)
     }
-    
-    
+
     public func addBookmark() {
         if bookmarks.count >= 100 {
             isBookmarkLimitReached = true
@@ -54,8 +53,7 @@ extension LiveRecordingViewModel {
             modelContext?.saveUserEdit("recording.addBookmark")
         }
     }
-    
-    
+
     public func resetBookmarkHighlight() {
         isBookmarkButtonHighlighted = false
     }
@@ -65,17 +63,6 @@ extension LiveRecordingViewModel {
         if !availableSpeakers.contains(where: { $0.name == name }) {
             availableSpeakers.append(SpeakerItem(name: name))
         }
-    }
-    
-    public func switchActiveSpeaker(to speaker: Speaker) {
-        activeSpeaker = speaker
-        if !availableSpeakers.contains(where: { $0.name == speaker.name }) {
-            availableSpeakers.append(SpeakerItem(name: speaker.name, colorHex: speaker.avatarColorHex))
-        }
-    }
-    
-    public func switchActiveSpeaker(to name: String) {
-        switchSpeaker(to: name)
     }
     
     public func clearActiveSpeaker() {
@@ -155,7 +142,6 @@ extension LiveRecordingViewModel {
         }
     }
 
-    
     public func handleCameraPermissionDenied() {
         isShowingCameraPermissionAlert = true
         cameraAlertMessage = "Camera access is required to capture whiteboards."
