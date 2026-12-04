@@ -19,6 +19,10 @@ struct MeetingPeopleScreen: View {
     /// so value-based links of another type cannot be pushed onto it.
     @State private var openPerson: Speaker?
     @State private var showsAddPeople = false
+    /// A reply the person chose to check, pushed to the line picker.
+    @State private var openReply: MeetingVoiceChecks.AnsweredByOther?
+    /// Replies dismissed with "Not Now" while this screen is open (they are also remembered).
+    @State private var dismissedReplies = Set<String>()
 
     private var directory: MeetingPeopleDirectory {
         MeetingPeopleDirectory(meeting: meeting, record: store.record(for: meeting.id))
@@ -26,12 +30,13 @@ struct MeetingPeopleScreen: View {
 
     var body: some View {
         let directory = self.directory
-        let shared = MeetingVoiceChecks.sharedNames(in: meeting, record: store.record(for: meeting.id))
+        let replies = MeetingVoiceChecks.answeredByOther(in: meeting)
+            .filter { !dismissedReplies.contains($0.id) && !MeetingReplyDismissals.isDismissed($0.id, meetingID: meeting.id) }
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 header
-                ForEach(shared, id: \.personID) { item in
-                    sharedNameBanner(item)
+                ForEach(replies) { reply in
+                    replyBanner(reply)
                 }
                 if !directory.unknownVoices.isEmpty {
                     unnamedBanner(count: directory.unknownVoices.count, first: directory.unknownVoices[0])
@@ -83,6 +88,12 @@ struct MeetingPeopleScreen: View {
         .navigationDestination(item: $openPerson) { person in
             MeetingPersonScreen(meeting: meeting, person: person)
         }
+        .navigationDestination(item: $openReply) { reply in
+            MeetingVoiceSplitScreen(meeting: meeting, row: replyRow(reply), suggestedName: reply.addressedName,
+                                    initiallyTicked: reply.segmentIDs) {
+                openReply = nil
+            }
+        }
         .sheet(item: $openVoice) { row in
             MeetingVoiceSheet(meeting: meeting, row: row)
         }
@@ -131,34 +142,52 @@ struct MeetingPeopleScreen: View {
         .buttonStyle(.plain)
     }
 
-    /// "Garima has 2 voices": one person rarely speaks in two voices, so one of them is probably someone else.
-    private func sharedNameBanner(_ item: MeetingVoiceChecks.SharedName) -> some View {
-        Button { openVoice = item.suspect } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "person.2.badge.gearshape")
+    /// "Iris was asked, Omar answered": the reply to someone addressed by name is credited to someone else.
+    private func replyBanner(_ reply: MeetingVoiceChecks.AnsweredByOther) -> some View {
+        let asked = reply.addressedName
+        let answered = MeetingRecordFormatting.firstName(reply.answeredByName)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "person.2.wave.2")
                     .font(.title3)
                     .foregroundStyle(.orange)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(MeetingRecordFormatting.firstName(item.name)) has \(item.voiceCount) voices")
+                    Text("\(asked) was asked, \(answered) answered")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text("If one of them is someone else, listen to it and give it the right name.")
+                    Text("Were some of \(answered)\u{2019}s lines \(asked)\u{2019}s? Listen and move the ones that are.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Spacer(minLength: 4)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            HStack(spacing: 8) {
+                Button("Check Lines") { openReply = reply }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orange)
+                Button("Not Now") {
+                    dismissedReplies.insert(reply.id)
+                    MeetingReplyDismissals.dismiss(reply.id, meetingID: meeting.id)
+                }
+                .buttonStyle(.bordered)
+            }
+            .controlSize(.small)
+            .padding(.leading, 36)
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens the voice with fewer lines")
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .accessibilityElement(children: .contain)
+    }
+
+    /// The reply as a voice row for the line picker: the answering person's lines, starting with the reply.
+    private func replyRow(_ reply: MeetingVoiceChecks.AnsweredByOther) -> MeetingVoiceRow {
+        let own = meeting.orderedTranscriptSegments.filter { $0.speaker?.id == reply.answeredByID }
+        let start = own.firstIndex { $0.id == reply.segmentIDs.first } ?? 0
+        let lines = Array(own[start...].prefix(MeetingVoiceChecks.maxReplyLines * 2))
+        return MeetingVoiceRow(id: "reply-" + reply.id, label: reply.answeredByName, sampleText: lines.first?.text ?? "",
+                               startTime: lines.first?.startTime ?? 0, segmentIDs: lines.map(\.id),
+                               assignedPersonID: reply.answeredByID)
     }
 
     @ViewBuilder

@@ -328,6 +328,7 @@ public final class DeletionCoordinator {
                 attempt("Vidur history \(meetingID)") { try vidur.remove(meetingID: meetingID) }
                 attempt("minutes review state \(meetingID)") { try reviewStates.remove(meetingID: meetingID) }
         attempt("minutes of meeting \(meetingID)") { try momSidecars.remove(meetingID: meetingID) }
+                MeetingReplyDismissals.remove(meetingID: meetingID, defaults: defaults)
                 attempt("voice matches \(meetingID)") { try voiceProfiles.removeMeeting(meetingID) }
                 do { try await jobs.remove(meetingID: meetingID) }
                 catch { failures.append(DeletionFailure(artifact: "analysis job \(meetingID)", reason: error.localizedDescription)) }
@@ -376,6 +377,7 @@ public final class DeletionCoordinator {
         attempt("voice profiles") { try voiceProfiles.eraseAll() }
         attempt("signature") { try SignatureStore.shared.eraseAll() }
         OrganizationProfileStore().eraseAll(defaults: defaults)
+            MeetingReplyDismissals.eraseAll(defaults: defaults)
             do { try await jobs.eraseAll() }
             catch { failures.append(DeletionFailure(artifact: "analysis jobs", reason: error.localizedDescription)) }
             for key in UserContentInventory.privateDefaultsKeys where key != VidurModel.preferenceKey {

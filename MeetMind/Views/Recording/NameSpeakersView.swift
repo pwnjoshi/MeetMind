@@ -38,6 +38,8 @@ struct NameSpeakersView: View {
     @State private var renameRow: MeetingVoiceRow?
     @State private var renameText = ""
     @State private var errorMessage: String?
+    /// A voice about to get a name another voice in this meeting already has, waiting for "Same person?".
+    @State private var pendingSameName: SameNameRequest?
     /// Voices the user named or confirmed here. Only these teach the voice profiles.
     @State private var confirmedLabels = Set<String>()
     /// "Remember Voices?" (Figma M1), asked once, the first time someone names voices.
@@ -107,6 +109,20 @@ struct NameSpeakersView: View {
                     renameRow = nil
                 }
             }
+            .alert(sameNameTitle, isPresented: Binding(
+                get: { pendingSameName != nil }, set: { if !$0 { pendingSameName = nil } }
+            ), presenting: pendingSameName) { request in
+                Button("Same Person") { assign(request.row, to: request.person) }
+                Button("Someone Else\u{2026}") {
+                    renameText = ""
+                    renameRow = request.row
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { request in
+                Text("Another voice in this meeting is already named \(request.person.name). Choose Same Person only "
+                     + "if both voices are \(MeetingRecordFormatting.firstName(request.person.name)); otherwise give "
+                     + "this voice its own name, so each person\u{2019}s lines stay theirs.")
+            }
             .recordErrorAlert("Could Not Update People", message: $errorMessage)
             .sheet(isPresented: $showsRememberPrompt, onDismiss: { dismiss() }) {
                 RememberVoicesSheet(count: confirmedLabels.count) { remember in
@@ -165,6 +181,12 @@ struct NameSpeakersView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            if let shared = sharedName(row) {
+                Label("\(MeetingRecordFormatting.firstName(shared)) also has another voice here. If this is someone "
+                      + "else, give it their name from the menu.", systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
             chips(for: row)
         }
         .padding(.horizontal, 14)
@@ -192,12 +214,7 @@ struct NameSpeakersView: View {
                         .accessibilityHint("Sounds like \(likely.displayName). Tap to confirm.")
                     }
                     ForEach(people, id: \.id) { person in
-                        chip(person.name, systemImage: nil) {
-                            run {
-                                try MeetingPeopleEditor.assign(row, to: person, meeting: meeting, context: context, store: store)
-                                confirmedLabels.insert(row.label)
-                            }
-                        }
+                        chip(person.name, systemImage: nil) { requestAssign(row, to: person) }
                     }
                     ForEach(suggestions) { suggestion in
                         chip(suggestion.name, systemImage: "sparkles") {
@@ -235,12 +252,7 @@ struct NameSpeakersView: View {
         let title = assigned?.displayName ?? likely.map { "\($0.displayName) (likely)" } ?? "Choose name"
         return Menu {
             ForEach(meeting.namedAttendees.filter { $0.id != row.assignedPersonID }, id: \.id) { person in
-                Button(person.name) {
-                    run {
-                        try MeetingPeopleEditor.assign(row, to: person, meeting: meeting, context: context, store: store)
-                        confirmedLabels.insert(row.label)
-                    }
-                }
+                Button(person.name) { requestAssign(row, to: person) }
             }
             if row.assignedPersonID != nil {
                 Button("Keep as Unknown") {
@@ -277,6 +289,42 @@ struct NameSpeakersView: View {
         }
         .accessibilityLabel("Name \(row.label)")
         .accessibilityValue(assigned?.displayName ?? likely.map { "Likely \($0.displayName)" } ?? "Not named")
+    }
+
+    // MARK: Same name on two voices
+
+    struct SameNameRequest {
+        let row: MeetingVoiceRow
+        let person: Speaker
+    }
+
+    private var sameNameTitle: String {
+        pendingSameName.map { "\(MeetingRecordFormatting.firstName($0.person.name)) Already Has a Voice" } ?? ""
+    }
+
+    /// Asks "Same person?" before a second voice in this meeting gets a name another voice already has: two people
+    /// heard apart are rarely one person, and a wrong match folds one person's lines into another's.
+    private func requestAssign(_ row: MeetingVoiceRow, to person: Speaker) {
+        if voices.contains(where: { $0.id != row.id && $0.assignedPersonID == person.id }) {
+            pendingSameName = SameNameRequest(row: row, person: person)
+        } else {
+            assign(row, to: person)
+        }
+    }
+
+    private func assign(_ row: MeetingVoiceRow, to person: Speaker) {
+        run {
+            try MeetingPeopleEditor.assign(row, to: person, meeting: meeting, context: context, store: store)
+            confirmedLabels.insert(row.label)
+        }
+    }
+
+    /// The person's name when another voice in this meeting carries it too (for example two voices voice memory
+    /// matched to the same person).
+    private func sharedName(_ row: MeetingVoiceRow) -> String? {
+        guard let personID = row.assignedPersonID,
+              voices.contains(where: { $0.id != row.id && $0.assignedPersonID == personID }) else { return nil }
+        return meeting.namedAttendees.first { $0.id == personID }?.name
     }
 
     private func voiceMatch(_ row: MeetingVoiceRow) -> VoiceMatch? {

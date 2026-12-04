@@ -111,13 +111,9 @@ struct MeetingVoiceSheet: View {
         }
     }
 
-    /// Who was addressed by name right before this voice spoke. Offered only for a voice with no name, or for one
-    /// that shares its name with another voice in this meeting, where a wrong name is likely.
+    /// Who was addressed by name right before this voice spoke, offered for a voice nobody has named yet.
     private var suggestion: String? {
-        let doubtful = row.assignedPersonID == nil
-            || MeetingVoiceChecks.sharedNames(in: meeting, record: store.record(for: meeting.id))
-                .contains { $0.personID == row.assignedPersonID }
-        return doubtful ? MeetingVoiceChecks.suggestedName(for: row, in: meeting) : nil
+        row.assignedPersonID == nil ? MeetingVoiceChecks.suggestedName(for: row, in: meeting) : nil
     }
 
     @ViewBuilder
@@ -392,13 +388,28 @@ struct MeetingVoiceMergeScreen: View {
 struct MeetingVoiceSplitScreen: View {
     let meeting: Meeting
     let row: MeetingVoiceRow
+    /// A person to offer as the owner of the ticked lines even if they are not in the meeting yet (the name the
+    /// meeting addressed). Choosing it adds them, reusing someone with that name from other meetings.
+    var suggestedName: String? = nil
+    /// Lines ticked when the screen opens.
+    var initiallyTicked: [UUID] = []
     let onDone: () -> Void
     @Environment(\.modelContext) private var context
     @State private var store = MeetingRecordStore.shared
     @State private var player = VoiceSamplePlayer()
     @State private var ticked = Set<UUID>()
     @State private var owner: Speaker?
+    /// True when the ticked lines go to `suggestedName`, who is added to the meeting on Move.
+    @State private var ownerIsSuggested = false
     @State private var errorMessage: String?
+
+    /// The attendee already called `suggestedName`, if any.
+    private var suggestedAttendee: Speaker? {
+        guard let suggestedName else { return nil }
+        return meeting.namedAttendees.first {
+            MeetingRecordFormatting.firstName($0.name).lowercased() == suggestedName.lowercased()
+        }
+    }
 
     /// Every line of the voice, as playable clips.
     private var lines: [MeetingVoiceSample] {
@@ -411,7 +422,9 @@ struct MeetingVoiceSplitScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Tick the lines said by a second person. Use this when two people were heard as one voice.")
+                Text(suggestedName.map { "The ticked lines followed a question to \($0). Listen, untick any that are not "
+                                          + "theirs, and move the rest." }
+                     ?? "Tick the lines said by a second person. Use this when two people were heard as one voice.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 16)
@@ -442,12 +455,21 @@ struct MeetingVoiceSplitScreen: View {
                         Text("Ticked lines belong to").font(.body)
                         Spacer(minLength: 8)
                         Menu {
+                            if let suggestedName, suggestedAttendee == nil {
+                                Button("\(suggestedName) (new)", systemImage: "person.badge.plus") {
+                                    owner = nil
+                                    ownerIsSuggested = true
+                                }
+                            }
                             ForEach(meeting.namedAttendees.filter { $0.id != row.assignedPersonID }, id: \.id) { person in
-                                Button(person.name) { owner = person }
+                                Button(person.name) {
+                                    owner = person
+                                    ownerIsSuggested = false
+                                }
                             }
                         } label: {
                             HStack(spacing: 4) {
-                                Text(owner?.name ?? "Choose")
+                                Text(owner?.name ?? (ownerIsSuggested ? suggestedName : nil) ?? "Choose")
                                 Image(systemName: "chevron.up.chevron.down").font(.footnote)
                             }
                             .foregroundStyle(.secondary)
@@ -462,14 +484,20 @@ struct MeetingVoiceSplitScreen: View {
             .padding(.bottom, 24)
         }
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-        .navigationTitle("Split \(row.label)")
+        .navigationTitle(suggestedName.map { "Lines for \($0)" } ?? "Split \(row.label)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                PrepConfirmButton(isEnabled: !ticked.isEmpty && owner != nil) { split() }
+                PrepConfirmButton(isEnabled: !ticked.isEmpty && (owner != nil || ownerIsSuggested)) { split() }
             }
         }
         .recordErrorAlert("Could Not Split", message: $errorMessage)
+        .onAppear {
+            if ticked.isEmpty { ticked = Set(initiallyTicked) }
+            if owner == nil, !ownerIsSuggested, suggestedName != nil {
+                if let existing = suggestedAttendee { owner = existing } else { ownerIsSuggested = true }
+            }
+        }
         .onDisappear { player.stop() }
     }
 
@@ -478,9 +506,18 @@ struct MeetingVoiceSplitScreen: View {
     }
 
     private func split() {
-        guard let owner else { return }
         do {
-            try MeetingPeopleEditor.split(Array(ticked), of: row, to: owner, meeting: meeting,
+            let person: Speaker
+            if let owner {
+                person = owner
+            } else if ownerIsSuggested, let suggestedName {
+                // Adds them to the meeting, reusing a person of that name from other meetings.
+                person = try MeetingPeopleEditor.addNewAttendee(name: suggestedName, email: nil, role: nil,
+                                                                meeting: meeting, context: context)
+            } else {
+                return
+            }
+            try MeetingPeopleEditor.split(Array(ticked), of: row, to: person, meeting: meeting,
                                           context: context, store: store)
             onDone()
         } catch {
