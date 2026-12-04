@@ -366,22 +366,19 @@ public final class LiveRecordingViewModel {
         elapsedDuration += seconds
     }
 
-    public func simulateAudioPowerUpdate(power: Float) {
+    /// Pushes the newest meter reading onto the waveform, clamped to 0...1; ignored unless recording.
+    public func updateWaveformLevels(with level: Float) {
         guard recordingState == .recording else { return }
-        let clamped: Float
-        if !power.isFinite {
-            clamped = 0.0
-        } else {
-            clamped = max(0.0, min(1.0, power))
-        }
+        let clamped: Float = level.isFinite ? max(0.0, min(1.0, level)) : 0.0
         if !waveformLevels.isEmpty { waveformLevels.removeLast() }
         waveformLevels.insert(clamped, at: 0)
     }
 
-    public func updateWaveformLevels(with level: Float) {
-        simulateAudioPowerUpdate(power: level)
+    /// Test hook that feeds one meter reading, as the audio meter stream would.
+    public func simulateAudioPowerUpdate(power: Float) {
+        updateWaveformLevels(with: power)
     }
-    
+
     public func simulateSilenceDecay() {
         waveformLevels = waveformLevels.map { max(0.02, $0 * 0.7) }
     }
