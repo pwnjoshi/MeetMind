@@ -46,7 +46,7 @@ mindmap
       Live captions
         SpeechAnalyzer iOS 26
         SFSpeechRecognizer fallback
-        LiveCaptionLanguageHub en-IN + hi-IN
+        CaptionLanguageHub en-IN + hi-IN
         LanguageArbiter per phrase
         LiveCaptionStitcher
       Notes bookmarks photos
@@ -262,7 +262,7 @@ flowchart LR
   BUF --> ROUTER[CaptionAudioRouter]
   ROUTER --> EN[en-IN recognizer]
   ROUTER --> HI[hi-IN recognizer]
-  EN --> HUB[LiveCaptionLanguageHub]
+  EN --> HUB[CaptionLanguageHub]
   HI --> HUB
   HUB --> ARB[LiveCaptionLanguageArbiter<br/>picks language per phrase]
   ARB --> ST[LiveCaptionStitcher] --> FEED[LiveTranscriptFeedView]
@@ -642,7 +642,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 
 - **MeetingAttendance.swift** (143 lines) · types: `MeetingAttendance`, `MeetingAttendanceBook`, `MeetingAttendanceError`
   functions: `status`, `set`, `summary`
-- **MeetingPeopleEditor+Fixes.swift** (240 lines) · types: `MeetingPersonOwnership`
+- **MeetingPeopleEditor+Corrections.swift** (240 lines) · types: `MeetingPersonOwnership`
   functions: `segments`, `talkTime`, `voiceRow`, `ownership`, `assignmentEffects`, `split`, `removeVoice`, `redactLines`, `reassignWork`, `renameInThisMeeting`, `setReceivesMinutes`, `logChange`
 - **MeetingVoiceChecks.swift** (168 lines) · types: `MeetingVoiceChecks`, `AnsweredByOther`, `Line`, `MeetingReplyDismissals`
   functions: `answeredByOther`, `mentions`, `addressedName`, `vocative`, `suggestedName`, `firstName`, `key`, `isDismissed`, `dismiss`, `restore`, `remove`, `eraseAll`
@@ -720,12 +720,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 
 ### `MeetMind/Services/Transcription/` — 8 files, 123 functions
 
+- **CaptionLanguageHub.swift** (545 lines) · types: `CaptionLanguageHub`, `Phrase`, `Unit`, `PendingDecision`, `CaptionChannelSink`
+  functions: `sink`, `receiveFinal`, `receiveOpen`, `channelEnded`, `finish`, `notice`, `noteLatest`, `trimToFrontier`, `scheduleTick`, `tick`, `drain`, `nextUnit`, `lockDecision`, `isReady`, `firstArrival`, `candidates`, `mixedClause`, `restoreLoanwords`, `emit`, `publishOpen`, `currentOpenCandidates`, `currentPhrase`, `rangesOverlap`, `clearPublishedOpen`, `logMetrics`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `end`, `deliver`
 - **LiveCaptionEngines.swift** (725 lines) · types: `CaptionAudioSource`, `CaptionAudioRouter`, `CaptionResultSink`, `CaptionAssembler`, `CaptionAudioConverter`, `SFSpeechCaptionEngine`, `Slot`, `RingEntry`, `ModernCaptionChoice`, `Kind`, `ModernCaptionResolver`, `SpeechAnalyzerCaptionEngine`
   functions: `attach`, `release`, `detach`, `send`, `finish`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `notice`, `convert`, `run`, `setClock`, `feed`, `makeSlotLocked`, `receive`, `promoteLocked`, `commitLastOpen`, `apply`, `isBenign`, `endAllAudio`, `discardRemainingSlots`, `resolve`, `installState`, `installAssets`, `deliver`, `confidence`
 - **LiveCaptionLanguageArbiter.swift** (231 lines) · types: `CaptionSpeechLanguage`, `LiveCaptionLanguageArbiter`, `Configuration`, `Evidence`, `Decision`
   functions: `reset`, `decide`, `preview`, `resolve`, `evidence`, `tokens`, `averageConfidence`, `englishProbability`
-- **LiveCaptionLanguageHub.swift** (545 lines) · types: `CaptionLanguageHub`, `Phrase`, `Unit`, `PendingDecision`, `CaptionChannelSink`
-  functions: `sink`, `receiveFinal`, `receiveOpen`, `channelEnded`, `finish`, `notice`, `noteLatest`, `trimToFrontier`, `scheduleTick`, `tick`, `drain`, `nextUnit`, `lockDecision`, `isReady`, `firstArrival`, `candidates`, `mixedClause`, `restoreLoanwords`, `emit`, `publishOpen`, `currentOpenCandidates`, `currentPhrase`, `rangesOverlap`, `clearPublishedOpen`, `logMetrics`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `end`, `deliver`
 - **LiveCaptionLexicon.swift** (144 lines) · types: `LiveCaptionLexicon`
   functions: `wordSet`, `isDevanagari`, `containsDevanagari`, `containsLatinLetter`, `isTransliteratedEnglish`, `englishSkeleton`, `devanagariSkeleton`
 - **LiveCaptionPlanning.swift** (161 lines) · types: `LiveCaptionLanguage`, `LiveCaptionLocalePlan`, `LiveCaptionDualPlan`, `LiveCaptionLocalePlanner`, `LiveCaptionNotice`, `LiveCaptionContext`
@@ -837,7 +837,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `display`, `addPerson`
 - **ActionsListSectionView.swift** (113 lines) · types: `ActionsListSectionView`, `ActionsListRow`
   functions: `dueLabel`
-- **ActionsV5Components.swift** (158 lines) · types: `ActionTimeBucket`, `ActionWeekSummary`, `ActionsWeekSummaryCard`, `ProfileToolbarButton`
+- **ActionsWeekSummary.swift** (158 lines) · types: `ActionTimeBucket`, `ActionWeekSummary`, `ActionsWeekSummaryCard`, `ProfileToolbarButton`
   functions: `make`, `add`
 
 ### `MeetMind/Views/Detail/` — 3 files, 37 functions
@@ -967,10 +967,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 
 ### `MeetMind/Views/Home/` — 3 files, 17 functions
 
+- **HomeCards.swift** (463 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
+  functions: `body`, `filtered`, `row`, `detail`
 - **HomeDashboardView.swift** (333 lines) · types: `HomeDashboardView`
   functions: `startQuickMeeting`, `thisWeekMeetings`, `openMeeting`, `recentLine`, `recentSubtitle`, `recentStatusColor`, `seriesSubtitle`
-- **HomeRedesignComponents.swift** (463 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`, `AllMeetingsView`, `Scope`
-  functions: `body`, `filtered`, `row`, `detail`
 - **RecentMeetingPresenter.swift** (108 lines) · types: `RecentMeetingTone`, `RecentMeetingLine`, `RecentMeetingPresenter`, `StatusPart`
   functions: `title`, `line`, `durationText`, `statusPart`, `processingPart`, `completedPart`
 
@@ -1007,9 +1007,9 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 
 ### `MeetMind/Views/Onboarding/Components/` — 5 files, 0 functions
 
-- **CarouselCardView.swift** (306 lines) · types: `OnboardingPalette`, `OnboardingMotion`, `OnboardingIllustrationCanvas`, `Backdrop`, `RecordingWaveformIllustration`, `MinutesDocumentIllustration`, `Phase`, `VidurConversationIllustration`
 - **CarouselIndicatorView.swift** (27 lines) · types: `CarouselIndicatorView`
 - **ColorPresetChip.swift** (36 lines) · types: `ColorPresetChip`
+- **OnboardingIllustrations.swift** (306 lines) · types: `OnboardingPalette`, `OnboardingMotion`, `OnboardingIllustrationCanvas`, `Backdrop`, `RecordingWaveformIllustration`, `MinutesDocumentIllustration`, `Phase`, `VidurConversationIllustration`
 - **PermissionRowView.swift** (93 lines) · types: `PermissionRowView`
 - **PrivacyGuaranteeCard.swift** (29 lines) · types: `PrivacyGuaranteeCard`
 

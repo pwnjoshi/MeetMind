@@ -3,7 +3,7 @@ import SwiftData
 @testable import MeetMind
 
 @MainActor
-final class SettingsV5Tests: XCTestCase {
+final class ProfileFormattingTests: XCTestCase {
     func testOrganizationDetailsRoundTripAndErase() throws {
         let suite = "org-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
