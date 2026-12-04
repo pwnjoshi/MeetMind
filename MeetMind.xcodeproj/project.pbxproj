@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C0C82CEE000100000001 /* AudioQuality.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0C92CEE000100000001 /* AudioQuality.swift */; };
+		1A00C0FC2CEE000100000001 /* Meeting+TaskSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FD2CEE000100000001 /* Meeting+TaskSuggestions.swift */; };
+		1A00C0FE2CEE000100000001 /* MeetingError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FF2CEE000100000001 /* MeetingError.swift */; };
+		1A00C1002CEE000100000001 /* MeetingStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1012CEE000100000001 /* MeetingStatus.swift */; };
 		1A00C0012CEE000100000001 /* RepeatPickerSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0022CEE000100000001 /* RepeatPickerSheets.swift */; };
 		1A00C0F92CEE000100000001 /* MeetingVoiceChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */; };
 		1A00C0FB2CEE000100000001 /* MeetingVoiceChecksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */; };
@@ -393,6 +397,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C0C92CEE000100000001 /* AudioQuality.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/AudioQuality.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0FD2CEE000100000001 /* Meeting+TaskSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/Meeting+TaskSuggestions.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0FF2CEE000100000001 /* MeetingError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/MeetingError.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1012CEE000100000001 /* MeetingStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/MeetingStatus.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0022CEE000100000001 /* RepeatPickerSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Setup/RepeatPickerSheets.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingVoiceChecks.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Speakers/MeetingVoiceChecksTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -802,6 +810,10 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C0C92CEE000100000001 /* AudioQuality.swift */,
+				1B00C0FD2CEE000100000001 /* Meeting+TaskSuggestions.swift */,
+				1B00C0FF2CEE000100000001 /* MeetingError.swift */,
+				1B00C1012CEE000100000001 /* MeetingStatus.swift */,
 				1B00C0022CEE000100000001 /* RepeatPickerSheets.swift */,
 				1B00C0FA2CEE000100000001 /* MeetingVoiceChecks.swift */,
 				1B00C0F72CEE000100000001 /* ActionCompletionHistory.swift */,
@@ -1490,6 +1502,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C0C82CEE000100000001 /* AudioQuality.swift in Sources */,
+				1A00C0FC2CEE000100000001 /* Meeting+TaskSuggestions.swift in Sources */,
+				1A00C0FE2CEE000100000001 /* MeetingError.swift in Sources */,
+				1A00C1002CEE000100000001 /* MeetingStatus.swift in Sources */,
 				1A00C0012CEE000100000001 /* RepeatPickerSheets.swift in Sources */,
 				1A00C0F92CEE000100000001 /* MeetingVoiceChecks.swift in Sources */,
 				1A00C0F62CEE000100000001 /* ActionCompletionHistory.swift in Sources */,
