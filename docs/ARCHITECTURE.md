@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 397 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -600,9 +600,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 397 Swift 
 - **ExportServiceProtocol.swift** (31 lines) · types: `ExportError`, `ExportServiceProtocol`
   functions: `generatePDFReport`, `generateMarkdown`, `generatePlainText`
 
-### `MeetMind/Services/Integration/` — 1 files, 4 functions
+### `MeetMind/Services/Integration/` — 2 files, 4 functions
 
-- **RemindersSyncServiceProtocol.swift** (85 lines) · types: `RemindersAuthorizationStatus`, `RemindersSyncServiceProtocol`, `SystemRemindersSyncService`
+- **RemindersSyncServiceProtocol.swift** (21 lines) · types: `RemindersAuthorizationStatus`, `RemindersSyncServiceProtocol`
+  functions: `requestAuthorization`, `syncActionItems`
+- **SystemRemindersSyncService.swift** (65 lines) · types: `SystemRemindersSyncService`
   functions: `requestAuthorization`, `syncActionItems`
 
 ### `MeetMind/Services/LocalInbox/` — 2 files, 12 functions
