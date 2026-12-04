@@ -136,7 +136,7 @@ enum MeetingVoiceChecks {
 /// Replies the person dismissed with "Not Now" on the People screen, per meeting, on this iPhone only. Holds IDs made
 /// of a first name and a person ID, never meeting text.
 enum MeetingReplyDismissals {
-    private static func key(_ meetingID: UUID) -> String { "people.replyDismissed." + meetingID.uuidString }
+    private static func key(_ meetingID: UUID) -> String { PersistenceKeys.meetingReplyDismissedPrefix + meetingID.uuidString }
 
     static func isDismissed(_ id: String, meetingID: UUID, defaults: UserDefaults = .standard) -> Bool {
         (defaults.stringArray(forKey: key(meetingID)) ?? []).contains(id)
@@ -161,7 +161,7 @@ enum MeetingReplyDismissals {
 
     /// Called by Erase All.
     static func eraseAll(defaults: UserDefaults = .standard) {
-        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("people.replyDismissed.") {
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(PersistenceKeys.meetingReplyDismissedPrefix) {
             defaults.removeObject(forKey: key)
         }
     }

@@ -728,7 +728,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 - **Data+SHA256.swift** (9 lines)
 - **Formatters.swift** (35 lines) · types: `Formatters`
   functions: `bytes`, `timecode`, `clock`, `wholeSeconds`
-- **PersistenceKeys.swift** (53 lines) · types: `PersistenceKeys`
+- **PersistenceKeys.swift** (58 lines) · types: `PersistenceKeys`
 
 ### `MeetMind/Services/Speakers/` — 2 files, 24 functions
 

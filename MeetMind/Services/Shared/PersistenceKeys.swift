@@ -37,6 +37,11 @@ public enum PersistenceKeys {
     public static let meetingPrep = "manent.meetingPrep.v1"
     public static let calendarConnected = "manent.calendar.connected"
 
+    // People and voices
+    public static let voiceMemoryState = "voiceMemory.state"
+    /// Followed by the meeting's UUID: one key per meeting whose voice-check reply was dismissed.
+    public static let meetingReplyDismissedPrefix = "people.replyDismissed."
+
     // Background analysis and one-time repairs
     public static let legacyPendingOfflineAnalysisIDs = "MeetMind.pendingOfflineAnalysisIDs"
     public static let legacyPendingOfflineAnalysisImport = "MeetMind.pendingOfflineAnalysisIDs.imported-v2"

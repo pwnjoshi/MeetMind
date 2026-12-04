@@ -13,7 +13,7 @@ enum VoiceMemoryPreferences {
         case off
     }
 
-    static let key = "voiceMemory.state"
+    static let key = PersistenceKeys.voiceMemoryState
 
     static func state(defaults: UserDefaults = .standard) -> State {
         defaults.string(forKey: key).flatMap(State.init(rawValue:)) ?? .notAsked
