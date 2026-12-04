@@ -1051,7 +1051,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 - **RootAlertModifier.swift** (34 lines) · types: `RootAlertModifier`
   functions: `body`
 - **RootSheetViews.swift** (107 lines) · types: `RootEditActionItemSheet`, `RootExportMinutesSheet`, `RootAskAISheet`
-- **RootView.swift** (170 lines) · types: `RootView`
+- **RootView.swift** (180 lines) · types: `RootView`
   functions: `recoveredMessage`, `openRecovered`, `sheetDestination`
 
 ### `MeetMind/Views/Onboarding/` — 5 files, 3 functions

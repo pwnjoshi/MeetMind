@@ -12,6 +12,12 @@ public struct RootView: View {
     public init() {}
     
     public var body: some View {
+        appWithRecoveryDialogs
+            .preferredColorScheme(settingsVM.preferredColorScheme?.systemColorScheme)
+    }
+
+    /// Onboarding until it is finished, then the tabs, with app-wide sheets, alerts and the recovery banner.
+    private var appContent: some View {
         Group {
             if !appState.hasCompletedOnboarding {
                 OnboardingContainerView()
@@ -31,6 +37,11 @@ public struct RootView: View {
         .sheet(item: Bindable(appState).activeSheet) { sheetDestination(for: $0) }
         .modifier(RootAlertModifier(appState: appState))
         .overlay(alignment: .top) { recordingRecoveryBanner }
+    }
+
+    /// What to do with a recording interrupted by a crash: recover, keep, delete, and any error.
+    private var appWithRecoveryDialogs: some View {
+        appContent
         .confirmationDialog(
             "Recording recovery",
             isPresented: Binding(
@@ -90,7 +101,6 @@ public struct RootView: View {
         } message: {
             Text(recordingRecovery.errorMessage ?? "Unknown recovery error")
         }
-        .preferredColorScheme(settingsVM.preferredColorScheme?.systemColorScheme)
     }
     
     @ViewBuilder
