@@ -450,14 +450,20 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 371 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 374 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
-### `MeetMind/App/` — 4 files, 30 functions
+### `MeetMind/App/` — 7 files, 30 functions
 
+- **AppDiagnostics.swift** (16 lines) · types: `AppDiagnostics`
+  functions: `requested`
 - **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
-- **MeetMindApp.swift** (444 lines) · types: `MeetMindAppDelegate`, `MeetMindApp`, `ProfileVisualFixture`, `MeetingFixtureState`, `AppDiagnostics`
-  functions: `application`, `trackGPUAvailability`, `userNotificationCenter`, `startupFailureReference`, `resumeDeletion`, `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`, `requested`
+- **MeetMindApp+VisualFixtures.swift** (174 lines) · types: `ProfileVisualFixture`, `MeetingFixtureState`
+  functions: `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`
+- **MeetMindApp.swift** (218 lines) · types: `MeetMindApp`
+  functions: `startupFailureReference`, `resumeDeletion`
+- **MeetMindAppDelegate.swift** (47 lines) · types: `MeetMindAppDelegate`
+  functions: `application`, `trackGPUAvailability`, `userNotificationCenter`
 - **NavigationRouter.swift** (116 lines) · types: `NavigationRestorationSnapshot`, `NavigationRouter`
   functions: `push`, `navigate`, `pop`, `popToRoot`, `handleDeepLink`, `createRestorationSnapshot`, `restore`
 - **NavigationTypes.swift** (16 lines) · types: `TabIdentifier`, `NavigationDestination`
