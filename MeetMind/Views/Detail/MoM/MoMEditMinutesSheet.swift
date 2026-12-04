@@ -152,9 +152,7 @@ struct MoMEditMinutesSheet: View {
                         .toolbarConfirmButtonStyle()
                 }
             }
-            .alert("Could Not Save Minutes", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-                Button("OK") { errorMessage = nil }
-            } message: { Text(errorMessage ?? "") }
+            .recordErrorAlert("Could Not Save Minutes", message: $errorMessage)
             .onAppear(perform: load)
         }
     }

@@ -2,20 +2,6 @@ import SwiftUI
 import SwiftData
 import OfflineEngineKit
 
-extension View {
-    /// Shows `message` in an alert and clears it when dismissed.
-    func recordErrorAlert(_ title: String, message: Binding<String?>) -> some View {
-        alert(title, isPresented: Binding(
-            get: { message.wrappedValue != nil },
-            set: { if !$0 { message.wrappedValue = nil } }
-        )) {
-            Button("OK") { message.wrappedValue = nil }
-        } message: {
-            Text(message.wrappedValue ?? "")
-        }
-    }
-}
-
 /// "Minutes" segment: one white card with Summary, Agenda, Present / Absent, Discussion, Decisions,
 /// Open issues and Next meeting, in the order of the design (P1 · Meeting record · Minutes). Empty sections are
 /// left out. Every section is derived from `MeetingMinutesContent`,

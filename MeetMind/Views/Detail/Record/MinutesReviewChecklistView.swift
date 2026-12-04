@@ -96,11 +96,7 @@ public struct MinutesReviewChecklistView: View {
             do { _ = try store.record(for: meeting.id) }
             catch { errorMessage = error.localizedDescription }
         }
-        .alert("Review State Unavailable", isPresented: Binding(
-            get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK") { errorMessage = nil }
-        } message: { Text(errorMessage ?? "") }
+        .recordErrorAlert("Review State Unavailable", message: $errorMessage)
     }
 
     private func checklistRow(_ check: MinutesReviewCheck) -> some View {

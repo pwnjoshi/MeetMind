@@ -327,9 +327,7 @@ public struct MeetingDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This deletes the meeting, transcript, notes, and action items.") }
-        .alert("Unable to complete action", isPresented: Binding(get: { actionError != nil }, set: { if !$0 { actionError = nil } })) {
-            Button("OK") { actionError = nil }
-        } message: { Text(actionError ?? "") }
+        .recordErrorAlert("Unable to complete action", message: $actionError)
     }
 
 

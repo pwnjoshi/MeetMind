@@ -49,11 +49,7 @@ public struct TranscriptEditSheet: View {
                 }
             }
         }
-        .alert("Could Not Save Transcript", isPresented: Binding(
-            get: { saveError != nil }, set: { if !$0 { saveError = nil } }
-        )) {
-            Button("OK") { saveError = nil }
-        } message: { Text(saveError ?? "") }
+        .recordErrorAlert("Could Not Save Transcript", message: $saveError)
         .presentationDetents([.height(300)])
     }
 }

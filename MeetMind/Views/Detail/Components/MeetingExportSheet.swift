@@ -79,8 +79,6 @@ public struct MeetingExportSheet: View {
             }
         }
         .presentationDetents([.medium])
-        .alert("Export failed", isPresented: Binding(get: { exportError != nil }, set: { if !$0 { exportError = nil } })) {
-            Button("OK") { exportError = nil }
-        } message: { Text(exportError ?? "") }
+        .recordErrorAlert("Export failed", message: $exportError)
     }
 }

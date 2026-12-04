@@ -88,11 +88,7 @@ struct MeetingDecisionDetail: View {
                 .presentationDragIndicator(.visible)
             }
         }
-        .alert("Could Not Update Decision", isPresented: Binding(
-            get: { saveError != nil }, set: { if !$0 { saveError = nil } }
-        )) {
-            Button("OK") { saveError = nil }
-        } message: { Text(saveError ?? "") }
+        .recordErrorAlert("Could Not Update Decision", message: $saveError)
         .onDisappear { viewModel.stopPlayback() }
     }
 
