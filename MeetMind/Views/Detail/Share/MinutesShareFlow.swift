@@ -1,6 +1,4 @@
 import SwiftUI
-import MessageUI
-import UIKit
 
 /// Something other than the plain minutes text to hand over, for example the PDF opened from the preview.
 /// It always goes through the same share-sheet path as the Share button, so it reaches the outcome screens.
@@ -95,7 +93,7 @@ struct MinutesShareFlowModifier: ViewModifier {
                 .onAppear { shareSheetOnScreen = true }
             }
             .sheet(isPresented: $showActivity, onDismiss: shareSheetDidDismiss) {
-                RecordActivitySheet(text: bodyText, fileURL: activityFile) { completed in
+                ActivityShareSheet(text: bodyText, fileURL: activityFile) { completed in
                     showActivity = false
                     handle(MinutesShareOutcome.fromActivity(completed: completed))
                 }
@@ -252,60 +250,4 @@ enum MinutesShareFormatError: LocalizedError {
         case .unavailable: return String(localized: "The formal minutes are not available for this meeting.")
         }
     }
-}
-
-struct RecordMailComposer: UIViewControllerRepresentable {
-    let recipients: [String]
-    let subject: String
-    let bodyText: String
-    var attachment: MinutesShareAttachment? = nil
-    let finished: (MFMailComposeResult, Error?) -> Void
-
-    final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
-        let finished: (MFMailComposeResult, Error?) -> Void
-        init(finished: @escaping (MFMailComposeResult, Error?) -> Void) { self.finished = finished }
-        func mailComposeController(_ controller: MFMailComposeViewController,
-                                   didFinishWith result: MFMailComposeResult, error: Error?) {
-            finished(result, error)
-        }
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator(finished: finished) }
-
-    func makeUIViewController(context: Context) -> MFMailComposeViewController {
-        let controller = MFMailComposeViewController()
-        controller.mailComposeDelegate = context.coordinator
-        controller.setToRecipients(recipients)
-        controller.setSubject(subject)
-        controller.setMessageBody(bodyText, isHTML: false)
-        if let attachment {
-            controller.addAttachmentData(attachment.data, mimeType: "application/pdf", fileName: attachment.fileName)
-        }
-        return controller
-    }
-
-    func updateUIViewController(_ controller: MFMailComposeViewController, context: Context) {}
-}
-
-/// System share sheet. `completion(true)` means the user finished an activity (sent, saved or copied).
-struct RecordActivitySheet: UIViewControllerRepresentable {
-    let text: String
-    var fileURL: URL?
-    let completion: (Bool) -> Void
-
-    private var items: [Any] {
-        if let fileURL { return [fileURL] }
-        return [text]
-    }
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        let completion = self.completion
-        controller.completionWithItemsHandler = { _, completed, _, _ in
-            completion(completed)
-        }
-        return controller
-    }
-
-    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

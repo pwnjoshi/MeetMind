@@ -1,6 +1,5 @@
 import SwiftUI
 import MessageUI
-import UIKit
 
 /// Local adaptation of "Send for Approval". The user picks a reviewer from the meeting's participants,
 /// checks the review list, and sends the minutes text themselves (Mail or the share sheet).
@@ -92,12 +91,12 @@ public struct MinutesApprovalView: View {
         }
         .sheet(isPresented: $showsMail) {
             MailComposeView(
+                recipients: reviewer?.email.map { [$0] } ?? [],
                 subject: "Minutes for review: \(meeting.title)",
-                body: pendingText,
-                recipients: reviewer?.email.map { [$0] } ?? []
-            ) { sent in
+                body: pendingText
+            ) { result, _ in
                 showsMail = false
-                if sent { recordSent() }
+                if result == .sent { recordSent() }
             }
             .ignoresSafeArea()
         }
@@ -202,61 +201,4 @@ public struct MinutesApprovalView: View {
         sentReviewerName = reviewer.name
         showsSentAlert = true
     }
-}
-
-// MARK: - Mail composer
-
-struct MailComposeView: UIViewControllerRepresentable {
-    let subject: String
-    let body: String
-    let recipients: [String]
-    /// Called once with `true` only if the user actually sent the message.
-    let onFinish: @MainActor (Bool) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onFinish: onFinish) }
-
-    func makeUIViewController(context: Context) -> MFMailComposeViewController {
-        let controller = MFMailComposeViewController()
-        controller.mailComposeDelegate = context.coordinator
-        controller.setSubject(subject)
-        controller.setMessageBody(body, isHTML: false)
-        controller.setToRecipients(recipients)
-        return controller
-    }
-
-    func updateUIViewController(_ uiViewController: MFMailComposeViewController, context: Context) {}
-
-    final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
-        let onFinish: @MainActor (Bool) -> Void
-
-        init(onFinish: @escaping @MainActor (Bool) -> Void) {
-            self.onFinish = onFinish
-        }
-
-        func mailComposeController(_ controller: MFMailComposeViewController,
-                                   didFinishWith result: MFMailComposeResult, error: Error?) {
-            let sent = result == .sent
-            let callback = onFinish
-            Task { @MainActor in callback(sent) }
-        }
-    }
-}
-
-// MARK: - Share sheet with completion
-
-struct ActivityShareSheet: UIViewControllerRepresentable {
-    let items: [String]
-    /// Called with `true` only if the user completed an activity (not when cancelled).
-    let onFinish: @MainActor (Bool) -> Void
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        let callback = onFinish
-        controller.completionWithItemsHandler = { _, completed, _, _ in
-            Task { @MainActor in callback(completed) }
-        }
-        return controller
-    }
-
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

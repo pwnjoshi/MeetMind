@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 399 Swift files, 2771 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -476,12 +476,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift 
 - **Typography.swift** (97 lines) · types: `TypographyStyle`, `Typography`, `ScaledSystemFont`
   functions: `textStyle`, `body`, `typography`, `scaledFont`
 
-### `MeetMind/DesignSystem/Components/` — 3 files, 14 functions
+### `MeetMind/DesignSystem/Components/` — 4 files, 20 functions
 
 - **ImportantGlow.swift** (171 lines) · types: `ImportantGlowPalette`, `ImportantAngleReader`, `ImportantGlowBorder`, `ImportantBadge`, `Style`
   functions: `angle`, `body`, `gradient`, `importantGlowBorder`
 - **PageHeader.swift** (121 lines) · types: `ManentPageHeader`, `HeaderCircleModifier`, `ProfileAvatarView`, `ProfileHeaderButton`
   functions: `body`, `fallback`, `headerCircle`, `hasRealName`
+- **SystemSheets.swift** (68 lines) · types: `ActivityShareSheet`, `MailComposeView`, `Coordinator`
+  functions: `makeUIViewController`, `updateUIViewController`, `makeCoordinator`, `mailComposeController`
 - **ToolbarButtonStyles.swift** (75 lines) · types: `ToolbarConfirmButtonStyle`, `ToolbarProminentTextButtonStyle`, `ToolbarGlass`
   functions: `body`, `legacy`, `toolbarProminentTextButtonStyle`, `toolbarConfirmButtonStyle`
 
@@ -966,10 +968,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift 
 - **SuggestedActionCard.swift** (115 lines) · types: `SuggestedActionCard`
   functions: `pending`, `accept`, `discard`
 
-### `MeetMind/Views/Detail/Share/` — 10 files, 58 functions
+### `MeetMind/Views/Detail/Share/` — 10 files, 46 functions
 
-- **MinutesApprovalView.swift** (262 lines) · types: `MinutesApprovalView`, `MailComposeView`, `Coordinator`, `ActivityShareSheet`
-  functions: `submit`, `recordSent`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`, `mailComposeController`
+- **MinutesApprovalView.swift** (204 lines) · types: `MinutesApprovalView`
+  functions: `submit`, `recordSent`
 - **MinutesBeforeShareSheet.swift** (161 lines) · types: `MinutesShareCheck`, `Kind`, `MinutesBeforeShareSheet`
   functions: `checks`, `checkRow`, `askEmail`, `saveEmail`, `share`
 - **MinutesCelebrationView.swift** (121 lines) · types: `MinutesSentStage`, `MinutesCelebrationView`, `MinutesAvatarBubble`, `MinutesCheckShape`
@@ -982,8 +984,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift 
   functions: `prepare`
 - **MinutesSentView.swift** (143 lines) · types: `MinutesSentView`, `MeetingRecordInitials`
   functions: `runTimeline`, `announce`, `planNextMeeting`, `initials`
-- **MinutesShareFlow.swift** (311 lines) · types: `MinutesShareRequest`, `MinutesShareFlowModifier`, `MinutesShareFormat`, `MinutesShareAttachment`, `MinutesShareFormatError`, `RecordMailComposer`, `Coordinator`, `RecordActivitySheet`
-  functions: `body`, `begin`, `beginExternal`, `makePackage`, `completeFromSheet`, `handle`, `finish`, `shareSheetDidDismiss`, `presentSentIfPending`, `safeName`, `mailComposeController`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`
+- **MinutesShareFlow.swift** (253 lines) · types: `MinutesShareRequest`, `MinutesShareFlowModifier`, `MinutesShareFormat`, `MinutesShareAttachment`, `MinutesShareFormatError`
+  functions: `body`, `begin`, `beginExternal`, `makePackage`, `completeFromSheet`, `handle`, `finish`, `shareSheetDidDismiss`, `presentSentIfPending`, `safeName`
 - **MinutesShareOutcome.swift** (165 lines) · types: `MinutesShareOutcome`, `MinutesSentState`, `MinutesSendPlan`, `MinutesFollowUpDraft`
   functions: `fromMail`, `fromActivity`, `make`, `sentMessage`, `nameList`, `sendSheetNotice`, `candidates`, `defaultSelection`, `buttonTitle`, `accessibilityLabel`, `disabledReason`
 - **SharedMinutesViews.swift** (163 lines) · types: `OpenSharedMinutesView`, `SharedMinutesView`, `Block`
@@ -1120,13 +1122,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 398 Swift 
 - **SearchResultSectionsView.swift** (141 lines) · types: `SearchPresentedScopeBar`, `SearchResultSectionsView`
   functions: `card`, `rowChrome`, `meetingRow`, `transcriptRow`, `actionRow`, `clock`
 
-### `MeetMind/Views/Settings/` — 19 files, 76 functions
+### `MeetMind/Views/Settings/` — 19 files, 74 functions
 
 - **AboutAndLicensesView.swift** (89 lines) · types: `AboutAndLicensesView`, `Component`
 - **ContactsDirectoryView.swift** (217 lines) · types: `ContactsDirectory`, `ContactsDirectoryView`, `ContactDraft`, `ContactEditSheet`
   functions: `key`, `richness`, `people`, `color`, `cleaned`, `row`, `subtitle`, `save`
-- **ExportAllMinutesView.swift** (275 lines) · types: `ExportAllFormat`, `ExportAllRange`, `ExportAllSelection`, `ExportAllMinutesView`, `ExportShareItem`, `ExportActivitySheet`
-  functions: `cutoff`, `isFinalized`, `meetings`, `countTitle`, `buttonTitle`, `rangeLine`, `startExport`, `build`, `write`, `makeUIViewController`, `updateUIViewController`
+- **ExportAllMinutesView.swift** (258 lines) · types: `ExportAllFormat`, `ExportAllRange`, `ExportAllSelection`, `ExportAllMinutesView`, `ExportShareItem`
+  functions: `cutoff`, `isFinalized`, `meetings`, `countTitle`, `buttonTitle`, `rangeLine`, `startExport`, `build`, `write`
 - **LetterheadAndLogoView.swift** (193 lines) · types: `LetterheadAndLogoView`
   functions: `logoThumbnail`, `refreshPreview`, `importPhoto`, `importFile`
 - **LocalRecordingsView.swift** (166 lines) · types: `LocalRecordingsView`

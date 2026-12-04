@@ -90,14 +90,14 @@ struct MinutesSendSheet: View {
             .task(id: format) { @MainActor in await loadPackage() }
             .task(id: package?.fileURL) { @MainActor in await loadThumbnail() }
             .sheet(isPresented: $showMail) {
-                RecordMailComposer(recipients: chosen.compactMap { $0.email }, subject: subject,
-                                   bodyText: package?.bodyText ?? "", attachment: package?.attachment) { result, error in
+                MailComposeView(recipients: chosen.compactMap { $0.email }, subject: subject,
+                                body: package?.bodyText ?? "", attachment: package?.attachment) { result, error in
                     showMail = false
                     mailFinished(MinutesShareOutcome.fromMail(result, error: error))
                 }
             }
             .sheet(isPresented: $showActivity) {
-                RecordActivitySheet(text: package?.bodyText ?? "", fileURL: package?.fileURL) { completed in
+                ActivityShareSheet(text: package?.bodyText ?? "", fileURL: package?.fileURL) { completed in
                     showActivity = false
                     activityFinished(completed)
                 }

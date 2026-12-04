@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 import PDFKit
-import UIKit
 
 enum ExportAllFormat: String, CaseIterable, Identifiable {
     case combinedPDF
@@ -160,7 +159,7 @@ struct ExportAllMinutesView: View {
             get: { shareURL.map { ExportShareItem(url: $0) } },
             set: { if $0 == nil { shareURL = nil } }
         )) { item in
-            ExportActivitySheet(url: item.url) { completed in
+            ActivityShareSheet(items: [item.url]) { completed in
                 statusMessage = completed ? "Shared." : "Export was not shared."
                 try? FileManager.default.removeItem(at: item.url)
                 shareURL = nil
@@ -256,20 +255,4 @@ struct ExportAllMinutesView: View {
 struct ExportShareItem: Identifiable {
     let url: URL
     var id: URL { url }
-}
-
-/// Share sheet wrapper that reports whether the user actually completed a share.
-struct ExportActivitySheet: UIViewControllerRepresentable {
-    let url: URL
-    let onFinish: (Bool) -> Void
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-        controller.completionWithItemsHandler = { _, completed, _, _ in
-            DispatchQueue.main.async { onFinish(completed) }
-        }
-        return controller
-    }
-
-    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
