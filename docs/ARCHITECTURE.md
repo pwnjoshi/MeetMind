@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 374 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 376 Swift files, 2779 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -735,12 +735,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 374 Swift 
 - **TaskResponseStore.swift** (135 lines) · types: `TaskResponseKind`, `TaskResponse`, `TaskResponseStore`
   functions: `shareText`, `defaultFileURL`, `response`, `record`, `remove`, `eraseAll`, `load`, `persist`
 
-### `MeetMind/Services/Transcription/` — 8 files, 123 functions
+### `MeetMind/Services/Transcription/` — 10 files, 123 functions
 
+- **CaptionAudioPipeline.swift** (216 lines) · types: `CaptionAudioSource`, `CaptionAudioRouter`, `CaptionResultSink`, `CaptionAssembler`, `CaptionAudioConverter`
+  functions: `attach`, `release`, `detach`, `send`, `finish`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `notice`, `convert`
 - **CaptionLanguageHub.swift** (545 lines) · types: `CaptionLanguageHub`, `Phrase`, `Unit`, `PendingDecision`, `CaptionChannelSink`
   functions: `sink`, `receiveFinal`, `receiveOpen`, `channelEnded`, `finish`, `notice`, `noteLatest`, `trimToFrontier`, `scheduleTick`, `tick`, `drain`, `nextUnit`, `lockDecision`, `isReady`, `firstArrival`, `candidates`, `mixedClause`, `restoreLoanwords`, `emit`, `publishOpen`, `currentOpenCandidates`, `currentPhrase`, `rangesOverlap`, `clearPublishedOpen`, `logMetrics`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `end`, `deliver`
-- **LiveCaptionEngines.swift** (725 lines) · types: `CaptionAudioSource`, `CaptionAudioRouter`, `CaptionResultSink`, `CaptionAssembler`, `CaptionAudioConverter`, `SFSpeechCaptionEngine`, `Slot`, `RingEntry`, `ModernCaptionChoice`, `Kind`, `ModernCaptionResolver`, `SpeechAnalyzerCaptionEngine`
-  functions: `attach`, `release`, `detach`, `send`, `finish`, `setAutoCommit`, `updateOpen`, `clearOpen`, `commit`, `notice`, `convert`, `run`, `setClock`, `feed`, `makeSlotLocked`, `receive`, `promoteLocked`, `commitLastOpen`, `apply`, `isBenign`, `endAllAudio`, `discardRemainingSlots`, `resolve`, `installState`, `installAssets`, `deliver`, `confidence`
 - **LiveCaptionLanguageArbiter.swift** (231 lines) · types: `CaptionSpeechLanguage`, `LiveCaptionLanguageArbiter`, `Configuration`, `Evidence`, `Decision`
   functions: `reset`, `decide`, `preview`, `resolve`, `evidence`, `tokens`, `averageConfidence`, `englishProbability`
 - **LiveCaptionLexicon.swift** (144 lines) · types: `LiveCaptionLexicon`
@@ -749,6 +749,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 374 Swift 
   functions: `stored`, `normalized`, `plan`, `dualPlan`, `isEnglish`, `displayName`, `unavailable`, `downloading`, `contextualStrings`, `add`
 - **LiveCaptionStitcher.swift** (213 lines) · types: `CaptionWord`, `LiveCaptionStitcher`, `AutoCommitPolicy`
   functions: `shifted`, `words`, `updateOpen`, `clearOpen`, `commit`, `record`, `trimmed`, `splitIndex`, `endsSentence`, `chunk`
+- **SFSpeechCaptionEngine.swift** (293 lines) · types: `SFSpeechCaptionEngine`, `Slot`, `RingEntry`
+  functions: `run`, `setClock`, `feed`, `makeSlotLocked`, `receive`, `promoteLocked`, `commitLastOpen`, `apply`, `isBenign`, `endAllAudio`, `discardRemainingSlots`
+- **SpeechAnalyzerCaptionEngine.swift** (220 lines) · types: `ModernCaptionChoice`, `Kind`, `ModernCaptionResolver`, `SpeechAnalyzerCaptionEngine`
+  functions: `resolve`, `installState`, `installAssets`, `run`, `deliver`, `confidence`
 - **SpeechTranscriptionService.swift** (551 lines) · types: `SpeechTranscriptionService`, `LiveCaptionSession`, `Configuration`, `CaptionChannelSetup`, `CaptionChannelInput`, `DualPreparation`, `CaptionAudioStreamHandle`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`, `resumeOnce`, `stop`, `registerPump`, `run`, `captionWords`, `prepareDual`, `makeSetup`, `installInBackground`, `runDual`, `runChannel`, `runSFSpeech`, `runModern`, `makeOnDeviceRecognizer`
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`

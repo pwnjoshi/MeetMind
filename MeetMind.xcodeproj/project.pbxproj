@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C1022CEE000100000001 /* SFSpeechCaptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */; };
+		1A00C1042CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */; };
 		1A00C0FF2CEE000100000001 /* AppDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1002CEE000100000001 /* AppDiagnostics.swift */; };
 		1A00C1012CEE000100000001 /* MeetMindApp+VisualFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1022CEE000100000001 /* MeetMindApp+VisualFixtures.swift */; };
 		1A00C1032CEE000100000001 /* MeetMindAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1042CEE000100000001 /* MeetMindAppDelegate.swift */; };
@@ -101,7 +103,7 @@
 		1A00C0A52CEE000100000001 /* ToolbarButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0A62CEE000100000001 /* ToolbarButtonStyles.swift */; };
 		1A00C0A72CEE000100000001 /* MeetingFollowUpLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0A82CEE000100000001 /* MeetingFollowUpLink.swift */; };
 		1A00C0A92CEE000100000001 /* MeetingRepeatEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0AA2CEE000100000001 /* MeetingRepeatEditing.swift */; };
-		1A00C0AB2CEE000100000001 /* LiveCaptionEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0AC2CEE000100000001 /* LiveCaptionEngines.swift */; };
+		1A00C0AB2CEE000100000001 /* CaptionAudioPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0AC2CEE000100000001 /* CaptionAudioPipeline.swift */; };
 		1A00C0AD2CEE000100000001 /* LiveCaptionPlanning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0AE2CEE000100000001 /* LiveCaptionPlanning.swift */; };
 		1A00C0AF2CEE000100000001 /* LiveCaptionStitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B02CEE000100000001 /* LiveCaptionStitcher.swift */; };
 		1A00C0B12CEE000100000001 /* VidurActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B22CEE000100000001 /* VidurActions.swift */; };
@@ -401,6 +403,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SFSpeechCaptionEngine.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/SpeechAnalyzerCaptionEngine.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1002CEE000100000001 /* AppDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/AppDiagnostics.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1022CEE000100000001 /* MeetMindApp+VisualFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/MeetMindApp+VisualFixtures.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1042CEE000100000001 /* MeetMindAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/MeetMindAppDelegate.swift"; sourceTree = SOURCE_ROOT; };
@@ -495,7 +499,7 @@
 		1B00C0A62CEE000100000001 /* ToolbarButtonStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/ToolbarButtonStyles.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0A82CEE000100000001 /* MeetingFollowUpLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Calendar/MeetingFollowUpLink.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0AA2CEE000100000001 /* MeetingRepeatEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Calendar/MeetingRepeatEditing.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0AC2CEE000100000001 /* LiveCaptionEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/LiveCaptionEngines.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0AC2CEE000100000001 /* CaptionAudioPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/CaptionAudioPipeline.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0AE2CEE000100000001 /* LiveCaptionPlanning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/LiveCaptionPlanning.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B02CEE000100000001 /* LiveCaptionStitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Transcription/LiveCaptionStitcher.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B22CEE000100000001 /* VidurActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurActions.swift"; sourceTree = SOURCE_ROOT; };
@@ -818,6 +822,8 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1032CEE000100000001 /* SFSpeechCaptionEngine.swift */,
+				1B00C1052CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift */,
 				1B00C1002CEE000100000001 /* AppDiagnostics.swift */,
 				1B00C1022CEE000100000001 /* MeetMindApp+VisualFixtures.swift */,
 				1B00C1042CEE000100000001 /* MeetMindAppDelegate.swift */,
@@ -893,7 +899,7 @@
 				1B00C0A62CEE000100000001 /* ToolbarButtonStyles.swift */,
 				1B00C0A82CEE000100000001 /* MeetingFollowUpLink.swift */,
 				1B00C0AA2CEE000100000001 /* MeetingRepeatEditing.swift */,
-				1B00C0AC2CEE000100000001 /* LiveCaptionEngines.swift */,
+				1B00C0AC2CEE000100000001 /* CaptionAudioPipeline.swift */,
 				1B00C0AE2CEE000100000001 /* LiveCaptionPlanning.swift */,
 				1B00C0B02CEE000100000001 /* LiveCaptionStitcher.swift */,
 				1B00C0B22CEE000100000001 /* VidurActions.swift */,
@@ -1514,6 +1520,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1022CEE000100000001 /* SFSpeechCaptionEngine.swift in Sources */,
+				1A00C1042CEE000100000001 /* SpeechAnalyzerCaptionEngine.swift in Sources */,
 				1A00C0FF2CEE000100000001 /* AppDiagnostics.swift in Sources */,
 				1A00C1012CEE000100000001 /* MeetMindApp+VisualFixtures.swift in Sources */,
 				1A00C1032CEE000100000001 /* MeetMindAppDelegate.swift in Sources */,
@@ -1589,7 +1597,7 @@
 				1A00C0A52CEE000100000001 /* ToolbarButtonStyles.swift in Sources */,
 				1A00C0A72CEE000100000001 /* MeetingFollowUpLink.swift in Sources */,
 				1A00C0A92CEE000100000001 /* MeetingRepeatEditing.swift in Sources */,
-				1A00C0AB2CEE000100000001 /* LiveCaptionEngines.swift in Sources */,
+				1A00C0AB2CEE000100000001 /* CaptionAudioPipeline.swift in Sources */,
 				1A00C0AD2CEE000100000001 /* LiveCaptionPlanning.swift in Sources */,
 				1A00C0AF2CEE000100000001 /* LiveCaptionStitcher.swift in Sources */,
 				1A00C0B12CEE000100000001 /* VidurActions.swift in Sources */,
