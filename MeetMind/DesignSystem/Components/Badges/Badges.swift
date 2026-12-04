@@ -44,38 +44,3 @@ public struct StatusBadge: View {
         .clipShape(Capsule())
     }
 }
-
-// MARK: - Priority Badge
-public struct PriorityBadge: View {
-    public let priorityText: String
-    
-    public init(priorityText: String) {
-        self.priorityText = priorityText
-    }
-    
-    private var tintColor: Color {
-        switch priorityText.lowercased() {
-        case "urgent":
-            return Theme.Colors.coralRedDark
-        case "high":
-            return Theme.Colors.coralRed
-        case "medium":
-            return Theme.Colors.warmAmber
-        case "low":
-            return Theme.Colors.liveBlue
-        default:
-            return Theme.Colors.textSecondary
-        }
-    }
-    
-    public var body: some View {
-        Text(priorityText.uppercased())
-            .typography(Typography.caption2)
-            .bold()
-            .foregroundStyle(tintColor)
-            .padding(.horizontal, Spacing.xs)
-            .padding(.vertical, 2)
-            .background(tintColor.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: Spacing.Radius.sm, style: .continuous))
-    }
-}

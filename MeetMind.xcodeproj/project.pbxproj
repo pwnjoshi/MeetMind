@@ -76,7 +76,6 @@
 		1A00C0092CEE000100000001 /* MinutesSendSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C00A2CEE000100000001 /* MinutesSendSheet.swift */; };
 		1A00C0052CEE000100000001 /* VidurLatencyProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0062CEE000100000001 /* VidurLatencyProbe.swift */; };
 		1A00C0072CEE000100000001 /* VidurChatModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0082CEE000100000001 /* VidurChatModels.swift */; };
-		1A00C0012CEE000100000001 /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0022CEE000100000001 /* Cards.swift */; };
 		1A00C0032CEE000100000001 /* AboutAndLicensesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0042CEE000100000001 /* AboutAndLicensesView.swift */; };
 		1A00C0B62CEE000100000001 /* SpeakerVoiceNaming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B72CEE000100000001 /* SpeakerVoiceNaming.swift */; };
 		1A00C0B82CEE000100000001 /* VoiceProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0B92CEE000100000001 /* VoiceProfileStore.swift */; };
@@ -265,7 +264,6 @@
 		1A0000042CEE000100000001 /* Buttons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000042CEE000100000001 /* Buttons.swift */; };
 		1A0000062CEE000100000001 /* Badges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000062CEE000100000001 /* Badges.swift */; };
 		1A0000072CEE000100000001 /* Inputs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000072CEE000100000001 /* Inputs.swift */; };
-		1A0000082CEE000100000001 /* AudioWaveformBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000082CEE000100000001 /* AudioWaveformBar.swift */; };
 		1A0000092CEE000100000001 /* Meeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000092CEE000100000001 /* Meeting.swift */; };
 		1A00000A2CEE000100000001 /* TranscriptSegment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00000A2CEE000100000001 /* TranscriptSegment.swift */; };
 		1A00000B2CEE000100000001 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00000B2CEE000100000001 /* Speaker.swift */; };
@@ -470,7 +468,6 @@
 		1B00C00A2CEE000100000001 /* MinutesSendSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Share/MinutesSendSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0062CEE000100000001 /* VidurLatencyProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurLatencyProbe.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0082CEE000100000001 /* VidurChatModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/VidurChatModels.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0022CEE000100000001 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/Cards/Cards.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0042CEE000100000001 /* AboutAndLicensesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/AboutAndLicensesView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B72CEE000100000001 /* SpeakerVoiceNaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/SpeakerVoiceNaming.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0B92CEE000100000001 /* VoiceProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Speakers/VoiceProfileStore.swift"; sourceTree = SOURCE_ROOT; };
@@ -661,7 +658,6 @@
 		1B0000042CEE000100000001 /* Buttons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/Buttons/Buttons.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000062CEE000100000001 /* Badges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/Badges/Badges.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000072CEE000100000001 /* Inputs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/Inputs/Inputs.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000082CEE000100000001 /* AudioWaveformBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/DesignSystem/Components/Audio/AudioWaveformBar.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000092CEE000100000001 /* Meeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/Meeting.swift"; sourceTree = SOURCE_ROOT; };
 		1B00000A2CEE000100000001 /* TranscriptSegment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/TranscriptSegment.swift"; sourceTree = SOURCE_ROOT; };
 		1B00000B2CEE000100000001 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/Speaker.swift"; sourceTree = SOURCE_ROOT; };
@@ -869,7 +865,6 @@
 				1B00C00A2CEE000100000001 /* MinutesSendSheet.swift */,
 				1B00C0062CEE000100000001 /* VidurLatencyProbe.swift */,
 				1B00C0082CEE000100000001 /* VidurChatModels.swift */,
-				1B00C0022CEE000100000001 /* Cards.swift */,
 				1B00C0042CEE000100000001 /* AboutAndLicensesView.swift */,
 				1B00C0B72CEE000100000001 /* SpeakerVoiceNaming.swift */,
 				1B00C0B92CEE000100000001 /* VoiceProfileStore.swift */,
@@ -1045,7 +1040,6 @@
 				1B0000042CEE000100000001 /* Buttons.swift */,
 				1B0000062CEE000100000001 /* Badges.swift */,
 				1B0000072CEE000100000001 /* Inputs.swift */,
-				1B0000082CEE000100000001 /* AudioWaveformBar.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1563,7 +1557,6 @@
 				1A00C0092CEE000100000001 /* MinutesSendSheet.swift in Sources */,
 				1A00C0052CEE000100000001 /* VidurLatencyProbe.swift in Sources */,
 				1A00C0072CEE000100000001 /* VidurChatModels.swift in Sources */,
-				1A00C0012CEE000100000001 /* Cards.swift in Sources */,
 				1A00C0032CEE000100000001 /* AboutAndLicensesView.swift in Sources */,
 				1A00C0B62CEE000100000001 /* SpeakerVoiceNaming.swift in Sources */,
 				1A00C0B82CEE000100000001 /* VoiceProfileStore.swift in Sources */,
@@ -1727,7 +1720,6 @@
 				1A0000042CEE000100000001 /* Buttons.swift in Sources */,
 				1A0000062CEE000100000001 /* Badges.swift in Sources */,
 				1A0000072CEE000100000001 /* Inputs.swift in Sources */,
-				1A0000082CEE000100000001 /* AudioWaveformBar.swift in Sources */,
 				1A0000092CEE000100000001 /* Meeting.swift in Sources */,
 				1A00000A2CEE000100000001 /* TranscriptSegment.swift in Sources */,
 				1A00000B2CEE000100000001 /* Speaker.swift in Sources */,

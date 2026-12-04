@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift files, 2809 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 370 Swift files, 2809 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -477,21 +477,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift 
 - **ToolbarButtonStyles.swift** (196 lines) · types: `ToolbarConfirmButtonStyle`, `ToolbarProminentTextButtonStyle`, `ToolbarGlass`, `ManentPageHeader`, `HeaderCircleModifier`, `ProfileAvatarView`, `ProfileHeaderButton`
   functions: `body`, `legacy`, `toolbarProminentTextButtonStyle`, `toolbarConfirmButtonStyle`, `fallback`, `headerCircle`, `hasRealName`
 
-### `MeetMind/DesignSystem/Components/Audio/` — 1 files, 0 functions
-
-- **AudioWaveformBar.swift** (43 lines) · types: `AudioWaveformBar`
-
 ### `MeetMind/DesignSystem/Components/Badges/` — 1 files, 0 functions
 
-- **Badges.swift** (81 lines) · types: `StatusBadge`, `PriorityBadge`
+- **Badges.swift** (46 lines) · types: `StatusBadge`
 
 ### `MeetMind/DesignSystem/Components/Buttons/` — 1 files, 0 functions
 
 - **Buttons.swift** (88 lines) · types: `PrimaryButton`, `GhostButton`
-
-### `MeetMind/DesignSystem/Components/Cards/` — 1 files, 0 functions
-
-- **Cards.swift** (242 lines) · types: `MeetingCardData`, `MeetingCard`, `ActionCardData`, `ActionCard`, `SummaryCard`
 
 ### `MeetMind/DesignSystem/Components/Inputs/` — 1 files, 0 functions
 
