@@ -157,7 +157,7 @@ extension AskAIAssistantSheet {
             })
     }
 
-    /// Closes Vidur and searches every transcript for `term` in the Search tab (Figma R8).
+    /// Closes Vidur and searches every transcript for `term` in the Search tab.
     @MainActor
     private func openSearch(_ term: String) {
         appState?.pendingSearchQuery = term

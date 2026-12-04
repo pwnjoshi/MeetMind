@@ -84,7 +84,7 @@ public struct MeetingDetailContainerView: View {
         case .processing:
             MeetingProcessingView(meetingId: meetingId)
         case .reviewChecklist, .finalMinutes:
-            // Draft and final minutes both open the B6 minutes document; drafts reach the
+            // Draft and final minutes both open the minutes document; drafts reach the
             // review checklist through its "Review and Finalize" action.
             MeetingDetailView(
                 viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext)

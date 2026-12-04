@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import OfflineEngineKit
 
-/// Transcript and audio page ("B6e · Transcript"). Works pushed in a NavigationStack or in a sheet.
+/// Transcript and audio page. Works pushed in a NavigationStack or in a sheet.
 public struct MeetingTranscriptScreen: View {
     private let meetingId: UUID
 
@@ -291,7 +291,7 @@ public struct MeetingTranscriptScreen: View {
         }
     }
 
-    // MARK: Unclear passages (Figma R6)
+    // MARK: Unclear passages
 
     /// True when the speech engine's audio retry could not confirm a line of this card.
     private func isUnclear(_ card: TranscriptCard) -> Bool {
@@ -383,6 +383,7 @@ public struct MeetingTranscriptScreen: View {
 
     // MARK: Data
 
+    /// The segment fields watched for changes, so the cards rebuild without touching relationships.
     private struct TranscriptRevision: Equatable {
         let id: UUID
         let text: String
@@ -500,6 +501,7 @@ public struct MeetingTranscriptScreen: View {
 
 // MARK: - Card
 
+/// One speaker's card in the transcript, highlighted while playing, when used in the minutes or unclear.
 private struct TranscriptCardView: View {
     let card: TranscriptCard
     let isActive: Bool

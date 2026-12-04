@@ -1,7 +1,7 @@
 import SwiftUI
 import OfflineEngineKit
 
-// Shared building blocks of the v5.1 meeting record: cards, avatars, chips, evidence quotes.
+// Shared building blocks of the meeting record: cards, avatars, chips, evidence quotes.
 
 extension View {
     /// Padded, full-width card on the grouped background.
@@ -56,6 +56,7 @@ struct RecordChip: View {
     }
 }
 
+/// Status of a decision in the meeting record, with its label and tint.
 enum RecordDecisionStatus {
     case agreed, deferred, open
 

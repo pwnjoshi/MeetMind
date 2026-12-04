@@ -20,7 +20,7 @@ enum RecordingNoticePreferences {
 }
 
 /// Asks how people will be told they are being recorded, before recording starts
-/// (Figma R7 · Recording notice). Manent can say a short notice aloud, or the person can tell everyone.
+/// ("Recording notice"). Manent can say a short notice aloud, or the person can tell everyone.
 @MainActor
 struct RecordingNoticeSheet: View {
     let meetingTitle: String

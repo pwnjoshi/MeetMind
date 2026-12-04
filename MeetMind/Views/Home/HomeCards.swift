@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Bold section title on the home screen with an optional "See All" button.
 @MainActor
 struct HomeSectionHeader: View {
     let title: String
@@ -21,6 +22,7 @@ struct HomeSectionHeader: View {
     }
 }
 
+/// Large gradient card for the next scheduled meeting; tapping it opens the meeting.
 @MainActor
 struct UpNextMeetingCard: View {
     let meeting: Meeting
@@ -110,6 +112,7 @@ struct UpNextMeetingCard: View {
     }
 }
 
+/// Small card for a meeting later this week: date label, important badge and title.
 @MainActor
 struct WeekMeetingCard: View {
     let meeting: Meeting
@@ -165,6 +168,7 @@ struct WeekMeetingCard: View {
     }
 }
 
+/// One card listing recent meetings, each row with a date tile, title and status line.
 @MainActor
 struct RecentMeetingsCard: View {
     let meetings: [Meeting]
@@ -214,6 +218,7 @@ struct RecentMeetingsCard: View {
     }
 }
 
+/// Calendar-style tile: abbreviated month in red above the day number.
 struct HomeDateTile: View {
     let date: Date
 
@@ -232,6 +237,7 @@ struct HomeDateTile: View {
     }
 }
 
+/// Up to three overlapping initials avatars plus a "+N" count; `lightBorder` is for gradient backgrounds.
 struct HomeAvatarStack: View {
     let people: [Speaker]
     let lightBorder: Bool
@@ -264,7 +270,7 @@ struct HomeAvatarStack: View {
     }
 }
 
-/// v5 Up Next surface: MeshGradient on iOS 18+, LinearGradient before that.
+/// Up Next card surface: MeshGradient on iOS 18+, LinearGradient before that.
 struct UpNextBackground: View {
     var body: some View {
         if #available(iOS 18.0, *) {
@@ -322,6 +328,7 @@ struct CreateMenuLabel: View {
     }
 }
 
+/// On iOS 26 gives a floating add button the accent glass-prominent circle; earlier systems are unchanged.
 struct GlassCircleButtonStyle: ViewModifier {
     func body(content: Content) -> some View {
         #if compiler(>=6.2)

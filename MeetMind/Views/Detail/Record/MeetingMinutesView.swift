@@ -3,7 +3,7 @@ import SwiftData
 import OfflineEngineKit
 
 /// "Minutes" segment: one white card with Summary, Agenda, Present / Absent, Discussion, Decisions,
-/// Open issues and Next meeting, in the order of the design (P1 · Meeting record · Minutes). Empty sections are
+/// Open issues and Next meeting, in that order. Empty sections are
 /// left out. Every section is derived from `MeetingMinutesContent`,
 /// so edits made in the other tabs, the People sheet or Edit Minutes appear here at once.
 /// A dotted underline marks a point that has a quote in the recording; tapping it shows the quote and can play it.

@@ -1,8 +1,7 @@
 import SwiftUI
 import OfflineEngineKit
 
-/// Vidur settings (Figma 1887:826 with Model, Answer Length, Search Across menus and
-/// the Clear Vidur History alert).
+/// Vidur settings: Model, Answer Length and Search Across menus, and the Clear Vidur History alert.
 @MainActor
 public struct VidurSettingsView: View {
     @Environment(SettingsViewModel.self) private var environmentViewModel: SettingsViewModel?

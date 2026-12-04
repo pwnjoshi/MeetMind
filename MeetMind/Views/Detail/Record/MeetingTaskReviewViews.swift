@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import OfflineEngineKit
 
+/// List of a meeting's pending AI task suggestions; each opens an editor to check and add it.
 struct MeetingTaskReviewView: View {
     let meeting: Meeting
     @Environment(\.dismiss) private var dismiss
@@ -31,6 +32,7 @@ struct MeetingTaskReviewView: View {
     }
 }
 
+/// Form to correct a suggested task's title, owner, category, priority and due date before adding it.
 struct SuggestedTaskEditor: View {
     let meeting: Meeting
     let suggestion: MeetingTaskSuggestion

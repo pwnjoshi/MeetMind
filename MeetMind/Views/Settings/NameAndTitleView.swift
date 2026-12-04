@@ -2,8 +2,9 @@ import SwiftUI
 import PhotosUI
 import UIKit
 
-/// H5 profile editor. Profile text and the optional photo remain on this iPhone.
+/// Profile editor. Profile text and the optional photo remain on this iPhone.
 struct NameAndTitleView: View {
+    /// Text field that has keyboard focus.
     private enum Field: Hashable {
         case name
         case role

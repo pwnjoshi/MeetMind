@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 
+/// Navigation destinations inside Minutes Studio.
 enum MinutesStudioRoute: Hashable {
     case meetingType
     case templates
@@ -84,6 +85,7 @@ struct MinutesStudioView: View {
 
 // MARK: - Shared rows
 
+/// List row with a title and its current value in secondary text.
 struct MinutesValueRow: View {
     let title: String
     let value: String
@@ -100,6 +102,7 @@ struct MinutesValueRow: View {
     }
 }
 
+/// Selectable list row with a title, optional subtitle and a check mark when selected.
 struct MinutesChoiceRow: View {
     let title: String
     let subtitle: String?

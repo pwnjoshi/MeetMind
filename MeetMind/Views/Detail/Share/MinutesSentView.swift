@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Post-send screen (Figma B9 animating into B10 "Minutes Sent"). It is only shown after Mail reported `.sent`
+/// Post-send "Minutes Sent" screen. It is only shown after Mail reported `.sent`
 /// or a share activity completed. With Reduce Motion it appears in its settled state.
 /// Sequence: halo fades in, the green disc springs in, the check draws on with a soft haptic, the recipient
 /// bubbles pop out one after another, then the text and buttons appear.
@@ -129,6 +129,7 @@ struct MinutesSentView: View {
         showFollowUp = true
     }
 }
+/// Initials for the avatars on the meeting record and the post-send screen.
 enum MeetingRecordInitials {
     /// Two-letter initials of a person's name, skipping titles such as "Dr.".
     static func initials(_ name: String) -> String {

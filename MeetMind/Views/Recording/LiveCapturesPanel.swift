@@ -152,10 +152,12 @@ struct LiveCapturesPanel: View {
         editingID = item.id
     }
 }
+/// Recording-relative time stamp shown on captured notes and photos.
 private enum LiveCaptureTime {
     static func format(_ time: TimeInterval) -> String { Formatters.clock(time) }
 }
 
+/// Loads a downsampled, orientation-corrected image from disk with ImageIO.
 private enum LiveCaptureImageLoader {
     static func load(_ url: URL, maxPixel: Int) -> UIImage? {
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
@@ -169,6 +171,7 @@ private enum LiveCaptureImageLoader {
     }
 }
 
+/// Square thumbnail of a captured photo, with a placeholder while it loads.
 private struct LiveCaptureThumbnail: View {
     let url: URL
     @State private var image: UIImage?
@@ -193,6 +196,7 @@ private struct LiveCaptureThumbnail: View {
     }
 }
 
+/// Full-screen black viewer for one captured photo with its time and caption.
 private struct LiveCapturePhotoViewer: View {
     let item: LiveCaptureItem
     @Environment(\.dismiss) private var dismiss

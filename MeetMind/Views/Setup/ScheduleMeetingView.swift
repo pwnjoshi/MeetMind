@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Meeting details form (Figma "03 · Prepare a meeting"): new meeting, plan next meeting and follow-up.
+/// Meeting details form: new meeting, plan next meeting and follow-up.
 public struct ScheduleMeetingView: View {
     @Bindable var viewModel: MeetingSetupViewModel
     public var onMeetingScheduled: ((Meeting) -> Void)? = nil

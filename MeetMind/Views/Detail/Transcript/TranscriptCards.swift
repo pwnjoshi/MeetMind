@@ -32,6 +32,7 @@ struct TranscriptCard: Identifiable {
     }
 }
 
+/// Time stamps for transcript cards, as text and as VoiceOver speech.
 enum TranscriptClock {
     /// "mm:ss", or "h:mm:ss" past an hour.
     static func text(_ time: TimeInterval) -> String { Formatters.clock(time) }
@@ -47,6 +48,7 @@ enum TranscriptClock {
     }
 }
 
+/// Groups consecutive segments of the same speaker into transcript cards.
 enum TranscriptCardBuilder {
     static let neutralColorHex = "#8E8E93"
     /// Segments of one speaker closer together than this share a card.
@@ -107,6 +109,7 @@ enum TranscriptCardBuilder {
     }
 }
 
+/// The parts of a transcript segment `TranscriptUsage` needs to match it to an analysis turn.
 struct TranscriptSegmentRef {
     let id: UUID
     let sequenceIndex: Int?

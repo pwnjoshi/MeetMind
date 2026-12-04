@@ -2,7 +2,7 @@ import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
 
-/// H3 Letterhead and Logo. Organization details plus the letterhead files kept in the
+/// Letterhead and Logo. Organization details plus the letterhead files kept in the
 /// Minutes Studio library. Everything stays on this iPhone.
 @MainActor
 struct LetterheadAndLogoView: View {

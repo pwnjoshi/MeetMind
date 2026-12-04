@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Text formatting for the "Prepare meeting" page (Figma D1).
+/// Text formatting for the "Prepare meeting" page.
 enum PrepareMeetingFormat {
     /// "In 25 min \u{00B7} 9:00 \u{2013} 9:45 AM", "Tomorrow \u{00B7} 9:00 \u{2013} 9:45 AM" or "Mon, 12 Nov \u{00B7} 9:00 AM".
     static func subtitle(start: Date, end: Date, now: Date = Date(), calendar: Calendar = .current) -> String {

@@ -96,7 +96,7 @@ public struct MeetingDetailView: View {
         return recordStore.record(for: id).keptPrivate
     }
 
-    /// People changes made since the minutes were shared (Figma P7).
+    /// People changes made since the minutes were shared.
     private var correctionCount: Int {
         guard let id = viewModel.meeting?.id else { return 0 }
         let record = recordStore.record(for: id)
@@ -386,6 +386,7 @@ public struct MeetingDetailView: View {
         .accessibilityLabel("More")
     }
 
+    /// Meeting whose transcript is shown in the full-screen cover.
     private struct TranscriptRoute: Identifiable {
         let id: UUID
     }
@@ -584,6 +585,7 @@ public struct MeetingDetailView: View {
     }
 }
 
+/// Reprocess-minutes UI: confirm alert, a blocking progress overlay while it runs, and a success alert.
 @MainActor
 private struct ReprocessMinutesFeedback: ViewModifier {
     let isReprocessing: Bool

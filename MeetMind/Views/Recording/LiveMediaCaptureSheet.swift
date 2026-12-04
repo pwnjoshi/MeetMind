@@ -3,7 +3,7 @@ import SwiftUI
 import AVFoundation
 import UIKit
 
-/// "Attach Photo" sheet (Figma node 161:1234). The person chooses Take Photo (only
+/// "Attach Photo" sheet. The person chooses Take Photo (only
 /// when a camera exists) or Choose from Library; nothing opens on its own. The
 /// photo is pinned to the recording timecode and can carry a caption.
 public struct LiveMediaCaptureSheet: View {
@@ -152,6 +152,7 @@ public struct LiveMediaCaptureSheet: View {
     private func formattedTimecode(_ time: TimeInterval) -> String { Formatters.timecode(time) }
 }
 
+/// System camera that returns the taken photo as JPEG data, or reports a cancel.
 private struct MeetingCameraPicker: UIViewControllerRepresentable {
     let onCapture: (Data) -> Void
     let onCancel: () -> Void
@@ -163,6 +164,7 @@ private struct MeetingCameraPicker: UIViewControllerRepresentable {
         return picker
     }
     func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
+    /// Image picker delegate that encodes the photo at 0.85 JPEG quality and calls back.
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
         let parent: MeetingCameraPicker
         init(parent: MeetingCameraPicker) { self.parent = parent }

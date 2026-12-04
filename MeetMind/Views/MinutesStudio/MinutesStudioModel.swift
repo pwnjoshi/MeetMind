@@ -193,6 +193,7 @@ final class MinutesAlertCenter {
     }
 }
 
+/// Shows a `MinutesAlertCenter`'s notice and error as alerts; applied with `minutesAlerts(_:)`.
 struct MinutesAlertsModifier: ViewModifier {
     let alerts: MinutesAlertCenter
 

@@ -26,7 +26,7 @@ struct NameSpeakerSuggestion: Identifiable, Equatable, Sendable {
     }
 }
 
-/// B5 Name speakers. One card per detected voice with short clips to play, quick-assign
+/// Name speakers. One card per detected voice with short clips to play, quick-assign
 /// chips for the meeting's people and names the engine suggested, and a menu for the rest.
 @MainActor
 struct NameSpeakersView: View {
@@ -42,7 +42,7 @@ struct NameSpeakersView: View {
     @State private var pendingSameName: SameNameRequest?
     /// Voices the user named or confirmed here. Only these teach the voice profiles.
     @State private var confirmedLabels = Set<String>()
-    /// "Remember Voices?" (Figma M1), asked once, the first time someone names voices.
+    /// "Remember Voices?", asked once, the first time someone names voices.
     @State private var showsRememberPrompt = false
 
     private var voices: [MeetingVoiceRow] {
@@ -293,6 +293,7 @@ struct NameSpeakersView: View {
 
     // MARK: Same name on two voices
 
+    /// A voice about to get a name another voice in this meeting already has, awaiting confirmation.
     struct SameNameRequest {
         let row: MeetingVoiceRow
         let person: Speaker

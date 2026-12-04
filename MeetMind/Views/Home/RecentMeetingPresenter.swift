@@ -50,6 +50,7 @@ public enum RecentMeetingPresenter {
         return remainder == 0 ? "\(hours)h" : "\(hours)h \(remainder)m"
     }
 
+    /// Status text and tone for the line; `allowsActions` says whether an open-actions count may follow.
     private struct StatusPart {
         let text: String
         let tone: RecentMeetingTone

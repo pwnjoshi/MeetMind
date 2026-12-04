@@ -2,6 +2,7 @@ import SwiftUI
 import PDFKit
 import UIKit
 
+/// PDFKit view that shows the PDF at `url`, scaled to fit, as one continuous column of pages.
 struct MoMPDFKitView: UIViewRepresentable {
     let url: URL
 
@@ -18,7 +19,7 @@ struct MoMPDFKitView: UIViewRepresentable {
     }
 }
 
-/// PDF preview of the same document model that the screen shows (Figma B6b). Share goes through the
+/// PDF preview of the same document model that the screen shows. Share goes through the
 /// share flow so the animated outcome screens are reached; Print uses the system print sheet.
 @MainActor
 struct MoMPDFPreviewView: View {

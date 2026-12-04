@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// "People" for one meeting (Figma P6 · People in this meeting, P6c, P6l).
+/// "People" for one meeting.
 ///
 /// Attendance and voices are kept apart: a person can attend without speaking, and a voice can be
 /// named later. Unknown voices come first, then who spoke, who attended silently and who was not there.

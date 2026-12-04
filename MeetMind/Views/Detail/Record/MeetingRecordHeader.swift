@@ -7,7 +7,7 @@ enum MeetingRecordStatus: Equatable {
     case keptPrivate
     /// `people` is the number of distinct recipients the user addressed; 0 when only the share sheet was used.
     case shared(people: Int)
-    /// Shared, then people changed; the recipients have an older version (Figma P7).
+    /// Shared, then people changed; the recipients have an older version.
     case editedSinceShared
 
     var title: String {
@@ -142,7 +142,7 @@ struct MeetingRecordHeader: View {
         .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
-    /// "People changed after sharing. 5 people have the old version." with Send Correction (Figma P7).
+    /// "People changed after sharing. 5 people have the old version." with Send Correction.
     private var correctionBanner: some View {
         HStack(spacing: 10) {
             Image(systemName: "sparkles")
@@ -259,7 +259,7 @@ struct MeetingPeopleRow: View {
     let meeting: Meeting
     let openPeople: () -> Void
 
-    /// "7 present · 1 on leave" (Figma P1b).
+    /// "7 present · 1 on leave".
     private var summary: String {
         MeetingAttendanceBook.summary(for: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
     }

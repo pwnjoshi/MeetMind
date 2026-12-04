@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Pick the voice this one belongs to (Figma P6h · Merge voices).
+/// Pick the voice this one belongs to.
 @MainActor
 struct MeetingVoiceMergeScreen: View {
     let meeting: Meeting

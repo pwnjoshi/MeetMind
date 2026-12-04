@@ -3,6 +3,7 @@ import OfflineEngineKit
 
 /// One thing the user said and Vidur's reply: an answer, a short chat reply, or a confirmation card.
 struct VidurConversationItem: Identifiable {
+    /// Progress of the reply: searching the meetings, showing a first answer being refined, or finished.
     enum Phase { case searching, refining, done }
 
     let id = UUID()
@@ -37,6 +38,7 @@ struct VidurConversationItem: Identifiable {
     }
 }
 
+/// Identity of a quick task (meeting id plus lowercased title), used to find it across conversation items.
 enum VidurTaskKey {
     static func key(for task: VidurQuickTask) -> String {
         "\(task.meetingID.uuidString)|\(task.title.lowercased())"

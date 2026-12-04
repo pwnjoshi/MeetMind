@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// What changed in the people list since the minutes were shared, and who will get the corrected copy
-/// (Figma P7a · Send Correction). Sending opens the usual Send sheet; its message starts with
+/// ("Send Correction"). Sending opens the usual Send sheet; its message starts with
 /// `MinutesCorrection.preface`, so recipients see a one-line summary of what changed.
 @MainActor
 struct MinutesCorrectionSheet: View {

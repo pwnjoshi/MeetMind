@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// The Minutes of Meeting document (Figma B6 / B6c). It renders `MoMDocumentModel`, which is rebuilt from the live
+/// The Minutes of Meeting document. It renders `MoMDocumentModel`, which is rebuilt from the live
 /// meeting, `MeetingRecordStore` and `MoMSidecarStore` on every change, so edits made anywhere appear here at once.
 @MainActor
 struct MoMDocumentScreen: View {
@@ -27,7 +27,7 @@ struct MoMDocumentScreen: View {
     @State private var selectedPerson: Speaker?
     @State private var showNameSpeakers = false
     @State private var showsVersions = false
-    /// "Amend Signed Minutes?" (Figma V1).
+    /// "Amend Signed Minutes?" confirmation.
     @State private var confirmsAmend = false
 
     private var unnamedVoiceCount: Int {
@@ -35,7 +35,7 @@ struct MoMDocumentScreen: View {
             .filter { $0.assignedPersonID == nil }.count
     }
 
-    /// B5 entry: offered while detected voices are still unnamed.
+    /// Entry to Name Speakers, offered while detected voices are still unnamed.
     @ViewBuilder
     private var nameVoicesCard: some View {
         let count = unnamedVoiceCount

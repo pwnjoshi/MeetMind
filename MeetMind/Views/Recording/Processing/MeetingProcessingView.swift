@@ -4,12 +4,14 @@ import OfflineEngineKit
 import Darwin
 import UserNotifications
 
+/// Progress of one stage row on the processing screen.
 private enum ProcessingStageState {
     case done
     case working
     case waiting
 }
 
+/// A stage shown on the processing screen, covering pipeline steps `first` through `last`.
 private struct ProcessingStageRow: Identifiable {
     let title: String
     let first: Int
@@ -37,8 +39,8 @@ final class ProcessingAutoStart {
     }
 }
 
-/// Post-recording screen (Figma B4 "Writing minutes"). It shows honest progress while the on-device
-/// minutes are written and offers the next steps. When the minutes exist it opens the B6 document.
+/// Post-recording "Writing minutes" screen. It shows honest progress while the on-device
+/// minutes are written and offers the next steps. When the minutes exist it opens the minutes document.
 public struct MeetingProcessingView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
@@ -271,7 +273,7 @@ public struct MeetingProcessingView: View {
             }
     }
 
-    /// True when the last run stopped with an error (Figma R5).
+    /// True when the last run stopped with an error.
     private var isFailed: Bool {
         viewModel.jobSnapshot?.failure != nil || meeting?.analysisState == "failed"
     }
@@ -459,7 +461,7 @@ public struct MeetingProcessingView: View {
         }
     }
 
-    /// Red "Couldn't finish the minutes" card (Figma R5). The recording and transcript stay safe;
+    /// Red "Couldn't finish the minutes" card. The recording and transcript stay safe;
     /// the bottom button tries again and Open Transcript is offered when there is one.
     private func failurePanel<Extra: View>(message: String, @ViewBuilder extra: () -> Extra) -> some View {
         VStack(alignment: .leading, spacing: 8) {

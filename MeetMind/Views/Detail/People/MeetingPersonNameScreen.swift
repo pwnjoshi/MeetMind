@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Edit a person's name, in this meeting only or everywhere (Figma P6e · Edit name).
+/// Edit a person's name, in this meeting only or everywhere.
 @MainActor
 struct MeetingPersonNameScreen: View {
     let meeting: Meeting

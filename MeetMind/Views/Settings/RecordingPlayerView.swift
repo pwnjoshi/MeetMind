@@ -62,7 +62,7 @@ final class RecordingPlayerModel {
     }
 }
 
-/// Recording · Audio player (Figma 735:1501).
+/// Audio player for one saved recording.
 struct RecordingPlayerView: View {
     let meeting: Meeting
     @Environment(NavigationRouter.self) private var router: NavigationRouter?

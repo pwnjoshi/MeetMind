@@ -55,6 +55,7 @@ public struct NotesOnlyDraft: Equatable, Sendable {
     }
 }
 
+/// Why notes-only minutes could not be built.
 public enum NotesOnlyMinutesError: LocalizedError, Equatable, Sendable {
     case emptyNotes
 

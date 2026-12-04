@@ -72,6 +72,7 @@ enum AgendaPoints {
     }
 }
 
+/// One agenda point in the editor, with a stable id for focus and reordering.
 struct AgendaPointItem: Identifiable, Equatable {
     let id: UUID
     var text: String
@@ -82,6 +83,7 @@ struct AgendaPointItem: Identifiable, Equatable {
     }
 }
 
+/// Collects each agenda row's measured height by point id.
 private struct AgendaRowHeightKey: PreferenceKey {
     static let defaultValue: [UUID: CGFloat] = [:]
 

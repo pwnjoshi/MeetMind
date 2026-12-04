@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Steps of the "Minutes Sent" reveal (Figma B9 animating into B10 settled). Each step builds on the one before.
+/// Steps of the "Minutes Sent" reveal, from first frame to settled. Each step builds on the one before.
 enum MinutesSentStage: Int, Comparable {
     case initial
     case halo
@@ -13,7 +13,7 @@ enum MinutesSentStage: Int, Comparable {
 }
 
 /// Hero artwork: a soft purple halo, a green disc with a drawn-on check, and recipient initials floating around it.
-/// Geometry follows the Figma frame (112 pt disc, 48 pt avatars at the four corners).
+/// Geometry: a 112 pt disc with 48 pt avatars at the four corners.
 struct MinutesCelebrationView: View {
     let recipients: [SharedMinutesRecipient]
     let stage: MinutesSentStage
@@ -109,7 +109,7 @@ struct MinutesAvatarBubble: View {
     }
 }
 
-/// Check mark path in a 62 x 48 box, matching the Figma "Checkmark" vector.
+/// Check mark path in a 62 x 48 box.
 struct MinutesCheckShape: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path()

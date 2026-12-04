@@ -1,11 +1,11 @@
 import SwiftUI
 
-// Onboarding illustrations, built from Figma "O1/O2/O3 · Onboarding" (file Tar6q6zhuhMDIOBlSKzkdI,
-// frames 2293:13678, 2293:13722, 2293:13760) and the animated components they use:
-// "Empty state · Meetings · Waveform card" (1774:44) and "Empty state · Actions · Assigned to Me" (1773:2383).
-// Coordinates are Figma points. The canvas is the 402 × 433 band of the 402 × 874 frame that sits
+// Onboarding illustrations for the three carousel pages and the animated pieces they use:
+// the meetings waveform card and the "Assigned to Me" actions card with its check badge.
+// Coordinates are points on a 402 × 874 page. The canvas is the 402 × 433 band of that page that sits
 // between the Skip row (ends at y 107) and the title (starts at y 540).
 
+/// Fixed colors of the onboarding pages and illustrations.
 enum OnboardingPalette {
     /// brand/neel #4F46E5
     static let brand = Color(red: 79 / 255, green: 70 / 255, blue: 229 / 255)
@@ -22,6 +22,7 @@ enum OnboardingPalette {
     static let chipIcon = Color(red: 0.2, green: 0.6, blue: 0.35)
 }
 
+/// Animations for onboarding page changes and for leaving the carousel.
 enum OnboardingMotion {
     /// Continue between pages: Smart Animate, ease in and out, 0.45 s.
     static let pageChange = Animation.easeInOut(duration: 0.45)
@@ -44,6 +45,7 @@ struct OnboardingIllustrationCanvas: View {
         self.onRecordingCardTap = onRecordingCardTap
     }
 
+    /// Per-page glow positions and colors and halo / ring sizes, animated between pages.
     private struct Backdrop {
         let glowCenter: CGPoint
         let glowColor: Color
@@ -97,7 +99,7 @@ struct OnboardingIllustrationCanvas: View {
     private var artwork: some View {
         switch pageIndex {
         case 0:
-            // Tapping the waveform card also moves to O2 in the prototype.
+            // Tapping the waveform card also moves to the second page.
             RecordingWaveformIllustration(animates: !reduceMotion)
                 .onTapGesture(perform: onRecordingCardTap)
                 .scaleEffect(1.6)
@@ -112,8 +114,8 @@ struct OnboardingIllustrationCanvas: View {
     }
 }
 
-/// "Empty state · Meetings · Waveform card", 200 × 150 at 1×. Loops Phase 1 → 2 → 3 → 1;
-/// each step waits 0.05 s and then Smart Animates for 0.6 s, ease in and out.
+/// Meetings waveform card, 200 × 150 at 1×. Loops Phase 1 → 2 → 3 → 1;
+/// each step waits 0.05 s and then animates for 0.6 s, ease in and out.
 private struct RecordingWaveformIllustration: View {
     let animates: Bool
     @State private var phase = 0
@@ -168,13 +170,14 @@ private struct RecordingWaveformIllustration: View {
     }
 }
 
-/// "Empty state · Actions · Assigned to Me", 140 × 140 at 1×. Phase 1 (no badge) waits 0.4 s, the
+/// "Assigned to Me" actions card, 140 × 140 at 1×. Phase 1 (no badge) waits 0.4 s, the
 /// check pops to Phase 2 (0.35 s ease out) and settles to Phase 3 (0.2 s); the card then floats
 /// between Phase 3 and Phase 4, 1.4 s each way with a 1 s rest at Phase 3.
 private struct MinutesDocumentIllustration: View {
     let animates: Bool
     @State private var phase = 0
 
+    /// Card position and check badge size, position and opacity for one animation step.
     private struct Phase {
         let cardTop: CGFloat
         let badgeDiameter: CGFloat
@@ -199,7 +202,7 @@ private struct MinutesDocumentIllustration: View {
                 .shadow(color: .black.opacity(0.1), radius: 9, y: 6)
                 .position(x: 66, y: current.cardTop + 45)
             // The badge is drawn at Phase 2 size and scaled, so the glyph scales with it
-            // (18 / 15 / 16 pt glyphs on 40 / 34 / 36 pt badges in Figma).
+            // (18 / 15 / 16 pt glyphs on 40 / 34 / 36 pt badges).
             ZStack {
                 Circle().fill(OnboardingPalette.badgeRing).frame(width: 46, height: 46)
                 Circle().fill(OnboardingPalette.brand).frame(width: 40, height: 40)
@@ -251,8 +254,8 @@ private struct MinutesDocumentIllustration: View {
     }
 }
 
-/// O3 conversation: question, Vidur's answer and the on-device chip. They have no counterpart on
-/// O2, so Smart Animate fades them in with the page.
+/// Third-page conversation: question, Vidur's answer and the on-device chip. They have no counterpart
+/// on the second page, so they fade in with the page.
 private struct VidurConversationIllustration: View {
     var body: some View {
         ZStack(alignment: .topLeading) {

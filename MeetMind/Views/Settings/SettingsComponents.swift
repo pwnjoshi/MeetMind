@@ -1,14 +1,14 @@
 import SwiftUI
 import UIKit
 
-/// Colors and dimensions exported from Figma H1. Semantic surfaces preserve the H1
+/// Colors and dimensions of the Profile screen. Semantic surfaces keep the designed
 /// light appearance while following iOS in Dark Mode and increased-contrast modes.
 enum ProfilePalette {
-    static let groupedBackground = Color(uiColor: .systemGroupedBackground)       // H1 #F2F2F7
-    static let cardBackground = Color(uiColor: .secondarySystemGroupedBackground) // H1 #FFFFFF
+    static let groupedBackground = Color(uiColor: .systemGroupedBackground)       // light: #F2F2F7
+    static let cardBackground = Color(uiColor: .secondarySystemGroupedBackground) // light: #FFFFFF
     static let separator = Color(uiColor: .separator)
     static let primaryText = Color(uiColor: .label)
-    static let secondaryText = Color(uiColor: .secondaryLabel)                    // H1 #8A8A8E
+    static let secondaryText = Color(uiColor: .secondaryLabel)                    // light: #8A8A8E
     static let sectionHeader = Color(uiColor: .secondaryLabel)
 
     static let accent = Theme.Colors.brandIndigo
@@ -29,7 +29,7 @@ enum ProfilePalette {
 }
 
 extension View {
-    /// Applies the H1 card surface and separator to every row in a Profile section.
+    /// Applies the Profile card surface and separator to every row in a Profile section.
     func profileSectionRows() -> some View {
         listRowBackground(ProfilePalette.cardBackground)
             .listRowSeparatorTint(ProfilePalette.separator)
@@ -62,13 +62,14 @@ enum ProfileFormatting {
     }
 }
 
+/// Preformatted values for the Profile stat tiles: meetings, time recorded and open actions.
 struct ProfileStatistics {
     let meetings: String
     let recorded: String
     let openActions: String
 }
 
-/// Rounded colored icon tile used by H1 Profile rows (30 pt, 8 pt radius).
+/// Rounded colored icon tile used by Profile rows (30 pt, 8 pt radius).
 /// Pass `label` to expose the tile to VoiceOver; rows otherwise treat it as decoration.
 struct SettingsIconTile: View {
     let systemImage: String
@@ -98,7 +99,7 @@ struct SettingsIconTile: View {
     }
 }
 
-/// Row label that keeps short H1 content on one line and moves a long value under
+/// Row label that keeps short content on one line and moves a long value under
 /// the title, aligned after the icon. NavigationLink owns the trailing chevron.
 struct SettingsRowLabel: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -265,6 +266,7 @@ struct SettingsMenuRow<MenuContent: View>: View {
     }
 }
 
+/// Footnote-sized section title above a Profile card.
 struct ProfileSectionHeader: View {
     let title: String
 
@@ -342,7 +344,7 @@ struct SettingsStatTile: View {
     }
 }
 
-/// Local profile avatar used on Profile and H5. Figma uses a 5E5CE6 initials fill.
+/// Local profile avatar used on Profile and the profile editor.
 struct SettingsProfileAvatar: View {
     let profile: UserProfile
     let size: CGFloat

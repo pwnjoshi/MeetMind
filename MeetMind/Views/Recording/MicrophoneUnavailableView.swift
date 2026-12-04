@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// "Microphone Unavailable" (Figma node 161:1151). Offers local alternatives to
+/// "Microphone Unavailable". Offers local alternatives to
 /// recording: writing notes without audio, or importing audio saved in Files.
 public struct MicrophoneUnavailableView: View {
     @Environment(\.openURL) private var openURL

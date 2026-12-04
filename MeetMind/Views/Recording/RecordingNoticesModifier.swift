@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The recording screen's notices when something goes wrong (Figma 07b):
+/// The recording screen's notices when something goes wrong:
 ///
-/// - banner across the top: paused for a call (R1), microphone changed (R9), no sound (R11);
-/// - decisions: battery at 10 % (R2), storage almost full (R3), very short recording (R10).
+/// - banner across the top: paused for a call, microphone changed, no sound;
+/// - decisions: battery at 10 %, storage almost full, very short recording.
 ///
 /// Kept apart from `LiveRecordingView` so the screen's layout stays readable. The banner sits below
 /// the top bar and never covers the recording controls.

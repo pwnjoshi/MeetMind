@@ -41,7 +41,7 @@ enum MinutesShareOutcome: Equatable {
     }
 }
 
-/// Copy and avatars for the post-send screen (Figma B9/B10). Only Mail's `.sent` names people, because only then
+/// Copy and avatars for the post-send screen. Only Mail's `.sent` names people, because only then
 /// did the user finish sending a message addressed to them. A generic share never names anyone.
 struct MinutesSentState: Equatable {
     let title: String

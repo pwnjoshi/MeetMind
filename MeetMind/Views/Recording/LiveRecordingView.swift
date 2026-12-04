@@ -19,7 +19,7 @@ public struct LiveRecordingView: View {
     @State private var cardTab: LiveCardTab = .transcript
     /// Microphone, silence, battery and storage watch for the notices in `RecordingNoticesModifier`.
     @State private var conditions = RecordingConditionsMonitor()
-    /// "Let Everyone Know" before the first take (Figma R7).
+    /// "Let Everyone Know" before the first take.
     @State private var showsNotice = false
     @State private var noticeSpeaker = RecordingNoticeSpeaker()
     @ScaledMetric(relativeTo: .largeTitle) private var timerSize = 76
@@ -470,7 +470,7 @@ public struct LiveRecordingView: View {
         }
     }
 
-    /// Short takes ask what to do (R10); longer ones ask to confirm finishing.
+    /// Short takes ask what to do; longer ones ask to confirm finishing.
     private func handleStop() {
         if !viewModel.requestStop() {
             isFinishConfirmationPresented = true

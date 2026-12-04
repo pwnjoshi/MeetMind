@@ -2,8 +2,9 @@ import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
 
-// MARK: - Meeting type (169:642)
+// MARK: - Meeting type
 
+/// Choose the kind of meeting; picking one moves on to the templates list.
 @MainActor
 struct MinutesMeetingTypeView: View {
     let model: MinutesStudioModel
@@ -37,8 +38,9 @@ struct MinutesMeetingTypeView: View {
     }
 }
 
-// MARK: - Templates (169:660, 605:1699, 2042:333)
+// MARK: - Templates
 
+/// Built-in and saved templates; import one from a PDF or save the current setup as a new one.
 @MainActor
 struct MinutesTemplatesView: View {
     let model: MinutesStudioModel
@@ -130,8 +132,9 @@ struct MinutesTemplatesView: View {
     }
 }
 
-// MARK: - Format (169:678)
+// MARK: - Format
 
+/// Choose the layout format of the minutes document.
 @MainActor
 struct MinutesFormatView: View {
     let model: MinutesStudioModel
@@ -160,8 +163,9 @@ struct MinutesFormatView: View {
     }
 }
 
-// MARK: - Letterhead (169:696, 2042:368)
+// MARK: - Letterhead
 
+/// Choose a built-in letterhead, set header text, or upload a letterhead from Files or Photos.
 @MainActor
 struct MinutesLetterheadView: View {
     let model: MinutesStudioModel

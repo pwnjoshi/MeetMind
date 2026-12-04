@@ -16,7 +16,7 @@ struct MeetingDecisionsList: View {
         let hasMinutes = viewModel.summary != nil
         let analysis = viewModel.meeting?.offlineAnalysis
         VStack(alignment: .leading, spacing: 12) {
-            // P3 · Meeting record · Decisions: a title-3 header with the count, one card per decision, then
+            // Decisions: a title-3 header with the count, one card per decision, then
             // Add Decision as its own card.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("Decisions")

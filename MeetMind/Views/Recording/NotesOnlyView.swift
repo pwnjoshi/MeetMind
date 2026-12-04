@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// "Notes Only" (Figma node 161:1372). The user writes minutes without recording
+/// "Notes Only". The user writes minutes without recording
 /// audio. The typed notes become the only source of the minutes, saved as a draft.
 public struct NotesOnlyView: View {
     @Environment(\.modelContext) private var modelContext
@@ -18,6 +18,7 @@ public struct NotesOnlyView: View {
     @State private var saveError: String?
     @FocusState private var focusedDecision: UUID?
 
+    /// One editable decision field in the notes form.
     struct DecisionLine: Identifiable, Equatable {
         let id: UUID
         var text: String

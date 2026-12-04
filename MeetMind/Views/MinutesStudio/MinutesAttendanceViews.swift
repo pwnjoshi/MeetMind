@@ -1,8 +1,9 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Attendance (169:714)
+// MARK: - Attendance
 
+/// Participant list with each person's attendance status; a row opens the status picker.
 @MainActor
 struct MinutesAttendanceView: View {
     let model: MinutesStudioModel
@@ -48,8 +49,9 @@ struct MinutesAttendanceView: View {
     }
 }
 
-// MARK: - Attendance status (169:732)
+// MARK: - Attendance status
 
+/// Pick one participant's attendance status for the minutes.
 @MainActor
 struct MinutesAttendanceStatusView: View {
     let model: MinutesStudioModel
@@ -83,8 +85,9 @@ struct MinutesAttendanceStatusView: View {
     }
 }
 
-// MARK: - Contents (169:750)
+// MARK: - Contents
 
+/// Toggles for which sections the minutes include.
 @MainActor
 struct MinutesContentsView: View {
     let model: MinutesStudioModel

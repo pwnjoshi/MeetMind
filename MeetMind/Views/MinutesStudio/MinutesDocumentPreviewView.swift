@@ -3,6 +3,7 @@ import UIKit
 
 // MARK: - Document card
 
+/// The minutes document drawn as a page-like card, with the letterhead image on top when there is one.
 struct MinutesDocumentCardView: View {
     let document: MinutesDocument
     let letterheadImage: UIImage?
@@ -77,14 +78,16 @@ struct MinutesDocumentCardView: View {
     }
 }
 
-// MARK: - Preview page (169:768)
+// MARK: - Preview page
 
+/// Live preview of the minutes with a PDF export link that is re-rendered whenever the document changes.
 @MainActor
 struct MinutesDocumentPreviewView: View {
     let model: MinutesStudioModel
     @State private var pdfURL: URL?
     @State private var exportError: String?
 
+    /// Inputs of the PDF render; the render task restarts when either changes.
     private struct RenderKey: Equatable {
         let document: MinutesDocument
         let letterheadID: String

@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// H14 Minutes Studio entry. Shows the templates and letterheads available when minutes are
+/// Minutes Studio entry in Settings. Shows the templates and letterheads available when minutes are
 /// formatted, and lets the user manage the saved ones. Per-meeting choices are made inside a meeting.
 @MainActor
 struct MinutesStudioSettingsView: View {

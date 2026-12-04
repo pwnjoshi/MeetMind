@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// "Remember Voices?" asked once, after someone first names voices (Figma M1).
+/// "Remember Voices?" asked once, after someone first names voices.
 struct RememberVoicesSheet: View {
     /// How many voices were just named.
     let count: Int
@@ -50,7 +50,7 @@ struct RememberVoicesSheet: View {
     }
 }
 
-/// Settings › Voices: turn voice memory on or off and forget remembered people (Figma M2).
+/// Settings › Voices: turn voice memory on or off and forget remembered people.
 @MainActor
 struct VoicesSettingsView: View {
     @Environment(\.modelContext) private var context

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Person page opened from the Attendance rows (Figma B6g): open actions, decisions, talk time,
+/// Person page opened from the Attendance rows: open actions, decisions, talk time,
 /// voice samples and contact details, all from data stored on this iPhone.
 @MainActor
 struct MoMPersonPage: View {

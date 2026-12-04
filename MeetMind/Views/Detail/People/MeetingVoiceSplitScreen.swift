@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Tick the lines said by someone else and choose who (Figma P6i · Split voice).
+/// Tick the lines said by someone else and choose who.
 @MainActor
 struct MeetingVoiceSplitScreen: View {
     let meeting: Meeting

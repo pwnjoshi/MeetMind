@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Small building blocks of the Minutes of Meeting document (Figma B6).
+/// Section heading in the Minutes of Meeting document.
 struct MoMSectionTitle: View {
     let text: String
 
@@ -13,6 +13,7 @@ struct MoMSectionTitle: View {
     }
 }
 
+/// Small uppercase secondary label above a group in the minutes document.
 struct MoMCaption: View {
     let text: String
 
@@ -25,6 +26,7 @@ struct MoMCaption: View {
     }
 }
 
+/// Rounded grouped-background card that holds one block of the minutes document.
 struct MoMCard<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -35,6 +37,7 @@ struct MoMCard<Content: View>: View {
     }
 }
 
+/// Capsule showing the minutes status: orange for a draft, green otherwise.
 struct MoMStatusPill: View {
     let status: MoMStatusKind
 
@@ -50,6 +53,7 @@ struct MoMStatusPill: View {
     }
 }
 
+/// Initials in a colored circle; the font scales with `size`.
 struct MoMAvatar: View {
     let initials: String
     let colorHex: String
@@ -65,6 +69,7 @@ struct MoMAvatar: View {
     }
 }
 
+/// Tappable attendance row: avatar, name and a trailing status, green when leave was granted.
 struct MoMPersonRowView: View {
     let row: MoMDocumentModel.PersonRow
     let onTap: () -> Void
@@ -133,6 +138,7 @@ struct MoMOutcomeBox: View {
     }
 }
 
+/// Numbered agenda topic: title, discussion bullets and, if there is one, the outcome box.
 struct MoMTopicCard: View {
     let number: String
     let topic: MoMTopic
@@ -169,6 +175,7 @@ struct MoMTopicCard: View {
     }
 }
 
+/// Table of actions (#, action, owner, target date, status) whose status can be toggled per row.
 struct MoMActionTable: View {
     let rows: [MoMDocumentModel.ActionRow]
     let onToggle: (MoMDocumentModel.ActionRow) -> Void

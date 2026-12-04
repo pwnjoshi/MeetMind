@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// One topic: title, outcome and discussion points (Figma B6f).
+/// One topic: title, outcome and discussion points.
 struct MoMTopicEditor: View {
     @Binding var topic: MoMTopic
 
@@ -47,6 +47,7 @@ struct MoMTopicEditor: View {
     }
 }
 
+/// Attendance options offered for each person in the edit sheet; the raw value is the menu label.
 private enum MoMAttendanceChoice: String, CaseIterable, Identifiable {
     case member = "Member"
     case invitee = "Invitee"

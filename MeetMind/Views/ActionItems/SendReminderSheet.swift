@@ -38,7 +38,7 @@ enum ReminderChannel: String, CaseIterable, Identifiable {
     }
 }
 
-/// A friendly nudge to the owner of an action (Figma S6 · Send Reminder): who it goes to, how, and an
+/// A friendly nudge to the owner of an action: who it goes to, how, and an
 /// editable message. Sending opens Messages, Mail or WhatsApp with the message ready.
 @MainActor
 struct SendReminderSheet: View {

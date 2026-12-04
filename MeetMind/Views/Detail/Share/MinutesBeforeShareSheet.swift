@@ -1,8 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// Something about the people list worth a look before the minutes go out (Figma B7a · Before you share).
+/// Something about the people list worth a look before the minutes go out.
 struct MinutesShareCheck: Identifiable, Equatable {
+    /// What is worth checking about the person.
     enum Kind: Equatable {
         /// Present, should receive the minutes, but has no email address.
         case missingEmail
@@ -42,7 +43,7 @@ struct MinutesShareCheck: Identifiable, Equatable {
     }
 }
 
-/// Lists the share checks with a quick fix for each, then lets the user share anyway (Figma B7a).
+/// Lists the share checks with a quick fix for each, then lets the user share anyway.
 @MainActor
 struct MinutesBeforeShareSheet: View {
     let meeting: Meeting

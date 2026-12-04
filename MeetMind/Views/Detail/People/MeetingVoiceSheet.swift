@@ -1,10 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// One detected voice (Figma P6a · Voice · Speaker 6).
+/// One detected voice.
 ///
-/// Listen to its clips, say who it is (P6g asks before assigning), or fix it: merge it with another
-/// voice (P6h), split it into two people (P6i), take it out of the meeting (P6j) or keep it unknown.
+/// Listen to its clips, say who it is (with a confirmation before assigning), or fix it: merge it with
+/// another voice, split it into two people, take it out of the meeting or keep it unknown.
 @MainActor
 struct MeetingVoiceSheet: View {
     let meeting: Meeting
@@ -81,6 +81,7 @@ struct MeetingVoiceSheet: View {
         .tint(Theme.Colors.manentAccent)
     }
 
+    /// Navigation value for the merge and split screens under "Fix this voice".
     private enum Fix: Hashable { case merge, split }
 
     private var lineCountText: String {

@@ -6,7 +6,7 @@ public struct OnboardingContainerView: View {
     @State private var viewModel: OnboardingViewModel
     /// Stage shown before the latest change; read while rendering the new stage to pick its transition.
     @State private var previousStage: OnboardingStage = .carousel
-    /// Leaving the carousel follows the Figma prototype: Skip dissolves, Get Started Smart Animates.
+    /// How the carousel is left: Skip dissolves, Get Started animates the shared elements.
     @State private var carouselExitAnimation: Animation = OnboardingMotion.getStarted
     
     public init(permissionsService: PermissionsServiceProtocol = SystemPermissionsService()) {

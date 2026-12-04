@@ -1,10 +1,10 @@
 import SwiftUI
 import SwiftData
 
-// Shared pieces of the People screens (Figma 08b · People in this meeting).
+// Shared pieces of the People screens.
 
-/// One person in a meeting: initials avatar, name, "Role · Attendance", a trailing value and a chevron
-/// (Figma component "Manent / Person row"). 60 pt tall; the separator is drawn by the containing card.
+/// One person in a meeting: initials avatar, name, "Role · Attendance", a trailing value and a chevron.
+/// 60 pt tall; the separator is drawn by the containing card.
 struct MeetingPersonRow: View {
     let initials: String
     let colorHex: String
@@ -159,9 +159,10 @@ struct PeopleClipRow: View {
     }
 }
 
-/// Everyone in one meeting, grouped the way the People screen shows them (Figma P6, P6c, P6l).
+/// Everyone in one meeting, grouped the way the People screen shows them.
 @MainActor
 struct MeetingPeopleDirectory {
+    /// One person in the meeting with their attendance, talk time, line count and role.
     struct Person: Identifiable {
         let speaker: Speaker
         let attendance: MeetingAttendance

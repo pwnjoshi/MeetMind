@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Full-screen "Prepare meeting" page for a scheduled meeting before capture begins (Figma D1).
+/// Full-screen "Prepare meeting" page for a scheduled meeting before capture begins.
 /// Everything is edited in place: tap the title, the date line, the repeat or follows-up pill, the agenda
 /// or the people row. Changes save automatically when leaving the page or starting the recording.
 public struct ScheduledMeetingDetailView: View {

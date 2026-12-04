@@ -97,6 +97,7 @@ struct SharedMinutesView: View {
     let entry: SharedMinutesEntry
     @Environment(\.dismiss) private var dismiss
 
+    /// One paragraph of the shared text, with its heading when the first line ends in a colon.
     private struct Block: Identifiable {
         let id: Int
         let heading: String?

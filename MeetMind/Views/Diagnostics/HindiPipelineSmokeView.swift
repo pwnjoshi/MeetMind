@@ -10,6 +10,7 @@ struct HindiScriptLine {
     let text: String
 }
 
+/// Fixed Hindi-English script the smoke test speaks with two synthetic voices and runs through the pipeline.
 enum HindiSmokeDialogue {
     /// The scripted Neha/Pawan dialogue (public synthetic text, Devanagari with English words).
     static let lines: [HindiScriptLine] = [
@@ -191,6 +192,7 @@ private struct CapturedSpeech: @unchecked Sendable {
     let buffers: [AVAudioPCMBuffer]
 }
 
+/// Lock-guarded buffer list filled by the speech synthesizer's callback queue; `finish` hands it over once.
 private final class SpeechCaptureStore: @unchecked Sendable {
     private let lock = NSLock()
     private var buffers: [AVAudioPCMBuffer] = []

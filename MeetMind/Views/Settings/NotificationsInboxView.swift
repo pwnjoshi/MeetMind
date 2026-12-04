@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import UIKit
 
-/// Local inbox of app events (Figma 405:638). Entries are derived from saved meetings and
+/// Local inbox of app events. Entries are derived from saved meetings and
 /// tasks, so nothing is sent from or received over a network.
 public struct NotificationsInboxView: View {
     @Environment(NavigationRouter.self) private var router: NavigationRouter?

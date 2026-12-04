@@ -1,10 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// One person in one meeting (Figma P6d · Person).
+/// One person in one meeting.
 ///
-/// Name (P6e), role, attendance (P6f), email and whether they receive the minutes; their voice with
-/// "Reassign This Voice"; and the two removals: their lines (P6n) or the person (P6m blocks removal
+/// Name, role, attendance, email and whether they receive the minutes; their voice with
+/// "Reassign This Voice"; and the two removals: their lines or the person (removal is blocked
 /// while they still own actions or decisions).
 @MainActor
 struct MeetingPersonScreen: View {

@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// A4 All meetings: an Upcoming / Earlier switch over one list, pushed full screen
+/// All meetings: an Upcoming / Earlier switch over one list, pushed full screen
 /// without the tab bar, with search.
 @MainActor
 struct AllMeetingsView: View {
+    /// Which list the segmented switch shows.
     enum Scope: String, CaseIterable, Identifiable {
         case upcoming = "Upcoming"
         case earlier = "Earlier"

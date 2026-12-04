@@ -4,6 +4,7 @@ import OfflineEngineKit
 import Darwin
 import UserNotifications
 
+/// Menu to put the meeting in an existing series, a new named series, or none.
 struct MeetingSeriesMenu: View {
     let meeting: Meeting
     let onError: (String) -> Void

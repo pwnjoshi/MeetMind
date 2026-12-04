@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import UIKit
 
-/// Main Meetings home screen matching Figma node 1408:3209
+/// Main Meetings home screen.
 @MainActor
 public struct HomeDashboardView: View {
     @Environment(\.modelContext) private var modelContext
@@ -67,9 +67,9 @@ public struct HomeDashboardView: View {
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
         .navigationTitle("Meetings")
         .navigationBarTitleDisplayMode(.inline)
-        // The large title and buttons are drawn by ManentPageHeader (Figma A2); the navigation title stays for back labels.
+        // The large title and buttons are drawn by ManentPageHeader; the navigation title stays for back labels.
         .toolbar(.hidden, for: .navigationBar)
-        // A4: pushed full screen (back button, no tab bar). "See All" on Upcoming opens the
+        // All meetings is pushed full screen (back button, no tab bar). "See All" on Upcoming opens the
         // Upcoming tab; "See All" on Recent opens Earlier.
         .navigationDestination(isPresented: $showsAllUpcoming) {
             AllMeetingsView(

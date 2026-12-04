@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import PDFKit
 
+/// File format of the all-minutes export: one combined PDF or one plain-text file.
 enum ExportAllFormat: String, CaseIterable, Identifiable {
     case combinedPDF
     case combinedText
@@ -37,6 +38,7 @@ enum ExportAllFormat: String, CaseIterable, Identifiable {
     }
 }
 
+/// How far back the all-minutes export reaches.
 enum ExportAllRange: String, CaseIterable, Identifiable {
     case allTime
     case lastYear
@@ -79,7 +81,7 @@ enum ExportAllSelection {
     }
 }
 
-/// H13 Export all minutes. The user starts the export and chooses where it goes in the share sheet.
+/// Export all minutes. The user starts the export and chooses where it goes in the share sheet.
 @MainActor
 struct ExportAllMinutesView: View {
     @Query(sort: \Meeting.createdAt) private var meetings: [Meeting]
@@ -252,6 +254,7 @@ struct ExportAllMinutesView: View {
     }
 }
 
+/// Exported file URL that drives the share sheet.
 struct ExportShareItem: Identifiable {
     let url: URL
     var id: URL { url }

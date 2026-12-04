@@ -3,6 +3,7 @@ import SwiftUI
 /// Confirm Assignment, Request a Correction, and Response Recorded, as one pushed page.
 /// The local user records what the task owner told them. Nothing is sent or received by the app.
 struct TaskAssignmentResponseView: View {
+    /// Screen state: confirm the owner's answer, type a correction, or show what was recorded.
     private enum Step {
         case confirm
         case correction

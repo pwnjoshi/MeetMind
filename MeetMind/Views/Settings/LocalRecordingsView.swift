@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Saved recordings on this iPhone (Figma 605:1723).
+/// Saved recordings on this iPhone.
 /// Deleting here removes only the audio file; the meeting, transcript and minutes stay.
 public struct LocalRecordingsView: View {
     @Environment(\.modelContext) private var modelContext

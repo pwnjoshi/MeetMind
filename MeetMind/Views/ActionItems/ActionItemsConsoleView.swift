@@ -66,7 +66,7 @@ public struct ActionItemsConsoleView: View {
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
         .navigationTitle("Actions")
         .navigationBarTitleDisplayMode(.inline)
-        // The large title and buttons are drawn by pageHeader (Figma F1); the navigation title stays for back labels.
+        // The large title and buttons are drawn by pageHeader; the navigation title stays for back labels.
         .toolbar(.hidden, for: .navigationBar)
         .tint(Theme.Colors.manentAccent)
         .sheet(isPresented: $showsVidur) {

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Page control from Figma "O1/O2/O3 · Onboarding": 8 pt dots, 8 pt apart, the current one a 20 pt pill.
-/// The dots are matched by position, so a page change slides the pill (Smart Animate, 0.45 s ease-in-out).
+/// Onboarding page control: 8 pt dots, 8 pt apart, the current one a 20 pt pill.
+/// The dots are matched by position, so a page change slides the pill (0.45 s ease-in-out).
 public struct CarouselIndicatorView: View {
     public let totalCount: Int
     public let currentIndex: Int

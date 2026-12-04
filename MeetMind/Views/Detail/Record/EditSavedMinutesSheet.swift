@@ -9,6 +9,7 @@ struct EditSavedMinutesSheet: View {
     let meeting: Meeting
     let summary: Summary
 
+    /// A decision being edited; `originalIndex` is its position in the saved minutes, nil when new.
     private struct EditableDecision: Identifiable {
         let id = UUID()
         let originalIndex: Int?

@@ -5,6 +5,7 @@ import OfflineEngineKit
 /// uses. Full licence texts come from the engine's bundled notices file, which is the single
 /// source for attribution (see OfflineEngineKit/Sources/OfflineEngineKit/Resources/notices.txt).
 struct AboutAndLicensesView: View {
+    /// One third-party component: its name, what it does in the app and its licence.
     private struct Component: Identifiable {
         let name: String
         let role: String

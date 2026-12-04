@@ -42,7 +42,7 @@ struct MinutesShareFlowModifier: ViewModifier {
     @State private var bodyText = ""
     @State private var activityFile: URL?
     @State private var sentState: MinutesSentState?
-    /// "Before You Share" (Figma B7a) is shown first when the people list has something to check.
+    /// "Before You Share" is shown first when the people list has something to check.
     @State private var showChecks = false
     /// Set when the user chose Share Anyway; the Send sheet opens once the checks sheet has closed.
     @State private var sendAfterChecks = false
@@ -240,6 +240,7 @@ struct MinutesShareAttachment: Equatable {
     }
 }
 
+/// Why the formal minutes PDF could not be prepared for sharing.
 enum MinutesShareFormatError: LocalizedError {
     case notAPDF
     case unavailable

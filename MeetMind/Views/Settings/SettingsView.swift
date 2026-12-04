@@ -5,7 +5,7 @@ import UIKit
 import EventKit
 import UserNotifications
 
-/// Profile and Settings (v5 H1). Rows are grouped like the Figma frame; every row opens a
+/// Profile and Settings. Rows are grouped into sections; every row opens a
 /// screen that exists in this build. Manent is account-free and local-only.
 public struct SettingsView: View {
     @Environment(SettingsViewModel.self) private var environmentViewModel: SettingsViewModel?
@@ -379,7 +379,7 @@ public struct SettingsView: View {
         }
     }
 
-    /// App and system destinations remain reachable after the H1 sections.
+    /// App and system destinations remain reachable after the Profile sections.
     private var appSection: some View {
         Section {
             NavigationLink {

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Time-based group of actions on the v5 Actions screen.
+/// Time-based group of actions on the Actions screen.
 struct ActionTimeBucket: Identifiable {
     let id: String
     let title: String
@@ -86,9 +86,10 @@ struct ActionWeekSummary {
     }
 }
 
+/// "3 of 8 done this week" card with a progress ring and overdue / due-today counts.
 struct ActionsWeekSummaryCard: View {
     let summary: ActionWeekSummary
-    /// Completed actions visible in the list when Show Completed is on (Figma F1b), otherwise nil.
+    /// Completed actions visible in the list when Show Completed is on, otherwise nil.
     var shownDoneCount: Int? = nil
 
     var body: some View {

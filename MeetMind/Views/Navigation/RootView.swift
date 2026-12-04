@@ -122,7 +122,7 @@ public struct RootView: View {
         }
     }
 
-    /// "Manent closed while recording Design review. The first 32 minutes are safe on this iPhone." (Figma R4)
+    /// "Manent closed while recording Design review. The first 32 minutes are safe on this iPhone."
     private func recoveredMessage(for notice: RecoveredRecordingNotice) -> String {
         let id = notice.meetingID
         var descriptor = FetchDescriptor<Meeting>(predicate: #Predicate { $0.id == id })

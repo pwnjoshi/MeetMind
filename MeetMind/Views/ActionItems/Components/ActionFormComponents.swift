@@ -42,6 +42,7 @@ struct ActionDuePill: View {
     }
 }
 
+/// Graphical date picker for an action's due date, with a button to clear it.
 private struct ActionDuePopover: View {
     @Binding var dueDate: Date?
     let onClose: () -> Void

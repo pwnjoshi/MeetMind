@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Inline compose bar shown above the keyboard while recording
-/// ("Add a Note Â· Compose bar", Figma node 1871:338). Saves one timestamped note.
+/// Inline "Add a Note" compose bar shown above the keyboard while recording.
+/// Saves one timestamped note.
 public struct LiveNoteComposeBar: View {
     public let timestamp: TimeInterval
     public let onSave: (String) -> Void

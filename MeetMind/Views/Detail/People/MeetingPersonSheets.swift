@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Give everything a person owns in this meeting to someone else (from Figma P6m "Reassign…").
+/// Give everything a person owns in this meeting to someone else.
 @MainActor
 struct MeetingReassignWorkSheet: View {
     let meeting: Meeting
@@ -55,7 +55,7 @@ struct MeetingReassignWorkSheet: View {
     }
 }
 
-/// Name a voice as someone new, with their email, role and how they attended (Figma P6b · New guest).
+/// Name a voice as someone new, with their email, role and how they attended.
 @MainActor
 struct MeetingNewPersonSheet: View {
     let meeting: Meeting

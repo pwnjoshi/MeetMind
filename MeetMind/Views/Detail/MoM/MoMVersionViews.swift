@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Every version of the formal minutes (Figma V2 · Version history): the draft being amended, then
+/// Every version of the formal minutes: the draft being amended, then
 /// each signed version, newest first, and a comparison of the latest signed version with today's text.
 @MainActor
 struct MoMVersionHistoryScreen: View {
@@ -112,7 +112,7 @@ struct MoMSignedVersionScreen: View {
     }
 }
 
-/// What changed between two versions (Figma V3 · Compare versions): removed lines struck through
+/// What changed between two versions: removed lines struck through
 /// in red, added lines in green, unchanged text left out.
 struct MoMVersionCompareScreen: View {
     let oldTitle: String

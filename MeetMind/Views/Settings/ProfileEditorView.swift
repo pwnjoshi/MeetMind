@@ -5,7 +5,7 @@ import UIKit
 import EventKit
 import UserNotifications
 
-/// Keeps the top-bar edit destination and the H5 row on one editor implementation.
+/// Keeps the top-bar edit destination and the profile row on one editor implementation.
 struct ProfileEditorView: View {
     @Bindable var viewModel: SettingsViewModel
 

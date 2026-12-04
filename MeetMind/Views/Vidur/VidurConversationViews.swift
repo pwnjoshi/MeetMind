@@ -46,8 +46,10 @@ struct VidurConversationRow: View {
     }
 }
 
-/// G3: a greeting by name, one line about what needs attention, smart suggestions and recent questions.
+/// Vidur's start screen: a greeting by name, one line about what needs attention, smart suggestions and
+/// recent questions.
 struct VidurEmptyState: View {
+    /// A recent question and when it was asked, as display text.
     struct Recent: Identifiable {
         let id = UUID()
         let question: String

@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import OfflineEngineKit
 
-// Figma "G3 · Vidur" and "G4 · Vidur answer", as a calm chat: the user's words in an accent bubble on the right,
+// Vidur's conversation and answers, as a calm chat: the user's words in an accent bubble on the right,
 // Vidur's answer on the left as plain text (inside a card only when it has sources), native rows for lists and
 // actions, source chips that open the meeting, and follow-up chips.
 
@@ -19,12 +19,13 @@ struct VidurAnswerCardModel {
     /// True while the model is writing the reply, so the words on screen are still growing.
     var isWriting = false
     var completedTaskKeys: Set<String> = []
-    /// Other ways to find it, shown under an answer that found nothing (Figma R8).
+    /// Other ways to find it, shown under an answer that found nothing.
     var tryInstead: [VidurTryInstead] = []
 }
 
-/// A suggestion under "Try instead" when Vidur could not find an answer (Figma R8).
+/// A suggestion under "Try instead" when Vidur could not find an answer.
 struct VidurTryInstead: Identifiable, Equatable {
+    /// What tapping the suggestion does.
     enum Action: Equatable {
         /// Open Search with this text.
         case search(String)

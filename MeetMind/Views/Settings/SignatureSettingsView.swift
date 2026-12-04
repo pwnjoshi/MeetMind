@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// H2 Signature. Draw with a finger; saved only on this iPhone.
+/// Signature. Draw with a finger; saved only on this iPhone.
 struct SignatureSettingsView: View {
     @State private var strokes: [[CGPoint]] = []
     @State private var current: [CGPoint] = []

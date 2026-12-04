@@ -16,6 +16,7 @@ struct MoMSignatureCanvas: UIViewRepresentable {
     func updateUIView(_ uiView: PKCanvasView, context: Context) {}
 }
 
+/// Sheet to sign the minutes: draw a signature, enter the place, and hand back the PNG and place.
 struct MoMSignatureSheet: View {
     let signerName: String
     let initialPlace: String

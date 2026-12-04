@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Onboarding pages O1–O3 from Figma. Measurements are for the 402 × 874 frame: Skip at y 74,
+/// The three onboarding pages. Measurements are for a 402 × 874 screen: Skip at y 74,
 /// illustration band y 107–540, title at y 540, page dots at y 708, button at y 750 (16 pt sides,
 /// 40 pt above the home indicator area). The illustration band takes the remaining height and
 /// scales down on shorter screens.
-/// Pages change like the prototype's Smart Animate: halo and glows drift, the dots slide, and the
+/// On a page change the halo and glows drift, the dots slide, and the
 /// illustration and copy cross-fade. Swipes and Continue both change page.
 public struct OnboardingWelcomeView: View {
     @Bindable public var viewModel: OnboardingViewModel

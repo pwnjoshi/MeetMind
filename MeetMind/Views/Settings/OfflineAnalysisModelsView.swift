@@ -5,6 +5,7 @@ import UIKit
 import EventKit
 import UserNotifications
 
+/// "Offline models" settings: download, check and delete the on-device analysis models.
 @MainActor
 struct OfflineAnalysisModelsView: View {
     @Environment(\.scenePhase) private var scenePhase

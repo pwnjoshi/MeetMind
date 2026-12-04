@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// H11 Minutes language.
+/// Minutes language.
 struct MinutesLanguageView: View {
     @AppStorage(MinutesLanguagePreference.key) private var raw = MinutesLanguage.english.rawValue
     @AppStorage(HindiScriptPreference.key) private var hindiScript = HindiScriptStyle.devanagari.rawValue

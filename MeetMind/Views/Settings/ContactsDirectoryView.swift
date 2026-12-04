@@ -46,7 +46,7 @@ enum ContactsDirectory {
     }
 }
 
-/// H12 Contacts. A local people directory built from the people in your meetings.
+/// Contacts. A local people directory built from the people in your meetings.
 /// It never asks for system Contacts access.
 @MainActor
 struct ContactsDirectoryView: View {
@@ -130,11 +130,13 @@ struct ContactsDirectoryView: View {
     }
 }
 
+/// The contact the edit sheet opens for; `person` is nil when adding someone new.
 struct ContactDraft: Identifiable {
     let id = UUID()
     let person: Speaker?
 }
 
+/// Sheet to add a contact or edit one's name, email and role.
 @MainActor
 struct ContactEditSheet: View {
     let draft: ContactDraft

@@ -20,7 +20,7 @@ public struct SearchPresentedScopeBar: View {
     }
 }
 
-/// Grouped search results: Meetings, Transcripts and Actions cards (Figma "Search · Results").
+/// Grouped search results: Meetings, Transcripts and Actions cards.
 public struct SearchResultSectionsView: View {
     public let viewModel: SearchViewModel
     public let meetings: [Meeting]

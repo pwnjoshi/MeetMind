@@ -1,9 +1,9 @@
 import SwiftUI
 import AVFoundation
 
-/// B1 Microphone permission. Shown once, before the first recording, while
+/// Microphone permission. Shown once, before the first recording, while
 /// the permission is still undetermined. The system prompt follows Allow.
-/// Styled as the v5 alert-style card over a dimmed backdrop.
+/// Styled as an alert-style card over a dimmed backdrop.
 struct MicrophonePermissionView: View {
     let onAllow: () -> Void
     let onNotNow: () -> Void

@@ -390,6 +390,7 @@ struct OfflineBenchmarkView: View {
         status = "Apple Speech replay finished."
     }
 
+    /// Wall time, peak memory and thermal state recorded around one replay run.
     private struct ReplayMeasurement {
         let elapsed: Double
         let peakBytes: UInt64
@@ -587,6 +588,7 @@ private struct OfflineBenchmarkResultsView: View {
 }
 
 
+/// Word error rate of a replayed transcript against the reference: substitutions, deletions, insertions.
 private struct CaptionReplayScore {
     var substitutions = 0
     var deletions = 0

@@ -6,6 +6,7 @@ import AVFoundation
 @MainActor
 @Observable
 final class MicrophoneTestModel: NSObject, AVAudioPlayerDelegate {
+    /// Where the microphone test is: idle, recording, recorded, playing back, or blocked.
     enum Phase: Equatable {
         case idle
         case recording
@@ -134,7 +135,7 @@ final class MicrophoneTestModel: NSObject, AVAudioPlayerDelegate {
     }
 }
 
-/// H6 Test microphone (Settings only).
+/// Test microphone (Settings only).
 @MainActor
 struct TestMicrophoneView: View {
     @State private var model = MicrophoneTestModel()
