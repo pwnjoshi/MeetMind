@@ -21,8 +21,8 @@ struct MeetingPeopleScreen: View {
     @State private var showsAddPeople = false
     /// A reply the person chose to check, pushed to the line picker.
     @State private var openReply: MeetingVoiceChecks.AnsweredByOther?
-    /// Replies dismissed with "Not Now" while this screen is open (they are also remembered).
-    @State private var dismissedReplies = Set<String>()
+    /// Bumped when a reply is dismissed or restored, so the list is read again from `MeetingReplyDismissals`.
+    @State private var dismissalVersion = 0
 
     private var directory: MeetingPeopleDirectory {
         MeetingPeopleDirectory(meeting: meeting, record: store.record(for: meeting.id))
@@ -30,8 +30,10 @@ struct MeetingPeopleScreen: View {
 
     var body: some View {
         let directory = self.directory
-        let replies = MeetingVoiceChecks.answeredByOther(in: meeting)
-            .filter { !dismissedReplies.contains($0.id) && !MeetingReplyDismissals.isDismissed($0.id, meetingID: meeting.id) }
+        let allReplies = MeetingVoiceChecks.answeredByOther(in: meeting)
+        let _ = dismissalVersion
+        let replies = allReplies.filter { !MeetingReplyDismissals.isDismissed($0.id, meetingID: meeting.id) }
+        let hiddenCount = allReplies.count - replies.count
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 header
@@ -62,6 +64,16 @@ struct MeetingPeopleScreen: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 4)
+                }
+                if hiddenCount > 0 {
+                    // "Not Now" can be undone: a mistaken tap must not hide the suggestion for good.
+                    Button(hiddenCount == 1 ? "Show 1 hidden suggestion" : "Show \(hiddenCount) hidden suggestions") {
+                        MeetingReplyDismissals.restore(meetingID: meeting.id)
+                        dismissalVersion += 1
+                    }
+                    .font(.subheadline)
+                    .frame(minHeight: 44)
+                    .padding(.horizontal, 4)
                 }
                 Text("Attendance and voices are separate: someone can be here without speaking, and a voice can be named later.")
                     .font(.footnote)
@@ -146,35 +158,47 @@ struct MeetingPeopleScreen: View {
     private func replyBanner(_ reply: MeetingVoiceChecks.AnsweredByOther) -> some View {
         let asked = reply.addressedName
         let answered = MeetingRecordFormatting.firstName(reply.answeredByName)
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "person.2.wave.2")
-                    .font(.title3)
-                    .foregroundStyle(.orange)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(asked) was asked, \(answered) answered")
-                        .font(.subheadline.weight(.semibold))
-                    Text("Were some of \(answered)\u{2019}s lines \(asked)\u{2019}s? Listen and move the ones that are.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+        return VStack(alignment: .leading, spacing: 12) {
+            // The whole message opens the line picker, so the main action is the largest target.
+            Button { openReply = reply } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "person.2.wave.2")
+                        .font(.title3)
+                        .foregroundStyle(.orange)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(asked) was asked, \(answered) answered")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text("Were some of \(answered)\u{2019}s lines \(asked)\u{2019}s? Listen and move the ones that are.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
                 }
+                .contentShape(Rectangle())
             }
-            HStack(spacing: 8) {
-                Button("Check Lines") { openReply = reply }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.orange)
-                Button("Not Now") {
-                    dismissedReplies.insert(reply.id)
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the lines to check")
+            // Two full-size buttons with room between them, so one is not pressed for the other.
+            HStack(spacing: 12) {
+                Button { openReply = reply } label: {
+                    Text("Check Lines").frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
+                Button {
                     MeetingReplyDismissals.dismiss(reply.id, meetingID: meeting.id)
+                    dismissalVersion += 1
+                } label: {
+                    Text("Not Now").frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
+                .tint(.secondary)
             }
-            .controlSize(.small)
-            .padding(.leading, 36)
+            .buttonBorderShape(.capsule)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .contain)

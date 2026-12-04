@@ -59,6 +59,10 @@ final class MeetingVoiceChecksTests: XCTestCase {
         let meeting = UUID()
         MeetingReplyDismissals.dismiss("iris|x", meetingID: meeting, defaults: defaults)
         XCTAssertTrue(MeetingReplyDismissals.isDismissed("iris|x", meetingID: meeting, defaults: defaults))
+        // A mistaken "Not Now" can be undone.
+        MeetingReplyDismissals.restore(meetingID: meeting, defaults: defaults)
+        XCTAssertFalse(MeetingReplyDismissals.isDismissed("iris|x", meetingID: meeting, defaults: defaults))
+        MeetingReplyDismissals.dismiss("iris|x", meetingID: meeting, defaults: defaults)
         MeetingReplyDismissals.eraseAll(defaults: defaults)
         XCTAssertFalse(MeetingReplyDismissals.isDismissed("iris|x", meetingID: meeting, defaults: defaults))
     }

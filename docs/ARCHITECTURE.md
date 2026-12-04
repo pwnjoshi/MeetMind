@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift files, 2808 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift files, 2809 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -653,14 +653,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift 
 - **TextLineDiff.swift** (74 lines) · types: `TextLineDiff`, `Change`, `Hunk`
   functions: `changes`, `hunks`, `lines`
 
-### `MeetMind/Services/People/` — 3 files, 27 functions
+### `MeetMind/Services/People/` — 3 files, 28 functions
 
 - **MeetingAttendance.swift** (143 lines) · types: `MeetingAttendance`, `MeetingAttendanceBook`, `MeetingAttendanceError`
   functions: `status`, `set`, `summary`
 - **MeetingPeopleEditor+Fixes.swift** (240 lines) · types: `MeetingPersonOwnership`
   functions: `segments`, `talkTime`, `voiceRow`, `ownership`, `assignmentEffects`, `split`, `removeVoice`, `redactLines`, `reassignWork`, `renameInThisMeeting`, `setReceivesMinutes`, `logChange`
-- **MeetingVoiceChecks.swift** (163 lines) · types: `MeetingVoiceChecks`, `AnsweredByOther`, `Line`, `MeetingReplyDismissals`
-  functions: `answeredByOther`, `mentions`, `addressedName`, `vocative`, `suggestedName`, `firstName`, `key`, `isDismissed`, `dismiss`, `remove`, `eraseAll`
+- **MeetingVoiceChecks.swift** (168 lines) · types: `MeetingVoiceChecks`, `AnsweredByOther`, `Line`, `MeetingReplyDismissals`
+  functions: `answeredByOther`, `mentions`, `addressedName`, `vocative`, `suggestedName`, `firstName`, `key`, `isDismissed`, `dismiss`, `restore`, `remove`, `eraseAll`
 
 ### `MeetMind/Services/Permissions/` — 3 files, 10 functions
 
@@ -909,7 +909,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 372 Swift 
 
 - **MeetingPeopleComponents.swift** (226 lines) · types: `MeetingPersonRow`, `PeopleCard`, `PeopleRowDivider`, `PeopleSectionTitle`, `PeopleActionRow`, `PeopleClipRow`, `MeetingPeopleDirectory`, `Person`
   functions: `roleTitle`, `voiceSummary`
-- **MeetingPeopleScreen.swift** (220 lines) · types: `MeetingPeopleScreen`
+- **MeetingPeopleScreen.swift** (244 lines) · types: `MeetingPeopleScreen`
   functions: `unnamedBanner`, `replyBanner`, `replyRow`, `group`, `personRow`
 - **MeetingPersonScreen.swift** (581 lines) · types: `MeetingPersonScreen`, `MeetingPersonNameScreen`, `MeetingReassignWorkSheet`, `MeetingNewPersonSheet`
   functions: `detailRow`, `attendanceButton`, `requestRemoval`, `remove`, `setRole`, `saveEmail`, `run`, `scopeRow`, `save`, `reassign`, `field`, `pickerRow`

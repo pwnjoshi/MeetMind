@@ -149,6 +149,11 @@ enum MeetingReplyDismissals {
         defaults.set(ids, forKey: key(meetingID))
     }
 
+    /// Brings back every reply dismissed in this meeting ("Show hidden suggestions").
+    static func restore(meetingID: UUID, defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key(meetingID))
+    }
+
     /// Called when the meeting is deleted.
     static func remove(meetingID: UUID, defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: key(meetingID))
