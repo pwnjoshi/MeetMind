@@ -6,7 +6,7 @@ import OfflineEngineKit
 // Vidur's answer on the left as plain text (inside a card only when it has sources), native rows for lists and
 // actions, source chips that open the meeting, and follow-up chips.
 
-enum VidurFigma {
+enum VidurStyle {
     static let accent = Color(red: 0.310, green: 0.275, blue: 0.898)
     static let secondaryText = Color(red: 0.541, green: 0.541, blue: 0.557)
     static let overdue = Color(red: 1.0, green: 0.231, blue: 0.188)
@@ -36,7 +36,7 @@ struct VidurSectionLabel: View {
     var body: some View {
         Text(title.uppercased())
             .font(.footnote)
-            .foregroundStyle(VidurFigma.secondaryText)
+            .foregroundStyle(VidurStyle.secondaryText)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -57,7 +57,7 @@ struct VidurAvatar: View {
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.white)
             .frame(width: 26, height: 26)
-            .background(VidurFigma.avatarColors[abs(colorIndex) % VidurFigma.avatarColors.count], in: Circle())
+            .background(VidurStyle.avatarColors[abs(colorIndex) % VidurStyle.avatarColors.count], in: Circle())
             .accessibilityHidden(true)
     }
 }
@@ -114,7 +114,7 @@ struct VidurTypingIndicator: View {
         HStack(spacing: 8) {
             Image(systemName: "sparkles")
                 .font(font)
-                .foregroundStyle(VidurFigma.accent)
+                .foregroundStyle(VidurStyle.accent)
                 .symbolEffect(.pulse, isActive: !reduceMotion)
                 .accessibilityHidden(true)
             Text(label)
@@ -288,7 +288,7 @@ struct VidurAssistantMessage: View {
         .padding(hasSources ? 16 : 0)
         .background {
             if hasSources {
-                RoundedRectangle(cornerRadius: 22, style: .continuous).fill(VidurFigma.surface)
+                RoundedRectangle(cornerRadius: 22, style: .continuous).fill(VidurStyle.surface)
             }
         }
     }
@@ -304,7 +304,7 @@ struct VidurAssistantMessage: View {
                     Button { onTryInstead(suggestion.action) } label: {
                         HStack(spacing: 12) {
                             Image(systemName: "magnifyingglass")
-                                .foregroundStyle(VidurFigma.accent)
+                                .foregroundStyle(VidurStyle.accent)
                                 .frame(width: 20)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
@@ -324,7 +324,7 @@ struct VidurAssistantMessage: View {
                     .buttonStyle(.plain)
                 }
             }
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(VidurFigma.surface))
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(VidurStyle.surface))
         }
     }
 
@@ -336,10 +336,10 @@ struct VidurAssistantMessage: View {
                     Button { onOpenSource(citation) } label: {
                         Label(chipTitle(citation), systemImage: citation.hasTimestamp ? "waveform" : "doc.text")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(VidurFigma.accent)
+                            .foregroundStyle(VidurStyle.accent)
                             .lineLimit(1)
                             .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(VidurFigma.accent.opacity(0.10), in: Capsule())
+                            .background(VidurStyle.accent.opacity(0.10), in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Source: \(citation.meetingTitle)" + (citation.hasTimestamp ? " at \(citation.timecode)" : ""))
@@ -368,7 +368,7 @@ struct VidurAssistantMessage: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: rowSymbol)
                         .font(rowSymbol == "circle.fill" ? Font.system(size: 6) : Font.body)
-                        .foregroundStyle(VidurFigma.accent)
+                        .foregroundStyle(VidurStyle.accent)
                         .frame(width: 22, height: 22)
                         .accessibilityHidden(true)
                     Text(line)
@@ -381,7 +381,7 @@ struct VidurAssistantMessage: View {
                 if offset < bullets.count - 1 { Divider().padding(.leading, 48) }
             }
         }
-        .background(VidurFigma.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(VidurStyle.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func detail(_ task: VidurQuickTask) -> (text: String, overdue: Bool) {
@@ -407,7 +407,7 @@ struct VidurAssistantMessage: View {
                     Button { onToggleTask(task) } label: {
                         Image(systemName: done ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
-                            .foregroundStyle(done ? Color.green : (info.overdue ? VidurFigma.overdue : VidurFigma.pending))
+                            .foregroundStyle(done ? Color.green : (info.overdue ? VidurStyle.overdue : VidurStyle.pending))
                             .frame(width: 40, height: 44)
                             .contentShape(Rectangle())
                     }
@@ -426,7 +426,7 @@ struct VidurAssistantMessage: View {
                                 if !info.text.isEmpty {
                                     Text(info.text)
                                         .font(.footnote)
-                                        .foregroundStyle(info.overdue && !done ? VidurFigma.overdue : VidurFigma.secondaryText)
+                                        .foregroundStyle(info.overdue && !done ? VidurStyle.overdue : VidurStyle.secondaryText)
                                 }
                             }
                             Spacer(minLength: 0)
@@ -446,12 +446,12 @@ struct VidurAssistantMessage: View {
                 Divider().padding(.leading, 50)
                 Text("and \(extra) more in your meetings")
                     .font(.footnote)
-                    .foregroundStyle(VidurFigma.secondaryText)
+                    .foregroundStyle(VidurStyle.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16).padding(.vertical, 10)
             }
         }
-        .background(VidurFigma.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(VidurStyle.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -466,10 +466,10 @@ struct VidurFollowUpChips: View {
                 Button { onAsk(question) } label: {
                     Text(question)
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(VidurFigma.accent)
+                        .foregroundStyle(VidurStyle.accent)
                         .multilineTextAlignment(.leading)
                         .padding(.horizontal, 12).padding(.vertical, 8)
-                        .background(VidurFigma.accent.opacity(0.10), in: Capsule())
+                        .background(VidurStyle.accent.opacity(0.10), in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Asks Vidur this question")
@@ -520,7 +520,7 @@ struct VidurEmptyState: View {
             Image(systemName: icon).foregroundStyle(tint).frame(width: 24).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).foregroundStyle(.primary).multilineTextAlignment(.leading)
-                if let detail { Text(detail).font(.footnote).foregroundStyle(VidurFigma.secondaryText) }
+                if let detail { Text(detail).font(.footnote).foregroundStyle(VidurStyle.secondaryText) }
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary).accessibilityHidden(true)
@@ -538,13 +538,13 @@ struct VidurEmptyState: View {
                     VStack(spacing: 0) {
                         ForEach(Array(suggestions.enumerated()), id: \.offset) { offset, suggestion in
                             Button { onAsk(suggestion.text) } label: {
-                                row(icon: suggestion.symbol, tint: VidurFigma.accent, title: suggestion.text, detail: nil)
+                                row(icon: suggestion.symbol, tint: VidurStyle.accent, title: suggestion.text, detail: nil)
                             }
                             .buttonStyle(.plain)
                             if offset < suggestions.count - 1 { Divider().padding(.leading, 52) }
                         }
                     }
-                    .background(VidurFigma.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .background(VidurStyle.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 }
             }
             if !recent.isEmpty {
@@ -553,13 +553,13 @@ struct VidurEmptyState: View {
                     VStack(spacing: 0) {
                         ForEach(Array(recent.enumerated()), id: \.offset) { offset, item in
                             Button { onAsk(item.question) } label: {
-                                row(icon: "clock", tint: VidurFigma.secondaryText, title: item.question, detail: item.when)
+                                row(icon: "clock", tint: VidurStyle.secondaryText, title: item.question, detail: item.when)
                             }
                             .buttonStyle(.plain)
                             if offset < recent.count - 1 { Divider().padding(.leading, 52) }
                         }
                     }
-                    .background(VidurFigma.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .background(VidurStyle.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 }
             }
             Text("Vidur runs on this iPhone and uses a small on-device model. It relies on your saved minutes and transcripts, and tells you when it can\u{2019}t find something. Your meetings never leave your phone.")
@@ -575,7 +575,7 @@ struct VidurEmptyState: View {
                 .font(.body)
                 .foregroundStyle(.white)
                 .frame(width: 40, height: 40)
-                .background(VidurFigma.accent, in: Circle())
+                .background(VidurStyle.accent, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
@@ -584,7 +584,7 @@ struct VidurEmptyState: View {
                 if let insight {
                     Text(insight)
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(VidurFigma.accent)
+                        .foregroundStyle(VidurStyle.accent)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(detail)
@@ -597,7 +597,7 @@ struct VidurEmptyState: View {
         .padding(16)
         .background(
             LinearGradient(
-                colors: [VidurFigma.accent.opacity(0.14), Color.cyan.opacity(0.12)],
+                colors: [VidurStyle.accent.opacity(0.14), Color.cyan.opacity(0.12)],
                 startPoint: .leading, endPoint: .trailing),
             in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .combine)
@@ -617,7 +617,7 @@ struct VidurComposer: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .bottom, spacing: 8) {
                 Image(systemName: "sparkle")
-                    .foregroundStyle(VidurFigma.accent)
+                    .foregroundStyle(VidurStyle.accent)
                     .padding(.bottom, 6)
                     .accessibilityHidden(true)
                 TextField(placeholder, text: $text, axis: .vertical)
@@ -628,7 +628,7 @@ struct VidurComposer: View {
                 Button(action: onSend) {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.title)
-                        .foregroundStyle(canSend ? VidurFigma.accent : VidurFigma.pending)
+                        .foregroundStyle(canSend ? VidurStyle.accent : VidurStyle.pending)
                 }
                 .disabled(!canSend)
                 .accessibilityLabel("Send")
@@ -647,9 +647,9 @@ struct VidurComposer: View {
                         Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
                     }
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(VidurFigma.accent)
+                    .foregroundStyle(VidurStyle.accent)
                     .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(VidurFigma.accent.opacity(0.10), in: Capsule())
+                    .background(VidurStyle.accent.opacity(0.10), in: Capsule())
                 }
                 .accessibilityLabel("Searching in \(scope.pillTitle)")
                 .accessibilityHint("Choose which meetings Vidur reads")

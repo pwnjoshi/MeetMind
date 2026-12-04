@@ -57,7 +57,7 @@ struct VidurActionCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(VidurFigma.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(VidurStyle.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .contain)
     }
 

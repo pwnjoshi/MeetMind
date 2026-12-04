@@ -1138,7 +1138,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `pickerRow`, `applyDefaults`, `compare`, `dateText`, `openLatest`, `chip`, `card`, `group`
 - **VidurActionViews.swift** (268 lines) · types: `VidurPromptBubble`, `VidurActionCard`
   functions: `row`, `scheduleEditor`, `peopleBinding`
-- **VidurAnswerViews.swift** (664 lines) · types: `VidurFigma`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
+- **VidurAnswerViews.swift** (664 lines) · types: `VidurStyle`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
   functions: `sizeThatFits`, `placeSubviews`, `make`, `keyTerm`, `chipTitle`, `resultRows`, `detail`, `taskRows`, `row`
 - **VidurChatModels.swift** (76 lines) · types: `VidurConversationItem`, `Phase`, `VidurTaskKey`, `VidurSessionStore`
   functions: `key`, `items`, `save`, `clear`
