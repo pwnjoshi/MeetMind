@@ -1018,7 +1018,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
   functions: `start`
 - **HindiPipelineSmokeView.swift** (343 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
   functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
-- **OfflineBenchmarkView.swift** (617 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
+- **OfflineBenchmarkView.swift** (632 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
   functions: `recordingKey`, `selectRecording`, `replayResult`, `compareCaptionEngines`, `runNemotronReplay`, `replayNemotron`, `runAppleReplay`, `replayApple`, `measureReplay`, `refresh`, `begin`, `install`, `run`, `evidence`, `time`, `compare`, `words`
 - **OfflinePipelineSmokeView.swift** (116 lines) · types: `OfflinePipelineSmokeView`
 

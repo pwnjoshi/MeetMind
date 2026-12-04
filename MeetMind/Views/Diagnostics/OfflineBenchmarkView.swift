@@ -51,113 +51,9 @@ struct OfflineBenchmarkView: View {
                     Button("Cancel", role: .cancel) { operation?.cancel(); status = "Cancelling…" }
                 }
             }
-            Section("Models") {
-                ForEach(profiles) { profile in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(profile.name).font(.subheadline)
-                        Text(Formatters.bytes(profile.downloadBytes))
-                            .font(.caption).foregroundStyle(.secondary)
-                        HStack {
-                            Button(installed.contains(profile.id) ? "Verify / download again" : "Download") {
-                                begin { try await install(profile) }
-                            }
-                            .buttonStyle(.bordered)
-                            if installed.contains(profile.id) {
-                                Button("Run benchmark") { begin { try await run(profile) } }
-                                    .buttonStyle(.borderedProminent)
-                            }
-                        }.disabled(busy)
-                        if installed.contains(profile.id) {
-                            Button("Remove downloaded model", role: .destructive) {
-                                begin {
-                                    try await OfflineModelStore.shared.remove(profile)
-                                    status = "Model files removed. You can download them again."
-                                }
-                            }
-                            .font(.caption).buttonStyle(.borderless).disabled(busy)
-                        }
-                    }.padding(.vertical, 4)
-                }
-            }
-            Section("Live caption comparison") {
-                Text("Experimental. Replays the selected local recording at recording speed.")
-                    .font(.footnote).foregroundStyle(.secondary)
-                Button("Download Nemotron") {
-                    begin {
-                        status = "Downloading Nemotron…"
-                        let folder = try await NemotronCaptionReplay.download { value in
-                            Task { @MainActor in progress = value }
-                        }
-                        nemotronModelPath = folder.path
-                        status = "Nemotron is ready for replay."
-                    }
-                }
-                Toggle("Use Nemotron for mixed-language recording captions", isOn: $useNemotronLiveCaptions)
-                    .disabled(nemotronModelPath.isEmpty)
-                Button("Replay with Apple Speech") {
-                    begin { try await runAppleReplay() }
-                }
-                Button("Replay with Nemotron") {
-                    begin { try await runNemotronReplay() }
-                }
-                .disabled(nemotronModelPath.isEmpty)
-                Button("Compare both engines") {
-                    begin { try await compareCaptionEngines() }
-                }
-                .disabled(nemotronModelPath.isEmpty)
-                TextField("Verified reference transcript or excerpt", text: $referenceTranscript, axis: .vertical)
-                    .lineLimit(2...5)
-                Text("Enter the verified words for the selected recording. For an excerpt, replay the matching audio clip. Scoring supports up to 1,000 words per transcript.")
-                    .font(.caption).foregroundStyle(.secondary)
-                if let appleReplayError {
-                    Text("Apple Speech: \(appleReplayError)").font(.caption)
-                }
-                if let nemotronReplayError {
-                    Text("Nemotron: \(nemotronReplayError)").font(.caption)
-                }
-                if let appleTranscript {
-                    replayResult("Apple Speech", transcript: appleTranscript, delay: appleFirstCaption, measurement: appleMeasurement)
-                }
-                if let nemotronTranscript {
-                    replayResult("Nemotron", transcript: nemotronTranscript, delay: nemotronFirstCaption, measurement: nemotronMeasurement)
-                }
-            }
-            .disabled(busy)
-            Section("Local input") {
-                if !savedMeetings.filter({ $0.audioFileURL != nil }).isEmpty {
-                    Menu("Use a saved Manent recording") {
-                        ForEach(savedMeetings.filter { $0.audioFileURL != nil }) { meeting in
-                            Button(meeting.title) { selectRecording(meeting) }
-                        }
-                    }.disabled(busy)
-                }
-                if !pinnedRecording.isEmpty {
-                    Button("Use pinned recording") {
-                        if let meeting = savedMeetings.first(where: { recordingKey($0) == pinnedRecording }) {
-                            selectRecording(meeting)
-                        } else {
-                            status = "The pinned audio is unavailable. Select and pin another recording."
-                        }
-                    }
-                    .disabled(busy)
-                }
-                if let selectedRecording, let key = recordingKey(selectedRecording), key != pinnedRecording {
-                    Button("Pin \(selectedRecording.title) for replay") {
-                        pinnedRecording = key
-                        status = "Pinned \(selectedRecording.title) for future replays."
-                    }
-                    .disabled(busy)
-                }
-                Button("Choose audio file") { importAudio = true }.disabled(busy)
-                Text(isSyntheticAudio ? "Uses a short synthetic English audio clip and synthetic Hinglish text for smoke testing. This does not measure real meeting quality." : "A local recording is selected. Analysis uses its transcript after a speech benchmark.")
-                    .font(.footnote).foregroundStyle(.secondary)
-                Button("Use synthetic text fixture") {
-                    turns = OfflineBenchmarkRunner.syntheticTurns
-                    output = ""
-                    lastResult = nil
-                    status = "Synthetic text selected. This cannot establish real meeting accuracy."
-                }.disabled(busy)
-            }
+            modelsSection
+            captionComparisonSection
+            localInputSection
             Section {
                 NavigationLink("Model and engine licenses") {
                     ScrollView { Text(OfflineModelStore.notices).font(.footnote).textSelection(.enabled).padding() }
@@ -216,6 +112,125 @@ struct OfflineBenchmarkView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active && busy { operation?.cancel() }
+        }
+    }
+
+    /// Download, install and run each offline model profile.
+    private var modelsSection: some View {
+        Section("Models") {
+            ForEach(profiles) { profile in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(profile.name).font(.subheadline)
+                    Text(Formatters.bytes(profile.downloadBytes))
+                        .font(.caption).foregroundStyle(.secondary)
+                    HStack {
+                        Button(installed.contains(profile.id) ? "Verify / download again" : "Download") {
+                            begin { try await install(profile) }
+                        }
+                        .buttonStyle(.bordered)
+                        if installed.contains(profile.id) {
+                            Button("Run benchmark") { begin { try await run(profile) } }
+                                .buttonStyle(.borderedProminent)
+                        }
+                    }.disabled(busy)
+                    if installed.contains(profile.id) {
+                        Button("Remove downloaded model", role: .destructive) {
+                            begin {
+                                try await OfflineModelStore.shared.remove(profile)
+                                status = "Model files removed. You can download them again."
+                            }
+                        }
+                        .font(.caption).buttonStyle(.borderless).disabled(busy)
+                    }
+                }.padding(.vertical, 4)
+            }
+        }
+    }
+
+    /// Replays a pinned recording through both live caption engines and scores them.
+    private var captionComparisonSection: some View {
+        Section("Live caption comparison") {
+            Text("Experimental. Replays the selected local recording at recording speed.")
+                .font(.footnote).foregroundStyle(.secondary)
+            Button("Download Nemotron") {
+                begin {
+                    status = "Downloading Nemotron…"
+                    let folder = try await NemotronCaptionReplay.download { value in
+                        Task { @MainActor in progress = value }
+                    }
+                    nemotronModelPath = folder.path
+                    status = "Nemotron is ready for replay."
+                }
+            }
+            Toggle("Use Nemotron for mixed-language recording captions", isOn: $useNemotronLiveCaptions)
+                .disabled(nemotronModelPath.isEmpty)
+            Button("Replay with Apple Speech") {
+                begin { try await runAppleReplay() }
+            }
+            Button("Replay with Nemotron") {
+                begin { try await runNemotronReplay() }
+            }
+            .disabled(nemotronModelPath.isEmpty)
+            Button("Compare both engines") {
+                begin { try await compareCaptionEngines() }
+            }
+            .disabled(nemotronModelPath.isEmpty)
+            TextField("Verified reference transcript or excerpt", text: $referenceTranscript, axis: .vertical)
+                .lineLimit(2...5)
+            Text("Enter the verified words for the selected recording. For an excerpt, replay the matching audio clip. Scoring supports up to 1,000 words per transcript.")
+                .font(.caption).foregroundStyle(.secondary)
+            if let appleReplayError {
+                Text("Apple Speech: \(appleReplayError)").font(.caption)
+            }
+            if let nemotronReplayError {
+                Text("Nemotron: \(nemotronReplayError)").font(.caption)
+            }
+            if let appleTranscript {
+                replayResult("Apple Speech", transcript: appleTranscript, delay: appleFirstCaption, measurement: appleMeasurement)
+            }
+            if let nemotronTranscript {
+                replayResult("Nemotron", transcript: nemotronTranscript, delay: nemotronFirstCaption, measurement: nemotronMeasurement)
+            }
+        }
+        .disabled(busy)
+    }
+
+    /// Picks the audio used by the benchmarks: a recorded meeting or an imported file.
+    private var localInputSection: some View {
+        Section("Local input") {
+            if !savedMeetings.filter({ $0.audioFileURL != nil }).isEmpty {
+                Menu("Use a saved Manent recording") {
+                    ForEach(savedMeetings.filter { $0.audioFileURL != nil }) { meeting in
+                        Button(meeting.title) { selectRecording(meeting) }
+                    }
+                }.disabled(busy)
+            }
+            if !pinnedRecording.isEmpty {
+                Button("Use pinned recording") {
+                    if let meeting = savedMeetings.first(where: { recordingKey($0) == pinnedRecording }) {
+                        selectRecording(meeting)
+                    } else {
+                        status = "The pinned audio is unavailable. Select and pin another recording."
+                    }
+                }
+                .disabled(busy)
+            }
+            if let selectedRecording, let key = recordingKey(selectedRecording), key != pinnedRecording {
+                Button("Pin \(selectedRecording.title) for replay") {
+                    pinnedRecording = key
+                    status = "Pinned \(selectedRecording.title) for future replays."
+                }
+                .disabled(busy)
+            }
+            Button("Choose audio file") { importAudio = true }.disabled(busy)
+            Text(isSyntheticAudio ? "Uses a short synthetic English audio clip and synthetic Hinglish text for smoke testing. This does not measure real meeting quality." : "A local recording is selected. Analysis uses its transcript after a speech benchmark.")
+                .font(.footnote).foregroundStyle(.secondary)
+            Button("Use synthetic text fixture") {
+                turns = OfflineBenchmarkRunner.syntheticTurns
+                output = ""
+                lastResult = nil
+                status = "Synthetic text selected. This cannot establish real meeting accuracy."
+            }.disabled(busy)
         }
     }
 
