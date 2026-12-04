@@ -174,7 +174,7 @@ Code: `Views/Detail/MoM/` (`MoMDocumentScreen`, `MoMEditMinutesSheet`, `MoMSigna
 
 ## 10 · Approve and share
 
-Code: `Views/Detail/Share/` (`MinutesSendSheet`, `MinutesBeforeShareSheet`, `MinutesCelebrationView`), `Views/Detail/Record/MinutesShareFlow.swift`, `Views/Vidur/MinutesApprovalView.swift`
+Code: `Views/Detail/Share/` (`MinutesSendSheet`, `MinutesBeforeShareSheet`, `MinutesCelebrationView`), `Views/Detail/Share/MinutesShareFlow.swift`, `Views/Vidur/MinutesApprovalView.swift`
 
 - Submit for approval (`2479:74402`)
 - Approval submitted (`2479:74428`)
