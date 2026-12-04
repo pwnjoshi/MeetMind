@@ -187,6 +187,34 @@ public struct MeetingDetailView: View {
     }
 
     public var body: some View {
+        recordWithSheets
+        .task {
+            while !Task.isCancelled {
+                viewModel.refreshPlaybackPosition()
+                do { try await Task.sleep(for: .milliseconds(200)) } catch { break }
+            }
+        }
+        .onDisappear { viewModel.stopPlayback() }
+        .modifier(ReprocessMinutesFeedback(
+            isReprocessing: isReprocessing,
+            showConfirmation: $showReprocessConfirmation,
+            showSuccess: $showReprocessSuccess,
+            onConfirm: reprocessMinutes
+        ))
+        .alert("Delete meeting?", isPresented: $showDeleteConfirmation) {
+            Button("Delete", role: .destructive) {
+                Task { @MainActor in
+                    do { try await viewModel.deleteMeeting(); dismiss() }
+                    catch { actionError = error.localizedDescription }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { Text("This deletes the meeting, transcript, notes, and action items.") }
+        .recordErrorAlert("Unable to complete action", message: $actionError)
+    }
+
+    /// The record page plus every screen it pushes or covers.
+    private var recordWithDestinations: some View {
         recordPage
         .navigationDestination(isPresented: $showsReviewChecklist) {
             if let meeting = viewModel.meeting { MinutesReviewChecklistView(meeting: meeting) }
@@ -215,6 +243,11 @@ public struct MeetingDetailView: View {
         .navigationDestination(isPresented: $showsSharedMinutes) {
             if let meeting = viewModel.meeting { OpenSharedMinutesView(meetingID: meeting.id) }
         }
+    }
+
+    /// Hides the tab bar and adds the bottom bar and the Vidur, Share and More buttons.
+    private var recordWithChrome: some View {
+        recordWithDestinations
         .toolbar(.hidden, for: .tabBar)
         .safeAreaInset(edge: .bottom) { bottomBar }
         .toolbar {
@@ -230,6 +263,11 @@ public struct MeetingDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) { optionsMenu }
         }
+    }
+
+    /// Sharing, correction, people, minutes editors, follow-up scheduling, export, Vidur and rename.
+    private var recordWithSheets: some View {
+        recordWithChrome
         .modifier(MinutesShareFlowModifier(
             meeting: viewModel.meeting,
             viewModel: viewModel,
@@ -268,7 +306,7 @@ public struct MeetingDetailView: View {
         }) {
             if let meeting = viewModel.meeting, let document = momDocument() {
                 MoMEditMinutesSheet(meeting: meeting, document: document) {
-                    // The sheet dismisses itself; the classic editor opens from onDismiss.
+                    // The sheet dismisses itself; the saved-minutes editor opens from onDismiss.
                     opensSavedMinutesEditorAfterMoMEditor = true
                 }
                 .presentationDetents([.large])
@@ -305,29 +343,6 @@ public struct MeetingDetailView: View {
                 externalShare = request
             }
         ))
-        .task {
-            while !Task.isCancelled {
-                viewModel.refreshPlaybackPosition()
-                do { try await Task.sleep(for: .milliseconds(200)) } catch { break }
-            }
-        }
-        .onDisappear { viewModel.stopPlayback() }
-        .modifier(ReprocessMinutesFeedback(
-            isReprocessing: isReprocessing,
-            showConfirmation: $showReprocessConfirmation,
-            showSuccess: $showReprocessSuccess,
-            onConfirm: reprocessMinutes
-        ))
-        .alert("Delete meeting?", isPresented: $showDeleteConfirmation) {
-            Button("Delete", role: .destructive) {
-                Task { @MainActor in
-                    do { try await viewModel.deleteMeeting(); dismiss() }
-                    catch { actionError = error.localizedDescription }
-                }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: { Text("This deletes the meeting, transcript, notes, and action items.") }
-        .recordErrorAlert("Unable to complete action", message: $actionError)
     }
 
 
