@@ -40,6 +40,23 @@ extension MeetingAnalysisReducer {
         "currently", "initially", "later", "earlier", "tomorrow", "yesterday", "unfortunately", "fortunately"
     ]
 
+    /// An open issue as a subject rather than half a question: "Should we do the processing part or should we do," ->
+    /// "Whether to do the processing part." Text that is neither a "Should we ..." question nor cut off is returned
+    /// unchanged; nil when nothing meaningful is left.
+    static func openQuestionText(_ text: String) -> String? {
+        let original = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var value = original
+        let tail = #"(?i)[,\s]+(?:or|and)\s+(?:should|shall|can|could|will|would|do|does|did|is|are)\s+(?:we|i|you|they)(?:\s+(?:do|go|have|be))?\s*[,.?!]*$"#
+        let cutOff = MinutesRegex.matches(tail, in: value)
+        if cutOff { value = MinutesRegex.replace(tail, in: value) }
+        let lead = MinutesRegex.firstMatch(#"(?i)^(?:should|shall|can|could|do|will)\s+we\s+"#, in: value)
+        guard cutOff || lead != nil else { return original }
+        if let lead { value = "Whether to " + String(value.dropFirst(lead.count)) }
+        value = value.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:-.?!"))
+        guard value.split(separator: " ").count >= 3 else { return nil }
+        return value + "."
+    }
+
     /// A Latin-script task title of one word ("Recommend") is a clipped request with no object.
     static func isClippedTaskTitle(_ title: String) -> Bool {
         guard !HindiText.looksHindi(title) else { return false }

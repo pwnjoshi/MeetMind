@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift files, 2762 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 369 Swift files, 2774 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -1156,7 +1156,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift 
 - **VidurChatModels.swift** (76 lines) · types: `VidurConversationItem`, `Phase`, `VidurTaskKey`, `VidurSessionStore`
   functions: `key`, `items`, `save`, `clear`
 
-### `OfflineEngineKit/` — 54 files, 664 functions
+### `OfflineEngineKit/` — 55 files, 676 functions
 
 - **ActionExtraction+Deadlines.swift** (46 lines)
   functions: `splitDeadline`
@@ -1166,7 +1166,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift 
   functions: `add`, `hinglishTask`
 - **ActionExtraction.swift** (337 lines) · types: `ExtractionContext`, `ActionExtractor`, `Reply`
   functions: `tasks`, `isRefusedRequest`, `sentencePieces`, `splitRunOn`, `replies`, `replyWindow`, `wordCount`, `isCancellation`, `isCancelled`, `isRefusal`, `isAcceptance`, `replace`, `core`, `isDevanagari`, `isGenericSpeakerLabel`, `resolveOwner`, `startsWithVerb`, `baseFormFirstVerb`, `isVerbWord`
-- **AnalysisTypes.swift** (170 lines) · types: `OfflineAnalysisContract`, `AnalysisTurn`, `SourceEvidence`, `SuggestedTask`, `SupportedPoint`, `LocalAnalysisResult`, `CodingKeys`, `AnalysisStageTimings`
+- **AnalysisTypes.swift** (172 lines) · types: `OfflineAnalysisContract`, `AnalysisTurn`, `SourceEvidence`, `SuggestedTask`, `SupportedPoint`, `LocalAnalysisResult`, `CodingKeys`, `AnalysisStageTimings`
   functions: `sanitized`, `grounded`, `keep`, `copiesPromptExample`, `validate`
 - **BenchmarkRunner.swift** (110 lines) · types: `BenchmarkResult`, `OfflineBenchmarkRunner`
   functions: `currentFootprintBytes`, `run`, `save`
@@ -1193,29 +1193,29 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift 
   functions: `consonant`, `vowelSign`, `independentVowel`, `transliterate`, `skeleton`, `editDistance`, `namesMatch`, `matchParticipant`, `isClipped`, `displayName`
 - **HindiText.swift** (96 lines) · types: `HindiToken`, `HindiText`
   functions: `isDevanagari`, `containsDevanagari`, `normalized`, `isKnownWord`, `isRefusal`, `hasAcceptanceCue`
-- **LocalLanguageModel.swift** (780 lines) · types: `LocalLanguageModel`, `OverviewInput`, `SummaryAnswer`, `ReviewAnswer`, `EvidenceSelection`, `TranslationInputLine`, `TranslationReply`, `Line`
-  functions: `promptContext`, `makePrompt`, `encoded`, `cacheKey`, `remember`, `commonPrefixLength`, `outputBudget`, `inputTokenCount`, `analyze`, `decode`, `logRun`, `groundedTokenCount`, `answer`, `draftOverviewContext`, `reviewCaptionContext`, `writeSummary`, `dataLiteral`, `markTaskLines`, `reviewTaskLine`, `block`, `selectEvidence`, `evidenceResponse`, `runConstrained`, `sampleConstrained`, `promptTokenCount`, `generateRag`, `makeTranslationPrompt`, `translationPlan`, `translateToEnglish`
+- **LocalLanguageModel.swift** (818 lines) · types: `LocalLanguageModel`, `OverviewInput`, `DiscussionAnswer`, `Point`, `SummaryAnswer`, `ReviewAnswer`, `EvidenceSelection`, `TranslationInputLine`, `TranslationReply`, `Line`
+  functions: `promptContext`, `makePrompt`, `encoded`, `cacheKey`, `remember`, `commonPrefixLength`, `outputBudget`, `inputTokenCount`, `analyze`, `decode`, `logRun`, `groundedTokenCount`, `answer`, `draftOverviewContext`, `reviewCaptionContext`, `writeDiscussion`, `writeSummary`, `dataLiteral`, `markTaskLines`, `reviewTaskLine`, `block`, `selectEvidence`, `evidenceResponse`, `runConstrained`, `sampleConstrained`, `promptTokenCount`, `generateRag`, `makeTranslationPrompt`, `translationPlan`, `translateToEnglish`
 - **LocalSpeech.swift** (744 lines) · types: `LocalOnlyWhisper`, `LocalWhisperTokenizer`, `SpeakerSpan`, `SpeechEngineCache`, `LocalSpeech`, `RegionPass`, `RegionDecode`, `PhraseTally`, `NemotronCaptionReplay`, `LiveModel`
   functions: `loadTokenizerIfNeeded`, `token`, `encode`, `decode`, `convertTokenToId`, `convertIdToToken`, `splitToWordTokens`, `take`, `put`, `evict`, `claimPrewarm`, `transcribe`, `transcribeWholeFile`, `transcribeRegions`, `planRegions`, `decodeRegion`, `keep`, `releaseCachedEngine`, `promptTokens`, `count`, `phraseTurns`, `turn`, `flush`, `diarize`, `diarizeWithEmbeddings`, `loadDiarizerModels`, `load`, `diarizeOnce`, `run`, `embedVoiceSample`, `download`, `openLiveModel`, `process`, `finish`, `words`
-- **MeetingAnalysisBackend.swift** (127 lines) · types: `MeetingAnalysisSession`, `MeetingAnalysisBackend`, `LocalMeetingAnalysisBackend`
-  functions: `draftOverviewContext`, `reviewCaptionContext`, `writeSummary`, `translateToEnglish`, `inputTokenCount`, `analyze`, `markTaskLines`, `reviewTaskLine`, `verifiedFolder`, `transcribe`, `diarize`, `diarizeWithEmbeddings`, `embedVoiceSample`, `makeSession`, `isInstalled`, `releaseSpeechEngine`
-- **MeetingAnalysisCheckpoint.swift** (118 lines) · types: `VidurModel`, `MeetingAnalysisStage`, `TranscriptCorrection`, `MeetingAnalysisCheckpoint`, `PreparedRecordingChunk`
+- **MeetingAnalysisBackend.swift** (131 lines) · types: `MeetingAnalysisSession`, `MeetingAnalysisBackend`, `LocalMeetingAnalysisBackend`
+  functions: `draftOverviewContext`, `reviewCaptionContext`, `writeSummary`, `writeDiscussion`, `translateToEnglish`, `inputTokenCount`, `analyze`, `markTaskLines`, `reviewTaskLine`, `verifiedFolder`, `transcribe`, `diarize`, `diarizeWithEmbeddings`, `embedVoiceSample`, `makeSession`, `isInstalled`, `releaseSpeechEngine`
+- **MeetingAnalysisCheckpoint.swift** (121 lines) · types: `VidurModel`, `MeetingAnalysisStage`, `TranscriptCorrection`, `MeetingAnalysisCheckpoint`, `PreparedRecordingChunk`
   functions: `migrateSavedSelection`, `excludingUnresolvedCaptions`
 - **MeetingAnalysisPipeline+Chunking.swift** (185 lines)
   functions: `findTasks`, `modelCall`, `mark`, `fittedAnalysisChunks`, `fit`, `assignSpeakers`, `splitTurns`, `analysisChunks`, `inputBytes`
-- **MeetingAnalysisPipeline.swift** (1001 lines) · types: `MeetingAnalysisPipeline`
-  functions: `defaultResourceGate`, `checkpointURL`, `preparationDirectory`, `preAnalysisURL`, `loadPreAnalysis`, `savePreAnalysis`, `removePreAnalysis`, `preparationURL`, `prepareRecordingChunk`, `speechRequest`, `preparedWindows`, `transcribeReusingPreparedWindows`, `isCaptionDisagreement`, `isUncoveredCaption`, `retryCaptionDisagreements`, `words`, `confirm`, `preAnalyzeRecording`, `discardCheckpoint`, `waitForRecordingWork`, `discardCheckpointAndWait`, `answer`, `rankedQuestionChunks`, `score`, `savedCheckpoint`, `removeCheckpoint`, `modelReadiness`, `missingModels`, `diarizationModelRevision`, `embedVoiceSample`, `requiredProfiles`, `run`, `elapsedMs`, `save`, `reprocessTranscript`, `analyzeTranscript`, `currentSession`, `analyzeOnce`, `analyzeChunk`, `translate`, `translateOnce`, `checkConditions`
+- **MeetingAnalysisPipeline.swift** (1040 lines) · types: `MeetingAnalysisPipeline`
+  functions: `defaultResourceGate`, `checkpointURL`, `preparationDirectory`, `preAnalysisURL`, `loadPreAnalysis`, `savePreAnalysis`, `removePreAnalysis`, `preparationURL`, `prepareRecordingChunk`, `speechRequest`, `preparedWindows`, `transcribeReusingPreparedWindows`, `isCaptionDisagreement`, `isUncoveredCaption`, `retryCaptionDisagreements`, `words`, `confirm`, `preAnalyzeRecording`, `discardCheckpoint`, `waitForRecordingWork`, `discardCheckpointAndWait`, `answer`, `rankedQuestionChunks`, `score`, `savedCheckpoint`, `removeCheckpoint`, `modelReadiness`, `missingModels`, `diarizationModelRevision`, `embedVoiceSample`, `requiredProfiles`, `run`, `elapsedMs`, `save`, `reprocessTranscript`, `analyzeTranscript`, `currentSession`, `analyzeOnce`, `analyzeChunk`, `writeDiscussion`, `translate`, `translateOnce`, `checkConditions`
 - **MeetingAnalysisReducer+Certainty.swift** (83 lines)
   functions: `clauseKey`, `isUndecidedSentence`, `isWorkRequest`, `isNonCommittalSentence`
-- **MeetingAnalysisReducer+Discussion.swift** (49 lines)
-  functions: `strippedSpeakerPrefix`, `isDiscussionNoise`, `isClippedTaskTitle`
+- **MeetingAnalysisReducer+Discussion.swift** (66 lines)
+  functions: `strippedSpeakerPrefix`, `isDiscussionNoise`, `openQuestionText`, `isClippedTaskTitle`
 - **MeetingAnalysisReducer+Grounding.swift** (156 lines) · types: `Grounding`, `Focus`
   functions: `glossSentences`, `gloss`, `sentences`, `focus`, `hasRelevantEvidence`, `isUndecidedPoint`, `isRequestOnly`, `focusKeys`, `sharesFocus`, `deduplicateOpenIssues`, `isGroundedCommitment`
 - **MeetingAnalysisReducer+OpenMatters.swift** (167 lines)
   functions: `subjectStems`, `openSubjectSets`, `sameMatter`, `assertsOutcome`, `claimsOpenMatterSettled`, `titleWords`, `isDiscussionTitle`, `hasExplicitRequest`, `isNonActionTask`, `hasHindiRequestOrPromise`, `stems`, `stem`, `category`
 - **MeetingAnalysisReducer+Tasks.swift** (562 lines)
   functions: `tasksFromFindings`, `groundedTitle`, `cleanFindingTitle`, `baseVerb`, `isShortAcknowledgement`, `isNonRequestQuestion`, `openingName`, `soleNamedPerson`, `isFirstPersonLine`, `namedIn`, `tidyTaskTitle`, `supersedeReassignedTasks`, `position`, `overlaps`, `workTopic`, `isHindiGrounded`, `mergeTasks`, `removeRescindedDecisions`, `explicitDecisions`, `unresolvedOutcomes`, `groundedSentences`, `sentences`, `polished`, `polishedTask`, `cleanedOptional`, `uniqueEvidence`, `nearDuplicate`, `sameTask`, `verbAndObject`, `deadlineKey`, `turnsNearby`, `sameObjectNearby`, `decisionTokens`, `sameDecisionSubject`, `mergeBySubject`, `same`, `completeness`, `actionTokens`, `sharedEvidence`, `meaningfulTokens`, `normalize`, `isSubstantive`
-- **MeetingAnalysisReducer.swift** (610 lines) · types: `ReducedMeetingAnalysis`, `MeetingAnalysisReducer`
+- **MeetingAnalysisReducer.swift** (629 lines) · types: `ReducedMeetingAnalysis`, `MeetingAnalysisReducer`
   functions: `reduce`, `composeMinutes`, `isTranscriptCopy`, `isContentlessDecision`, `hindiDecisionPoints`, `hindiOpenPoints`, `cleanedPoint`, `isSpeakerLabel`, `cleanedTask`, `englishTask`, `englishPoint`, `plausibleDeadline`, `sentenceKeys`, `overlapsSettled`, `composeExecutiveSummary`, `verifiedOverviewContext`, `words`, `isSummaryContext`, `deduplicatePoints`, `mergePoints`, `deduplicateTasks`, `reconcileExplicitTransfers`, `position`, `applyLaterTaskUpdates`
 - **MinutesBuilder.swift** (738 lines) · types: `MinutesBuilder`, `Input`, `OverviewNames`, `TopicDraft`, `Assembler`
   functions: `build`, `nameParts`, `overviewNames`, `isUsableOverviewSentence`, `isSpokenFragment`, `words`, `shortPhrase`, `splitReason`, `firstDate`, `hasDeterminer`, `isVendorLike`, `topicTitle`, `formalResolution`, `rationaleSuffix`, `resolvedClause`, `englishSubject`, `openIssueText`, `priceReason`, `becauseReason`, `findRationale`, `wordsForRationale`, `firstTurn`, `speakerName`, `turnIndices`, `topicIndex`, `ensureTopic`, `hasDeferral`, `normalizedKey`, `run`, `buildResolutions`, `addDecisionBullets`, `hasDeterminerPublic`, `buildOpenIssues`, `addOpinionBullets`, `canonicalOwner`, `buildAction`, `finalizeTopics`, `summaryNames`, `buildSummary`, `hasTranscriptEvidence`, `append`
@@ -1225,6 +1225,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-03: 368 Swift 
   functions: `resolved`, `deferred`, `open`, `replacingSummary`
 - **MinutesDates.swift** (175 lines) · types: `DueDateResolver`, `NextMeetingFinder`
   functions: `resolve`, `shifted`, `dayNumber`, `monthNumber`, `explicitDate`, `pad`, `format`, `isNextMeetingReference`, `find`
+- **MinutesDiscussionWriter.swift** (181 lines) · types: `MinutesDiscussionWriter`, `Line`
+  functions: `windows`, `promptLines`, `points`, `stem`, `words`, `isSupported`, `verified`
 - **MinutesNames.swift** (291 lines) · types: `MinutesRegex`, `NameMention`, `Kind`, `NameMentions`, `SpeakerNameInference`, `AttendeeSuggester`, `Entry`
   functions: `replace`, `firstMatch`, `matches`, `isNameToken`, `displayName`, `scan`, `isGenericLabel`, `infer`, `rank`, `suggest`, `record`
 - **MinutesSummaryWriter.swift** (195 lines) · types: `SummaryFacts`, `MinutesSummaryWriter`

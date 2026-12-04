@@ -870,6 +870,33 @@ public actor MeetingAnalysisPipeline {
             lastStageTimings.taskStepMs = elapsedMs(started)
             try save(checkpoint)
         }
+        // The discussion pass rewrites what was talked about as minutes-style points, before the overview and summary
+        // passes, so both read the better points. It reads the English of Hindi turns; evidence quotes the spoken turn.
+        if checkpoint.writtenDiscussion == nil, let session, !ComputeEnvironment.needsReload(session.placement) {
+            let started = Date()
+            let spoken = checkpoint.excludingUnresolvedCaptions(from: checkpoint.turns)
+            let english = TranscriptTranslation.processingTurns(spoken, translations: checkpoint.translations)
+            let names = SpeakerNameInference.infer(turns: spoken, participants: participants, speakerNames: [:])
+            var originals: [String: AnalysisTurn] = [:]
+            for turn in spoken where originals[turn.id] == nil { originals[turn.id] = turn }
+            let lines = english.map { turn in
+                MinutesDiscussionWriter.Line(turnID: turn.id, speaker: turn.speaker.flatMap { names[$0] }, text: turn.text)
+            }
+            do {
+                var written: [SupportedPoint] = []
+                for window in MinutesDiscussionWriter.windows(lines) {
+                    try Task.checkCancellation()
+                    written += try Self.writeDiscussion(window, session: session, originals: originals)
+                }
+                checkpoint.writtenDiscussion = written
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                try Task.checkCancellation()
+            }
+            lastStageTimings.discussionStepMs = elapsedMs(started)
+            try save(checkpoint)
+        }
         if let session, !ComputeEnvironment.needsReload(session.placement) {
             let reduced = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
                 meetingDate: meetingDate, timeZone: TimeZone(identifier: timezone) ?? .current)
@@ -937,6 +964,18 @@ public actor MeetingAnalysisPipeline {
         checkpoint.stage = .completed
         try save(checkpoint)
         return checkpoint
+    }
+
+    /// One discussion window; a window the model cannot take in one call is split in half and tried again.
+    private static func writeDiscussion(_ window: [MinutesDiscussionWriter.Line], session: any MeetingAnalysisSession,
+                                        originals: [String: AnalysisTurn]) throws -> [SupportedPoint] {
+        if let answer = try session.writeDiscussion(MinutesDiscussionWriter.promptLines(window)) {
+            return MinutesDiscussionWriter.points(from: answer, window: window, originals: originals)
+        }
+        guard window.count >= 8 else { return [] }
+        let half = window.count / 2
+        return try writeDiscussion(Array(window[..<half]), session: session, originals: originals)
+            + writeDiscussion(Array(window[half...]), session: session, originals: originals)
     }
 
     /// The translation stage. Each candidate turn is either stored with a validated English rendering or listed as

@@ -117,13 +117,32 @@ public enum MeetingAnalysisReducer {
             guard !isDiscussionNoise(text, turns: verifiedTurns) else { return nil }
             return SupportedPoint(text: text, evidence: point.evidence)
         }
+        // Points from the discussion pass that still hold come first. A per-chunk point is kept only when it cites
+        // other turns, is not a near repeat, and is not first- or second-person speech.
+        if let written = checkpoint.writtenDiscussion, !written.isEmpty {
+            let people = participants + speakerNames.values.sorted()
+            let checked = MinutesDiscussionWriter.verified(written, turns: verifiedTurns,
+                                                           translations: checkpoint.translations,
+                                                           speakerNames: speakerNames, people: people)
+            if !checked.isEmpty {
+                let citedTurns = Set(checked.flatMap { $0.evidence.map(\.turnID) })
+                let remaining = discussion.filter { point in
+                    !point.evidence.contains { citedTurns.contains($0.turnID) }
+                        && !checked.contains { nearDuplicate($0.text, point.text) }
+                        && !MinutesRegex.matches(#"(?i)\b(?:we|our|us|i|you|your)\b"#, in: point.text)
+                }
+                discussion = checked + remaining
+            }
+        }
         discussion.removeAll { item in
             decisions.contains { nearDuplicate(item.text, $0.text) }
                 || openIssues.contains { nearDuplicate(item.text, $0.text) || sharesFocus(item, $0, grounding) }
         }
         discussion = Array(discussion.prefix(16))
         decisions = Array(decisions.prefix(12))
-        openIssues = Array(openIssues.prefix(12))
+        openIssues = Array(openIssues.prefix(12)).compactMap { point in
+            openQuestionText(point.text).map { SupportedPoint(text: $0, evidence: point.evidence) }
+        }
 
         var turnOrder: [String: Int] = [:]
         for (index, turn) in verifiedTurns.enumerated() where turnOrder[turn.id] == nil { turnOrder[turn.id] = index }

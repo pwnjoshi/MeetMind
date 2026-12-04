@@ -1,0 +1,5 @@
+root ::= "{" ws "\"points\":" ws "[" ws (point (ws "," ws point){0,4})? ws "]" ws "}"
+point ::= "{" ws "\"text\":" ws text ws "," ws "\"lines\":" ws "[" ws id (ws "," ws id){0,2} ws "]" ws "}"
+id ::= "\"L" [1-9] [0-9]? [0-9]? "\""
+text ::= "\"" ([^"\\\x00-\x1F] | "\\" (["\\/] | "u" [0-9a-fA-F]{4}))* "\""
+ws ::= [ \t\n]*

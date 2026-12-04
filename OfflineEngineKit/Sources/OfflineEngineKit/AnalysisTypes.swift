@@ -152,6 +152,8 @@ public struct AnalysisStageTimings: Sendable, Equatable {
     public var overviewStepMs = 0
     /// The summary pass (one paragraph written from the checked facts), one model call.
     public var summaryStepMs = 0
+    /// The discussion pass (minutes-style points written from the transcript), one model call per window.
+    public var discussionStepMs = 0
     /// Translating Hindi turns to English for the minutes model, and how many turns were translated or kept in Hindi.
     public var translationMs = 0
     public var translatedTurns = 0
@@ -164,7 +166,7 @@ public struct AnalysisStageTimings: Sendable, Equatable {
         return "transcribe_ms=\(transcriptionMs) speakers_ms=\(speakersMs) minutes_ms=\(minutesMs) "
             + "model_load_ms=\(modelLoadMs) model_loads=\(modelLoads) chunks=\(chunkMs.count) "
             + "chunk_avg_ms=\(average) chunk_max_ms=\(chunkMs.max() ?? 0) cpu_chunks=\(cpuChunks) "
-            + "background_retries=\(backgroundRetries) task_step_ms=\(taskStepMs) overview_step_ms=\(overviewStepMs) summary_step_ms=\(summaryStepMs) "
+            + "background_retries=\(backgroundRetries) task_step_ms=\(taskStepMs) overview_step_ms=\(overviewStepMs) summary_step_ms=\(summaryStepMs) discussion_step_ms=\(discussionStepMs) "
             + "translation_ms=\(translationMs) translated_turns=\(translatedTurns) untranslated_turns=\(untranslatedTurns)"
     }
 }

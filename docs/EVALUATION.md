@@ -155,6 +155,18 @@ It runs the same transcription, speaker separation and minutes code as the app's
 | `OfflineEngineKit/.../Evaluation/MeetingEvaluation.swift` | Pipeline run, memory sampler, result format |
 | `Scripts/task_eval/summary_eval.py` | Minutes summary pass on a PC with the real model (see below) |
 | `Scripts/task_eval/summary_facts.json` | Invented fact sets for the summary pass |
+| `Scripts/task_eval/discussion_eval.py` | Discussion pass on a PC with the real model |
+| `Scripts/task_eval/discussion_cases.json` | Invented transcripts for the discussion pass |
+
+## Discussion pass on a PC
+
+```
+python -X utf8 Scripts/task_eval/discussion_eval.py --llama-dir <llama.cpp b12491> --model <model.gguf>
+```
+
+Runs `LocalLanguageModel.writeDiscussion` on the invented transcripts in `discussion_cases.json` and checks each point
+with a mirror of `MinutesDiscussionWriter.isSupported`. Baseline (Qwen3 1.7B Q4_K_M, 5 cases): 13/24 points kept,
+8/10 expected words present, 0 forbidden words (the injected instruction in `untrusted-line` is always dropped).
 
 ## Summary pass on a PC
 

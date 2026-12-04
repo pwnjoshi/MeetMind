@@ -61,6 +61,9 @@ public struct MeetingAnalysisCheckpoint: Codable, Sendable {
     /// The summary pass's paragraph, written from the checked facts. The reducer checks it against the facts again on
     /// every reduce and uses it only when its opening sentence holds; nil keeps the deterministic overview.
     public var writtenSummary: String? = nil
+    /// The discussion pass's points, each citing whole transcript turns. Stored unchecked; the reducer checks them on
+    /// every reduce (MinutesDiscussionWriter.verified) and lists the ones that hold first in Discussion.
+    public var writtenDiscussion: [SupportedPoint]? = nil
     /// Tasks from the two model steps (find task lines, then choose each owner from a fixed name list).
     /// nil when the steps did not run (older checkpoints, or the model could not answer); the reducer then
     /// uses the per-chunk model tasks and the transcript rules instead.

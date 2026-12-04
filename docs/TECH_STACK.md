@@ -47,6 +47,10 @@ transcript turns (spoken language, Devanagari stays Devanagari)
   -> per-chunk minutes model reads the English (discussion, decisions)
        its quotes are mapped back to the original turn before they are stored
   -> two-step task finding, Hindi phrase rules and reducer checks read the original turns only
+  -> discussion pass reads the transcript in windows of up to 30 lines and writes minutes-style points, each citing
+       its lines; MinutesDiscussionWriter keeps a point only when most of its words come from those lines, it adds
+       no name, number or date, a named person spoke or was named there, and it is not a decision, a task, a
+       question, first-person speech or a guessed pronoun
   -> overview pass reads the English transcript; picked facts keep their original quotes
   -> summary pass reads only the checked facts (topics, discussion, decisions, who will do what, open
        subjects) and writes a 2-5 sentence paragraph; MinutesSummaryWriter.verify drops any sentence that

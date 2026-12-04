@@ -14,6 +14,9 @@ protocol MeetingAnalysisSession {
     /// The summary pass: two to four sentences written from the checked facts only. nil means no answer, and the
     /// deterministic overview stays.
     func writeSummary(_ facts: SummaryFacts) throws -> String?
+    /// The discussion pass for one window of "L<n> [speaker] text" lines: each point with the 1-based line numbers it
+    /// cites. nil means no answer for this window.
+    func writeDiscussion(_ lines: [String]) throws -> [(text: String, lines: [Int])]?
     /// English text for Hindi or Hinglish turns, keyed by turn ID. Only IDs that were given are returned. Nil means
     /// this session cannot translate; the minutes model then reads the original text.
     func translateToEnglish(_ turns: [AnalysisTurn]) throws -> [String: String]?
@@ -38,6 +41,7 @@ extension MeetingAnalysisSession {
                               outcomes: [SupportedPoint]) throws -> [(index: Int, text: String)]? { nil }
     func reviewCaptionContext(_ contexts: [[String: String]]) throws -> [Int]? { nil }
     func writeSummary(_ facts: SummaryFacts) throws -> String? { nil }
+    func writeDiscussion(_ lines: [String]) throws -> [(text: String, lines: [Int])]? { nil }
     func translateToEnglish(_ turns: [AnalysisTurn]) throws -> [String: String]? { nil }
     func markTaskLines(_ lines: [String]) throws -> [Bool]? { nil }
     func reviewTaskLine(before: [String], line: String, after: [String], names: [String]) throws -> TaskLineReview? { nil }
