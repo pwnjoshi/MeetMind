@@ -12,8 +12,12 @@ extension MeetingAnalysisReducer {
         let texts = Dictionary(turns.map { ($0.id, $0.text) }, uniquingKeysWith: { first, _ in first })
         let speakers = Dictionary(turns.map { ($0.id, $0.speaker) }, uniquingKeysWith: { first, _ in first })
         var result: [SuggestedTask] = []
+        // The line before, by the same speaker, so a sentence the recogniser split in two keeps its owner.
+        var previous: (speaker: String?, owner: String?)?
         for finding in findings {
             let sentence = finding.sentence
+            let label = speakers[finding.turnID] ?? nil
+            let speakerName = label.map { speakerNames[$0] ?? $0 }
             guard !sentence.isEmpty, let text = texts[finding.turnID], text.contains(sentence) else { continue }
             let evidence = [SourceEvidence(turnID: finding.turnID, quote: sentence)]
             guard !ActionExtractor.isRefusedRequest(evidence: evidence, in: turns) else { continue }
@@ -25,9 +29,12 @@ extension MeetingAnalysisReducer {
                 guard let first = task.evidence.first, first.turnID == finding.turnID else { return false }
                 return first.quote.contains(sentence) || sentence.contains(first.quote)
             }
-            guard let title = groundedTitle(finding.title, sentence: sentence, names: owners) ?? rule?.title,
-                  isSubstantive(title) else { continue }
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
+            // The person giving an instruction is not the one doing it. The model often names the speaker of
+            // "Also look for some good designs"; unless the line is the speaker's own promise, that is a guess.
+            if let chosen = owner, let speakerName, sameOwner(chosen, speakerName), !isFirstPersonLine(sentence) {
+                owner = nil
+            }
             if let ruleOwner = rule?.owner, owner == nil || namedIn(sentence, ruleOwner) { owner = ruleOwner }
             // A person named at the start of the line is the one being told ("Yusuf, can you ...", "Ben will ...").
             if let addressed = openingName(sentence, names: owners) ?? soleNamedPerson(sentence, names: owners) {
@@ -36,15 +43,38 @@ extension MeetingAnalysisReducer {
             // "I should take the UI part" belongs to whoever said it. With no name in the line, a different person
             // chosen by the model is a guess, so the owner is the speaker's name when known and otherwise left empty.
             if isFirstPersonLine(sentence), !owners.contains(where: { namedIn(sentence, $0) }) {
-                let label = speakers[finding.turnID] ?? nil
                 owner = label.flatMap { speakerNames[$0] }
             }
+            // "and looks for some good designs" continues "I would recommend that Iris goes further on the user flow"
+            // when the same person said both: it is the same request, so it has the same owner.
+            if owner == nil, isContinuation(sentence), let previous, previous.speaker == speakerName,
+               let inherited = previous.owner {
+                owner = inherited
+            }
+            previous = (speakerName, owner)
+            guard let title = groundedTitle(finding.title, sentence: sentence, names: owners) ?? rule?.title,
+                  isSubstantive(title) else { continue }
             let deadline = rule?.deadlineText ?? ActionExtractor.splitDeadline(ActionExtractor.core(sentence)).deadline
             let support = rule.map { Array($0.evidence.dropFirst()) } ?? []
             result.append(SuggestedTask(title: title, category: category(for: title), owner: owner,
                                         deadlineText: deadline, priority: nil, evidence: uniqueEvidence(evidence + support)))
         }
         return result
+    }
+
+    /// Two spellings of one person: "Lena" and "Lena Fox", any case.
+    static func sameOwner(_ lhs: String, _ rhs: String) -> Bool {
+        let left = normalize(lhs), right = normalize(rhs)
+        guard !left.isEmpty, !right.isEmpty else { return false }
+        if left == right { return true }
+        return left.split(separator: " ").first == right.split(separator: " ").first
+    }
+
+    /// A line that carries on the previous sentence of the same speaker: it starts in lower case with "and", "also"
+    /// or "then" and a verb in the third person ("and looks for ...", "also checks ...").
+    static func isContinuation(_ sentence: String) -> Bool {
+        let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.range(of: #"^(?:and|also|then)\s+(?:also\s+)?[a-z]{2,}s\b"#, options: .regularExpression) != nil
     }
 
     /// The model's title when its object words come from the sentence (one may be missing in a long title); nil when

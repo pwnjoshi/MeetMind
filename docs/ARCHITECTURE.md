@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift files, 2790 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift files, 2792 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 4 files, 30 functions
 
@@ -1160,7 +1160,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift 
 - **VidurChatModels.swift** (76 lines) · types: `VidurConversationItem`, `Phase`, `VidurTaskKey`, `VidurSessionStore`
   functions: `key`, `items`, `save`, `clear`
 
-### `OfflineEngineKit/` — 55 files, 676 functions
+### `OfflineEngineKit/` — 55 files, 678 functions
 
 - **ActionExtraction+Deadlines.swift** (46 lines)
   functions: `splitDeadline`
@@ -1217,8 +1217,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-04: 371 Swift 
   functions: `glossSentences`, `gloss`, `sentences`, `focus`, `hasRelevantEvidence`, `isUndecidedPoint`, `isRequestOnly`, `focusKeys`, `sharesFocus`, `deduplicateOpenIssues`, `isGroundedCommitment`
 - **MeetingAnalysisReducer+OpenMatters.swift** (167 lines)
   functions: `subjectStems`, `openSubjectSets`, `sameMatter`, `assertsOutcome`, `claimsOpenMatterSettled`, `titleWords`, `isDiscussionTitle`, `hasExplicitRequest`, `isNonActionTask`, `hasHindiRequestOrPromise`, `stems`, `stem`, `category`
-- **MeetingAnalysisReducer+Tasks.swift** (562 lines)
-  functions: `tasksFromFindings`, `groundedTitle`, `cleanFindingTitle`, `baseVerb`, `isShortAcknowledgement`, `isNonRequestQuestion`, `openingName`, `soleNamedPerson`, `isFirstPersonLine`, `namedIn`, `tidyTaskTitle`, `supersedeReassignedTasks`, `position`, `overlaps`, `workTopic`, `isHindiGrounded`, `mergeTasks`, `removeRescindedDecisions`, `explicitDecisions`, `unresolvedOutcomes`, `groundedSentences`, `sentences`, `polished`, `polishedTask`, `cleanedOptional`, `uniqueEvidence`, `nearDuplicate`, `sameTask`, `verbAndObject`, `deadlineKey`, `turnsNearby`, `sameObjectNearby`, `decisionTokens`, `sameDecisionSubject`, `mergeBySubject`, `same`, `completeness`, `actionTokens`, `sharedEvidence`, `meaningfulTokens`, `normalize`, `isSubstantive`
+- **MeetingAnalysisReducer+Tasks.swift** (592 lines)
+  functions: `tasksFromFindings`, `sameOwner`, `isContinuation`, `groundedTitle`, `cleanFindingTitle`, `baseVerb`, `isShortAcknowledgement`, `isNonRequestQuestion`, `openingName`, `soleNamedPerson`, `isFirstPersonLine`, `namedIn`, `tidyTaskTitle`, `supersedeReassignedTasks`, `position`, `overlaps`, `workTopic`, `isHindiGrounded`, `mergeTasks`, `removeRescindedDecisions`, `explicitDecisions`, `unresolvedOutcomes`, `groundedSentences`, `sentences`, `polished`, `polishedTask`, `cleanedOptional`, `uniqueEvidence`, `nearDuplicate`, `sameTask`, `verbAndObject`, `deadlineKey`, `turnsNearby`, `sameObjectNearby`, `decisionTokens`, `sameDecisionSubject`, `mergeBySubject`, `same`, `completeness`, `actionTokens`, `sharedEvidence`, `meaningfulTokens`, `normalize`, `isSubstantive`
 - **MeetingAnalysisReducer.swift** (629 lines) · types: `ReducedMeetingAnalysis`, `MeetingAnalysisReducer`
   functions: `reduce`, `composeMinutes`, `isTranscriptCopy`, `isContentlessDecision`, `hindiDecisionPoints`, `hindiOpenPoints`, `cleanedPoint`, `isSpeakerLabel`, `cleanedTask`, `englishTask`, `englishPoint`, `plausibleDeadline`, `sentenceKeys`, `overlapsSettled`, `composeExecutiveSummary`, `verifiedOverviewContext`, `words`, `isSummaryContext`, `deduplicatePoints`, `mergePoints`, `deduplicateTasks`, `reconcileExplicitTransfers`, `position`, `applyLaterTaskUpdates`
 - **MinutesBuilder.swift** (738 lines) · types: `MinutesBuilder`, `Input`, `OverviewNames`, `TopicDraft`, `Assembler`
