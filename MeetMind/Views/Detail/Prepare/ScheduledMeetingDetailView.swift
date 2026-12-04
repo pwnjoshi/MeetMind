@@ -58,8 +58,45 @@ public struct ScheduledMeetingDetailView: View {
         .onDisappear { autosaveOnLeave() }
     }
 
-    @ViewBuilder
     private func content(_ vm: MeetingSetupViewModel) -> some View {
+        pageWithSheets(vm)
+        .confirmationDialog("Discard Changes?", isPresented: $showsDiscard, titleVisibility: .visible) {
+            Button("Discard Changes", role: .destructive) { dismiss() }
+            Button("Keep Editing", role: .cancel) {}
+        } message: {
+            Text("The end time must be after the start time, so these changes can\u{2019}t be saved.")
+        }
+        .confirmationDialog("Delete this meeting?", isPresented: $showsDeleteConfirm, titleVisibility: .visible) {
+            Button("Delete Meeting", role: .destructive) { deleteMeeting(vm) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The meeting, its agenda and its notes are removed from this device. This can\u{2019}t be undone.")
+        }
+        // A task changed here stays listed until the page closes, so Undo has something to act on.
+        .confirmsActionCompletion($completionRequest, place: .scheduledMeeting,
+                                  onChange: { toggledActionIDs.insert($0.id) })
+        .alert("Couldn\u{2019}t Save Meeting", isPresented: $showsSaveFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Your edits are still here. Try again.")
+        }
+        .alert("Couldn\u{2019}t Delete Meeting", isPresented: $showsDeleteFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("The meeting could not be fully removed. Try again.")
+        }
+        .alert(
+            notice?.title ?? "",
+            isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(notice?.message ?? "")
+        }
+    }
+
+    /// Header, scrolling sections and the Start Recording button.
+    private func page(_ vm: MeetingSetupViewModel) -> some View {
         VStack(spacing: 0) {
             header(vm)
             ScrollView {
@@ -89,6 +126,11 @@ public struct ScheduledMeetingDetailView: View {
             .padding(.top, 8)
             .padding(.bottom, 8)
         }
+    }
+
+    /// Date, people, repeat, follow-up, calendar access and Vidur sheets.
+    private func pageWithSheets(_ vm: MeetingSetupViewModel) -> some View {
+        page(vm)
         .sheet(isPresented: $showsDateSheet) {
             MeetingDateTimeSheet(
                 start: Binding(get: { vm.startDate }, set: { vm.startDate = $0 }),
@@ -126,39 +168,6 @@ public struct ScheduledMeetingDetailView: View {
             NavigationStack {
                 RootAskAISheet(meetingId: meeting.id, modelContext: context) { showsVidur = false }
             }
-        }
-        .confirmationDialog("Discard Changes?", isPresented: $showsDiscard, titleVisibility: .visible) {
-            Button("Discard Changes", role: .destructive) { dismiss() }
-            Button("Keep Editing", role: .cancel) {}
-        } message: {
-            Text("The end time must be after the start time, so these changes can\u{2019}t be saved.")
-        }
-        .confirmationDialog("Delete this meeting?", isPresented: $showsDeleteConfirm, titleVisibility: .visible) {
-            Button("Delete Meeting", role: .destructive) { deleteMeeting(vm) }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("The meeting, its agenda and its notes are removed from this device. This can\u{2019}t be undone.")
-        }
-        // A task changed here stays listed until the page closes, so Undo has something to act on.
-        .confirmsActionCompletion($completionRequest, place: .scheduledMeeting,
-                                  onChange: { toggledActionIDs.insert($0.id) })
-        .alert("Couldn\u{2019}t Save Meeting", isPresented: $showsSaveFailed) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Your edits are still here. Try again.")
-        }
-        .alert("Couldn\u{2019}t Delete Meeting", isPresented: $showsDeleteFailed) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("The meeting could not be fully removed. Try again.")
-        }
-        .alert(
-            notice?.title ?? "",
-            isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })
-        ) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(notice?.message ?? "")
         }
     }
 

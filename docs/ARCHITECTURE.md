@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift files, 2776 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift files, 2778 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -934,12 +934,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 400 Swift 
 - **VoiceSamplePlayer.swift** (73 lines) · types: `VoiceSamplePlayer`
   functions: `isPlaying`, `toggle`, `stop`, `preparedPlayer`, `watchEnd`
 
-### `MeetMind/Views/Detail/Prepare/` — 2 files, 30 functions
+### `MeetMind/Views/Detail/Prepare/` — 2 files, 32 functions
 
 - **PrepareMeetingSupport.swift** (132 lines) · types: `PrepareMeetingFormat`, `PrepareGlassIcon`, `PrepareSectionHeader`, `PrepareAvatarStack`
   functions: `subtitle`, `dayText`, `timeRange`, `agendaItems`, `due`, `peopleSummary`
-- **ScheduledMeetingDetailView.swift** (663 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
-  functions: `content`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
+- **ScheduledMeetingDetailView.swift** (672 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
+  functions: `content`, `page`, `pageWithSheets`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
 
 ### `MeetMind/Views/Detail/Record/` — 13 files, 76 functions
 
