@@ -68,7 +68,7 @@ Code: `Views/Setup/ScheduleMeetingView.swift`, `PrepComponents.swift`, `PrepSche
 
 ## 04 · Prepare and start
 
-Code: `Views/Detail/ScheduledMeetingDetailView.swift`, `Views/Detail/Prepare/`, `Views/Recording/MicrophonePermissionView.swift`, `MicrophoneUnavailableView.swift`, `NotesOnlyView.swift`, `Views/Settings/TestMicrophoneView.swift`
+Code: `Views/Detail/Prepare/` (`ScheduledMeetingDetailView.swift`), `Views/Recording/MicrophonePermissionView.swift`, `MicrophoneUnavailableView.swift`, `NotesOnlyView.swift`, `Views/Settings/TestMicrophoneView.swift`
 
 - D1 · Prepare meeting (`2479:76761`)
 - D1 · Upcoming meeting menu (`2492:13705`)
@@ -174,7 +174,7 @@ Code: `Views/Detail/MoM/` (`MoMDocumentScreen`, `MoMEditMinutesSheet`, `MoMSigna
 
 ## 10 · Approve and share
 
-Code: `Views/Detail/Share/` (`MinutesSendSheet`, `MinutesBeforeShareSheet`, `MinutesCelebrationView`), `Views/Detail/Share/MinutesShareFlow.swift`, `Views/Vidur/MinutesApprovalView.swift`
+Code: `Views/Detail/Share/` (`MinutesSendSheet`, `MinutesBeforeShareSheet`, `MinutesCelebrationView`), `Views/Detail/Share/MinutesShareFlow.swift`, `Views/Detail/Share/MinutesApprovalView.swift`
 
 - Submit for approval (`2479:74402`)
 - Approval submitted (`2479:74428`)

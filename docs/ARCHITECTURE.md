@@ -846,22 +846,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **MeetingDetailView.swift** (602 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
   functions: `sharedPeopleCount`, `correctedText`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
 
-### `MeetMind/Views/Detail/Components/` — 5 files, 2 functions
+### `MeetMind/Views/Detail/Components/` — 4 files, 1 functions
 
 - **ActionItemEditModal.swift** (100 lines) · types: `ActionItemEditModal`
-- **AskAIAssistantSheet.swift** (241 lines) · types: `VidurTaskCompletion`, `AskAIAssistantSheet`
-  functions: `closeSheet`
 - **MeetingDetailSheetsModifier.swift** (65 lines) · types: `MeetingDetailSheetsModifier`
   functions: `body`
 - **MeetingExportSheet.swift** (86 lines) · types: `MeetingExportSheet`
 - **SpeakerReassignSheet.swift** (57 lines) · types: `SpeakerReassignSheet`
-
-### `MeetMind/Views/Detail/Components/AskAI/` — 2 files, 32 functions
-
-- **AskAIAssistantSheet+Asking.swift** (288 lines)
-  functions: `submit`, `appendNote`, `run`, `pendingBinding`, `confirmPending`, `cancelPending`, `openRecorder`, `open`, `send`, `apply`, `settlePendingItems`, `conversationHistory`, `widerScopes`, `otherMeetingFacts`, `sourceMeetings`
-- **AskAIAssistantSheet+Conversation.swift** (256 lines)
-  functions: `activateConversation`, `persistConversation`, `newChat`, `startPrewarm`, `loadPersistedHistory`, `refreshAssistant`, `conversationRow`, `answerRow`, `openSearch`, `isCurrentMeeting`, `canPlay`, `openSource`, `openTask`, `meetingExists`, `requestCompletion`, `confirmCompletion`, `sendTyped`
 
 ### `MeetMind/Views/Detail/MoM/` — 7 files, 37 functions
 
@@ -901,7 +892,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **ScheduledMeetingDetailView.swift** (663 lines) · types: `ScheduledMeetingDetailView`, `PageNotice`
   functions: `content`, `header`, `moreMenu`, `titleBlock`, `repeatPill`, `importantPill`, `followUpPill`, `agendaSection`, `openActions`, `openFromLastTimeSection`, `openActionRow`, `toggle`, `peopleSection`, `checkLabel`, `dismissKeyboard`, `loadDraftIfNeeded`, `apply`, `leave`, `autosaveOnLeave`, `startRecording`, `addToCalendar`, `openInCalendar`, `duplicate`, `deleteMeeting`
 
-### `MeetMind/Views/Detail/Record/` — 10 files, 67 functions
+### `MeetMind/Views/Detail/Record/` — 11 files, 75 functions
 
 - **EditSavedMinutesSheet.swift** (183 lines) · types: `EditSavedMinutesSheet`, `EditableDecision`
   functions: `personRow`, `decisionField`, `decider`, `save`
@@ -922,9 +913,13 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `save`
 - **MinutesReviewChecklistView.swift** (204 lines) · types: `MinutesReviewChecklistView`
   functions: `checklistRow`, `openTitle`, `open`, `acknowledgement`, `acknowledgementTitle`, `setAcknowledgement`, `finalize`
+- **SeriesComparisonView.swift** (251 lines) · types: `SeriesComparisonView`, `SeriesChangesView`
+  functions: `pickerRow`, `applyDefaults`, `compare`, `dateText`, `openLatest`, `chip`, `card`, `group`
 
-### `MeetMind/Views/Detail/Share/` — 9 files, 50 functions
+### `MeetMind/Views/Detail/Share/` — 10 files, 58 functions
 
+- **MinutesApprovalView.swift** (262 lines) · types: `MinutesApprovalView`, `MailComposeView`, `Coordinator`, `ActivityShareSheet`
+  functions: `submit`, `recordSent`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`, `mailComposeController`
 - **MinutesBeforeShareSheet.swift** (161 lines) · types: `MinutesShareCheck`, `Kind`, `MinutesBeforeShareSheet`
   functions: `checks`, `checkRow`, `askEmail`, `saveEmail`, `share`
 - **MinutesCelebrationView.swift** (121 lines) · types: `MinutesSentStage`, `MinutesCelebrationView`, `MinutesAvatarBubble`, `MinutesCheckShape`
@@ -1022,7 +1017,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **PermissionRowView.swift** (93 lines) · types: `PermissionRowView`
 - **PrivacyGuaranteeCard.swift** (29 lines) · types: `PrivacyGuaranteeCard`
 
-### `MeetMind/Views/Recording/` — 17 files, 76 functions
+### `MeetMind/Views/Recording/` — 16 files, 66 functions
 
 - **LiveCapturesPanel.swift** (248 lines) · types: `LiveCapturesPanel`, `LiveCaptureTime`, `LiveCaptureImageLoader`, `LiveCaptureThumbnail`, `LiveCapturePhotoViewer`
   functions: `photoTile`, `noteRow`, `beginEditing`, `format`, `load`
@@ -1038,8 +1033,6 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `beginRecording`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
   functions: `requestScroll`, `scrollToBottom`, `timecode`
-- **MeetingProcessingView.swift** (685 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
-  functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MicrophonePermissionView.swift** (54 lines) · types: `MicrophonePermissionView`
 - **MicrophoneUnavailableView.swift** (109 lines) · types: `MicrophoneUnavailableView`
   functions: `optionRow`
@@ -1056,10 +1049,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **WaveformBarView.swift** (39 lines) · types: `WaveformBarView`
 - **WaveformVisualizerView.swift** (48 lines) · types: `WaveformVisualizerView`
 
-### `MeetMind/Views/Recording/Processing/` — 2 files, 10 functions
+### `MeetMind/Views/Recording/Processing/` — 3 files, 20 functions
 
 - **MeetingProcessingView+Actions.swift** (245 lines)
   functions: `formattedBytes`, `recoveryButton`, `saveMeetingTitle`, `queueAnalysis`, `startAutomaticallyIfEligible`, `requestDownload`, `isNetworkInterruption`, `refreshStorageCapacity`, `start`
+- **MeetingProcessingView.swift** (685 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
+  functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MeetingSeriesMenu.swift** (57 lines) · types: `MeetingSeriesMenu`
   functions: `saveSeries`
 
@@ -1136,12 +1131,14 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 365 Swift 
 - **ScheduleMeetingView.swift** (538 lines) · types: `ScheduleMeetingView`, `CustomRepeatSheet`, `RepeatPickerSheet`
   functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`, `optionRow`
 
-### `MeetMind/Views/Vidur/` — 5 files, 33 functions
+### `MeetMind/Views/Vidur/` — 6 files, 50 functions
 
-- **MinutesApprovalView.swift** (262 lines) · types: `MinutesApprovalView`, `MailComposeView`, `Coordinator`, `ActivityShareSheet`
-  functions: `submit`, `recordSent`, `makeCoordinator`, `makeUIViewController`, `updateUIViewController`, `mailComposeController`
-- **SeriesComparisonView.swift** (251 lines) · types: `SeriesComparisonView`, `SeriesChangesView`
-  functions: `pickerRow`, `applyDefaults`, `compare`, `dateText`, `openLatest`, `chip`, `card`, `group`
+- **AskAIAssistantSheet+Asking.swift** (288 lines)
+  functions: `submit`, `appendNote`, `run`, `pendingBinding`, `confirmPending`, `cancelPending`, `openRecorder`, `open`, `send`, `apply`, `settlePendingItems`, `conversationHistory`, `widerScopes`, `otherMeetingFacts`, `sourceMeetings`
+- **AskAIAssistantSheet+Conversation.swift** (256 lines)
+  functions: `activateConversation`, `persistConversation`, `newChat`, `startPrewarm`, `loadPersistedHistory`, `refreshAssistant`, `conversationRow`, `answerRow`, `openSearch`, `isCurrentMeeting`, `canPlay`, `openSource`, `openTask`, `meetingExists`, `requestCompletion`, `confirmCompletion`, `sendTyped`
+- **AskAIAssistantSheet.swift** (241 lines) · types: `VidurTaskCompletion`, `AskAIAssistantSheet`
+  functions: `closeSheet`
 - **VidurActionViews.swift** (268 lines) · types: `VidurPromptBubble`, `VidurActionCard`
   functions: `row`, `scheduleEditor`, `peopleBinding`
 - **VidurAnswerViews.swift** (664 lines) · types: `VidurStyle`, `VidurSectionLabel`, `VidurAvatar`, `VidurFlowLayout`, `VidurTypingIndicator`, `VidurAnswerCardModel`, `VidurTryInstead`, `Action`, `VidurAssistantMessage`, `VidurFollowUpChips`, `VidurConversationRow`, `VidurEmptyState`, `Recent`, `VidurComposer`
