@@ -85,18 +85,18 @@ public enum MeetingLifecycleResolver {
             return MeetingLifecycleResolution(state: .recording, destination: .recording)
         }
 
-        switch input.analysisState?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
-        case "needsmodels", "modelsrequired", "downloading", "verifying":
+        switch MeetingAnalysisPhase(storedValue: input.analysisState) {
+        case .needsModels, .modelsRequired, .downloading, .verifying:
             return MeetingLifecycleResolution(state: .needsModels, destination: .processing)
-        case "queued", "ready":
+        case .queued, .ready:
             return MeetingLifecycleResolution(state: .queued, destination: .processing)
-        case "failed", "paused":
+        case .failed, .paused:
             return MeetingLifecycleResolution(state: .failed, destination: .processing)
-        case "speakerreview":
+        case .speakerReview:
             return MeetingLifecycleResolution(state: .speakerReview, destination: .processing)
-        case "preparing", "transcription", "speakers", "analysis", "saving", "processing":
+        case .preparing, .transcription, .speakers, .analysis, .saving, .processing:
             return MeetingLifecycleResolution(state: .processing, destination: .processing)
-        default:
+        case .completed, nil:
             break
         }
 

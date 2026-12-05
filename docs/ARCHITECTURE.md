@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 396 Swift files, 2767 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 397 Swift files, 2767 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -499,7 +499,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 396 Swift 
 
 - **Inputs.swift** (44 lines) · types: `CustomTextField`
 
-### `MeetMind/Models/` — 16 files, 27 functions
+### `MeetMind/Models/` — 17 files, 27 functions
 
 - **ActionItem.swift** (202 lines) · types: `ActionPriority`, `ActionItem`
   functions: `toggleCompleted`
@@ -511,6 +511,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 396 Swift 
   functions: `reviewTask`
 - **Meeting.swift** (230 lines) · types: `Meeting`
   functions: `relocated`, `setAudioFileURL`, `relativeAudioPath`, `addParticipant`, `removeParticipant`, `toggleFavorite`, `canTransition`, `transition`, `addTranscriptSegment`, `addActionItem`, `addNote`
+- **MeetingAnalysisPhase.swift** (37 lines) · types: `MeetingAnalysisPhase`
 - **MeetingError.swift** (22 lines) · types: `MeetingError`
 - **MeetingLifecycle.swift** (156 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`
   functions: `resolve`, `reviewDisplayStatus`
@@ -1100,7 +1101,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 396 Swift 
 
 ### `MeetMind/Views/Recording/Processing/` — 3 files, 23 functions
 
-- **MeetingProcessingView+Actions.swift** (264 lines)
+- **MeetingProcessingView+Actions.swift** (263 lines)
   functions: `formattedBytes`, `recoveryButton`, `saveMeetingTitle`, `queueAnalysis`, `startAutomaticallyIfEligible`, `requestDownload`, `isNetworkInterruption`, `refreshStorageCapacity`, `start`, `runAnalysis`, `downloadMissingModels`, `reportRunFailure`
 - **MeetingProcessingView.swift** (698 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `ProcessingAutoStart`, `MeetingProcessingView`
   functions: `request`, `consume`, `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`

@@ -37,7 +37,7 @@ extension MeetingProcessingView {
     }
 
     var isReadyForReview: Bool {
-        meeting?.analysisState == "completed" && meeting?.summary != nil
+        meeting?.analysisPhase == .completed && meeting?.summary != nil
     }
 
     var activeStep: Int {
@@ -62,11 +62,11 @@ extension MeetingProcessingView {
             case .completed: return 5
             }
         }
-        switch meeting?.analysisState {
-        case "transcription": return 1
-        case "speakers": return 2
-        case "speakerReview", "analysis": return 3
-        case "completed": return 5
+        switch meeting?.analysisPhase {
+        case .transcription: return 1
+        case .speakers: return 2
+        case .speakerReview, .analysis: return 3
+        case .completed: return 5
         default: return -1
         }
     }
@@ -104,8 +104,7 @@ extension MeetingProcessingView {
         let job = viewModel.jobSnapshot?.state
         guard viewModel.jobSnapshot?.failure == nil,
               job == nil || job == .queued || job == .verifying else { return }
-        let state = meeting?.analysisState
-        guard state == nil || state == "ready" else { return }
+        guard meeting?.analysisState == nil || meeting?.analysisPhase == .ready else { return }
         start()
     }
 

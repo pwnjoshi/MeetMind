@@ -179,14 +179,14 @@ public final class RecordingRecoveryCoordinator {
         meeting.setAudioFileURL(audioURL)
         meeting.duration = info.duration
         meeting.status = .processing
-        meeting.analysisState = "ready"
+        meeting.analysisPhase = .ready
         try context.save()
 
         guard let saved = try fetchMeeting(meeting.id),
               meetingOwns(saved, journal: journal, audioURL: audioURL),
               saved.duration == info.duration,
               saved.status == .processing,
-              saved.analysisState == "ready" else {
+              saved.analysisPhase == .ready else {
             throw RecordingSaveError.persistenceFailed("Saved recording ownership could not be verified.")
         }
         _ = try store.transition(meetingID: journal.meetingID, to: .persisted, duration: info.duration)

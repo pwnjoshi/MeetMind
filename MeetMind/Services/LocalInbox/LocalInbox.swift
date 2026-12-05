@@ -99,11 +99,11 @@ public enum LocalInboxBuilder {
         var result: [LocalInboxItem] = []
 
         for meeting in meetings {
-            if meeting.analysisState == "completed", meeting.hasMinutes {
+            if MeetingAnalysisPhase(storedValue: meeting.analysisState) == .completed, meeting.hasMinutes {
                 result.append(LocalInboxItem(
                     id: "minutes-\(meeting.id.uuidString)", kind: .minutesReady,
                     meetingID: meeting.id, detail: "\(meeting.title) · Ready to read", date: meeting.date))
-            } else if meeting.analysisState == "failed" {
+            } else if MeetingAnalysisPhase(storedValue: meeting.analysisState) == .failed {
                 result.append(LocalInboxItem(
                     id: "failed-\(meeting.id.uuidString)", kind: .processingFailed,
                     meetingID: meeting.id, detail: "\(meeting.title) · Open to retry", date: meeting.date))

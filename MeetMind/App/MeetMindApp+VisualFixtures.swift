@@ -88,7 +88,7 @@ extension MeetMindApp {
         _ = add("Product planning", day: 4, hour: 1, status: .scheduled)
         _ = add("Finance review", day: -1, hour: 0, status: .completed, duration: 2_520)
         let review = add("Product planning", day: -3, hour: 0, status: .processing, duration: 1_920)
-        review.analysisState = "speakerReview"
+        review.analysisPhase = .speakerReview
         let actions = add("October planning", day: -30, hour: 0, status: .completed, duration: 3_000)
         actions.addActionItem(ActionItem(title: "Send estimate", meeting: actions))
         actions.addActionItem(ActionItem(title: "Confirm launch date", meeting: actions))
@@ -137,7 +137,7 @@ extension MeetMindApp {
             meeting.summary = summary
             meeting.minutesNeedFinalization = state == .draft
         } else {
-            meeting.analysisState = "speakerReview"
+            meeting.analysisPhase = .speakerReview
         }
         try! store.mainContext.save()
         let fixture = (store, meeting.id)

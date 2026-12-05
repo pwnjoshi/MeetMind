@@ -157,7 +157,7 @@ extension LiveRecordingViewModel {
         meeting.setAudioFileURL(url)
         meeting.duration = duration
         meeting.status = .processing
-        meeting.analysisState = "ready"
+        meeting.analysisPhase = .ready
         if let saver = meetingSaver {
             try saver.saveRecording(meeting: meeting, audioURL: url, duration: duration)
         } else {

@@ -275,7 +275,7 @@ public struct MeetingProcessingView: View {
 
     /// True when the last run stopped with an error.
     private var isFailed: Bool {
-        viewModel.jobSnapshot?.failure != nil || meeting?.analysisState == "failed"
+        viewModel.jobSnapshot?.failure != nil || meeting?.analysisPhase == .failed
     }
 
     private var runningProgress: Double {
@@ -362,7 +362,7 @@ public struct MeetingProcessingView: View {
             }
         } else if let failure = viewModel.jobSnapshot?.failure {
             failurePanel(message: failure.message) { recoveryButton(for: failure) }
-        } else if viewModel.jobSnapshot?.state == .speakerReview || meeting?.analysisState == "speakerReview" {
+        } else if viewModel.jobSnapshot?.state == .speakerReview || meeting?.analysisPhase == .speakerReview {
             panel {
                 Text("Who said what?").font(.title3.bold())
                 Text(viewModel.jobSnapshot?.warning ?? "Assign detected voices, or continue with unnamed speakers.")
@@ -435,13 +435,13 @@ public struct MeetingProcessingView: View {
     /// The recording is saved but no minutes are being written: failed, paused or not started.
     @ViewBuilder
     private var savedRecordingPanel: some View {
-        if meeting?.analysisState == "failed" {
+        if meeting?.analysisPhase == .failed {
             failurePanel(message: processingError ?? "Something stopped the minutes from being written.") {
                 EmptyView()
             }
         } else {
             panel {
-                if meeting?.analysisState == "paused" {
+                if meeting?.analysisPhase == .paused {
                     Text("Processing paused")
                         .font(.title3.bold())
                     Text(processingError ?? "Your audio is saved. You can continue from the last completed step.")
@@ -451,7 +451,7 @@ public struct MeetingProcessingView: View {
                     Text("Your audio is saved on this iPhone. Generate minutes when you are ready.")
                         .foregroundStyle(.secondary)
                 }
-                if meeting?.analysisState != "speakerReview" && meeting?.analysisState != "completed" {
+                if meeting?.analysisPhase != .speakerReview && meeting?.analysisPhase != .completed {
                     Button("Detect Voices", systemImage: "waveform") {
                         if modelsRequired { requestDownload(speakersOnly: true) }
                         else { start(speakersOnly: true) }

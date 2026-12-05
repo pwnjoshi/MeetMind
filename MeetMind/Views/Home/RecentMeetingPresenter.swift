@@ -62,7 +62,7 @@ public enum RecentMeetingPresenter {
         case .recording:
             return StatusPart(text: "Recording\u{2026}", tone: .active, allowsActions: false)
         case .processing:
-            return processingPart(analysisState: meeting.analysisState)
+            return processingPart(meeting.analysisPhase)
         case .scheduled:
             return StatusPart(text: "Not recorded", tone: .normal, allowsActions: false)
         case .archived:
@@ -72,13 +72,13 @@ public enum RecentMeetingPresenter {
         }
     }
 
-    private static func processingPart(analysisState: String?) -> StatusPart {
-        switch analysisState {
-        case "speakerReview":
+    private static func processingPart(_ phase: MeetingAnalysisPhase?) -> StatusPart {
+        switch phase {
+        case .speakerReview:
             return StatusPart(text: "Needs speaker review", tone: .attention, allowsActions: false)
-        case "failed":
+        case .failed:
             return StatusPart(text: "Processing needs attention", tone: .failure, allowsActions: false)
-        case "paused":
+        case .paused:
             return StatusPart(text: "Processing paused", tone: .attention, allowsActions: false)
         default:
             return StatusPart(text: "Processing\u{2026}", tone: .active, allowsActions: false)
@@ -86,10 +86,10 @@ public enum RecentMeetingPresenter {
     }
 
     private static func completedPart(_ meeting: Meeting, reviewStatus: String?) -> StatusPart {
-        if reviewStatus == "Needs speaker review" || meeting.analysisState == "speakerReview" {
+        if reviewStatus == "Needs speaker review" || meeting.analysisPhase == .speakerReview {
             return StatusPart(text: "Needs speaker review", tone: .attention, allowsActions: false)
         }
-        if meeting.analysisState == "failed" {
+        if meeting.analysisPhase == .failed {
             return StatusPart(text: "Processing needs attention", tone: .failure, allowsActions: false)
         }
         if reviewStatus == "Finalized" {

@@ -320,14 +320,14 @@ public struct MeetingTranscriptScreen: View {
 
     @ViewBuilder
     private var emptyContent: some View {
-        let state = meeting?.analysisState
-        if isProcessing || (meeting?.status == .processing && state != "failed" && state != "paused" && state != "speakerReview") {
+        let state = meeting?.analysisPhase
+        if isProcessing || (meeting?.status == .processing && state != .failed && state != .paused && state != .speakerReview) {
             emptyState(icon: "waveform", title: "Transcribing\u{2026}",
                        detail: "The transcript appears when processing finishes.")
-        } else if state == "failed" {
+        } else if state == .failed {
             emptyState(icon: "exclamationmark.triangle", title: "The transcript could not be created",
                        detail: "Processing needs attention. Open the meeting to try again.")
-        } else if state == "paused" {
+        } else if state == .paused {
             emptyState(icon: "pause.circle", title: "Processing is paused",
                        detail: "The transcript appears when processing finishes.")
         } else if meeting?.resolvedAudioFileURL != nil || audioAvailable {

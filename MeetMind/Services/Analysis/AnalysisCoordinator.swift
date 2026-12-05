@@ -69,7 +69,7 @@ public final class AnalysisCoordinator {
         meeting.setAudioFileURL(audio)
         meeting.duration = Double(audioFile.length) / audioFile.fileFormat.sampleRate
         meeting.status = .processing
-        meeting.analysisState = "ready"
+        meeting.analysisPhase = .ready
         if meeting.analysisTimezone == nil { meeting.analysisTimezone = TimeZone.current.identifier }
         try context.save()
         return try await jobs.upsert(record)
@@ -184,7 +184,7 @@ public final class AnalysisCoordinator {
                 if result.transcriptCorrections?.isEmpty == false {
                     meeting.offlineAnalysisData = try JSONEncoder().encode(result.withoutVoiceEmbeddings())
                 }
-                meeting.analysisState = "speakerReview"
+                meeting.analysisPhase = .speakerReview
                 try context.save()
                 try await jobs.transition(lease, state: .speakerReview, stage: .speakers, warning: warning)
                 try await jobs.release(lease)
@@ -206,14 +206,14 @@ public final class AnalysisCoordinator {
             return try await requiredSnapshot(meetingID)
         } catch is CancellationError {
             try? await commitTranscriptCheckpoint(meetingID: meetingID)
-            meeting.analysisState = "paused"
+            meeting.analysisPhase = .paused
             context.saveLogged("analysis.paused")
             try? await jobs.pause(lease)
             throw CancellationError()
         } catch {
             try? await commitTranscriptCheckpoint(meetingID: meetingID)
             let failure = mapFailure(error)
-            meeting.analysisState = "failed"
+            meeting.analysisPhase = .failed
             context.saveLogged("analysis.failed")
             try? await jobs.fail(lease, failure: failure)
             // OfflineError text is authored by the engine (no transcript content).
@@ -441,7 +441,7 @@ public final class AnalysisCoordinator {
         // Suggested attendees live in `minutes.suggestedAttendees` and are never added automatically.
         meeting.offlineAnalysisData = analysisData
         meeting.status = .completed
-        meeting.analysisState = "completed"
+        meeting.analysisPhase = .completed
         meeting.minutesNeedFinalization = true
     }
 
@@ -489,7 +489,7 @@ public final class AnalysisCoordinator {
             checkpointVersion: MeetingAnalysisPipeline.checkpointFormatVersion,
             state: .failed, requiredModels: profiles.map(AnalysisModelRequirement.init))
         record.failure = failure
-        meeting.analysisState = "failed"
+        meeting.analysisPhase = .failed
         try context.save()
         _ = try await jobs.upsert(record)
     }
