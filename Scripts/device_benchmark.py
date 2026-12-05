@@ -71,7 +71,7 @@ def pipeline_check(timeout):
 
 
 def hindi_check(timeout):
-    """Speak the scripted Neha/Pawan Hindi dialogue on the device and run the real pipeline on it.
+    """Speak the scripted Naina/Parth Hindi dialogue on the device and run the real pipeline on it.
 
     Prints every MEETMIND_HINDI line (transcript, tasks, decisions, open issues, agenda, summary and
     PASS/FAIL checks). The dialogue is public synthetic text, so printing its derived content is safe.

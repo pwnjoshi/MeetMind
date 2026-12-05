@@ -17,7 +17,7 @@ final class MeetingModelTests: XCTestCase {
         let meeting = Meeting(title: "Planning")
         let voice = Speaker(name: "Speaker 1")
         voice.recordingVoiceLabel = "Speaker 1"
-        let attendee = Speaker(name: "Pawan Joshi")
+        let attendee = Speaker(name: "Parth Kulkarni")
         meeting.addParticipant(voice)
         meeting.addParticipant(attendee)
         XCTAssertEqual(meeting.namedAttendees.map(\.id), [attendee.id])

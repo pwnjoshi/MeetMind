@@ -67,8 +67,8 @@ extension MeetMindApp {
         let people = [
             Speaker(name: "Lena Fox", avatarColorHex: "#FF9500"),
             Speaker(name: "Omar Pike", avatarColorHex: "#34C759"),
-            Speaker(name: "Pawan Joshi", avatarColorHex: "#3B82F6"),
-            Speaker(name: "Neha Singh", avatarColorHex: "#8E8E93")
+            Speaker(name: "Parth Kulkarni", avatarColorHex: "#3B82F6"),
+            Speaker(name: "Naina Rao", avatarColorHex: "#8E8E93")
         ]
         people.forEach { store.mainContext.insert($0) }
         func add(_ title: String, day: Double, hour: Double, status: MeetingStatus, duration: TimeInterval = 0) -> Meeting {
@@ -115,7 +115,7 @@ extension MeetMindApp {
         store.mainContext.insert(meeting)
         meeting.seriesID = UUID()
         meeting.seriesName = "Product planning"
-        for (name, color) in [("Rohan Desai", "#22AFC4"), ("Pawan Joshi", "#FF9500"),
+        for (name, color) in [("Rohan Desai", "#22AFC4"), ("Parth Kulkarni", "#FF9500"),
                               ("Ishita Rao", "#FF2D55"), ("Meera Kapoor", "#AF52DE")] {
             meeting.addParticipant(Speaker(name: name, avatarColorHex: color))
         }

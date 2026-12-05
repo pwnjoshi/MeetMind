@@ -70,7 +70,7 @@ final class MeetingRecordTests: XCTestCase {
         let personID = UUID()
         let entry = SharedMinutesEntry(
             channel: .mail,
-            recipients: [SharedMinutesRecipient(name: "Pawan Joshi", email: "pawan@studio.example", colorHex: "#FF9500")],
+            recipients: [SharedMinutesRecipient(name: "Parth Kulkarni", email: "parth@studio.example", colorHex: "#FF9500")],
             subject: "October planning", bodyText: "DISCUSSION:\n Launch 20 Nov\n")
 
         let store = MeetingRecordStore(fileURL: url)
@@ -92,23 +92,23 @@ final class MeetingRecordTests: XCTestCase {
             channel: .mail,
             recipients: [
                 SharedMinutesRecipient(name: "Dr. Rohan Desai", email: nil, colorHex: "#30B0C7"),
-                SharedMinutesRecipient(name: "Pawan Joshi", email: nil, colorHex: "#FF9500"),
+                SharedMinutesRecipient(name: "Parth Kulkarni", email: nil, colorHex: "#FF9500"),
                 SharedMinutesRecipient(name: "Meera Kapoor", email: nil, colorHex: "#AF52DE")
             ],
             subject: "S", bodyText: "")
-        XCTAssertEqual(entry.recipientSummary, "Rohan, Pawan and Meera")
+        XCTAssertEqual(entry.recipientSummary, "Rohan, Parth and Meera")
         XCTAssertEqual(MeetingRecordFormatting.joinedNames(["A", "B"]), "A and B")
         XCTAssertEqual(MeetingRecordFormatting.joinedNames([]), "")
     }
 
     // MARK: - People
 
-    private func makeMeeting() -> (meeting: Meeting, voice1: Speaker, voice2: Speaker, pawan: Speaker) {
+    private func makeMeeting() -> (meeting: Meeting, voice1: Speaker, voice2: Speaker, parth: Speaker) {
         let meeting = Meeting(title: "October planning")
         context.insert(meeting)
-        let pawan = Speaker(name: "Pawan Joshi", email: "pawan@studio.example")
-        context.insert(pawan)
-        meeting.addParticipant(pawan)
+        let parth = Speaker(name: "Parth Kulkarni", email: "parth@studio.example")
+        context.insert(parth)
+        meeting.addParticipant(parth)
         var voices: [Speaker] = []
         for (index, text) in ["Let's start with timing.", "I'll update the checklist."].enumerated() {
             let voice = Speaker(name: "Speaker \(index + 1)")
@@ -120,7 +120,7 @@ final class MeetingRecordTests: XCTestCase {
             meeting.addTranscriptSegment(segment)
             voices.append(voice)
         }
-        return (meeting, voices[0], voices[1], pawan)
+        return (meeting, voices[0], voices[1], parth)
     }
 
     func testVoicesListUnnamedSpeakersInOrder() {
@@ -136,21 +136,21 @@ final class MeetingRecordTests: XCTestCase {
         let store = MeetingRecordStore(fileURL: nil)
         let row = try XCTUnwrap(MeetingPeopleEditor.voices(in: fixture.meeting, record: store.record(for: fixture.meeting.id)).first)
 
-        try MeetingPeopleEditor.assign(row, to: fixture.pawan, meeting: fixture.meeting, context: context, store: store)
+        try MeetingPeopleEditor.assign(row, to: fixture.parth, meeting: fixture.meeting, context: context, store: store)
 
         let first = try XCTUnwrap(fixture.meeting.orderedTranscriptSegments.first)
-        XCTAssertEqual(first.speaker?.id, fixture.pawan.id)
+        XCTAssertEqual(first.speaker?.id, fixture.parth.id)
         XCTAssertFalse(fixture.meeting.participants.contains(where: { $0.id == fixture.voice1.id }))
         let rows = MeetingPeopleEditor.voices(in: fixture.meeting, record: store.record(for: fixture.meeting.id))
         XCTAssertEqual(rows.first?.label, "Speaker 1")
-        XCTAssertEqual(rows.first?.assignedPersonID, fixture.pawan.id)
+        XCTAssertEqual(rows.first?.assignedPersonID, fixture.parth.id)
 
         let assigned = try XCTUnwrap(rows.first)
         try MeetingPeopleEditor.keepUnknown(assigned, meeting: fixture.meeting, context: context, store: store)
         let restored = MeetingPeopleEditor.voices(in: fixture.meeting, record: store.record(for: fixture.meeting.id))
         XCTAssertNil(restored.first?.assignedPersonID)
         XCTAssertEqual(fixture.meeting.orderedTranscriptSegments.first?.speaker?.name, "Speaker 1")
-        XCTAssertEqual(fixture.meeting.namedAttendees.map(\.name), ["Pawan Joshi"])
+        XCTAssertEqual(fixture.meeting.namedAttendees.map(\.name), ["Parth Kulkarni"])
     }
 
     func testRenameCreatesNamedPersonAndRejectsEmptyName() throws {
@@ -181,9 +181,9 @@ final class MeetingRecordTests: XCTestCase {
 
     func testSetAbsentPersistsAndCanBeUndone() throws {
         let fixture = makeMeeting()
-        try MeetingPeopleEditor.setAbsent(true, person: fixture.pawan, meeting: fixture.meeting, context: context)
-        XCTAssertTrue(MeetingPeopleEditor.isAbsent(fixture.pawan, in: fixture.meeting))
-        try MeetingPeopleEditor.setAbsent(false, person: fixture.pawan, meeting: fixture.meeting, context: context)
-        XCTAssertFalse(MeetingPeopleEditor.isAbsent(fixture.pawan, in: fixture.meeting))
+        try MeetingPeopleEditor.setAbsent(true, person: fixture.parth, meeting: fixture.meeting, context: context)
+        XCTAssertTrue(MeetingPeopleEditor.isAbsent(fixture.parth, in: fixture.meeting))
+        try MeetingPeopleEditor.setAbsent(false, person: fixture.parth, meeting: fixture.meeting, context: context)
+        XCTAssertFalse(MeetingPeopleEditor.isAbsent(fixture.parth, in: fixture.meeting))
     }
 }

@@ -406,7 +406,7 @@ public final class AnalysisCoordinator {
 
     private func commitMinutes(_ result: MeetingAnalysisCheckpoint, to meeting: Meeting) throws {
         // Names the user gave attendees let the reducer attach an owner to requests
-        // ("Pawan, can you ...") and to first-person promises. Generic labels never count.
+        // ("Parth, can you ...") and to first-person promises. Generic labels never count.
         // Topic bullets are rephrased English; a model discussion point never replaces them.
         let fields = minutesFields(result, for: meeting)
         let analysisData = try JSONEncoder().encode(fields.reduced.checkpoint)

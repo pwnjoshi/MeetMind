@@ -8,7 +8,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
     private struct SampleError: Error {}
 
     private let people = [
-        SharedMinutesRecipient(name: "Pawan Joshi", email: "pawan@studio.example", colorHex: "#FF9500"),
+        SharedMinutesRecipient(name: "Parth Kulkarni", email: "parth@studio.example", colorHex: "#FF9500"),
         SharedMinutesRecipient(name: "Meera Kapoor", email: "meera@studio.example", colorHex: "#AF52DE")
     ]
 
@@ -43,7 +43,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         let mail = MinutesSentState.make(outcome: .mailSent, recipients: people)
         XCTAssertEqual(mail?.title, "Minutes Sent")
         XCTAssertEqual(mail?.recipients.count, 2)
-        XCTAssertEqual(mail?.message, "Pawan and Meera have the minutes and their action items.")
+        XCTAssertEqual(mail?.message, "Parth and Meera have the minutes and their action items.")
 
         let shared = MinutesSentState.make(outcome: .shared, recipients: people)
         XCTAssertEqual(shared?.title, "Minutes Shared")
@@ -51,8 +51,8 @@ final class MinutesShareOutcomeTests: XCTestCase {
     }
 
     func testSuccessCopyJoinsNamesNaturally() {
-        XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun", "Pawan", "Meera"]),
-                       "Maya, Arjun, Pawan and Meera have the minutes and their action items.")
+        XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun", "Parth", "Meera"]),
+                       "Maya, Arjun, Parth and Meera have the minutes and their action items.")
         XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya", "Arjun"]),
                        "Maya and Arjun have the minutes and their action items.")
         XCTAssertEqual(MinutesSentState.sentMessage(firstNames: ["Maya"]),
@@ -107,7 +107,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         let maya = Speaker(name: "Lena Fox", email: "lena@studio.example")
         let duplicate = Speaker(name: "Lena F", email: " LENA@studio.example ")
         let noEmail = Speaker(name: "Omar Pike", email: nil)
-        let blank = Speaker(name: "Pawan Joshi", email: "  ")
+        let blank = Speaker(name: "Parth Kulkarni", email: "  ")
         let meera = Speaker(name: "Meera Kapoor", email: "meera@studio.example")
         for person in [me, maya, duplicate, noEmail, blank, meera] { container.mainContext.insert(person) }
 
@@ -124,7 +124,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         context.insert(meeting)
         meeting.seriesID = UUID()
         meeting.seriesName = "Product planning"
-        meeting.addParticipant(Speaker(name: "Pawan Joshi", email: "pawan@studio.example"))
+        meeting.addParticipant(Speaker(name: "Parth Kulkarni", email: "parth@studio.example"))
         meeting.addParticipant(Speaker(name: "Meera Kapoor", email: "meera@studio.example"))
         meeting.addActionItem(ActionItem(title: "Send estimate", meeting: meeting))
 
@@ -133,7 +133,7 @@ final class MinutesShareOutcomeTests: XCTestCase {
         XCTAssertEqual(draft.title, "Product planning")
         XCTAssertEqual(draft.scheduledSeriesID, meeting.seriesID)
         XCTAssertTrue(draft.followUpSource === meeting)
-        XCTAssertEqual(Set(draft.participants.map(\.name)), ["Pawan Joshi", "Meera Kapoor"])
+        XCTAssertEqual(Set(draft.participants.map(\.name)), ["Parth Kulkarni", "Meera Kapoor"])
         XCTAssertEqual(draft.openActionsToCarry.count, 1)
         XCTAssertTrue(draft.carryOverOpenActions)
     }

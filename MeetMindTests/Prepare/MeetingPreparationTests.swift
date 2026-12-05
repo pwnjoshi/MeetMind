@@ -175,7 +175,7 @@ final class MeetingPreparationTests: XCTestCase {
         vm.captureDraftBaseline()
         XCTAssertFalse(vm.hasUnsavedChanges)
 
-        vm.addParticipant(name: "Pawan Joshi", email: "pawan@studio.example")
+        vm.addParticipant(name: "Parth Kulkarni", email: "parth@studio.example")
         XCTAssertTrue(vm.hasUnsavedChanges)
     }
 

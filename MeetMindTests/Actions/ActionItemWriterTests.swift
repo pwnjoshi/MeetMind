@@ -97,7 +97,7 @@ final class ActionItemWriterTests: XCTestCase {
         let start = calendar.date(from: DateComponents(year: 2026, month: 11, day: 4, hour: 17, minute: 30))!
         let now = calendar.date(from: DateComponents(year: 2026, month: 11, day: 5, hour: 9))!
         let meeting = Meeting(title: "Product planning", scheduledStartTime: start)
-        let speaker = Speaker(name: "Pawan Joshi")
+        let speaker = Speaker(name: "Parth Kulkarni")
         context.insert(meeting)
         context.insert(speaker)
         meeting.participants = [speaker]
@@ -110,7 +110,7 @@ final class ActionItemWriterTests: XCTestCase {
         XCTAssertEqual(next.seriesID, meeting.seriesID)
         XCTAssertEqual(next.seriesName, "Product planning")
         XCTAssertEqual(next.status, .scheduled)
-        XCTAssertEqual(next.participants.map(\.name), ["Pawan Joshi"])
+        XCTAssertEqual(next.participants.map(\.name), ["Parth Kulkarni"])
 
         let again = try MeetingRepeatService.scheduleNextOccurrence(of: meeting, now: now, context: context)
         XCTAssertEqual(again.id, next.id)

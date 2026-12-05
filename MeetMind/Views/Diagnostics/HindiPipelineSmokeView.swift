@@ -4,7 +4,7 @@ import AVFoundation
 import OfflineEngineKit
 import OSLog
 
-/// One line of the public scripted Hindi dialogue. `speaker` 0 is Neha, 1 is Pawan.
+/// One line of the public scripted Hindi dialogue. `speaker` 0 is Naina, 1 is Parth.
 struct HindiScriptLine {
     let speaker: Int
     let text: String
@@ -12,7 +12,7 @@ struct HindiScriptLine {
 
 /// Fixed Hindi-English script the smoke test speaks with two synthetic voices and runs through the pipeline.
 enum HindiSmokeDialogue {
-    /// The scripted Neha/Pawan dialogue (public synthetic text, Devanagari with English words).
+    /// The scripted Naina/Parth dialogue (public synthetic text, Devanagari with English words).
     static let lines: [HindiScriptLine] = [
         HindiScriptLine(speaker: 0, text: "\u{0939}\u{093E}\u{092F} \u{092A}\u{0935}\u{0928}, \u{091A}\u{0932}\u{094B} \u{0906}\u{091C} \u{0915}\u{0940} \u{092E}\u{0940}\u{091F}\u{093F}\u{0902}\u{0917} \u{0936}\u{0941}\u{0930}\u{0942} \u{0915}\u{0930}\u{0924}\u{0947} \u{0939}\u{0948}\u{0902}\u{0964} \u{0906}\u{091C} \u{0939}\u{092E}\u{0947}\u{0902} launch \u{0914}\u{0930} budget \u{092A}\u{0930} \u{092C}\u{093E}\u{0924} \u{0915}\u{0930}\u{0928}\u{0940} \u{0939}\u{0948}\u{0964}"),
         HindiScriptLine(speaker: 1, text: "\u{0939}\u{093E}\u{0901} \u{0928}\u{0947}\u{0939}\u{093E}, \u{0920}\u{0940}\u{0915} \u{0939}\u{0948}\u{0964} \u{092A}\u{0939}\u{0932}\u{0947} launch date \u{0915}\u{0940} \u{092C}\u{093E}\u{0924} \u{0915}\u{0930} \u{0932}\u{0947}\u{0924}\u{0947} \u{0939}\u{0948}\u{0902}\u{0964}"),
@@ -71,13 +71,13 @@ struct HindiPipelineSmokeView: View {
                 let container = try ModelContainerFactory.createInMemoryContainer()
                 let context = container.mainContext
                 let meeting = Meeting(id: id, title: "Synthetic Hindi pipeline check", status: .processing, audioFileURL: url)
-                let neha = Speaker(name: "Neha")
-                let pawan = Speaker(name: "Pawan")
+                let naina = Speaker(name: "Naina")
+                let parth = Speaker(name: "Parth")
                 context.insert(meeting)
-                context.insert(neha)
-                context.insert(pawan)
-                meeting.addParticipant(neha)
-                meeting.addParticipant(pawan)
+                context.insert(naina)
+                context.insert(parth)
+                meeting.addParticipant(naina)
+                meeting.addParticipant(parth)
                 try context.save()
                 let vm = ProcessingPipelineViewModel(meeting: meeting, modelContext: context)
                 vm.onOfflineStageChanged = { stage in
@@ -222,16 +222,16 @@ enum HindiSpeechFixture {
     static func render() async throws -> URL {
         let synthesizer = AVSpeechSynthesizer()
         let voices = pickVoices()
-        let nehaName = voices.neha?.name ?? "none"
-        let pawanName = voices.pawan?.name ?? "none"
-        print("MEETMIND_HINDI voices neha=\(nehaName) pawan=\(pawanName)"); fflush(stdout)
+        let nainaName = voices.naina?.name ?? "none"
+        let parthName = voices.parth?.name ?? "none"
+        print("MEETMIND_HINDI voices naina=\(nainaName) parth=\(parthName)"); fflush(stdout)
         var output: [Float] = [Float](repeating: 0, count: Int(sampleRate * 0.3))
         let gap = [Float](repeating: 0, count: Int(sampleRate * 0.6))
         for line in HindiSmokeDialogue.lines {
             try Task.checkCancellation()
-            let isNeha = line.speaker == 0
-            let voice = isNeha ? voices.neha : voices.pawan
-            let pitch: Float = isNeha ? 1.15 : 0.85
+            let isNaina = line.speaker == 0
+            let voice = isNaina ? voices.naina : voices.parth
+            let pitch: Float = isNaina ? 1.15 : 0.85
             let captured = await capture(line.text, voice: voice, pitch: pitch, on: synthesizer)
             let raw = samples(from: captured.buffers)
             output.append(contentsOf: resample(raw.samples, from: raw.rate, to: sampleRate))
@@ -246,15 +246,15 @@ enum HindiSpeechFixture {
         return url
     }
 
-    private static func pickVoices() -> (neha: AVSpeechSynthesisVoice?, pawan: AVSpeechSynthesisVoice?) {
+    private static func pickVoices() -> (naina: AVSpeechSynthesisVoice?, parth: AVSpeechSynthesisVoice?) {
         let hindi = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "hi-IN" }
         let female = hindi.first { $0.gender == .female }
         let male = hindi.first { $0.gender == .male }
         let fallback = hindi.first ?? AVSpeechSynthesisVoice(language: "hi-IN")
-        let neha = female ?? fallback
-        var pawan = male
-        if pawan == nil { pawan = hindi.first { $0.identifier != neha?.identifier } }
-        return (neha, pawan ?? fallback)
+        let naina = female ?? fallback
+        var parth = male
+        if parth == nil { parth = hindi.first { $0.identifier != naina?.identifier } }
+        return (naina, parth ?? fallback)
     }
 
     private static func capture(_ text: String, voice: AVSpeechSynthesisVoice?, pitch: Float,

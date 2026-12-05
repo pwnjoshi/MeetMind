@@ -36,7 +36,7 @@ final class ActionListLogicTests: XCTestCase {
 
     func testScopes() {
         let mine = ActionItem(title: "Mine", assigneeName: me)
-        let theirs = ActionItem(title: "Theirs", assigneeName: "Pawan Joshi")
+        let theirs = ActionItem(title: "Theirs", assigneeName: "Parth Kulkarni")
         theirs.assignedByLocalUser = true
         let items = [mine, theirs]
         XCTAssertEqual(ActionListLogic.apply(scope: .all, to: items, localName: me).count, 2)
@@ -86,21 +86,21 @@ final class ActionListLogicTests: XCTestCase {
 
     func testOwnerOptionsDeduplicateAndIncludeParticipants() {
         let meeting = Meeting(title: "Finance review")
-        meeting.participants = [Speaker(name: "Ishita Rao"), Speaker(name: "pawan joshi")]
+        meeting.participants = [Speaker(name: "Ishita Rao"), Speaker(name: "parth joshi")]
         let options = ActionListLogic.ownerOptions(
             localName: me,
             meeting: meeting,
-            extras: ["Pawan Joshi", "Riya"],
+            extras: ["Parth Kulkarni", "Riya"],
             current: "ishita rao"
         )
-        XCTAssertEqual(options, [me, "Ishita Rao", "pawan joshi", "Riya"])
+        XCTAssertEqual(options, [me, "Ishita Rao", "parth joshi", "Riya"])
     }
 
     func testViewModelAppliesScopeSortAndFilter() throws {
         let vm = ActionItemsViewModel()
         vm.localUserName = me
         let mine = ActionItem(title: "Mine", assigneeName: me, dueDate: day(3))
-        let theirs = ActionItem(title: "Theirs", assigneeName: "Pawan Joshi", dueDate: day(1))
+        let theirs = ActionItem(title: "Theirs", assigneeName: "Parth Kulkarni", dueDate: day(1))
         let done = ActionItem(title: "Done", assigneeName: me, dueDate: day(2))
         done.isCompleted = true
         vm.allActionItems = [mine, theirs, done]

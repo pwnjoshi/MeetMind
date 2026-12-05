@@ -43,7 +43,7 @@ final class MinutesStudioTests: XCTestCase {
             defaultAbsentIDs: absent,
             discussion: ["One", "Two", "Three", "Four"],
             decisions: ["Ship in October"],
-            actionItems: [MinutesActionLine(title: "Book venue", owner: "Pawan Joshi", due: nil)],
+            actionItems: [MinutesActionLine(title: "Book venue", owner: "Parth Kulkarni", due: nil)],
             isFinalized: true
         )
     }
@@ -219,7 +219,7 @@ final class MinutesStudioTests: XCTestCase {
 
     func testDocumentListsPresentAndAbsentPeople() throws {
         let a = MinutesParticipant(id: UUID(), name: "Dr. Rohan Desai", role: nil)
-        let b = MinutesParticipant(id: UUID(), name: "Pawan Joshi", role: nil)
+        let b = MinutesParticipant(id: UUID(), name: "Parth Kulkarni", role: nil)
         let c = MinutesParticipant(id: UUID(), name: "Meera Kapoor", role: "Invitee")
         var config = MinutesStudioConfig.standard()
         config.attendance[a.id.uuidString] = .presentInPerson
@@ -234,7 +234,7 @@ final class MinutesStudioTests: XCTestCase {
         XCTAssertEqual(doc.statusLabel, "Finalized")
         XCTAssertEqual(doc.blocks.first?.heading, "Agenda")
         let present = try XCTUnwrap(doc.blocks.first { $0.id == "attendance" })
-        XCTAssertEqual(present.lines, ["Dr. Rohan Desai · Present in person", "Pawan Joshi · Present by video"])
+        XCTAssertEqual(present.lines, ["Dr. Rohan Desai · Present in person", "Parth Kulkarni · Present by video"])
         let absences = try XCTUnwrap(doc.blocks.first { $0.id == "absences" })
         XCTAssertEqual(absences.lines, ["No confirmed absences or leave recorded."])
     }
@@ -272,7 +272,7 @@ final class MinutesStudioTests: XCTestCase {
         )
         let actions = try XCTUnwrap(record.blocks.first { $0.id == "actionItems" })
         XCTAssertEqual(actions.heading, "Directions")
-        XCTAssertEqual(actions.lines, ["1. Book venue", "Owner: Pawan Joshi · Deadline: No deadline"])
+        XCTAssertEqual(actions.lines, ["1. Book venue", "Owner: Parth Kulkarni · Deadline: No deadline"])
     }
 
     func testBlocksFollowCustomSectionOrder() {
