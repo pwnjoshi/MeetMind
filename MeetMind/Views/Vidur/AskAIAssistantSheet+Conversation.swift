@@ -213,7 +213,7 @@ extension AskAIAssistantSheet {
 
     @MainActor
     func confirmCompletion(_ request: VidurTaskCompletion) {
-        let result = VidurActions.perform(request.pending, modelContext: dataContext)
+        let result = VidurActions.perform(request.pending, modelContext: dataContext, services: services)
         guard result.succeeded else {
             if let index = localItems.lastIndex(where: { item in
                 item.relatedTasks.contains { VidurTaskKey.key(for: $0) == VidurTaskKey.key(for: request.task) }

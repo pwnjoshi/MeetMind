@@ -85,7 +85,7 @@ extension AskAIAssistantSheet {
             localItems[index].pendingState = .done
             return
         }
-        let result = VidurActions.perform(pending, modelContext: dataContext)
+        let result = VidurActions.perform(pending, modelContext: dataContext, services: services)
         localItems[index].result = result
         localItems[index].pendingState = .done
         refreshAssistant()

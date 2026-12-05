@@ -193,10 +193,11 @@ enum VidurActions {
 
     // MARK: Performing
 
-    static func perform(_ action: VidurPendingAction, modelContext: ModelContext) -> VidurActionResult {
+    static func perform(_ action: VidurPendingAction, modelContext: ModelContext,
+                        services: AppEnvironment = .live) -> VidurActionResult {
         switch action.kind {
         case .schedule(let draft):
-            return schedule(draft, modelContext: modelContext)
+            return schedule(draft, modelContext: modelContext, services: services)
         case .addAction(let draft, let meetingID, _):
             return addAction(draft, meetingID: meetingID, modelContext: modelContext)
         case .completeAction(let actionID, _, _):
@@ -233,12 +234,13 @@ enum VidurActions {
 
     /// Creates the meeting through `MeetingSetupViewModel`, the same code the Schedule screen uses,
     /// so recurrence and Apple Calendar sync behave identically.
-    private static func schedule(_ draft: VidurScheduleDraft, modelContext: ModelContext) -> VidurActionResult {
+    private static func schedule(_ draft: VidurScheduleDraft, modelContext: ModelContext,
+                                 services: AppEnvironment) -> VidurActionResult {
         let title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard draft.durationMinutes > 0 else {
             return VidurActionResult(message: String(localized: "The meeting needs a length longer than zero minutes."), succeeded: false)
         }
-        let setup = MeetingSetupViewModel(modelContext: modelContext)
+        let setup = MeetingSetupViewModel(modelContext: modelContext).use(services)
         setup.title = title.isEmpty ? "Meeting" : title
         setup.startDate = draft.start
         setup.endDate = draft.end
