@@ -38,6 +38,7 @@ enum HindiSmokeDialogue {
 /// a user's meetings, and only public synthetic text is printed.
 @MainActor
 struct HindiPipelineSmokeView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.scenePhase) private var scenePhase
     @State private var status = "Synthetic Hindi pipeline check"
     @State private var operation: Task<Void, Never>?
@@ -84,7 +85,7 @@ struct HindiPipelineSmokeView: View {
                     status = "Running: \(stage.rawValue)"
                     print("MEETMIND_HINDI stage \(stage.rawValue)"); fflush(stdout)
                 }
-                try vm.prepareForProduction(context: context)
+                try vm.prepareForProduction(context: context, services: services)
                 guard try await vm.missingOfflineModels().isEmpty else {
                     throw OfflineError.unavailable("Download the required models in meeting setup first.")
                 }
@@ -106,7 +107,7 @@ struct HindiPipelineSmokeView: View {
                 fflush(stdout)
             }
             if let audioURL = audioURL { try? FileManager.default.removeItem(at: audioURL) }
-            try? await MeetingAnalysisPipeline.shared.removeCheckpoint(meetingID: id)
+            try? await services.pipeline.removeCheckpoint(meetingID: id)
         }
     }
 }

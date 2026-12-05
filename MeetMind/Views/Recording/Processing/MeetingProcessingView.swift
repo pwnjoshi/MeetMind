@@ -107,7 +107,8 @@ public struct MeetingProcessingView: View {
         .navigationDestination(isPresented: $showsMinutes) {
             if let meeting {
                 MeetingDetailView(
-                    viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext)
+                    viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext,
+                                                      services: services)
                 )
             }
         }
@@ -159,7 +160,7 @@ public struct MeetingProcessingView: View {
                     autoStartInFlight = false
                 }
                 do {
-                    try viewModel.prepareForProduction(context: modelContext, settings: settings)
+                    try viewModel.prepareForProduction(context: modelContext, settings: settings, services: services)
                     _ = try await viewModel.refreshAnalysisState()
                     if viewModel.jobSnapshot?.state == .downloading {
                         downloadPaused = true

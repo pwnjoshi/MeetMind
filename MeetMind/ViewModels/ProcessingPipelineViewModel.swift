@@ -181,6 +181,8 @@ public final class ProcessingPipelineViewModel {
     private var modelContext: ModelContext?
     private var settings: SettingsViewModel?
     private var coordinator: AnalysisCoordinator?
+    /// The services from the app's composition root; set by `prepareForProduction`.
+    @ObservationIgnored private var services: AppEnvironment = .live
     /// Runs the analysis. The production coordinator by default; tests inject a fake runner.
     private var analysisRunner: (any MeetingAnalysisRunning)?
     
@@ -203,7 +205,7 @@ public final class ProcessingPipelineViewModel {
     }
     
     /// Runs the full offline analysis. Debug and Release builds take the same path;
-    /// `prepareForProduction(context:settings:runner:)` must be called first.
+    /// `prepareForProduction(context:settings:services:runner:)` must be called first.
     public func startPipeline() async throws {
         guard analysisRunner != nil else { throw AnalysisCoordinatorError.failed(.stable(.processingFailed)) }
         try await runOfflinePipeline()
@@ -213,8 +215,10 @@ public final class ProcessingPipelineViewModel {
         try await runOfflinePipeline(stopAfterSpeakers: true)
     }
     
-    public func prepareForProduction(context: ModelContext, settings: SettingsViewModel? = nil,
-                                     runner: (any MeetingAnalysisRunning)? = nil) throws {
+    func prepareForProduction(context: ModelContext, settings: SettingsViewModel? = nil,
+                              services: AppEnvironment = .live,
+                              runner: (any MeetingAnalysisRunning)? = nil) throws {
+        self.services = services
         analysisModel = VidurModel.selected
         modelContext = context
         self.settings = settings
@@ -224,7 +228,7 @@ public final class ProcessingPipelineViewModel {
             meeting = try context.fetch(descriptor).first
         }
         guard meeting != nil else { throw MeetingError.meetingNotFound }
-        let coordinator = AnalysisCoordinator(context: context)
+        let coordinator = services.analysisCoordinator(context: context)
         self.coordinator = coordinator
         analysisRunner = runner ?? coordinator
     }
@@ -253,7 +257,7 @@ public final class ProcessingPipelineViewModel {
     public func modelStorageCapacity(speakersOnly: Bool = false) async throws -> ModelStorageCapacity {
         _ = try await refreshAnalysisState(speakersOnly: speakersOnly)
         let profiles = modelStatuses.compactMap { $0.readiness == .ready ? nil : $0.profile }
-        return try await OfflineModelStore.shared.storageCapacity(for: profiles)
+        return try await services.models.storageCapacity(for: profiles)
     }
 
     /// Original callback shape retained for existing callers. Values remain the

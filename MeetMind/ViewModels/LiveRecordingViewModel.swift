@@ -108,6 +108,8 @@ public final class LiveRecordingViewModel {
     var preprocessingWorker: RecordingPreprocessingWorker?
     var metricsCollector = RecordingMetricsCollector()
     private let chunkPreprocessor: any RecordingChunkPreprocessing
+    /// The services from the app's composition root.
+    @ObservationIgnored private let services: AppEnvironment
     var destinationAudioURL: URL?
     private var offlineLanguageCode: String? = "hi"
     private let updatesFromRecordingClock: Bool
@@ -116,7 +118,7 @@ public final class LiveRecordingViewModel {
     /// Saves the finished recording in place of the model context; tests inject a failing saver.
     var meetingSaver: RecordingMeetingSaving?
     
-    public init(
+    init(
         meeting: Meeting? = nil,
         meetingId: UUID? = nil,
         modelContext: ModelContext? = nil,
@@ -128,8 +130,10 @@ public final class LiveRecordingViewModel {
         destinationAudioURL: URL? = nil,
         recoveryStore: RecordingTakeJournalStore? = nil,
         updatesFromRecordingClock: Bool = true,
-        chunkPreprocessor: any RecordingChunkPreprocessing = PipelineRecordingChunkPreprocessor()
+        chunkPreprocessor: (any RecordingChunkPreprocessing)? = nil,
+        services: AppEnvironment = .live
     ) {
+        self.services = services
         let actualMeetingId = meeting?.id ?? meetingId ?? UUID()
         self.meetingId = actualMeetingId
         self.meeting = meeting
@@ -158,7 +162,7 @@ public final class LiveRecordingViewModel {
             self.recoveryStore = .live()
         }
         self.updatesFromRecordingClock = updatesFromRecordingClock
-        self.chunkPreprocessor = chunkPreprocessor
+        self.chunkPreprocessor = chunkPreprocessor ?? PipelineRecordingChunkPreprocessor(pipeline: services.pipeline)
     }
     
     public func startSession() {
@@ -216,7 +220,7 @@ public final class LiveRecordingViewModel {
                 // Keep capture persistence transactional: the meeting is not
                 // marked as owning this take until Stop validates the file.
                 do {
-                    try? await MeetingAnalysisPipeline.shared.discardCheckpoint(meetingID: meetingId)
+                    try? await services.pipeline.discardCheckpoint(meetingID: meetingId)
                     let writer = try RollingAudioChunkWriter(meetingID: meetingId)
                     let pump = RecordingChunkPump(writer: writer, metrics: metricsCollector)
                     let worker = RecordingPreprocessingWorker(

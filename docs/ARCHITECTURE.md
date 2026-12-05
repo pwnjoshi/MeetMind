@@ -559,7 +559,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `start`, `stop`, `dismissBanner`, `observe`, `routeChanged`, `checkBattery`, `checkStorage`
 - **RecordingMetrics.swift** (90 lines) · types: `RecordingMetrics`, `RecordingMetricsCollector`
   functions: `recordElapsed`, `recordCanonicalAudio`, `recordChunkSealed`, `recordPreprocessed`, `recordPreprocessingSkipped`, `recordPreprocessingFailure`, `recordStopLatency`, `recordInterruption`, `recordWriteFailure`, `logSummary`, `recordingWithLock`
-- **RecordingPreprocessingWorker.swift** (171 lines) · types: `RecordingChunkPreprocessing`, `RecordingPreAnalysisContext`, `PipelineRecordingChunkPreprocessor`, `RecordingPreprocessingWorker`
+- **RecordingPreprocessingWorker.swift** (175 lines) · types: `RecordingChunkPreprocessing`, `RecordingPreAnalysisContext`, `PipelineRecordingChunkPreprocessor`, `RecordingPreprocessingWorker`
   functions: `prepare`, `preAnalyze`, `start`, `cancel`, `defaultAdmission`
 - **RollingAudioChunkWriter.swift** (175 lines) · types: `RecordingAudioChunk`, `RecordingAudioChunkManifest`, `RollingAudioChunkWriter`
   functions: `append`, `finish`, `discard`, `beginChunk`, `sealActiveChunk`, `retainOverlap`, `copy`, `persistManifest`
@@ -823,15 +823,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `isWaitingOnOthers`, `availableMeetings`, `createAction`, `presentCreateSheet`, `fetchActionItems`, `loadActionItems`, `toggleCompletion`, `hasStrikethrough`, `badgeColorHex`, `assigneeDisplayName`, `formatDueDate`, `isOverdue`, `dueDateBadgeColorHex`, `openCreateSheet`, `openEditSheet`, `saveActionItem`, `syncAllToAppleReminders`, `deleteActionItem`, `setModelContext`, `cancelSheet`, `destinationForTask`, `syncPendingToAppleReminders`, `syncToAppleReminders`, `setFilterScope`, `setGrouping`, `bulkComplete`
 - **HomeViewModel.swift** (395 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
   functions: `setModelContext`, `fetchMeetings`, `partitionMeetings`, `addMeeting`, `recencyDate`, `savedRecordingDate`, `setFilter`, `setSearchText`, `clearFiltersAndSearch`, `toggleFavorite`, `starColorToken`, `requestDeleteConfirmation`, `cancelDeleteConfirmation`, `confirmDelete`, `deleteMeeting`, `moveMeetingToFolder`, `moveMeeting`, `addTag`, `removeTag`, `meetings`, `transitionStatus`, `formatMeetingDuration`, `generateSharePayload`, `badgeConfiguration`, `beginSwipeGesture`, `cancelSwipeGesture`
-- **LiveRecordingViewModel.swift** (538 lines) · types: `LiveRecordingViewModel`
+- **LiveRecordingViewModel.swift** (542 lines) · types: `LiveRecordingViewModel`
   functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `updateWaveformLevels`, `simulateAudioPowerUpdate`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`
-- **MeetingDetailViewModel.swift** (259 lines) · types: `MeetingDetailViewModel`
+- **MeetingDetailViewModel.swift** (264 lines) · types: `MeetingDetailViewModel`
   functions: `loadMeeting`, `selectTab`, `renameMeeting`, `generateCopyableSummaryText`, `formattedMinutes`, `add`, `syncReviewedTasksToReminders`, `deleteMeeting`, `setPlaybackRate`
 - **MeetingSetupViewModel.swift** (210 lines) · types: `MeetingSetupViewModel`
   functions: `setModelContext`, `populateDefaultTemplates`, `presentSheet`, `dismissSheet`, `selectSetupOption`
 - **OnboardingViewModel.swift** (235 lines) · types: `OnboardingViewModel`, `OnboardingStage`, `OnboardingSlide`
   functions: `continueLocally`, `advanceSlide`, `regressSlide`, `skipCarousel`, `saveProfileAndContinue`, `skipProfileSetup`, `startVoiceBaselineRecording`, `stopVoiceBaselineRecording`, `skipVoiceBaseline`, `permissionStatus`, `isPermissionGranted`, `refreshPermissions`, `requestPermission`, `requestAllPermissions`, `completeOnboarding`
-- **ProcessingPipelineViewModel.swift** (386 lines) · types: `ModelDownloadProgress`, `ModelDownloadProgressAccumulator`, `PipelineStatus`, `StageExecutionState`, `PipelineStep`, `ProcessingStage`, `ProcessingPipelineViewModel`
+- **ProcessingPipelineViewModel.swift** (390 lines) · types: `ModelDownloadProgress`, `ModelDownloadProgressAccumulator`, `PipelineStatus`, `StageExecutionState`, `PipelineStep`, `ProcessingStage`, `ProcessingPipelineViewModel`
   functions: `initialProgress`, `update`, `makeProgress`, `friendlyName`, `preparePipeline`, `startPipeline`, `prepareSpeakerReview`, `prepareForProduction`, `refreshAnalysisState`, `missingOfflineModels`, `modelStorageCapacity`, `downloadAndContinueModels`, `markModelDownloadPaused`, `applyModelDownloadProgress`, `updateOfflineStage`, `runOfflinePipeline`
 - **SearchViewModel.swift** (455 lines) · types: `SearchResultCategory`, `SearchResultItem`, `SearchPresentedScope`, `SearchSuggestion`, `MeetingSearchHit`, `SearchViewModel`
   functions: `setModelContext`, `indexMeetings`, `activateSuggestion`, `setPresentedScope`, `setScope`, `destination`, `performSearch`, `search`, `suggestionMatches`, `formatSnippet`, `actionDetail`, `calculateHighlight`, `clearSearch`, `clearHistory`, `clearRecentSearches`
@@ -895,7 +895,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 ### `MeetMind/Views/Detail/` — 2 files, 13 functions
 
-- **MeetingDetailContainerView.swift** (94 lines) · types: `MeetingDetailContainerView`
+- **MeetingDetailContainerView.swift** (97 lines) · types: `MeetingDetailContainerView`
   functions: `loadReviewState`, `destination`
 - **MeetingDetailView.swift** (618 lines) · types: `MeetingDetailView`, `TranscriptRoute`, `ReprocessMinutesFeedback`
   functions: `sharedPeopleCount`, `correctedText`, `openTranscript`, `reprocessMinutes`, `requestShare`, `shareFromFormalMinutes`, `startExternalShare`, `momDocument`, `beginFollowUp`, `keepMinutesPrivate`, `body`
@@ -1025,11 +1025,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 - **EvaluationRunView.swift** (38 lines) · types: `EvaluationRunView`
   functions: `start`
-- **HindiPipelineSmokeView.swift** (345 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
+- **HindiPipelineSmokeView.swift** (346 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
   functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
-- **OfflineBenchmarkView.swift** (634 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
+- **OfflineBenchmarkView.swift** (635 lines) · types: `OfflineBenchmarkView`, `ReplayMeasurement`, `OfflineBenchmarkResultsView`, `CaptionReplayScore`
   functions: `recordingKey`, `selectRecording`, `replayResult`, `compareCaptionEngines`, `runNemotronReplay`, `replayNemotron`, `runAppleReplay`, `replayApple`, `measureReplay`, `refresh`, `begin`, `install`, `run`, `evidence`, `time`, `compare`, `words`
-- **OfflinePipelineSmokeView.swift** (116 lines) · types: `OfflinePipelineSmokeView`
+- **OfflinePipelineSmokeView.swift** (117 lines) · types: `OfflinePipelineSmokeView`
 
 ### `MeetMind/Views/Home/` — 4 files, 17 functions
 
@@ -1115,7 +1115,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 - **MeetingProcessingView+Actions.swift** (263 lines)
   functions: `formattedBytes`, `recoveryButton`, `saveMeetingTitle`, `queueAnalysis`, `startAutomaticallyIfEligible`, `requestDownload`, `isNetworkInterruption`, `refreshStorageCapacity`, `start`, `runAnalysis`, `downloadMissingModels`, `reportRunFailure`
-- **MeetingProcessingView.swift** (679 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `MeetingProcessingView`
+- **MeetingProcessingView.swift** (680 lines) · types: `ProcessingStageState`, `ProcessingStageRow`, `MeetingProcessingView`
   functions: `subtitle`, `panel`, `progressRing`, `failurePanel`, `runningHeader`, `stageState`, `stageDetail`, `nextRow`
 - **MeetingSeriesMenu.swift** (58 lines) · types: `MeetingSeriesMenu`
   functions: `saveSeries`
@@ -1148,7 +1148,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `loadIfNeeded`, `loadPhoto`, `save`
 - **NotificationsInboxView.swift** (112 lines) · types: `NotificationsInboxView`
   functions: `open`, `dateText`
-- **OfflineAnalysisModelsView.swift** (253 lines) · types: `OfflineAnalysisModelsView`
+- **OfflineAnalysisModelsView.swift** (254 lines) · types: `OfflineAnalysisModelsView`
   functions: `modelTitle`, `modelPurpose`, `formattedBytes`, `statusText`, `statusColor`, `primaryActionTitle`, `canDelete`, `refresh`, `requestDownload`, `performVerification`, `performDownload`, `delete`
 - **OrganizationDetailsView.swift** (36 lines) · types: `OrganizationDetailsView`
 - **ProfileEditorView.swift** (15 lines) · types: `ProfileEditorView`

@@ -9,6 +9,7 @@ import SwiftData
 /// Qualification lab only. Results never write to Meeting/ActionItem entities.
 @MainActor
 struct OfflineBenchmarkView: View {
+    @Environment(\.appEnvironment) private var services
     @Query(sort: \Meeting.createdAt, order: .reverse) private var savedMeetings: [Meeting]
     @Environment(\.scenePhase) private var scenePhase
     @Environment(AppState.self) private var appState: AppState?
@@ -136,7 +137,7 @@ struct OfflineBenchmarkView: View {
                     if installed.contains(profile.id) {
                         Button("Remove downloaded model", role: .destructive) {
                             begin {
-                                try await OfflineModelStore.shared.remove(profile)
+                                try await services.models.remove(profile)
                                 status = "Model files removed. You can download them again."
                             }
                         }
@@ -438,7 +439,7 @@ struct OfflineBenchmarkView: View {
     private func refresh() async {
         var ready: Set<String> = []
         for profile in profiles {
-            if await OfflineModelStore.shared.isInstalled(profile) { ready.insert(profile.id) }
+            if await services.models.isInstalled(profile) { ready.insert(profile.id) }
         }
         installed = ready
     }
@@ -473,7 +474,7 @@ struct OfflineBenchmarkView: View {
         status = "Downloading \(profile.name)…"
         print("MEETMIND_BENCHMARK download \(profile.id)")
         fflush(stdout)
-        try await OfflineModelStore.shared.install(profile) { value in
+        try await services.models.install(profile) { value in
             Task { @MainActor in progress = value }
         }
         await refresh()

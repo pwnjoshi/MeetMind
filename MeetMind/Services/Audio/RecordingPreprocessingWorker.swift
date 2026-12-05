@@ -30,9 +30,13 @@ public struct RecordingPreAnalysisContext: Sendable, Equatable {
     }
 }
 
-/// The real chunk preprocessor: hands each chunk to `MeetingAnalysisPipeline.shared`.
+/// The real chunk preprocessor: hands each chunk to the app's analysis pipeline.
 public struct PipelineRecordingChunkPreprocessor: RecordingChunkPreprocessing {
-    public init() {}
+    private let pipeline: MeetingAnalysisPipeline
+
+    public init(pipeline: MeetingAnalysisPipeline = .shared) {
+        self.pipeline = pipeline
+    }
 
     public func prepare(
         meetingID: UUID,
@@ -42,7 +46,7 @@ public struct PipelineRecordingChunkPreprocessor: RecordingChunkPreprocessing {
         // MeetingAnalysisPipeline currently verifies and constructs its ASR
         // engine per call. Keep that optimization behind the package API rather
         // than coupling recording to WhisperKit internals.
-        try await MeetingAnalysisPipeline.shared.prepareRecordingChunk(
+        try await pipeline.prepareRecordingChunk(
             meetingID: meetingID,
             sequence: chunk.sequence,
             audio: chunk.fileURL,
@@ -56,7 +60,7 @@ public struct PipelineRecordingChunkPreprocessor: RecordingChunkPreprocessing {
     public func preAnalyze(meetingID: UUID, meetingDate: Date, timezone: String) async throws -> Bool {
         // The pipeline enforces thermal, Low Power, model-installed, and memory
         // admission (with an extra reserve) and analyzes at most one chunk.
-        try await MeetingAnalysisPipeline.shared.preAnalyzeRecording(
+        try await pipeline.preAnalyzeRecording(
             meetingID: meetingID, meetingDate: meetingDate, timezone: timezone
         ) > 0
     }

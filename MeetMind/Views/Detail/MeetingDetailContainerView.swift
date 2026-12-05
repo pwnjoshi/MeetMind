@@ -6,6 +6,7 @@ import SwiftData
 @MainActor
 public struct MeetingDetailContainerView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.appEnvironment) private var services
     public let meetingId: UUID
 
     @Query private var meetings: [Meeting]
@@ -79,7 +80,8 @@ public struct MeetingDetailContainerView: View {
         case .recording:
             LiveRecordingView(
                 meetingId: meetingId,
-                viewModel: LiveRecordingViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext)
+                viewModel: LiveRecordingViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext,
+                                                  services: services)
             )
         case .processing:
             MeetingProcessingView(meetingId: meetingId)
@@ -87,7 +89,8 @@ public struct MeetingDetailContainerView: View {
             // Draft and final minutes both open the minutes document; drafts reach the
             // review checklist through its "Review and Finalize" action.
             MeetingDetailView(
-                viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext)
+                viewModel: MeetingDetailViewModel(meeting: meeting, meetingId: meetingId, modelContext: modelContext,
+                                                  services: services)
             )
         }
     }

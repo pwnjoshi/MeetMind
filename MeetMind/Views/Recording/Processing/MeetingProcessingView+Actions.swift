@@ -115,7 +115,7 @@ extension MeetingProcessingView {
         Task { @MainActor in
             defer { checkingModels = false }
             do {
-                try viewModel.prepareForProduction(context: modelContext, settings: settings)
+                try viewModel.prepareForProduction(context: modelContext, settings: settings, services: services)
                 missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
                 storageCapacity = try await viewModel.modelStorageCapacity(speakersOnly: speakersOnly)
                 guard !missingModels.isEmpty else {
@@ -203,7 +203,7 @@ extension MeetingProcessingView {
             UIApplication.shared.isIdleTimerDisabled = false
         }
         do {
-            try viewModel.prepareForProduction(context: modelContext, settings: settings)
+            try viewModel.prepareForProduction(context: modelContext, settings: settings, services: services)
             missingModels = try await viewModel.missingOfflineModels(speakersOnly: speakersOnly)
             if !missingModels.isEmpty {
                 guard download else { return false }

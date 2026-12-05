@@ -8,6 +8,7 @@ import UserNotifications
 /// never selects, reads, or exports a user's recording or meeting content.
 @MainActor
 struct OfflinePipelineSmokeView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.scenePhase) private var scenePhase
     @State private var status = "Synthetic offline pipeline check"
     @State private var operation: Task<Void, Never>?
@@ -39,7 +40,7 @@ struct OfflinePipelineSmokeView: View {
                         status = "Running: \(stage.rawValue)"
                         print("MEETMIND_PIPELINE stage \(stage.rawValue)"); fflush(stdout)
                     }
-                    try vm.prepareForProduction(context: context)
+                    try vm.prepareForProduction(context: context, services: services)
                     guard try await vm.missingOfflineModels().isEmpty else {
                         throw OfflineError.unavailable("Download the required models in meeting setup first.")
                     }
@@ -105,7 +106,7 @@ struct OfflinePipelineSmokeView: View {
                     }
                     fflush(stdout)
                 }
-                try? await MeetingAnalysisPipeline.shared.removeCheckpoint(meetingID: id)
+                try? await services.pipeline.removeCheckpoint(meetingID: id)
             }
         }
         .onDisappear { operation?.cancel(); UIApplication.shared.isIdleTimerDisabled = false }

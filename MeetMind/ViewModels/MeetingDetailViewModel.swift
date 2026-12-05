@@ -77,7 +77,7 @@ public final class MeetingDetailViewModel {
     /// always derived from the live models and the decided-by sidecar.
     public var minutesContent: MeetingMinutesContent? {
         guard let meeting else { return nil }
-        return MeetingMinutesContent.make(from: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
+        return MeetingMinutesContent.make(from: meeting, record: services.records.record(for: meeting.id))
     }
     
     public var notes: [Note] {
@@ -148,19 +148,24 @@ public final class MeetingDetailViewModel {
     let playbackService: AudioPlaybackServiceProtocol?
     let exportService: ExportServiceProtocol?
     private let remindersService: RemindersSyncServiceProtocol?
+    /// The services from the app's composition root.
+    @ObservationIgnored private let services: AppEnvironment
     
-    public init(
+    init(
         meeting: Meeting? = nil,
         meetingId: UUID? = nil,
         modelContext: ModelContext? = nil,
         playbackService: AudioPlaybackServiceProtocol? = nil,
         exportService: ExportServiceProtocol? = nil,
         remindersService: RemindersSyncServiceProtocol? = nil,
-        questionAnswerer: LocalQuestionAnswerer? = nil
+        questionAnswerer: LocalQuestionAnswerer? = nil,
+        services: AppEnvironment = .live
     ) {
         self.meeting = meeting
+        self.services = services
+        let pipeline = services.pipeline
         self.questionAnswerer = questionAnswerer ?? { question, turns in
-            try await MeetingAnalysisPipeline.shared.answer(question: question, turns: turns, model: VidurModel.selected)
+            try await pipeline.answer(question: question, turns: turns, model: VidurModel.selected)
         }
         self.modelContext = modelContext
         self.playbackService = playbackService ?? AudioPlaybackService()

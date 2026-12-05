@@ -8,6 +8,7 @@ import UserNotifications
 /// "Offline models" settings: download, check and delete the on-device analysis models.
 @MainActor
 struct OfflineAnalysisModelsView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.scenePhase) private var scenePhase
     @State private var profiles: [ModelProfile] = []
     @State private var readiness: [String: ModelReadiness] = [:]
@@ -165,7 +166,7 @@ struct OfflineAnalysisModelsView: View {
 
     private func refresh() async {
         var states: [String: ModelReadiness] = [:]
-        for profile in profiles { states[profile.id] = await OfflineModelStore.shared.readiness(profile) }
+        for profile in profiles { states[profile.id] = await services.models.readiness(profile) }
         readiness = states
     }
 
@@ -177,7 +178,7 @@ struct OfflineAnalysisModelsView: View {
         }
         operation = Task { @MainActor in
             do {
-                let capacity = try await OfflineModelStore.shared.storageCapacity(for: [profile])
+                let capacity = try await services.models.storageCapacity(for: [profile])
                 guard capacity.hasEnoughSpace else {
                     message = "Not enough storage. Free exactly \(formattedBytes(capacity.shortageBytes)); \(formattedBytes(capacity.availableBytes)) is currently available."
                     return
@@ -212,11 +213,11 @@ struct OfflineAnalysisModelsView: View {
             do {
                 switch readiness[profile.id] ?? .absent {
                 case .corrupt, .incompatible:
-                    try await OfflineModelStore.shared.repair(profile) { value in
+                    try await services.models.repair(profile) { value in
                         Task { @MainActor in progressByModel[profile.id] = max(progressByModel[profile.id] ?? 0, value) }
                     }
                 default:
-                    try await OfflineModelStore.shared.install(profile) { value in
+                    try await services.models.install(profile) { value in
                         Task { @MainActor in progressByModel[profile.id] = max(progressByModel[profile.id] ?? 0, value) }
                     }
                 }
@@ -235,7 +236,7 @@ struct OfflineAnalysisModelsView: View {
     private func delete(_ profile: ModelProfile) {
         operation = Task { @MainActor in
             do {
-                try await OfflineModelStore.shared.remove(profile)
+                try await services.models.remove(profile)
                 progressByModel[profile.id] = nil
                 message = "Model deleted. Existing meetings kept their audio, transcripts, and minutes."
             } catch { message = error.localizedDescription }
