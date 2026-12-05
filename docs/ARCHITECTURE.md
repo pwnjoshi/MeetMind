@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift files, 2755 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 402 Swift files, 2759 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -821,7 +821,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
   functions: `isWaitingOnOthers`, `availableMeetings`, `createAction`, `presentCreateSheet`, `fetchActionItems`, `loadActionItems`, `toggleCompletion`, `hasStrikethrough`, `badgeColorHex`, `assigneeDisplayName`, `formatDueDate`, `isOverdue`, `dueDateBadgeColorHex`, `openCreateSheet`, `openEditSheet`, `saveActionItem`, `syncAllToAppleReminders`, `deleteActionItem`, `setModelContext`, `cancelSheet`, `destinationForTask`, `syncPendingToAppleReminders`, `syncToAppleReminders`, `setFilterScope`, `setGrouping`, `bulkComplete`
 - **HomeViewModel.swift** (395 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
   functions: `setModelContext`, `fetchMeetings`, `partitionMeetings`, `addMeeting`, `recencyDate`, `savedRecordingDate`, `setFilter`, `setSearchText`, `clearFiltersAndSearch`, `toggleFavorite`, `starColorToken`, `requestDeleteConfirmation`, `cancelDeleteConfirmation`, `confirmDelete`, `deleteMeeting`, `moveMeetingToFolder`, `moveMeeting`, `addTag`, `removeTag`, `meetings`, `transitionStatus`, `formatMeetingDuration`, `generateSharePayload`, `badgeConfiguration`, `beginSwipeGesture`, `cancelSwipeGesture`
-- **LiveRecordingViewModel.swift** (540 lines) · types: `LiveRecordingViewModel`
+- **LiveRecordingViewModel.swift** (538 lines) · types: `LiveRecordingViewModel`
   functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `updateWaveformLevels`, `simulateAudioPowerUpdate`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`
 - **MeetingDetailViewModel.swift** (259 lines) · types: `MeetingDetailViewModel`
   functions: `loadMeeting`, `selectTab`, `renameMeeting`, `generateCopyableSummaryText`, `formattedMinutes`, `add`, `syncReviewedTasksToReminders`, `deleteMeeting`, `setPlaybackRate`
@@ -852,7 +852,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
   functions: `exportPDF`, `exportMarkdown`, `exportPlainText`, `canSubmitAIQuery`, `submitAIQuery`, `cancelQuestion`, `askAI`, `seekToCitation`, `clampZoomScale`, `formatTimestamp`, `renderMarkdownSummary`, `generateEmailDraft`
 - **MeetingDetailViewModel+Playback.swift** (116 lines)
   functions: `updatePlaybackTime`, `beginScrubbing`, `endScrubbing`, `updateScrubPosition`, `skipForward`, `skipBackward`, `cyclePlaybackSpeed`, `handleAudioPlaybackDidFinish`, `filterTranscript`, `tapToSeek`, `seek`, `togglePlayPause`, `refreshPlaybackPosition`, `stopPlayback`
-- **MeetingDetailViewModel+Transcript.swift** (51 lines)
+- **MeetingDetailViewModel+Transcript.swift** (49 lines)
   functions: `reassignSpeaker`, `setTranscriptSegments`
 
 ### `MeetMind/ViewModels/MeetingSetup/` — 4 files, 34 functions
@@ -1003,7 +1003,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **SharedMinutesViews.swift** (164 lines) · types: `OpenSharedMinutesView`, `SharedMinutesView`, `Block`
   functions: `field`, `menuTitle`
 
-### `MeetMind/Views/Detail/Transcript/` — 6 files, 46 functions
+### `MeetMind/Views/Detail/Transcript/` — 7 files, 50 functions
 
 - **MeetingTranscriptScreen.swift** (579 lines) · types: `MeetingTranscriptScreen`, `TranscriptRevision`, `TranscriptCardView`
   functions: `circleButton`, `toggleSearch`, `transcriptList`, `cardRow`, `isUnclear`, `unclearBanner`, `emptyState`, `rebuildCards`, `refreshProcessing`, `configureAudio`, `loadAudio`, `speaker`, `availableSpeakers`, `correction`, `saveEdits`, `reassign`, `persist`
@@ -1016,6 +1016,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **TranscriptCards.swift** (181 lines) · types: `TranscriptCardLine`, `TranscriptCard`, `TranscriptClock`, `TranscriptCardBuilder`, `TranscriptSegmentRef`, `TranscriptUsage`
   functions: `text`, `spoken`, `build`, `flush`, `activeCardID`, `usedSegmentIDs`, `isCited`, `evidenceTurnIDs`, `add`, `root`
 - **TranscriptPlayerBar.swift** (123 lines) · types: `TranscriptPlayerBar`, `TranscriptAudioUnavailableBar`
+- **TranscriptSearch.swift** (38 lines) · types: `TranscriptSearch`
+  functions: `isActive`, `matches`, `matchingLineCount`, `highlighted`
 
 ### `MeetMind/Views/Diagnostics/` — 4 files, 31 functions
 

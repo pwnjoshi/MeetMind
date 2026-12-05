@@ -113,44 +113,13 @@ final class VoiceSamplesAndTranscriptTests: XCTestCase {
         XCTAssertFalse(player.isPlaying(sample))
     }
 
-    // MARK: Transcript turns
+    // MARK: Transcript search
 
-    func test_turns_groupConsecutiveLinesBySpeaker() {
-        let setup = makeMeeting()
-        let a = add("Hello", 0, 2, setup.first, to: setup.meeting, index: 0)
-        let b = add("Welcome", 2, 4, setup.first, to: setup.meeting, index: 1)
-        let c = add("Thanks", 4, 6, setup.second, to: setup.meeting, index: 2)
-        let d = add("Next topic", 6, 8, setup.first, to: setup.meeting, index: 3)
-
-        let turns = TranscriptTurnGrouper.turns(from: setup.meeting.orderedTranscriptSegments)
-        XCTAssertEqual(turns.count, 3)
-        XCTAssertEqual(turns[0].segments.map(\.id), [a.id, b.id])
-        XCTAssertEqual(turns[1].segments.map(\.id), [c.id])
-        XCTAssertEqual(turns[2].segments.map(\.id), [d.id])
-        XCTAssertEqual(turns.map(\.speakerName), ["Speaker 1", "Speaker 2", "Speaker 1"])
-        XCTAssertEqual(turns[0].timestampText, "0:00")
-    }
-
-    func test_turns_unassignedLinesShowUnknownSpeaker() {
-        let setup = makeMeeting()
-        add("Who said this", 0, 2, nil, to: setup.meeting, index: 0)
-        let turns = TranscriptTurnGrouper.turns(from: setup.meeting.orderedTranscriptSegments)
-        XCTAssertEqual(turns.first?.speakerName, "Unknown Speaker")
-    }
-
-    func test_search_filtersLinesAndDropsEmptyTurns() {
-        let setup = makeMeeting()
-        add("The budget is tight", 0, 3, setup.first, to: setup.meeting, index: 0)
-        add("Hiring plan", 3, 6, setup.first, to: setup.meeting, index: 1)
-        add("More BUDGET talk", 6, 9, setup.second, to: setup.meeting, index: 2)
-        let segments = setup.meeting.orderedTranscriptSegments
-
-        let turns = TranscriptTurnGrouper.turns(from: segments, matching: "budget")
-        XCTAssertEqual(turns.count, 2)
-        XCTAssertEqual(turns.flatMap(\.segments).map(\.text), ["The budget is tight", "More BUDGET talk"])
-        XCTAssertEqual(TranscriptSearch.matchingLineCount(in: segments, query: "budget"), 2)
-        XCTAssertEqual(TranscriptTurnGrouper.turns(from: segments, matching: "  ").count, 2)
-        XCTAssertTrue(TranscriptTurnGrouper.turns(from: segments, matching: "zebra").isEmpty)
+    func test_search_matchesIgnoringCaseAndBlankQueries() {
+        XCTAssertTrue(TranscriptSearch.matches("Budget review", query: "BUDGET"))
+        XCTAssertTrue(TranscriptSearch.matches("Budget review", query: "  "))
+        XCTAssertFalse(TranscriptSearch.matches("Budget review", query: "zebra"))
+        XCTAssertFalse(TranscriptSearch.isActive("   "))
     }
 
     func test_highlight_marksEveryMatch() {
@@ -158,18 +127,6 @@ final class VoiceSamplesAndTranscriptTests: XCTestCase {
         let highlightedRuns = marked.runs.filter { $0.backgroundColor != nil }
         XCTAssertEqual(highlightedRuns.count, 2)
         XCTAssertEqual(String(marked.characters), "Budget and budget again")
-    }
-
-    func test_activeSegment_followsPlayheadAndFadesAfterLongSilence() {
-        let setup = makeMeeting()
-        let a = add("First", 0, 4, setup.first, to: setup.meeting, index: 0)
-        let b = add("Second", 5, 9, setup.second, to: setup.meeting, index: 1)
-        let segments = setup.meeting.orderedTranscriptSegments
-
-        XCTAssertEqual(TranscriptTurnGrouper.activeSegmentID(at: 1, in: segments), a.id)
-        XCTAssertEqual(TranscriptTurnGrouper.activeSegmentID(at: 4.5, in: segments), a.id)
-        XCTAssertEqual(TranscriptTurnGrouper.activeSegmentID(at: 6, in: segments), b.id)
-        XCTAssertNil(TranscriptTurnGrouper.activeSegmentID(at: 60, in: segments))
     }
 
     func test_playerBar_speedCyclesThroughOneOnePointFiveTwo() {

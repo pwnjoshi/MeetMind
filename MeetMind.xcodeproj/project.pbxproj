@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C1202CEE000100000001 /* TranscriptSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1212CEE000100000001 /* TranscriptSearch.swift */; };
 		1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */; };
 		1A00C11A2CEE000100000001 /* ExportAllSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11B2CEE000100000001 /* ExportAllSelection.swift */; };
 		1A00C11C2CEE000100000001 /* ContactsDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11D2CEE000100000001 /* ContactsDirectory.swift */; };
@@ -429,6 +430,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1212CEE000100000001 /* TranscriptSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/TranscriptSearch.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/ProcessingAutoStart.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C11B2CEE000100000001 /* ExportAllSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportAllSelection.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C11D2CEE000100000001 /* ContactsDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/ContactsDirectory.swift"; sourceTree = SOURCE_ROOT; };
@@ -874,6 +876,7 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1212CEE000100000001 /* TranscriptSearch.swift */,
 				1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */,
 				1B00C11B2CEE000100000001 /* ExportAllSelection.swift */,
 				1B00C11D2CEE000100000001 /* ContactsDirectory.swift */,
@@ -1601,6 +1604,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1202CEE000100000001 /* TranscriptSearch.swift in Sources */,
 				1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */,
 				1A00C11A2CEE000100000001 /* ExportAllSelection.swift in Sources */,
 				1A00C11C2CEE000100000001 /* ContactsDirectory.swift in Sources */,
