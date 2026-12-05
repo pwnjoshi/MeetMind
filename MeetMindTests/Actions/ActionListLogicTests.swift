@@ -86,14 +86,14 @@ final class ActionListLogicTests: XCTestCase {
 
     func testOwnerOptionsDeduplicateAndIncludeParticipants() {
         let meeting = Meeting(title: "Finance review")
-        meeting.participants = [Speaker(name: "Ishita Rao"), Speaker(name: "parth joshi")]
+        meeting.participants = [Speaker(name: "Ishita Rao"), Speaker(name: "parth kulkarni")]
         let options = ActionListLogic.ownerOptions(
             localName: me,
             meeting: meeting,
             extras: ["Parth Kulkarni", "Riya"],
             current: "ishita rao"
         )
-        XCTAssertEqual(options, [me, "Ishita Rao", "parth joshi", "Riya"])
+        XCTAssertEqual(options, [me, "Ishita Rao", "parth kulkarni", "Riya"])
     }
 
     func testViewModelAppliesScopeSortAndFilter() throws {
