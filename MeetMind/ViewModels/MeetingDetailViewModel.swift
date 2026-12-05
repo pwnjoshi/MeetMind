@@ -68,11 +68,7 @@ public final class MeetingDetailViewModel {
     
     public var filteredTranscriptSegments: [TranscriptSegment] = []
     public var activeSegmentId: UUID? = nil
-    
-    public var isEditingTranscript: Bool = false
-    public var editingSegmentText: String = ""
-    public var editingSegmentId: UUID? = nil
-    
+
     public var actionItems: [ActionItem] {
         meeting?.actionItems ?? []
     }
@@ -145,28 +141,9 @@ public final class MeetingDetailViewModel {
         guard let s = meeting?.summary else { return true }
         return s.executiveSummary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
-    
-    public var isShowingSpeakerReassignmentSheet: Bool = false
-    public var speakerToReassign: String = ""
-    
-    public var isShowingAskAISheet: Bool = false
-    public var suggestedPromptChips: [String] = [
-        "What decisions were made?",
-        "What action items were assigned?",
-        "What was the main topic discussed?"
-    ]
-    
-    public var emptyPhotosMessage: String = "No whiteboard photos attached."
-    public var galleryPhotos: [Note] {
-        meeting?.notes.filter { $0.hasImage } ?? []
-    }
-    public var galleryNotes: [Note] {
-        meeting?.notes.filter { !$0.hasImage } ?? []
-    }
-    
+
     public var aiChatHistory: [(prompt: String, response: AIAnswerResponse)] = []
     
-    var originalSegmentTexts: [UUID: (text: String, isEdited: Bool)] = [:]
     var modelContext: ModelContext?
     let playbackService: AudioPlaybackServiceProtocol?
     let exportService: ExportServiceProtocol?

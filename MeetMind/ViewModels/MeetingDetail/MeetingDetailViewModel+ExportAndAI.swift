@@ -25,10 +25,6 @@ extension MeetingDetailViewModel {
         return "MEETING MINUTES\nTITLE: \(meeting.title)\n\n\(generateCopyableSummaryText())"
     }
     
-    public func openAskAISheet() {
-        isShowingAskAISheet = true
-    }
-    
     public func canSubmitAIQuery(_ query: String) -> Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -82,39 +78,12 @@ extension MeetingDetailViewModel {
         try? playbackService?.play()
     }
     
-    public func tapCitation(_ citation: AICitation) {
-        seekToCitation(citation)
-    }
-    
-    public func clearGalleryPhotos() {
-        if let photos = meeting?.notes.filter({ $0.hasImage }) {
-            for p in photos {
-                modelContext?.delete(p)
-            }
-            meeting?.notes.removeAll { $0.hasImage }
-            modelContext?.saveUserEdit("detail.clearGalleryPhotos")
-        }
-    }
-    
     public func clampZoomScale(_ scale: CGFloat) -> CGFloat {
         max(1.0, min(5.0, scale))
     }
     
     public func formatTimestamp(_ time: TimeInterval) -> String {
         Formatters.clock(time, padHours: true, alwaysShowHours: totalDuration >= 3600)
-    }
-    
-    public func simulateNilSummary() {
-        meeting?.summary = nil
-    }
-    
-    public func simulateEmptySummaryText() {
-        meeting?.summary?.executiveSummary = ""
-    }
-    
-    public func simulateMissingAudioFile() {
-        meeting?.audioFileURL = nil
-        isShowingAudioMissingAlert = true
     }
     
     public func renderMarkdownSummary(_ text: String) -> String {

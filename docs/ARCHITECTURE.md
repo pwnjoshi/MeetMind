@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift files, 2773 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift files, 2755 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -815,15 +815,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **VidurTransliteration.swift** (67 lines) · types: `VidurTransliteration`
   functions: `skeleton`, `push`, `isDevanagari`
 
-### `MeetMind/ViewModels/` — 9 files, 164 functions
+### `MeetMind/ViewModels/` — 9 files, 158 functions
 
 - **ActionItemsViewModel.swift** (475 lines) · types: `ActionItemFilterScope`, `ActionItemGrouping`, `SheetMode`, `ActionItemGroupSection`, `ActionItemsViewModel`
   functions: `isWaitingOnOthers`, `availableMeetings`, `createAction`, `presentCreateSheet`, `fetchActionItems`, `loadActionItems`, `toggleCompletion`, `hasStrikethrough`, `badgeColorHex`, `assigneeDisplayName`, `formatDueDate`, `isOverdue`, `dueDateBadgeColorHex`, `openCreateSheet`, `openEditSheet`, `saveActionItem`, `syncAllToAppleReminders`, `deleteActionItem`, `setModelContext`, `cancelSheet`, `destinationForTask`, `syncPendingToAppleReminders`, `syncToAppleReminders`, `setFilterScope`, `setGrouping`, `bulkComplete`
 - **HomeViewModel.swift** (395 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
   functions: `setModelContext`, `fetchMeetings`, `partitionMeetings`, `addMeeting`, `recencyDate`, `savedRecordingDate`, `setFilter`, `setSearchText`, `clearFiltersAndSearch`, `toggleFavorite`, `starColorToken`, `requestDeleteConfirmation`, `cancelDeleteConfirmation`, `confirmDelete`, `deleteMeeting`, `moveMeetingToFolder`, `moveMeeting`, `addTag`, `removeTag`, `meetings`, `transitionStatus`, `formatMeetingDuration`, `generateSharePayload`, `badgeConfiguration`, `beginSwipeGesture`, `cancelSwipeGesture`
-- **LiveRecordingViewModel.swift** (564 lines) · types: `LiveRecordingViewModel`
-  functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `updateWaveformLevels`, `simulateAudioPowerUpdate`, `simulateSilenceDecay`, `simulateRouteChange`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`, `simulateNetworkDrop`, `simulateAppDidEnterBackground`, `simulateAppWillEnterForeground`
-- **MeetingDetailViewModel.swift** (282 lines) · types: `MeetingDetailViewModel`
+- **LiveRecordingViewModel.swift** (540 lines) · types: `LiveRecordingViewModel`
+  functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `updateWaveformLevels`, `simulateAudioPowerUpdate`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`
+- **MeetingDetailViewModel.swift** (259 lines) · types: `MeetingDetailViewModel`
   functions: `loadMeeting`, `selectTab`, `renameMeeting`, `generateCopyableSummaryText`, `formattedMinutes`, `add`, `syncReviewedTasksToReminders`, `deleteMeeting`, `setPlaybackRate`
 - **MeetingSetupViewModel.swift** (210 lines) · types: `MeetingSetupViewModel`
   functions: `setModelContext`, `populateDefaultTemplates`, `presentSheet`, `dismissSheet`, `selectSetupOption`
@@ -833,8 +833,8 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
   functions: `initialProgress`, `update`, `makeProgress`, `friendlyName`, `preparePipeline`, `startPipeline`, `prepareSpeakerReview`, `prepareForProduction`, `refreshAnalysisState`, `missingOfflineModels`, `modelStorageCapacity`, `downloadAndContinueModels`, `markModelDownloadPaused`, `applyModelDownloadProgress`, `updateOfflineStage`, `runOfflinePipeline`
 - **SearchViewModel.swift** (455 lines) · types: `SearchResultCategory`, `SearchResultItem`, `SearchPresentedScope`, `SearchSuggestion`, `MeetingSearchHit`, `SearchViewModel`
   functions: `setModelContext`, `indexMeetings`, `activateSuggestion`, `setPresentedScope`, `setScope`, `destination`, `performSearch`, `search`, `suggestionMatches`, `formatSnippet`, `actionDetail`, `calculateHighlight`, `clearSearch`, `clearHistory`, `clearRecentSearches`
-- **SettingsViewModel.swift** (422 lines) · types: `ThemeMode`, `ColorSchemePreference`, `SummaryStyle`, `ColorPalette`, `TypographyTokens`, `LanguageOption`, `SavedRecordingLanguage`, `SettingsViewModel`
-  functions: `loadSavedPreferences`, `setThemeMode`, `setHighContrastEnabled`, `setAudioQuality`, `toggleNoiseSuppression`, `setSpeechLanguageLocale`, `setSavedRecordingLanguage`, `toggleOnDeviceRecognition`, `setSummaryStyle`, `recalculateStorageUsage`, `setSimulatedCacheSize`, `clearTemporaryCache`, `toggleICloudSync`, `resetToDefaults`, `clampedFontScale`, `calculateContrastRatio`, `notifyRecordingSessionActive`, `simulateNetworkStatus`, `loadUserProfile`, `saveUserProfile`
+- **SettingsViewModel.swift** (417 lines) · types: `ThemeMode`, `ColorSchemePreference`, `SummaryStyle`, `ColorPalette`, `TypographyTokens`, `LanguageOption`, `SavedRecordingLanguage`, `SettingsViewModel`
+  functions: `loadSavedPreferences`, `setThemeMode`, `setHighContrastEnabled`, `setAudioQuality`, `toggleNoiseSuppression`, `setSpeechLanguageLocale`, `setSavedRecordingLanguage`, `toggleOnDeviceRecognition`, `setSummaryStyle`, `recalculateStorageUsage`, `setSimulatedCacheSize`, `clearTemporaryCache`, `toggleICloudSync`, `resetToDefaults`, `clampedFontScale`, `calculateContrastRatio`, `notifyRecordingSessionActive`, `loadUserProfile`, `saveUserProfile`
 
 ### `MeetMind/ViewModels/LiveRecording/` — 3 files, 27 functions
 
@@ -845,15 +845,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **LiveRecordingViewModel+Finish.swift** (261 lines)
   functions: `isDurationUnderThreshold`, `requestStop`, `shortRecordingTitle`, `stopSession`, `finishSession`, `retrySave`, `persistStoppedRecording`, `markOwnershipPersistedAndClearJournal`, `canonicalValidationCode`, `syncMetrics`, `requestDiscard`, `cancelDiscard`, `confirmDiscard`
 
-### `MeetMind/ViewModels/MeetingDetail/` — 4 files, 42 functions
+### `MeetMind/ViewModels/MeetingDetail/` — 4 files, 30 functions
 
 - **MeetingDetailModels.swift** (86 lines) · types: `MeetingDetailTab`, `MeetingDetailAction`, `ExportFormat`, `AICitation`, `AIAnswerResponse`, `EmailDraft`
-- **MeetingDetailViewModel+ExportAndAI.swift** (133 lines)
-  functions: `exportPDF`, `exportMarkdown`, `exportPlainText`, `openAskAISheet`, `canSubmitAIQuery`, `submitAIQuery`, `cancelQuestion`, `askAI`, `seekToCitation`, `tapCitation`, `clearGalleryPhotos`, `clampZoomScale`, `formatTimestamp`, `simulateNilSummary`, `simulateEmptySummaryText`, `simulateMissingAudioFile`, `renderMarkdownSummary`, `generateEmailDraft`
+- **MeetingDetailViewModel+ExportAndAI.swift** (102 lines)
+  functions: `exportPDF`, `exportMarkdown`, `exportPlainText`, `canSubmitAIQuery`, `submitAIQuery`, `cancelQuestion`, `askAI`, `seekToCitation`, `clampZoomScale`, `formatTimestamp`, `renderMarkdownSummary`, `generateEmailDraft`
 - **MeetingDetailViewModel+Playback.swift** (116 lines)
   functions: `updatePlaybackTime`, `beginScrubbing`, `endScrubbing`, `updateScrubPosition`, `skipForward`, `skipBackward`, `cyclePlaybackSpeed`, `handleAudioPlaybackDidFinish`, `filterTranscript`, `tapToSeek`, `seek`, `togglePlayPause`, `refreshPlaybackPosition`, `stopPlayback`
-- **MeetingDetailViewModel+Transcript.swift** (105 lines)
-  functions: `beginEditingTranscript`, `saveTranscriptEdit`, `cancelTranscriptEdit`, `undoTranscriptEdit`, `openSpeakerReassignment`, `cancelSpeakerReassignment`, `reassignSpeaker`, `setTranscriptSegments`
+- **MeetingDetailViewModel+Transcript.swift** (51 lines)
+  functions: `reassignSpeaker`, `setTranscriptSegments`
 
 ### `MeetMind/ViewModels/MeetingSetup/` — 4 files, 34 functions
 

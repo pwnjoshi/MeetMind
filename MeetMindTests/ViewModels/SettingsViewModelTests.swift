@@ -150,7 +150,6 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertTrue(restored.isOnDeviceRecognitionOnly)
         XCTAssertTrue(mockUserDefaults.bool(forKey: "MeetMind_OnDeviceSpeechOnly"))
         restored.isOnDeviceRecognitionOnly = false
-        restored.simulateNetworkStatus(isOnline: true)
         XCTAssertTrue(restored.isOnDeviceRecognitionOnly)
         XCTAssertTrue(restored.mustUseOnDeviceRecognition)
         XCTAssertTrue(restored.isOnlineRecognitionDisabled)
@@ -310,14 +309,6 @@ final class SettingsViewModelTests: XCTestCase {
         sut.setSpeechLanguageLocale("xx-YY")
         XCTAssertEqual(sut.speechLanguageLocale, "hi-IN")
         XCTAssertEqual(mockUserDefaults.string(forKey: "MeetMind_SpeechLocale"), "hi-IN")
-    }
-    
-    /// Tier 2: Feature 15 - Validates on-device toggle enforcement under offline simulation.
-    func test_tier2_feature15_onDeviceToggleUnderOfflineNetworkCondition() throws {
-        sut.simulateNetworkStatus(isOnline: false)
-        
-        XCTAssertTrue(sut.mustUseOnDeviceRecognition)
-        XCTAssertTrue(sut.isOnlineRecognitionDisabled)
     }
     
     // MARK: - Tier 2: Boundary & Corner Cases (Feature 16: Cache & Storage Boundaries)

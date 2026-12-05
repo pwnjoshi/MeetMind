@@ -379,11 +379,6 @@ public final class SettingsViewModel {
         isAudioSettingsLocked = active
     }
     
-    public func simulateNetworkStatus(isOnline: Bool) {
-        mustUseOnDeviceRecognition = true
-        isOnlineRecognitionDisabled = true
-    }
-    
     // MARK: - Compatibility Properties & Methods for E2E Tests
     public var userProfile: UserProfile? = nil
     

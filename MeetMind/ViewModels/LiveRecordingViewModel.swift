@@ -16,10 +16,7 @@ public final class LiveRecordingViewModel {
     public var isPaused: Bool { recordingState == .paused }
     
     public var formattedDuration: String { Formatters.clock(elapsedDuration, padHours: true) }
-    
-    public var activeAudioRoute: String = "Built-In Microphone"
-    public var audioRouteBadgeTitle: String = "Built-In Mic"
-    
+
     public var waveformLevels: [Float] = Array(repeating: 0.05, count: 32)
     
     public var interimTranscriptText: String = ""
@@ -84,8 +81,6 @@ public final class LiveRecordingViewModel {
     public internal(set) var pendingAudioURL: URL?
     public internal(set) var recordingMetrics = RecordingMetrics()
     
-    public var isUsingOnDeviceSpeechFallback: Bool = false
-    public var hasOfflineIndicatorPill: Bool = false
     /// Number of durable 30-second audio windows saved while recording. These
     /// are preparation checkpoints, not a user-visible transcript.
     public internal(set) var preparedAudioChunkCount: Int = 0
@@ -361,6 +356,7 @@ public final class LiveRecordingViewModel {
         modelContext?.saveLogged("recording.started")
     }
 
+    /// Test support: advances the recording clock as the timer would.
     public func simulateTimerTick(seconds: Double) {
         guard recordingState == .recording else { return }
         elapsedDuration += seconds
@@ -374,26 +370,11 @@ public final class LiveRecordingViewModel {
         waveformLevels.insert(clamped, at: 0)
     }
 
-    /// Test hook that feeds one meter reading, as the audio meter stream would.
+    /// Test support: feeds one meter reading, as the audio meter stream would.
     public func simulateAudioPowerUpdate(power: Float) {
         updateWaveformLevels(with: power)
     }
 
-    public func simulateSilenceDecay() {
-        waveformLevels = waveformLevels.map { max(0.02, $0 * 0.7) }
-    }
-    
-    public func simulateRouteChange(newRoute: String) {
-        activeAudioRoute = newRoute
-        if newRoute.contains("AirPods") {
-            audioRouteBadgeTitle = "AirPods Pro"
-        } else if newRoute.contains("Headphones") {
-            audioRouteBadgeTitle = "Headphones"
-        } else {
-            audioRouteBadgeTitle = "Built-In Mic"
-        }
-    }
-    
     public func updateMeetingTitle(_ newTitle: String) {
         let previousTitle = meeting?.title ?? meetingTitle
         meetingTitle = newTitle
@@ -406,6 +387,7 @@ public final class LiveRecordingViewModel {
         }
     }
     
+    /// Test support: feeds one caption as the live caption engine would.
     public func simulateSpeechChunk(text: String, isFinal: Bool, confidence: Float = 0.95) {
         if isFinal {
             interimTranscriptText = ""
@@ -553,12 +535,4 @@ public final class LiveRecordingViewModel {
         ))
     }
 
-    public func simulateNetworkDrop() {
-        isUsingOnDeviceSpeechFallback = true
-        hasOfflineIndicatorPill = true
-    }
-    
-    public func simulateAppDidEnterBackground() {}
-    public func simulateAppWillEnterForeground() {}
-    
 }
