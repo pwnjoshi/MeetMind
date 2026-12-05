@@ -3,6 +3,7 @@ import SwiftData
 
 /// Task detail pushed from the Actions list.
 struct ActionTaskDetailView: View {
+    @Environment(\.appEnvironment) private var services
     let item: ActionItem
     let meetings: [Meeting]
     let localName: String
@@ -103,9 +104,9 @@ struct ActionTaskDetailView: View {
             }
         }
         .onAppear {
-            response = TaskResponseStore.shared.response(for: item.id)
+            response = services.taskResponses.response(for: item.id)
             isCompleted = item.isCompleted
-            history = ActionCompletionHistory.shared.events(for: item.id)
+            history = services.actionHistory.events(for: item.id)
         }
         .navigationDestination(isPresented: $showsResponse) {
             TaskAssignmentResponseView(item: item, ownerName: ownerName) { recorded in
@@ -124,7 +125,7 @@ struct ActionTaskDetailView: View {
                                   isWaitingOnOthers: { _ in isWaitingOnOthers },
                                   onChange: { _ in
                                       isCompleted = item.isCompleted
-                                      history = ActionCompletionHistory.shared.events(for: item.id)
+                                      history = services.actionHistory.events(for: item.id)
                                   })
         .confirmationDialog("Delete this action?", isPresented: $showsDeleteConfirm, titleVisibility: .visible) {
             Button("Delete Action", role: .destructive) { remove() }

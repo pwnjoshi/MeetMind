@@ -19,19 +19,62 @@ final class AppEnvironment {
     let records: MeetingRecordStore
     /// Meetings just finished from the live recording page that should start processing by themselves.
     let autoStart: ProcessingAutoStart
+    /// The foreground run that keeps analysing after the person leaves the app.
+    let continuedRun: ContinuedAnalysisRun
+    /// Per-meeting review checklist and finalisation state.
+    let reviewStates: ReviewStateStore
+    /// Minutes approvals requested from and given by attendees.
+    let approvals: MinutesApprovalStore
+    /// Edits to the minutes document (chairperson, leave granted, wording) kept beside the meeting.
+    let momSidecars: MoMSidecarStore
+    /// Minutes Studio layouts, letterhead and per-meeting document settings.
+    let minutesStudio: MinutesStudioStore
+    /// Remembered voices used to name speakers in later meetings.
+    let voiceProfiles: VoiceProfileStore
+    /// Replies people sent to tasks assigned to them.
+    let taskResponses: TaskResponseStore
+    /// When each task was completed or reopened.
+    let actionHistory: ActionCompletionHistory
+    /// The signature added to shared minutes.
+    let signatures: SignatureStore
+    /// Vidur answer settings and question history.
+    let vidurPreferences: VidurPreferences
+    /// Open Vidur conversations, kept while the app runs.
+    let vidurSessions: VidurSessionStore
+    /// Whether the device is online, for model downloads.
+    let connectivity: ConnectivityMonitor
 
     init(pipeline: MeetingAnalysisPipeline, jobs: AnalysisJobStore, models: OfflineModelStore,
-         records: MeetingRecordStore, autoStart: ProcessingAutoStart) {
+         records: MeetingRecordStore, autoStart: ProcessingAutoStart, continuedRun: ContinuedAnalysisRun,
+         reviewStates: ReviewStateStore, approvals: MinutesApprovalStore, momSidecars: MoMSidecarStore,
+         minutesStudio: MinutesStudioStore, voiceProfiles: VoiceProfileStore, taskResponses: TaskResponseStore,
+         actionHistory: ActionCompletionHistory, signatures: SignatureStore, vidurPreferences: VidurPreferences,
+         vidurSessions: VidurSessionStore, connectivity: ConnectivityMonitor) {
         self.pipeline = pipeline
         self.jobs = jobs
         self.models = models
         self.records = records
         self.autoStart = autoStart
+        self.continuedRun = continuedRun
+        self.reviewStates = reviewStates
+        self.approvals = approvals
+        self.momSidecars = momSidecars
+        self.minutesStudio = minutesStudio
+        self.voiceProfiles = voiceProfiles
+        self.taskResponses = taskResponses
+        self.actionHistory = actionHistory
+        self.signatures = signatures
+        self.vidurPreferences = vidurPreferences
+        self.vidurSessions = vidurSessions
+        self.connectivity = connectivity
     }
 
-    /// The services the shipping app runs with.
-    static let live = AppEnvironment(pipeline: .shared, jobs: .shared, models: .shared,
-                                     records: .shared, autoStart: .shared)
+    /// The services the shipping app runs with. This is the only place the app's `.shared` instances are gathered.
+    static let live = AppEnvironment(
+        pipeline: .shared, jobs: .shared, models: .shared, records: .shared, autoStart: .shared,
+        continuedRun: .shared, reviewStates: .shared, approvals: .shared, momSidecars: .shared,
+        minutesStudio: .shared, voiceProfiles: .shared, taskResponses: .shared, actionHistory: .shared,
+        signatures: .shared, vidurPreferences: .shared, vidurSessions: .shared, connectivity: .shared)
 
     /// An analysis coordinator wired to this environment's pipeline, job, model and record stores.
     func analysisCoordinator(context: ModelContext) -> AnalysisCoordinator {

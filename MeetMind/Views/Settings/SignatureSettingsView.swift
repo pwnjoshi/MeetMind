@@ -3,12 +3,13 @@ import UIKit
 
 /// Signature. Draw with a finger; saved only on this iPhone.
 struct SignatureSettingsView: View {
+    @Environment(\.appEnvironment) private var services
     @State private var strokes: [[CGPoint]] = []
     @State private var current: [CGPoint] = []
     @State private var savedImage: UIImage?
     @State private var errorMessage: String?
     private let canvasSize = CGSize(width: 320, height: 160)
-    private let store = SignatureStore.shared
+    private var store: SignatureStore { services.signatures }
 
     var body: some View {
         Form {

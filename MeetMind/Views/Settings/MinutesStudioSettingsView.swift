@@ -5,7 +5,8 @@ import UniformTypeIdentifiers
 /// formatted, and lets the user manage the saved ones. Per-meeting choices are made inside a meeting.
 @MainActor
 struct MinutesStudioSettingsView: View {
-    @State private var studio = MinutesStudioStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var studio: MinutesStudioStore { services.minutesStudio }
     @State private var selectedBuiltIn: MinutesBuiltInTemplate = .projectReview
     @State private var showsPDFImporter = false
     @State private var errorMessage: String?

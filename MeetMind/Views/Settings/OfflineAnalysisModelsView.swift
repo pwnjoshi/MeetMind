@@ -16,7 +16,7 @@ struct OfflineAnalysisModelsView: View {
     @State private var activeModelID: String?
     @State private var progressByModel: [String: Double] = [:]
     @State private var message = ""
-    @State private var connectivity = ConnectivityMonitor.shared
+    private var connectivity: ConnectivityMonitor { services.connectivity }
     @State private var pendingCellularDownload: ModelProfile?
     @State private var pendingDelete: ModelProfile?
 

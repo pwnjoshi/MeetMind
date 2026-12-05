@@ -53,9 +53,11 @@ struct RememberVoicesSheet: View {
 /// Settings › Voices: turn voice memory on or off and forget remembered people.
 @MainActor
 struct VoicesSettingsView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.modelContext) private var context
     @State private var state = VoiceMemoryPreferences.state()
-    @State private var rememberedIDs = VoiceProfileStore.shared.rememberedPersonIDs()
+    /// Loaded from the voice store when the page appears.
+    @State private var rememberedIDs: [UUID] = []
     @State private var confirmsForgetAll = false
     @State private var errorMessage: String?
 
@@ -88,7 +90,7 @@ struct VoicesSettingsView: View {
                             RecordAvatar(initials: person.initials, colorHex: person.avatarColorHex, size: 32)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(person.name)
-                                let meetings = VoiceProfileStore.shared.meetingCount(for: person.id)
+                                let meetings = services.voiceProfiles.meetingCount(for: person.id)
                                 Text(meetings == 1 ? "From 1 meeting" : "From \(meetings) meetings")
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
@@ -111,6 +113,7 @@ struct VoicesSettingsView: View {
             }
         }
         .navigationTitle("Voices")
+        .onAppear { rememberedIDs = services.voiceProfiles.rememberedPersonIDs() }
         .alert("Forget All Voices?", isPresented: $confirmsForgetAll) {
             Button("Forget All", role: .destructive) { forgetAll() }
             Button("Cancel", role: .cancel) {}
@@ -127,8 +130,8 @@ struct VoicesSettingsView: View {
 
     private func forget(_ person: Speaker) {
         do {
-            try VoiceProfileStore.shared.forget(personID: person.id)
-            rememberedIDs = VoiceProfileStore.shared.rememberedPersonIDs()
+            try services.voiceProfiles.forget(personID: person.id)
+            rememberedIDs = services.voiceProfiles.rememberedPersonIDs()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -136,7 +139,7 @@ struct VoicesSettingsView: View {
 
     private func forgetAll() {
         do {
-            try VoiceProfileStore.shared.forgetAllVoices()
+            try services.voiceProfiles.forgetAllVoices()
             VoiceMemoryPreferences.set(.off)
             state = .off
             rememberedIDs = []

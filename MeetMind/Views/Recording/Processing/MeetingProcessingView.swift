@@ -45,7 +45,7 @@ public struct MeetingProcessingView: View {
     @State var downloading = false
     @State var downloadPaused = false
     @State var storageCapacity: ModelStorageCapacity?
-    @State var connectivity = ConnectivityMonitor.shared
+    var connectivity: ConnectivityMonitor { services.connectivity }
     @State var showsCellularConfirmation = false
     @State var pendingDownloadSpeakersOnly = false
     @State var checkingModels = false
@@ -321,9 +321,9 @@ public struct MeetingProcessingView: View {
         } else if let backgroundStatus = OfflineAnalysisBackgroundScheduler.status(for: meetingId) {
             panel(highlight: true) {
                 runningHeader(detail: backgroundStatus)
-                if ContinuedAnalysisRun.shared.isRunning(meetingID: meetingId) {
+                if services.continuedRun.isRunning(meetingID: meetingId) {
                     Button("Pause", systemImage: "pause.fill") {
-                        ContinuedAnalysisRun.shared.cancel(meetingID: meetingId)
+                        services.continuedRun.cancel(meetingID: meetingId)
                     }
                 }
             }

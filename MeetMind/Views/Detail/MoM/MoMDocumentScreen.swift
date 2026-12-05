@@ -17,7 +17,7 @@ struct MoMDocumentScreen: View {
 
     @Environment(\.modelContext) private var context
     @Query(sort: \Meeting.createdAt) private var allMeetings: [Meeting]
-    @State private var sidecars = MoMSidecarStore.shared
+    private var sidecars: MoMSidecarStore { services.momSidecars }
     @Environment(\.appEnvironment) private var services
     private var records: MeetingRecordStore { services.records }
     @State private var errorMessage: String?
@@ -75,7 +75,7 @@ struct MoMDocumentScreen: View {
         return MoMDocumentBuilder.build(
             meeting: meeting, record: records.record(for: meeting.id), sidecar: sidecar,
             reference: provisional, isFinalized: isFinalized, userName: userName,
-            seriesMeetings: series, studioConfig: MinutesStudioStore.shared.config(for: meeting.id))
+            seriesMeetings: series, studioConfig: services.minutesStudio.config(for: meeting.id))
     }
 
     private var canPlay: Bool { meeting.resolvedAudioFileURL != nil }
@@ -517,10 +517,10 @@ struct MoMDocumentScreen: View {
     private func setStyle(_ style: MoMStyle) {
         do {
             try MoMEditor.edit(meeting, context: context, store: sidecars, material: false) { $0.style = style }
-            var config = MinutesStudioStore.shared.config(for: meeting.id) ?? MinutesStudioConfig.standard()
+            var config = services.minutesStudio.config(for: meeting.id) ?? MinutesStudioConfig.standard()
             config.meetingType = style.meetingType
             config.format = style.studioFormat
-            MinutesStudioStore.shared.save(config, for: meeting.id)
+            services.minutesStudio.save(config, for: meeting.id)
         } catch {
             errorMessage = error.localizedDescription
         }

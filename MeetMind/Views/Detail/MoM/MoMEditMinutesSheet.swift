@@ -58,12 +58,13 @@ private enum MoMAttendanceChoice: String, CaseIterable, Identifiable {
 
 /// Edits every section of the Minutes of Meeting. Saving writes the sidecar and the shared people data in one pass.
 struct MoMEditMinutesSheet: View {
+    @Environment(\.appEnvironment) private var services
     let meeting: Meeting
     let document: MoMDocumentModel
     let onOpenSavedMinutesEditor: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MoMSidecarStore.shared
+    private var store: MoMSidecarStore { services.momSidecars }
 
     @State private var venue = ""
     @State private var minutesBy = ""

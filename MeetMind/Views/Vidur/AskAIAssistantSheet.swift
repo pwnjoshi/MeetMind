@@ -17,6 +17,7 @@ struct VidurTaskCompletion: Identifiable {
 ///
 /// Without `meeting` the sheet behaves as before and forwards questions to `onAsk`.
 public struct AskAIAssistantSheet: View {
+    @Environment(\.appEnvironment) var services
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) var modelContext
     public let meetingTitle: String
@@ -159,7 +160,7 @@ public struct AskAIAssistantSheet: View {
             Text("\u{201C}\(pending.task.title)\u{201D} in \(pending.task.meetingTitle)")
         }
         .onAppear {
-            scope = VidurPreferences.shared.searchScope
+            scope = services.vidurPreferences.searchScope
             // A meeting that has not happened has nothing to ask about, so Vidur starts on all meetings.
             // The saved scope preference is left alone until the user picks a scope themselves.
             if meeting?.status == .scheduled, scope != .allMeetings {
@@ -171,7 +172,7 @@ public struct AskAIAssistantSheet: View {
             startPrewarm()
         }
         .onChange(of: scope) { _, newScope in
-            if persistScope { VidurPreferences.shared.searchScope = newScope }
+            if persistScope { services.vidurPreferences.searchScope = newScope }
             activateConversation()
         }
         .onChange(of: scenePhase) { _, phase in

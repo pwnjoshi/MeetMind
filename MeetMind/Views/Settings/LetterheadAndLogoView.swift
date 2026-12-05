@@ -6,9 +6,10 @@ import UniformTypeIdentifiers
 /// Minutes Studio library. Everything stays on this iPhone.
 @MainActor
 struct LetterheadAndLogoView: View {
+    @Environment(\.appEnvironment) private var services
     @AppStorage(OrganizationProfileStore.nameKey) private var organizationName = "iOS Center"
     @State private var details = OrganizationProfileStore().load()
-    @State private var studio = MinutesStudioStore.shared
+    private var studio: MinutesStudioStore { services.minutesStudio }
     @State private var photoItem: PhotosPickerItem?
     @State private var showsFileImporter = false
     @State private var errorMessage: String?

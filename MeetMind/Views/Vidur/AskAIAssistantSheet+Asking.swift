@@ -135,7 +135,7 @@ extension AskAIAssistantSheet {
         let facts: VidurMeetingFacts? = scope == .thisMeeting ? current : nil
         let extraFacts: [VidurMeetingFacts] = scope == .thisMeeting ? [] : otherMeetingFacts(for: meeting, current: current)
         let request = VidurTieredRequest(
-            question: question, sources: sources, facts: facts, length: VidurPreferences.shared.answerLength,
+            question: question, sources: sources, facts: facts, length: services.vidurPreferences.answerLength,
             allowRefinement: meeting.status != .processing, additionalFacts: extraFacts,
             history: conversationHistory(),
             userDisabledRefinement: !VidurDeepAnswerSetting.isEnabled,
@@ -190,12 +190,12 @@ extension AskAIAssistantSheet {
                     localItems[index].suggestions = VidurProactive.followUps(after: intent, asked: question, context: assistant)
                 }
                 if answer.isRecordable {
-                    VidurPreferences.shared.record(VidurHistoryEntry(
+                    services.vidurPreferences.record(VidurHistoryEntry(
                         meetingID: meetingID, question: question, answer: localItems[index].answerText))
                 }
             }
             isLocalBusy = false
-            if let loadedKey { VidurSessionStore.shared.save(localItems, for: loadedKey) }
+            if let loadedKey { services.vidurSessions.save(localItems, for: loadedKey) }
         }
     }
 

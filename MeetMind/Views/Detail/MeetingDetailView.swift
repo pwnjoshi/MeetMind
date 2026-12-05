@@ -14,7 +14,7 @@ public struct MeetingDetailView: View {
     @State public var viewModel: MeetingDetailViewModel
     @Environment(\.appEnvironment) private var services
     private var recordStore: MeetingRecordStore { services.records }
-    @State private var reviewStore = ReviewStateStore.shared
+    private var reviewStore: ReviewStateStore { services.reviewStates }
 
     @State private var showRenameAlert: Bool = false
     @State private var renameText: String = ""

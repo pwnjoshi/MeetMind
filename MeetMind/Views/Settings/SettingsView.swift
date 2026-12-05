@@ -8,6 +8,7 @@ import UserNotifications
 /// Profile and Settings. Rows are grouped into sections; every row opens a
 /// screen that exists in this build. Manent is account-free and local-only.
 public struct SettingsView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(SettingsViewModel.self) private var environmentViewModel: SettingsViewModel?
     @State private var localViewModel = SettingsViewModel()
     @Environment(\.modelContext) private var modelContext
@@ -19,7 +20,7 @@ public struct SettingsView: View {
     @Query private var speakers: [Speaker]
     @AppStorage(OrganizationProfileStore.nameKey) private var workspace = "iOS Center"
     @AppStorage(MinutesLanguagePreference.key) private var minutesLanguage = MinutesLanguage.english.rawValue
-    @State private var studio = MinutesStudioStore.shared
+    private var studio: MinutesStudioStore { services.minutesStudio }
     @AppStorage(MinutesFormat.preferenceKey) private var minutesFormatRaw = ""
     @State private var notificationsStatus = "Off"
     @State private var showsEraseAlert = false
@@ -246,7 +247,7 @@ public struct SettingsView: View {
             NavigationLink { SignatureSettingsView() } label: {
                 SettingsRowLabel(title: "Signature", systemImage: "signature",
                                  color: ProfilePalette.accent,
-                                 value: SignatureStore.shared.hasSignature ? "Added" : "Set Up")
+                                 value: services.signatures.hasSignature ? "Added" : "Set Up")
             }
         } header: {
             ProfileSectionHeader("You")

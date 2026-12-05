@@ -10,7 +10,7 @@ public struct MeetingDetailContainerView: View {
     public let meetingId: UUID
 
     @Query private var meetings: [Meeting]
-    @State private var reviewStore = ReviewStateStore.shared
+    private var reviewStore: ReviewStateStore { services.reviewStates }
     @State private var reviewError: String?
 
     public init(meetingId: UUID) {

@@ -5,13 +5,14 @@ import UIKit
 /// Main Meetings home screen.
 @MainActor
 public struct HomeDashboardView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
     @Environment(NavigationRouter.self) private var router
     @Environment(SettingsViewModel.self) private var settings
     @Query private var savedMeetings: [Meeting]
     @State public var viewModel: HomeViewModel
-    @State private var reviewStore = ReviewStateStore.shared
+    private var reviewStore: ReviewStateStore { services.reviewStates }
     
     @State private var showsAllUpcoming = false
     @State private var showsAllRecent = false

@@ -31,8 +31,8 @@ enum OfflineAnalysisBackgroundScheduler {
     }
 
     static func stage(for meetingID: UUID) -> MeetingAnalysisStage? {
-        if ContinuedAnalysisRun.shared.isRunning(meetingID: meetingID) {
-            return ContinuedAnalysisRun.shared.stage(for: meetingID)
+        if services.continuedRun.isRunning(meetingID: meetingID) {
+            return services.continuedRun.stage(for: meetingID)
         }
         return activeMeetingID == meetingID ? activeStage : nil
     }
@@ -40,12 +40,12 @@ enum OfflineAnalysisBackgroundScheduler {
     /// True while this meeting is processing anywhere: a run the person started
     /// (which continues after leaving its screen) or an iOS processing window.
     static func isRunning(meetingID: UUID) -> Bool {
-        activeMeetingID == meetingID || ContinuedAnalysisRun.shared.isRunning(meetingID: meetingID)
+        activeMeetingID == meetingID || services.continuedRun.isRunning(meetingID: meetingID)
     }
 
     static func status(for meetingID: UUID) -> String? {
-        if ContinuedAnalysisRun.shared.isRunning(meetingID: meetingID) {
-            switch ContinuedAnalysisRun.shared.stage(for: meetingID) {
+        if services.continuedRun.isRunning(meetingID: meetingID) {
+            switch services.continuedRun.stage(for: meetingID) {
             case .transcription: return "Transcribing"
             case .speakers: return "Identifying speakers"
             case .analysis: return "Writing minutes"
@@ -166,7 +166,7 @@ enum OfflineAnalysisBackgroundScheduler {
             await importLegacyQueueIfNeeded()
             await refreshCache()
             // A run the person started is using the models; only one meeting runs at a time.
-            guard !ContinuedAnalysisRun.shared.hasActiveRun else {
+            guard !services.continuedRun.hasActiveRun else {
                 succeeded = true
                 return
             }

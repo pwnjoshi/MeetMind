@@ -113,7 +113,7 @@ struct MeetingPersonScreen: View {
 
     private var detailsCard: some View {
         let status = MeetingAttendanceBook.status(of: person, in: meeting, record: record)
-        let chairID = MoMSidecarStore.shared.sidecar(for: meeting.id).chairpersonID
+        let chairID = services.momSidecars.sidecar(for: meeting.id).chairpersonID
         let role = MeetingPeopleDirectory.roleTitle(for: person, chairID: chairID)
         return PeopleCard {
             Button { editsName = true } label: {
@@ -261,7 +261,7 @@ struct MeetingPersonScreen: View {
     // MARK: Edits
 
     private func setRole(_ role: String) {
-        let sidecars = MoMSidecarStore.shared
+        let sidecars = services.momSidecars
         run {
             if role == "Chair" {
                 try sidecars.update(meeting.id) { $0.chairpersonID = person.id.uuidString }

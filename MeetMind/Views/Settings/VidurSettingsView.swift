@@ -4,12 +4,13 @@ import OfflineEngineKit
 /// Vidur settings: Model, Answer Length and Search Across menus, and the Clear Vidur History alert.
 @MainActor
 public struct VidurSettingsView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(SettingsViewModel.self) private var environmentViewModel: SettingsViewModel?
     @State private var localViewModel = SettingsViewModel()
     @AppStorage(VidurDeepAnswerSetting.key) private var deepAnswers = true
     @State private var showingClearAlert = false
 
-    private let preferences = VidurPreferences.shared
+    private var preferences: VidurPreferences { services.vidurPreferences }
 
     public init() {}
 

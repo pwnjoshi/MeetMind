@@ -100,7 +100,7 @@ extension MeetingProcessingView {
     /// models are missing the "Models Required" card keeps the explicit download button.
     func startAutomaticallyIfEligible() {
         guard !busy, !isRunning, !isReadyForReview, !modelsRequired,
-              !ContinuedAnalysisRun.shared.hasActiveRun else { return }
+              !services.continuedRun.hasActiveRun else { return }
         let job = viewModel.jobSnapshot?.state
         guard viewModel.jobSnapshot?.failure == nil,
               job == nil || job == .queued || job == .verifying else { return }
@@ -163,7 +163,7 @@ extension MeetingProcessingView {
             processingError = "This meeting is already processing. Follow its progress above."
             return
         }
-        guard !ContinuedAnalysisRun.shared.hasActiveRun else {
+        guard !services.continuedRun.hasActiveRun else {
             processingError = "Another meeting is processing. This one can start when it finishes."
             return
         }
@@ -174,14 +174,14 @@ extension MeetingProcessingView {
         UIApplication.shared.isIdleTimerDisabled = true
         let id = meetingId
         viewModel.onOfflineStageChanged = { stage in
-            ContinuedAnalysisRun.shared.report(stage, meetingID: id)
+            services.continuedRun.report(stage, meetingID: id)
         }
         // The run belongs to the app, not this screen: leaving the screen or the app
         // does not stop it. Pause, or Stop in the iOS Live Activity, does.
         let work: @MainActor () async -> Bool = {
             await runAnalysis(download: download, speakersOnly: speakersOnly)
         }
-        guard let task = ContinuedAnalysisRun.shared.start(meetingID: id, title: meeting?.title ?? "Meeting minutes",
+        guard let task = services.continuedRun.start(meetingID: id, title: meeting?.title ?? "Meeting minutes",
                                                           work: work) else {
             busy = false
             preparingSpeakers = false

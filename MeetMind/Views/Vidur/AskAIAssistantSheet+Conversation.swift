@@ -14,10 +14,10 @@ extension AskAIAssistantSheet {
         if let loadedKey {
             answerTask?.cancel()
             settlePendingItems()
-            VidurSessionStore.shared.save(localItems, for: loadedKey)
+            services.vidurSessions.save(localItems, for: loadedKey)
         }
         loadedKey = newKey
-        localItems = VidurSessionStore.shared.items(for: newKey)
+        localItems = services.vidurSessions.items(for: newKey)
         if localItems.isEmpty { loadPersistedHistory() }
     }
 
@@ -25,7 +25,7 @@ extension AskAIAssistantSheet {
     func persistConversation() {
         guard let loadedKey else { return }
         settlePendingItems()
-        VidurSessionStore.shared.save(localItems, for: loadedKey)
+        services.vidurSessions.save(localItems, for: loadedKey)
     }
 
     /// Starts a fresh conversation in the current scope and forgets the saved answers of this meeting.
@@ -35,8 +35,8 @@ extension AskAIAssistantSheet {
         localItems.removeAll()
         isLocalBusy = false
         queryText = ""
-        if let loadedKey { VidurSessionStore.shared.clear(loadedKey) }
-        if scope == .thisMeeting, let meeting { try? VidurPreferences.shared.remove(meetingID: meeting.id) }
+        if let loadedKey { services.vidurSessions.clear(loadedKey) }
+        if scope == .thisMeeting, let meeting { try? services.vidurPreferences.remove(meetingID: meeting.id) }
     }
 
     /// Loads the model while the user is typing, so the first refined answer is warm.
@@ -51,7 +51,7 @@ extension AskAIAssistantSheet {
     @MainActor
     private func loadPersistedHistory() {
         guard localItems.isEmpty, scope == .thisMeeting, let meeting else { return }
-        localItems = VidurPreferences.shared.history(for: meeting.id).reversed().map { entry in
+        localItems = services.vidurPreferences.history(for: meeting.id).reversed().map { entry in
             VidurConversationItem(prompt: entry.question, answerText: entry.answer,
                                   citations: [], kind: nil, notice: "Saved on this iPhone")
         }
@@ -68,7 +68,7 @@ extension AskAIAssistantSheet {
 
     @MainActor
     private var recentQuestions: [VidurEmptyState.Recent] {
-        var entries = VidurPreferences.shared.history
+        var entries = services.vidurPreferences.history
         if let meeting, scope == .thisMeeting {
             entries = entries.filter { $0.meetingID == meeting.id }
         }
@@ -143,7 +143,7 @@ extension AskAIAssistantSheet {
         return VidurConversationRow(
             prompt: item.prompt,
             model: model,
-            showsSources: VidurPreferences.shared.showsSources,
+            showsSources: services.vidurPreferences.showsSources,
             now: Date(),
             onOpenSource: { openSource($0) },
             onOpenTask: { openTask($0) },

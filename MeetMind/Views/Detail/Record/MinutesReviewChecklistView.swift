@@ -4,10 +4,11 @@ import SwiftData
 /// Required review gate between generated/typed minutes and the final record.
 @MainActor
 public struct MinutesReviewChecklistView: View {
+    @Environment(\.appEnvironment) private var services
     public let meeting: Meeting
 
     @Environment(\.modelContext) private var modelContext
-    @State private var store = ReviewStateStore.shared
+    private var store: ReviewStateStore { services.reviewStates }
     @State private var showsTranscript = false
     @State private var showsPeople = false
     @State private var showsTasks = false

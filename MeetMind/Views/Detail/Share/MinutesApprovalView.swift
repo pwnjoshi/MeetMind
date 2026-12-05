@@ -7,10 +7,11 @@ import MessageUI
 /// It never learns whether the reviewer approved.
 @MainActor
 public struct MinutesApprovalView: View {
+    @Environment(\.appEnvironment) private var services
     public let meeting: Meeting
 
     @Environment(\.dismiss) private var dismiss
-    @State private var store = MinutesApprovalStore.shared
+    private var store: MinutesApprovalStore { services.approvals }
     @State private var reviewerID: UUID?
     @State private var showsMail = false
     @State private var showsShare = false
