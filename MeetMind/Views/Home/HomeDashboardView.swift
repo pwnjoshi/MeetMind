@@ -21,7 +21,7 @@ public struct HomeDashboardView: View {
     @State private var waveformPhase = 0
     @AppStorage(PersistenceKeys.dismissedFirstMeetingTip) private var dismissedFirstMeetingTip = false
     
-    public init(viewModel: HomeViewModel = HomeViewModel()) { _viewModel = State(initialValue: viewModel) }
+    init(viewModel: HomeViewModel = HomeViewModel()) { _viewModel = State(initialValue: viewModel) }
     init(modelContext: ModelContext? = nil, services: AppEnvironment = .live) {
         _viewModel = State(initialValue: HomeViewModel(modelContext: modelContext, services: services))
     }
