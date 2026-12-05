@@ -18,7 +18,8 @@ struct MoMDocumentScreen: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Meeting.createdAt) private var allMeetings: [Meeting]
     @State private var sidecars = MoMSidecarStore.shared
-    @State private var records = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var records: MeetingRecordStore { services.records }
     @State private var errorMessage: String?
     /// A check mark tap waiting for confirmation (see ActionCompletionConfirmation).
     @State private var completionRequest: ActionCompletionRequest?

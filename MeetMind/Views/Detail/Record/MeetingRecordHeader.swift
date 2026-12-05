@@ -203,12 +203,13 @@ struct MeetingRecordHeader: View {
 /// White "People" card with the attendance summary and an avatar stack of who was there.
 @MainActor
 struct MeetingPeopleRow: View {
+    @Environment(\.appEnvironment) private var services
     let meeting: Meeting
     let openPeople: () -> Void
 
     /// "7 present · 1 on leave".
     private var summary: String {
-        MeetingAttendanceBook.summary(for: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
+        MeetingAttendanceBook.summary(for: meeting, record: services.records.record(for: meeting.id))
     }
 
     var body: some View {

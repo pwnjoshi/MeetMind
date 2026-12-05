@@ -10,7 +10,8 @@ struct MeetingDecisionDetail: View {
     let index: Int
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var editing = false
     @State private var saveError: String?
     @State private var playingTurnID: String?

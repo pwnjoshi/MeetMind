@@ -13,7 +13,8 @@ struct MeetingMinutesView: View {
     var viewModel: MeetingDetailViewModel? = nil
     var onOpenPeople: () -> Void = {}
     var onOpenTranscript: () -> Void = {}
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var expanded: Set<String> = []
     @State private var playingTurnID: String?
 

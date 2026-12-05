@@ -13,7 +13,8 @@ struct MeetingPeopleScreen: View {
     var showsCloseButton = false
     @Environment(\.dismiss) private var dismiss
     @Environment(SettingsViewModel.self) private var settings
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var openVoice: MeetingVoiceRow?
     /// Pushed with `navigationDestination(item:)`: the Meetings stack is bound to a typed path,
     /// so value-based links of another type cannot be pushed onto it.

@@ -34,6 +34,7 @@ struct MeetingTaskReviewView: View {
 
 /// Form to correct a suggested task's title, owner, category, priority and due date before adding it.
 struct SuggestedTaskEditor: View {
+    @Environment(\.appEnvironment) private var services
     let meeting: Meeting
     let suggestion: MeetingTaskSuggestion
     @Environment(\.modelContext) private var context
@@ -91,7 +92,7 @@ struct SuggestedTaskEditor: View {
                 ForEach(Array(suggestion.task.evidence.enumerated()), id: \.offset) { _, source in
                     VStack(alignment: .leading, spacing: 6) {
                         if let turn = meeting.offlineAnalysis?.turns.first(where: { $0.id == source.turnID }) {
-                            Text("\(Int(turn.start) / 60):\(String(format: "%02d", Int(turn.start) % 60)) · \(MeetingSpeakerNames(meeting: meeting, store: .shared).name(forLabel: turn.speaker))")
+                            Text("\(Int(turn.start) / 60):\(String(format: "%02d", Int(turn.start) % 60)) · \(MeetingSpeakerNames(meeting: meeting, store: services.records).name(forLabel: turn.speaker))")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Text(source.quote).textSelection(.enabled)

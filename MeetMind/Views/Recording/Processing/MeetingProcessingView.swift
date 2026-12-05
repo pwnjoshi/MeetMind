@@ -22,6 +22,7 @@ private struct ProcessingStageRow: Identifiable {
 /// Post-recording "Writing minutes" screen. It shows honest progress while the on-device
 /// minutes are written and offers the next steps. When the minutes exist it opens the minutes document.
 public struct MeetingProcessingView: View {
+    @Environment(\.appEnvironment) var services
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     @Environment(SettingsViewModel.self) var settings
@@ -148,7 +149,7 @@ public struct MeetingProcessingView: View {
             // is already processing this meeting owns its job record; leave it alone.
             // Arriving from a finished recording starts processing once, below. The request
             // is consumed here so a later reopen of this screen never starts a run.
-            let wantsAutoStart = ProcessingAutoStart.shared.consume(meetingID: meetingId)
+            let wantsAutoStart = services.autoStart.consume(meetingID: meetingId)
             guard !OfflineAnalysisBackgroundScheduler.isRunning(meetingID: meetingId) else { return }
             checkingModels = true
             autoStartInFlight = wantsAutoStart
@@ -511,7 +512,7 @@ public struct MeetingProcessingView: View {
 
     private var voiceRows: [MeetingVoiceRow] {
         guard let meeting else { return [] }
-        return MeetingPeopleEditor.voices(in: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
+        return MeetingPeopleEditor.voices(in: meeting, record: services.records.record(for: meeting.id))
     }
 
     private var stageRows: [ProcessingStageRow] {

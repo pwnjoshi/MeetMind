@@ -3,6 +3,7 @@ import SwiftData
 
 /// Dynamic root switcher between Onboarding flow and Main Tab navigation
 public struct RootView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
     @Environment(NavigationRouter.self) private var router
@@ -135,7 +136,7 @@ public struct RootView: View {
 
     /// Opens the recovered meeting, and starts writing its minutes when asked.
     private func openRecovered(_ notice: RecoveredRecordingNotice, writeMinutes: Bool) {
-        if writeMinutes { ProcessingAutoStart.shared.request(meetingID: notice.meetingID) }
+        if writeMinutes { services.autoStart.request(meetingID: notice.meetingID) }
         appState.activeTab = .home
         router.homePath = [.meetingDetail(id: notice.meetingID)]
         recordingRecovery.dismissNotice()

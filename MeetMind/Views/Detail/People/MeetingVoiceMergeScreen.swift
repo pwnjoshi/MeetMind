@@ -8,7 +8,8 @@ struct MeetingVoiceMergeScreen: View {
     let row: MeetingVoiceRow
     let onDone: () -> Void
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var selection: String?
     @State private var errorMessage: String?
 

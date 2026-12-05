@@ -52,7 +52,8 @@ struct MinutesBeforeShareSheet: View {
     let onShare: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var acknowledged = Set<String>()
     @State private var emailFor: Speaker?
     @State private var emailDraft = ""

@@ -11,7 +11,8 @@ struct MinutesCorrectionSheet: View {
     /// Opens the Send sheet. Called after this sheet closes.
     let onSend: () -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
 
     private var record: MeetingRecordData { store.record(for: meeting.id) }
 

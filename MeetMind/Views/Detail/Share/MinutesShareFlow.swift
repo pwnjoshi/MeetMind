@@ -19,6 +19,7 @@ struct MinutesShareRequest: Identifiable, Equatable {
 /// Cancelled, saved and failed Mail results never leave the Send sheet and never show success.
 @MainActor
 struct MinutesShareFlowModifier: ViewModifier {
+    @Environment(\.appEnvironment) private var services
     let meeting: Meeting?
     let viewModel: MeetingDetailViewModel
     let userName: String?
@@ -50,7 +51,7 @@ struct MinutesShareFlowModifier: ViewModifier {
     /// Attendees who should receive the minutes and have an email address.
     private var candidates: [Speaker] {
         guard let meeting else { return [] }
-        let record = MeetingRecordStore.shared.record(for: meeting.id)
+        let record = services.records.record(for: meeting.id)
         let people = meeting.namedAttendees.filter { record.receivesMinutes($0.id) }
         return MinutesSendPlan.candidates(from: people, userName: userName)
     }
@@ -117,7 +118,7 @@ struct MinutesShareFlowModifier: ViewModifier {
         subject = viewModel.headerTitle
         bodyText = shareText?() ?? viewModel.exportPlainText()
         activityFile = nil
-        if let meeting, !MinutesShareCheck.checks(for: meeting, record: MeetingRecordStore.shared.record(for: meeting.id),
+        if let meeting, !MinutesShareCheck.checks(for: meeting, record: services.records.record(for: meeting.id),
                                                   userName: userName).isEmpty {
             showChecks = true
         } else {
@@ -177,7 +178,7 @@ struct MinutesShareFlowModifier: ViewModifier {
             : []
         let entry = SharedMinutesEntry(channel: channel, recipients: recipients, subject: subject, bodyText: bodyText)
         do {
-            try MeetingRecordStore.shared.update(meeting.id) { record in
+            try services.records.update(meeting.id) { record in
                 record.shares.append(entry)
                 // A fresh share carries every change, so nothing is waiting for a correction any more.
                 record.changesSinceShare.removeAll()

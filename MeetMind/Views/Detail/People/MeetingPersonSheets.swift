@@ -8,7 +8,8 @@ struct MeetingReassignWorkSheet: View {
     let person: Speaker
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var errorMessage: String?
 
     var body: some View {
@@ -66,7 +67,8 @@ struct MeetingNewPersonSheet: View {
     let onSaved: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var name = ""
     @State private var email = ""
     @State private var role = "Guest"

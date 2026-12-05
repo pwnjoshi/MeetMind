@@ -4,12 +4,13 @@ import SwiftUI
 /// The user picks one of the copies they handed to Mail or the share sheet from this iPhone and opens a read-only preview.
 @MainActor
 struct OpenSharedMinutesView: View {
+    @Environment(\.appEnvironment) private var services
     let meetingID: UUID
     @State private var selectedID: UUID?
     @State private var opened: SharedMinutesEntry?
 
     private var entries: [SharedMinutesEntry] {
-        MeetingRecordStore.shared.record(for: meetingID).shares.sorted { $0.date > $1.date }
+        services.records.record(for: meetingID).shares.sorted { $0.date > $1.date }
     }
 
     private var selected: SharedMinutesEntry? {

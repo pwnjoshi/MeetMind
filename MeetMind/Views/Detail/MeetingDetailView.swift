@@ -12,7 +12,8 @@ public struct MeetingDetailView: View {
     @Environment(NavigationRouter.self) private var router
     @Environment(SettingsViewModel.self) private var settings
     @State public var viewModel: MeetingDetailViewModel
-    @State private var recordStore = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var recordStore: MeetingRecordStore { services.records }
     @State private var reviewStore = ReviewStateStore.shared
 
     @State private var showRenameAlert: Bool = false
@@ -403,7 +404,7 @@ public struct MeetingDetailView: View {
         Task { @MainActor in
             defer { isReprocessing = false }
             do {
-                try await AnalysisCoordinator(context: modelContext).reprocessMinutes(meetingID: id, model: VidurModel.selected)
+                try await services.analysisCoordinator(context: modelContext).reprocessMinutes(meetingID: id, model: VidurModel.selected)
                 showReprocessSuccess = true
             } catch {
                 actionError = error.localizedDescription

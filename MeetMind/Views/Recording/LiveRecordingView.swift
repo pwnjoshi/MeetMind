@@ -4,6 +4,7 @@ import AVFoundation
 
 /// Master live recording console HUD coordinating waveforms, speech stream, and tool dock
 public struct LiveRecordingView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(NavigationRouter.self) private var router
@@ -484,7 +485,7 @@ public struct LiveRecordingView: View {
         do {
             _ = try viewModel.retrySave()
             viewModel.errorMessage = nil
-            ProcessingAutoStart.shared.request(meetingID: meetingId)
+            services.autoStart.request(meetingID: meetingId)
             showMeetingDetail()
         } catch {
             viewModel.errorMessage = error.localizedDescription
@@ -501,7 +502,7 @@ public struct LiveRecordingView: View {
             do {
                 _ = try await viewModel.finishSession()
                 // Finishing is the person's action; the processing screen starts the run itself.
-                if writesMinutes { ProcessingAutoStart.shared.request(meetingID: meetingId) }
+                if writesMinutes { services.autoStart.request(meetingID: meetingId) }
                 showMeetingDetail()
             } catch { viewModel.errorMessage = error.localizedDescription }
         }

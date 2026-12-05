@@ -20,7 +20,8 @@ struct EditSavedMinutesSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var overview: String
     @State private var agenda: String
     @State private var absentIDs: Set<UUID>

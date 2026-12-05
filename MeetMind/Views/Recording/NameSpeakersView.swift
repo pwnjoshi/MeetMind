@@ -33,7 +33,8 @@ struct NameSpeakersView: View {
     let meeting: Meeting
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var store = MeetingRecordStore.shared
+    @Environment(\.appEnvironment) private var services
+    private var store: MeetingRecordStore { services.records }
     @State private var samplePlayer = VoiceSamplePlayer()
     @State private var renameRow: MeetingVoiceRow?
     @State private var renameText = ""

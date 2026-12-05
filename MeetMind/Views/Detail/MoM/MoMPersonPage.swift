@@ -4,6 +4,7 @@ import SwiftUI
 /// voice samples and contact details, all from data stored on this iPhone.
 @MainActor
 struct MoMPersonPage: View {
+    @Environment(\.appEnvironment) private var services
     let person: Speaker
     let meeting: Meeting
     let onPlay: (Double) -> Void
@@ -26,7 +27,7 @@ struct MoMPersonPage: View {
     }
 
     private var decisions: [MeetingMinutesContent.Decision] {
-        let content = MeetingMinutesContent.make(from: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
+        let content = MeetingMinutesContent.make(from: meeting, record: services.records.record(for: meeting.id))
         return content.decisions.filter { $0.decidedBy == person.name }
     }
 
