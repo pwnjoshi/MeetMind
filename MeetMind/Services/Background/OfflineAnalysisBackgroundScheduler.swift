@@ -16,10 +16,13 @@ enum OfflineAnalysisBackgroundScheduler {
     private static var activeStage: MeetingAnalysisStage?
     private static var applicationContainer: ModelContainer?
     private static var cachedJobs: [UUID: AnalysisJobRecord] = [:]
-    private static let jobs = AnalysisJobStore.shared
+    /// The services the app's composition root handed over; the live services until it does.
+    private static var services: AppEnvironment = .live
+    private static var jobs: AnalysisJobStore { services.jobs }
 
-    static func useApplicationContainer(_ container: ModelContainer?) {
+    static func useApplicationContainer(_ container: ModelContainer?, services: AppEnvironment = .live) {
         applicationContainer = container
+        self.services = services
         guard container != nil else { return }
         Task {
             await importLegacyQueueIfNeeded()
@@ -96,7 +99,7 @@ enum OfflineAnalysisBackgroundScheduler {
                 return
             }
             do {
-                let coordinator = AnalysisCoordinator(context: container.mainContext, jobs: jobs)
+                let coordinator = services.analysisCoordinator(context: container.mainContext)
                 try await coordinator.enqueue(meetingID: meetingID,
                     languageCode: SettingsViewModel().savedRecordingLanguage.whisperCode,
                     model: VidurModel.selected)
@@ -143,7 +146,7 @@ enum OfflineAnalysisBackgroundScheduler {
         guard !queued.isEmpty, let profiles = try? OfflineModelStore.profiles() else { return false }
         let IDs = Set(queued.flatMap { $0.requiredModels.map(\.id) })
         for profile in profiles where IDs.contains(profile.id) {
-            if await OfflineModelStore.shared.readiness(profile) != .ready { return true }
+            if await services.models.readiness(profile) != .ready { return true }
         }
         return false
     }
@@ -181,7 +184,7 @@ enum OfflineAnalysisBackgroundScheduler {
                 guard let container = applicationContainer else {
                     throw AnalysisCoordinatorError.failed(.stable(.persistenceFailed))
                 }
-                let coordinator = AnalysisCoordinator(context: container.mainContext, jobs: jobs)
+                let coordinator = services.analysisCoordinator(context: container.mainContext)
                 let language = SettingsViewModel().savedRecordingLanguage.whisperCode
                 let readiness = try await coordinator.modelStatus(meetingID: meetingID, model: VidurModel.selected)
                 if readiness.contains(where: { $0.readiness != .ready }) {
@@ -220,7 +223,7 @@ enum OfflineAnalysisBackgroundScheduler {
     private static func importLegacyQueueIfNeeded() async {
         guard !UserDefaults.standard.bool(forKey: legacyImportKey), let container = applicationContainer else { return }
         let ids = legacyMeetingIDs(in: .standard)
-        let coordinator = AnalysisCoordinator(context: container.mainContext, jobs: jobs)
+        let coordinator = services.analysisCoordinator(context: container.mainContext)
         var importedAll = true
         for id in ids {
             do {

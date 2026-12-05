@@ -18,6 +18,8 @@ struct MeetMindApp: App {
     @State private var router: NavigationRouter
     @State private var settingsVM: SettingsViewModel
     @State private var recordingRecovery: RecordingRecoveryCenter
+    /// The composition root: every service the app runs with, handed down through the environment.
+    @State private var services: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
     
     init() {
@@ -43,6 +45,7 @@ struct MeetMindApp: App {
         _router = State(initialValue: navRouter)
         _settingsVM = State(initialValue: settings)
         _recordingRecovery = State(initialValue: RecordingRecoveryCenter())
+        _services = State(initialValue: AppEnvironment.live)
         if AppDiagnostics.requested("--diagnose-storage") {
             // Content-free verification of the actual production store open.
             let commit = Bundle.main.object(forInfoDictionaryKey: "ManentBuildCommit") as? String ?? "unknown"
@@ -82,6 +85,7 @@ struct MeetMindApp: App {
                         }
                     }
                     .modelContainer(container)
+                    .environment(\.appEnvironment, services)
                 } else {
                     VStack(spacing: 20) {
                         Image(systemName: "externaldrive.badge.exclamationmark")
@@ -108,16 +112,17 @@ struct MeetMindApp: App {
             }
                 .task(id: container != nil) {
                     guard let container else {
-                        OfflineAnalysisBackgroundScheduler.useApplicationContainer(nil)
+                        OfflineAnalysisBackgroundScheduler.useApplicationContainer(nil, services: services)
                         return
                     }
                     await resumeDeletion(using: container)
                     if deletionRecoveryComplete {
-                        OfflineAnalysisBackgroundScheduler.useApplicationContainer(container)
+                        OfflineAnalysisBackgroundScheduler.useApplicationContainer(container, services: services)
                         recordingRecovery.run(modelContext: container.mainContext)
                         // Development builds: a PC can open or reprocess a meeting by launching the app with
                         // MANENT_DIAG_MEETING (see DiagnosticMeetingLauncher).
-                        await DiagnosticMeetingLauncher.runIfRequested(container: container, appState: appState,
+                        await DiagnosticMeetingLauncher.runIfRequested(container: container, services: services,
+                                                                       appState: appState,
                                                                        router: router)
                     }
                 }
@@ -152,7 +157,7 @@ struct MeetMindApp: App {
                     // Clears minutes topics that earlier versions copied into later series meetings.
                     PlannedAgenda.repairCopiedAgendas(context: container.mainContext)
                     if AnalysisCoordinator.needsPromptExampleRepair {
-                        AnalysisCoordinator(context: container.mainContext).repairPromptExampleLeaks()
+                        services.analysisCoordinator(context: container.mainContext).repairPromptExampleLeaks()
                     }
                 }
             case .background:

@@ -43,7 +43,8 @@ enum DiagnosticMeetingLauncher {
     }
 
     /// Runs the request once the store is open: optionally reprocesses, then opens the meeting.
-    static func runIfRequested(container: ModelContainer, appState: AppState, router: NavigationRouter) async {
+    static func runIfRequested(container: ModelContainer, services: AppEnvironment, appState: AppState,
+                               router: NavigationRouter) async {
         guard let request = request() else { return }
         let context = container.mainContext
         let meetings = (try? context.fetch(FetchDescriptor<Meeting>())) ?? []
@@ -55,7 +56,7 @@ enum DiagnosticMeetingLauncher {
         if request.reprocess {
             log.notice("diagnostic launch: reprocessing")
             do {
-                try await AnalysisCoordinator(context: context).reprocessMinutes(meetingID: id, model: VidurModel.selected)
+                try await services.analysisCoordinator(context: context).reprocessMinutes(meetingID: id, model: VidurModel.selected)
                 log.notice("diagnostic launch: reprocess finished")
             } catch {
                 log.error("diagnostic launch: reprocess failed")

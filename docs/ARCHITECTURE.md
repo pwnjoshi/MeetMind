@@ -450,17 +450,19 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 402 Swift files, 2759 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift files, 2760 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
-### `MeetMind/App/` — 7 files, 30 functions
+### `MeetMind/App/` — 8 files, 31 functions
 
 - **AppDiagnostics.swift** (16 lines) · types: `AppDiagnostics`
   functions: `requested`
+- **AppEnvironment.swift** (54 lines) · types: `AppEnvironment`, `AppEnvironmentKey`
+  functions: `analysisCoordinator`
 - **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
 - **MeetMindApp+VisualFixtures.swift** (176 lines) · types: `ProfileVisualFixture`, `MeetingFixtureState`
   functions: `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`
-- **MeetMindApp.swift** (219 lines) · types: `MeetMindApp`
+- **MeetMindApp.swift** (224 lines) · types: `MeetMindApp`
   functions: `startupFailureReference`, `resumeDeletion`
 - **MeetMindAppDelegate.swift** (47 lines) · types: `MeetMindAppDelegate`
   functions: `application`, `trackGPUAvailability`, `userNotificationCenter`
@@ -566,7 +568,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 402 Swift 
 
 - **ContinuedAnalysisRun.swift** (265 lines) · types: `ContinuedAnalysisRun`, `Active`
   functions: `isRunning`, `stage`, `start`, `report`, `cancel`, `finish`, `continuedTaskIdentifier`, `submitContinuedTask`, `attach`, `systemExpired`, `band`, `subtitle`, `updateSystemProgress`, `startTicker`, `didEnterBackground`, `gracePeriodExpired`, `endGracePeriod`
-- **OfflineAnalysisBackgroundScheduler.swift** (273 lines) · types: `OfflineAnalysisBackgroundScheduler`
+- **OfflineAnalysisBackgroundScheduler.swift** (276 lines) · types: `OfflineAnalysisBackgroundScheduler`
   functions: `useApplicationContainer`, `stage`, `isRunning`, `status`, `scheduleInitialSetup`, `register`, `schedule`, `remove`, `submit`, `queuedJobsRequireNetwork`, `handle`, `legacyMeetingIDs`, `importLegacyQueueIfNeeded`, `persistSchedulerFailure`, `refreshCache`, `postCompletionNotification`
 
 ### `MeetMind/Services/Calendar/` — 7 files, 46 functions
@@ -593,7 +595,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 402 Swift 
 
 ### `MeetMind/Services/Diagnostics/` — 2 files, 11 functions
 
-- **DiagnosticMeetingLauncher.swift** (69 lines) · types: `DiagnosticMeetingLauncher`, `Request`
+- **DiagnosticMeetingLauncher.swift** (70 lines) · types: `DiagnosticMeetingLauncher`, `Request`
   functions: `request`, `newestMeeting`, `runIfRequested`
 - **EvaluationRunner.swift** (188 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
