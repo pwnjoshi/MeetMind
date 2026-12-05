@@ -45,13 +45,6 @@ public struct MeetingDetailSheetsModifier: ViewModifier {
                 viewModel.stopPlayback()
             }
             }
-            .sheet(isPresented: $viewModel.isEditingTranscript) {
-                TranscriptEditSheet(
-                    initialText: viewModel.editingSegmentText,
-                    onSave: { try viewModel.saveTranscriptEdit(newText: $0) },
-                    onDismiss: { viewModel.cancelTranscriptEdit() }
-                )
-            }
             .alert("Rename Meeting", isPresented: $showRenameAlert) {
                 TextField("Meeting Title", text: $renameText)
                 Button("Cancel", role: .cancel) {}

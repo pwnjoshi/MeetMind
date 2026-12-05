@@ -119,7 +119,7 @@ final class TranscriptAudioController: NSObject, ObservableObject, AVAudioPlayer
     }
 
     func cycleRate() {
-        rate = StickyAudioPlayerBar.nextRate(after: rate)
+        rate = PlaybackRate.nextRate(after: rate)
         player?.enableRate = true
         player?.rate = rate
     }

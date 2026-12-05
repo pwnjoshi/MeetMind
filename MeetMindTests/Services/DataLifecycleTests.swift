@@ -48,6 +48,7 @@ final class DataLifecycleTests: XCTestCase {
         defaults.set(true, forKey: "MeetMind_IsOnboardingCompleted")
         defaults.set([meeting.id.uuidString], forKey: "MeetMind.pendingOfflineAnalysisIDs")
         defaults.set(true, forKey: "manent.calendar.connected")
+        defaults.set("on", forKey: "voiceMemory.state")
 
         let report = try await fixture.coordinator.eraseAll()
         XCTAssertEqual(report.meetingsDeleted, 1)
@@ -66,6 +67,7 @@ final class DataLifecycleTests: XCTestCase {
         XCTAssertEqual(defaults.string(forKey: "Manent.vidurModel"), "qwen-1.7b")
         XCTAssertNil(defaults.object(forKey: "MeetMind_APIKey"))
         XCTAssertNil(defaults.object(forKey: "MeetMind_IsOnboardingCompleted"))
+        XCTAssertNil(defaults.object(forKey: "voiceMemory.state"), "Voice-learning consent must not survive an erase")
         XCTAssertTrue(fixture.records.isEmpty)
         XCTAssertTrue(fixture.responses.isEmpty)
         XCTAssertTrue(fixture.studio.isEmpty)

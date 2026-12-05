@@ -93,12 +93,12 @@ struct TranscriptPlayerBar: View {
             HStack {
                 Spacer()
                 Button { audio.cycleRate() } label: {
-                    Text(StickyAudioPlayerBar.rateLabel(audio.rate))
+                    Text(PlaybackRate.rateLabel(audio.rate))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.Colors.manentAccent)
                         .frame(minWidth: 44, minHeight: 44)
                 }
-                .accessibilityLabel("Playback speed, \(StickyAudioPlayerBar.rateLabel(audio.rate))")
+                .accessibilityLabel("Playback speed, \(PlaybackRate.rateLabel(audio.rate))")
                 .accessibilityHint("Changes the speed")
             }
         }

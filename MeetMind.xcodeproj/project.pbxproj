@@ -192,7 +192,6 @@
 		1A00C04B2CEE000100000001 /* MeetingVoiceSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C04C2CEE000100000001 /* MeetingVoiceSamples.swift */; };
 		1A00C04D2CEE000100000001 /* VidurGroundedAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C04E2CEE000100000001 /* VidurGroundedAnswer.swift */; };
 		1A00C04F2CEE000100000001 /* VidurContextSnippets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0502CEE000100000001 /* VidurContextSnippets.swift */; };
-		1A00C0512CEE000100000001 /* TranscriptTurns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0522CEE000100000001 /* TranscriptTurns.swift */; };
 		1A00C0532CEE000100000001 /* MeetingVoiceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0542CEE000100000001 /* MeetingVoiceViews.swift */; };
 		1A00C0552CEE000100000001 /* VoiceSamplePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0562CEE000100000001 /* VoiceSamplePlayer.swift */; };
 		1A00C0572CEE000100000001 /* RecentMeetingPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0582CEE000100000001 /* RecentMeetingPresenter.swift */; };
@@ -257,7 +256,7 @@
 		1A00C0382CEE000100000001 /* EditSavedMinutesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */; };
 		1A00C03A2CEE000100000001 /* MeetingDecisionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */; };
 		1A00C03E2CEE000100000001 /* MeetingRecordHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */; };
-		1A00C0402CEE000100000001 /* MeetingRecordPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0412CEE000100000001 /* MeetingRecordPages.swift */; };
+		1A00C0402CEE000100000001 /* MeetingDecisionsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0412CEE000100000001 /* MeetingDecisionsList.swift */; };
 		1A00C0422CEE000100000001 /* MeetingTaskReviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */; };
 		1A00C0442CEE000100000001 /* MinutesSentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0452CEE000100000001 /* MinutesSentView.swift */; };
 		1A00C0462CEE000100000001 /* MinutesShareFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0472CEE000100000001 /* MinutesShareFlow.swift */; };
@@ -387,11 +386,8 @@
 		1A0000B02CEE000100000001 /* AskAIAssistantSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000B02CEE000100000001 /* AskAIAssistantSheet.swift */; };
 		1A0000B42CEE000100000001 /* MeetingDetailSheetsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000B42CEE000100000001 /* MeetingDetailSheetsModifier.swift */; };
 		1A0000B72CEE000100000001 /* MeetingExportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000B72CEE000100000001 /* MeetingExportSheet.swift */; };
-		1A0000BB2CEE000100000001 /* MeetingTranscriptTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BB2CEE000100000001 /* MeetingTranscriptTabView.swift */; };
 		1A0000BC2CEE000100000001 /* SpeakerReassignSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BC2CEE000100000001 /* SpeakerReassignSheet.swift */; };
-		1A0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift */; };
-		1A0000BE2CEE000100000001 /* TranscriptEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BE2CEE000100000001 /* TranscriptEditSheet.swift */; };
-		1A0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift */; };
+		1A0000BD2CEE000100000001 /* PlaybackRate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000BD2CEE000100000001 /* PlaybackRate.swift */; };
 		1A0000C12CEE000100000001 /* RootAlertModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C12CEE000100000001 /* RootAlertModifier.swift */; };
 		1A0000C32CEE000100000001 /* SearchConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C32CEE000100000001 /* SearchConsoleView.swift */; };
 		1A0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift */; };
@@ -612,7 +608,6 @@
 		1B00C04C2CEE000100000001 /* MeetingVoiceSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/MeetingVoiceSamples.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C04E2CEE000100000001 /* VidurGroundedAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurGroundedAnswer.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0502CEE000100000001 /* VidurContextSnippets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Vidur/VidurContextSnippets.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0522CEE000100000001 /* TranscriptTurns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/TranscriptTurns.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0542CEE000100000001 /* MeetingVoiceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/MeetingVoiceViews.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0562CEE000100000001 /* VoiceSamplePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/People/VoiceSamplePlayer.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0582CEE000100000001 /* RecentMeetingPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Home/RecentMeetingPresenter.swift"; sourceTree = SOURCE_ROOT; };
@@ -677,7 +672,7 @@
 		1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/EditSavedMinutesSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingDecisionViews.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingRecordHeader.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0412CEE000100000001 /* MeetingRecordPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingRecordPages.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0412CEE000100000001 /* MeetingDecisionsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingDecisionsList.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/MeetingTaskReviewViews.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0452CEE000100000001 /* MinutesSentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Share/MinutesSentView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0472CEE000100000001 /* MinutesShareFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Share/MinutesShareFlow.swift"; sourceTree = SOURCE_ROOT; };
@@ -810,11 +805,8 @@
 		1B0000B02CEE000100000001 /* AskAIAssistantSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Vidur/AskAIAssistantSheet.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000B42CEE000100000001 /* MeetingDetailSheetsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/MeetingDetailSheetsModifier.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000B72CEE000100000001 /* MeetingExportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/MeetingExportSheet.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000BB2CEE000100000001 /* MeetingTranscriptTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/MeetingTranscriptTabView.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000BC2CEE000100000001 /* SpeakerReassignSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Components/SpeakerReassignSheet.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/StickyAudioPlayerBar.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000BE2CEE000100000001 /* TranscriptEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/TranscriptEditSheet.swift"; sourceTree = SOURCE_ROOT; };
-		1B0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/TranscriptSegmentRowView.swift"; sourceTree = SOURCE_ROOT; };
+		1B0000BD2CEE000100000001 /* PlaybackRate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/PlaybackRate.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C12CEE000100000001 /* RootAlertModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Navigation/RootAlertModifier.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C32CEE000100000001 /* SearchConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Search/SearchConsoleView.swift"; sourceTree = SOURCE_ROOT; };
 		1B0000C72CEE000100000001 /* ActionItemsConsoleViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Views/ActionItemsConsoleViewTests.swift"; sourceTree = SOURCE_ROOT; };
@@ -1023,7 +1015,6 @@
 				1B00C04C2CEE000100000001 /* MeetingVoiceSamples.swift */,
 				1B00C04E2CEE000100000001 /* VidurGroundedAnswer.swift */,
 				1B00C0502CEE000100000001 /* VidurContextSnippets.swift */,
-				1B00C0522CEE000100000001 /* TranscriptTurns.swift */,
 				1B00C0542CEE000100000001 /* MeetingVoiceViews.swift */,
 				1B00C0562CEE000100000001 /* VoiceSamplePlayer.swift */,
 				1B00C0582CEE000100000001 /* RecentMeetingPresenter.swift */,
@@ -1079,7 +1070,7 @@
 				1B00C0392CEE000100000001 /* EditSavedMinutesSheet.swift */,
 				1B00C03B2CEE000100000001 /* MeetingDecisionViews.swift */,
 				1B00C03F2CEE000100000001 /* MeetingRecordHeader.swift */,
-				1B00C0412CEE000100000001 /* MeetingRecordPages.swift */,
+				1B00C0412CEE000100000001 /* MeetingDecisionsList.swift */,
 				1B00C0432CEE000100000001 /* MeetingTaskReviewViews.swift */,
 				1B00C0452CEE000100000001 /* MinutesSentView.swift */,
 				1B00C0472CEE000100000001 /* MinutesShareFlow.swift */,
@@ -1745,7 +1736,6 @@
 				1A00C04B2CEE000100000001 /* MeetingVoiceSamples.swift in Sources */,
 				1A00C04D2CEE000100000001 /* VidurGroundedAnswer.swift in Sources */,
 				1A00C04F2CEE000100000001 /* VidurContextSnippets.swift in Sources */,
-				1A00C0512CEE000100000001 /* TranscriptTurns.swift in Sources */,
 				1A00C0532CEE000100000001 /* MeetingVoiceViews.swift in Sources */,
 				1A00C0552CEE000100000001 /* VoiceSamplePlayer.swift in Sources */,
 				1A00C0572CEE000100000001 /* RecentMeetingPresenter.swift in Sources */,
@@ -1801,7 +1791,7 @@
 				1A00C0382CEE000100000001 /* EditSavedMinutesSheet.swift in Sources */,
 				1A00C03A2CEE000100000001 /* MeetingDecisionViews.swift in Sources */,
 				1A00C03E2CEE000100000001 /* MeetingRecordHeader.swift in Sources */,
-				1A00C0402CEE000100000001 /* MeetingRecordPages.swift in Sources */,
+				1A00C0402CEE000100000001 /* MeetingDecisionsList.swift in Sources */,
 				1A00C0422CEE000100000001 /* MeetingTaskReviewViews.swift in Sources */,
 				1A00C0442CEE000100000001 /* MinutesSentView.swift in Sources */,
 				1A00C0462CEE000100000001 /* MinutesShareFlow.swift in Sources */,
@@ -1895,11 +1885,8 @@
 				1A0000B02CEE000100000001 /* AskAIAssistantSheet.swift in Sources */,
 				1A0000B42CEE000100000001 /* MeetingDetailSheetsModifier.swift in Sources */,
 				1A0000B72CEE000100000001 /* MeetingExportSheet.swift in Sources */,
-				1A0000BB2CEE000100000001 /* MeetingTranscriptTabView.swift in Sources */,
 				1A0000BC2CEE000100000001 /* SpeakerReassignSheet.swift in Sources */,
-				1A0000BD2CEE000100000001 /* StickyAudioPlayerBar.swift in Sources */,
-				1A0000BE2CEE000100000001 /* TranscriptEditSheet.swift in Sources */,
-				1A0000BF2CEE000100000001 /* TranscriptSegmentRowView.swift in Sources */,
+				1A0000BD2CEE000100000001 /* PlaybackRate.swift in Sources */,
 				1A0000C12CEE000100000001 /* RootAlertModifier.swift in Sources */,
 				1A0000C32CEE000100000001 /* SearchConsoleView.swift in Sources */,
 				1A0000CC2CEE000100000001 /* RootSheetViews.swift in Sources */,

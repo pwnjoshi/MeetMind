@@ -8,7 +8,6 @@ public struct MinutesReviewChecklistView: View {
 
     @Environment(\.modelContext) private var modelContext
     @State private var store = ReviewStateStore.shared
-    @State private var viewModel: MeetingDetailViewModel
     @State private var showsTranscript = false
     @State private var showsPeople = false
     @State private var showsTasks = false
@@ -17,7 +16,6 @@ public struct MinutesReviewChecklistView: View {
 
     public init(meeting: Meeting) {
         self.meeting = meeting
-        _viewModel = State(initialValue: MeetingDetailViewModel(meeting: meeting, modelContext: meeting.modelContext))
     }
 
     private var content: MinutesReviewContentSnapshot {
@@ -76,7 +74,7 @@ public struct MinutesReviewChecklistView: View {
                 .background(.regularMaterial)
         }
         .navigationDestination(isPresented: $showsTranscript) {
-            MeetingTranscriptAudioPage(viewModel: viewModel, searchText: .constant("")) { _ in showsPeople = true }
+            MeetingTranscriptScreen(meetingId: meeting.id)
         }
         .sheet(isPresented: $showsPeople) {
             NavigationStack { MeetingPeopleScreen(meeting: meeting, showsCloseButton: true) }

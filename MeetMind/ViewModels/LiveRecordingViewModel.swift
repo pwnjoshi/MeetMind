@@ -258,7 +258,7 @@ public final class LiveRecordingViewModel {
                             }
                         } catch {
                             guard !Task.isCancelled else { return }
-                            self?.interimTranscriptText = "Live captions couldn?t start. You can transcribe the saved recording after you finish."
+                            self?.interimTranscriptText = "Live captions couldn\u{2019}t start. You can transcribe the saved recording after you finish."
                         }
                     }
                 }

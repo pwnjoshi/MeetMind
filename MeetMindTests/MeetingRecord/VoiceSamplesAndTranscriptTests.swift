@@ -173,11 +173,11 @@ final class VoiceSamplesAndTranscriptTests: XCTestCase {
     }
 
     func test_playerBar_speedCyclesThroughOneOnePointFiveTwo() {
-        XCTAssertEqual(StickyAudioPlayerBar.nextRate(after: 1.0), 1.5)
-        XCTAssertEqual(StickyAudioPlayerBar.nextRate(after: 1.5), 2.0)
-        XCTAssertEqual(StickyAudioPlayerBar.nextRate(after: 2.0), 1.0)
-        XCTAssertEqual(StickyAudioPlayerBar.nextRate(after: 0.75), 1.0)
-        XCTAssertEqual(StickyAudioPlayerBar.rateLabel(1.5), "1.5\u{00D7}")
-        XCTAssertEqual(StickyAudioPlayerBar.rateLabel(2.0), "2\u{00D7}")
+        XCTAssertEqual(PlaybackRate.nextRate(after: 1.0), 1.5)
+        XCTAssertEqual(PlaybackRate.nextRate(after: 1.5), 2.0)
+        XCTAssertEqual(PlaybackRate.nextRate(after: 2.0), 1.0)
+        XCTAssertEqual(PlaybackRate.nextRate(after: 0.75), 1.0)
+        XCTAssertEqual(PlaybackRate.rateLabel(1.5), "1.5\u{00D7}")
+        XCTAssertEqual(PlaybackRate.rateLabel(2.0), "2\u{00D7}")
     }
 }

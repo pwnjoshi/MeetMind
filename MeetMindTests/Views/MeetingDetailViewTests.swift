@@ -46,41 +46,6 @@ final class MeetingDetailViewTests: XCTestCase {
         XCTAssertEqual(view.viewModel.selectedTab, .summary)
     }
     
-    func test_stickyAudioPlayerBar_controls() throws {
-        var didToggle = false
-        var soughtTime: TimeInterval = 0
-        var didSkipBack = false
-        var didSkipForward = false
-        var didCycle = false
-        
-        let bar = StickyAudioPlayerBar(
-            currentTime: 120,
-            totalDuration: 1800,
-            isPlaying: true,
-            playbackRate: 1.0,
-            onTogglePlayPause: { didToggle = true },
-            onSeek: { soughtTime = $0 },
-            onSkipBackward: { didSkipBack = true },
-            onSkipForward: { didSkipForward = true },
-            onCycleRate: { didCycle = true }
-        )
-        XCTAssertNotNil(bar)
-        XCTAssertEqual(bar.currentTime, 120)
-        XCTAssertEqual(bar.totalDuration, 1800)
-        XCTAssertTrue(bar.isPlaying)
-        
-        bar.onTogglePlayPause()
-        XCTAssertTrue(didToggle)
-        bar.onSeek(300)
-        XCTAssertEqual(soughtTime, 300)
-        bar.onSkipBackward()
-        XCTAssertTrue(didSkipBack)
-        bar.onSkipForward()
-        XCTAssertTrue(didSkipForward)
-        bar.onCycleRate()
-        XCTAssertTrue(didCycle)
-    }
-    
     func test_askAIAssistantSheet_rendering() throws {
         let citation = AICitation(timestamp: 120, formattedTimecode: "02:00", snippet: "SwiftData migration")
         let response = AIAnswerResponse(answer: "Migration completed on Friday", citations: [citation])

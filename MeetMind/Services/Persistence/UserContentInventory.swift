@@ -56,7 +56,7 @@ public struct UserContentInventory: Sendable {
         PersistenceKeys.legacyPendingOfflineAnalysisImport, PersistenceKeys.dismissedFirstMeetingTip,
         PersistenceKeys.onDeviceSpeechOnly, PersistenceKeys.themeMode, PersistenceKeys.audioBitrate,
         PersistenceKeys.noiseSuppression, PersistenceKeys.speechLocale, PersistenceKeys.savedRecordingLanguage,
-        PersistenceKeys.legacyAPIKey
+        PersistenceKeys.legacyAPIKey, PersistenceKeys.voiceMemoryState
     ]
 
     var modelsRoot: URL {
