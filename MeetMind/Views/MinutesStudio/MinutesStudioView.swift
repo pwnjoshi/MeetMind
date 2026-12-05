@@ -18,8 +18,9 @@ enum MinutesStudioRoute: Hashable {
 struct MinutesStudioView: View {
     @State private var model: MinutesStudioModel
 
-    init(meeting: Meeting) {
-        _model = State(initialValue: MinutesStudioModel(meeting: meeting))
+    init(meeting: Meeting, services: AppEnvironment = .live) {
+        _model = State(initialValue: MinutesStudioModel(meeting: meeting, store: services.minutesStudio,
+                                                        records: services.records))
     }
 
     var body: some View {

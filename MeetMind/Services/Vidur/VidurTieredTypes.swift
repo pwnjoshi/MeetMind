@@ -143,7 +143,7 @@ public struct VidurTieredHooks: Sendable {
     public static let live = VidurTieredHooks(
         refinementAvailable: {
             if AppleIntelligenceAnswerer.isAvailable { return true }
-            return await VidurAnswerService.isModelInstalled()
+            return await VidurTieredAnswerService.isModelInstalled()
         },
         rephraseAvailable: {
             await VidurTieredAnswerService.rephraseIsFast()

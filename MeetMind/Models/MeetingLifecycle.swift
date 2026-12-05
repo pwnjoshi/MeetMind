@@ -123,8 +123,9 @@ public enum MeetingLifecycleResolver {
     }
 
     @MainActor
-    public static func resolve(meeting: Meeting, reviewState: ReviewStateRecord?, now: Date = Date()) -> MeetingLifecycleResolution {
-        let content = MinutesReviewContentSnapshot.make(from: meeting)
+    public static func resolve(meeting: Meeting, reviewState: ReviewStateRecord?, now: Date = Date(),
+                               records: MeetingRecordStore = .shared) -> MeetingLifecycleResolution {
+        let content = MinutesReviewContentSnapshot.make(from: meeting, records: records)
         return resolve(MeetingLifecycleInput(
             status: meeting.status,
             scheduledStartTime: meeting.scheduledStartTime,
@@ -141,11 +142,12 @@ public enum MeetingLifecycleResolver {
     }
 
     @MainActor
-    public static func reviewDisplayStatus(meeting: Meeting, reviewState: ReviewStateRecord?) -> String? {
-        let resolution = resolve(meeting: meeting, reviewState: reviewState)
+    public static func reviewDisplayStatus(meeting: Meeting, reviewState: ReviewStateRecord?,
+                                           records: MeetingRecordStore = .shared) -> String? {
+        let resolution = resolve(meeting: meeting, reviewState: reviewState, records: records)
         guard resolution.state == .draftReview || resolution.state == .finalized else { return nil }
         if resolution.state == .finalized { return "Finalized" }
-        let content = MinutesReviewContentSnapshot.make(from: meeting)
+        let content = MinutesReviewContentSnapshot.make(from: meeting, records: records)
         let acknowledgements = reviewState?.acknowledgements(validFor: content.fingerprint) ?? []
         let checklist = MinutesReviewChecklist.evaluate(
             content: content,

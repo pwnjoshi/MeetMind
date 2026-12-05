@@ -160,10 +160,10 @@ public enum VidurAnswerService {
     public static let maximumQuestionBytes = 300
 
     /// True when the selected Vidur model has been downloaded and verified on this iPhone.
-    public static func isModelInstalled() async -> Bool {
+    public static func isModelInstalled(models: OfflineModelStore = .shared) async -> Bool {
         let identifier = VidurModel.selected.rawValue
         guard let profiles = try? OfflineModelStore.profiles(),
               let profile = profiles.first(where: { $0.id == identifier }) else { return false }
-        return await OfflineModelStore.shared.isInstalled(profile)
+        return await models.isInstalled(profile)
     }
 }

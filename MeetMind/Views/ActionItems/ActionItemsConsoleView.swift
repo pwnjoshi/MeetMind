@@ -6,6 +6,7 @@ import SwiftData
 /// context is adopted in `onAppear`.
 public struct ActionItemsConsoleView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.appEnvironment) private var services
     @Environment(NavigationRouter.self) private var router
     @Environment(SettingsViewModel.self) private var settings: SettingsViewModel?
     @Query private var queriedItems: [ActionItem]
@@ -72,7 +73,7 @@ public struct ActionItemsConsoleView: View {
         .sheet(isPresented: $showsVidur) {
             if let meeting = allMeetings.first {
                 NavigationStack {
-                    RootAskAISheet(meetingId: meeting.id, modelContext: modelContext) { showsVidur = false }
+                    RootAskAISheet(meetingId: meeting.id, modelContext: modelContext, services: services) { showsVidur = false }
                 }
             }
         }
@@ -95,6 +96,7 @@ public struct ActionItemsConsoleView: View {
         }
         .onAppear {
             viewModel.setModelContext(modelContext)
+            viewModel.taskResponses = services.taskResponses
             viewModel.localUserName = localName
             if viewModel.allActionItems.isEmpty && !queriedItems.isEmpty {
                 viewModel.allActionItems = queriedItems

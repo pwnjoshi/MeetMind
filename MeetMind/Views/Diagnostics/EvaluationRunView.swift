@@ -7,6 +7,7 @@ import UIKit
 @MainActor
 struct EvaluationRunView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.appEnvironment) private var services
     @State private var status = "Evaluation run"
     @State private var operation: Task<Void, Never>?
 
@@ -31,7 +32,7 @@ struct EvaluationRunView: View {
         let options = EvaluationRunner.options(from: ProcessInfo.processInfo.arguments)
         operation = Task { @MainActor in
             defer { UIApplication.shared.isIdleTimerDisabled = false }
-            let passed = await EvaluationRunner.runAll(options: options) { text in status = text }
+            let passed = await EvaluationRunner.runAll(options: options, models: services.models) { text in status = text }
             status = passed ? "Finished. Results are in Documents/Evaluation." : "Finished with problems. See the console output."
         }
     }

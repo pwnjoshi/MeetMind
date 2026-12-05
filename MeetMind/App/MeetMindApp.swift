@@ -45,7 +45,9 @@ struct MeetMindApp: App {
         _router = State(initialValue: navRouter)
         _settingsVM = State(initialValue: settings)
         _recordingRecovery = State(initialValue: RecordingRecoveryCenter())
-        _services = State(initialValue: AppEnvironment.live)
+        let services = AppEnvironment.live
+        _services = State(initialValue: services)
+        VidurTieredAnswerService.use(engine: services.vidurEngine, models: services.models)
         if AppDiagnostics.requested("--diagnose-storage") {
             // Content-free verification of the actual production store open.
             let commit = Bundle.main.object(forInfoDictionaryKey: "ManentBuildCommit") as? String ?? "unknown"

@@ -22,7 +22,9 @@ public struct HomeDashboardView: View {
     @AppStorage(PersistenceKeys.dismissedFirstMeetingTip) private var dismissedFirstMeetingTip = false
     
     public init(viewModel: HomeViewModel = HomeViewModel()) { _viewModel = State(initialValue: viewModel) }
-    public init(modelContext: ModelContext? = nil) { _viewModel = State(initialValue: HomeViewModel(modelContext: modelContext)) }
+    init(modelContext: ModelContext? = nil, services: AppEnvironment = .live) {
+        _viewModel = State(initialValue: HomeViewModel(modelContext: modelContext, services: services))
+    }
     
     public var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -93,7 +95,7 @@ public struct HomeDashboardView: View {
         .sheet(isPresented: $showsVidur) {
             if let meeting = vidurMeeting {
                 NavigationStack {
-                    RootAskAISheet(meetingId: meeting.id, modelContext: modelContext) { showsVidur = false }
+                    RootAskAISheet(meetingId: meeting.id, modelContext: modelContext, services: services) { showsVidur = false }
                 }
             }
         }
@@ -299,7 +301,8 @@ public struct HomeDashboardView: View {
 
     private func recentLine(_ meeting: Meeting) -> RecentMeetingLine {
         let review = try? reviewStore.record(for: meeting.id)
-        let reviewStatus = MeetingLifecycleResolver.reviewDisplayStatus(meeting: meeting, reviewState: review)
+        let reviewStatus = MeetingLifecycleResolver.reviewDisplayStatus(meeting: meeting, reviewState: review,
+                                                                        records: services.records)
         return RecentMeetingPresenter.line(for: meeting, reviewStatus: reviewStatus)
     }
 

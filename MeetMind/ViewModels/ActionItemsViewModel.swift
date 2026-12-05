@@ -220,6 +220,9 @@ public final class ActionItemsViewModel {
     private var ownedContainer: ModelContainer?
     private let remindersService: RemindersSyncServiceProtocol?
     
+    /// Task replies; the Actions tab hands over the app environment's store when it appears.
+    @ObservationIgnored var taskResponses: TaskResponseStore = .shared
+
     public init(
         modelContext: ModelContext? = nil,
         remindersService: RemindersSyncServiceProtocol? = nil
@@ -367,7 +370,7 @@ public final class ActionItemsViewModel {
     
     public func deleteActionItem(id: UUID) {
         if let item = allActionItems.first(where: { $0.id == id }) {
-            TaskResponseStore.shared.remove(for: id)
+            taskResponses.remove(for: id)
             if let context = modelContext {
                 context.delete(item)
                 context.saveUserEdit("action.delete")

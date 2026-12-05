@@ -451,19 +451,19 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift files, 2761 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift files, 2765 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 8 files, 32 functions
 
 - **AppDiagnostics.swift** (16 lines) · types: `AppDiagnostics`
   functions: `requested`
-- **AppEnvironment.swift** (111 lines) · types: `AppEnvironment`, `AppEnvironmentKey`
+- **AppEnvironment.swift** (118 lines) · types: `AppEnvironment`, `AppEnvironmentKey`
   functions: `analysisCoordinator`, `deletionCoordinator`
 - **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
 - **MeetMindApp+VisualFixtures.swift** (176 lines) · types: `ProfileVisualFixture`, `MeetingFixtureState`
   functions: `profileVisualFixture`, `createProfileFixture`, `homeVisualFixture`, `createHomeFixture`, `add`, `meetingVisualFixture`, `createMeetingFixture`, `recordingVisualFixture`
-- **MeetMindApp.swift** (224 lines) · types: `MeetMindApp`
+- **MeetMindApp.swift** (226 lines) · types: `MeetMindApp`
   functions: `startupFailureReference`, `resumeDeletion`
 - **MeetMindAppDelegate.swift** (47 lines) · types: `MeetMindAppDelegate`
   functions: `application`, `trackGPUAvailability`, `userNotificationCenter`
@@ -516,7 +516,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `relocated`, `setAudioFileURL`, `relativeAudioPath`, `addParticipant`, `removeParticipant`, `toggleFavorite`, `canTransition`, `transition`, `addTranscriptSegment`, `addActionItem`, `addNote`
 - **MeetingAnalysisPhase.swift** (37 lines) · types: `MeetingAnalysisPhase`
 - **MeetingError.swift** (22 lines) · types: `MeetingError`
-- **MeetingLifecycle.swift** (156 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`
+- **MeetingLifecycle.swift** (158 lines) · types: `MeetingLifecycleState`, `MeetingDestination`, `MeetingLifecycleInput`, `MeetingLifecycleResolution`, `MeetingLifecycleResolver`
   functions: `resolve`, `reviewDisplayStatus`
 - **MeetingStatus.swift** (58 lines) · types: `MeetingStatus`
   functions: `canTransition`
@@ -533,7 +533,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 ### `MeetMind/Services/Analysis/` — 4 files, 68 functions
 
-- **AnalysisCoordinator.swift** (552 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
+- **AnalysisCoordinator.swift** (556 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
   functions: `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `run`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
 - **AnalysisJobStore.swift** (397 lines) · types: `AnalysisJobState`, `AnalysisStage`, `AnalysisExecutionOwner`, `AnalysisRecoveryAction`, `AnalysisFailureCode`, `AnalysisFailure`, `AnalysisModelRequirement`, `AnalysisJobRecord`, `AnalysisJobLease`, `AnalysisJobStoreError`, `AnalysisJobStore`, `Envelope`
   functions: `stable`, `all`, `get`, `upsert`, `enqueue`, `claim`, `transition`, `setState`, `release`, `complete`, `fail`, `pause`, `remove`, `eraseAll`, `isEmpty`, `mutateLease`, `load`, `save`
@@ -598,15 +598,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 - **DiagnosticMeetingLauncher.swift** (70 lines) · types: `DiagnosticMeetingLauncher`, `Request`
   functions: `request`, `newestMeeting`, `runIfRequested`
-- **EvaluationRunner.swift** (188 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
+- **EvaluationRunner.swift** (189 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
 
-### `MeetMind/Services/Export/` — 3 files, 19 functions
+### `MeetMind/Services/Export/` — 3 files, 20 functions
 
 - **ExportAllSelection.swift** (44 lines) · types: `ExportAllRange`, `ExportAllSelection`
   functions: `cutoff`, `isFinalized`, `meetings`
-- **ExportService.swift** (264 lines) · types: `DocumentSnapshot`, `Section`, `Action`, `TranscriptLine`, `ExportService`
-  functions: `make`, `withoutTranscript`, `currentRecord`, `generatePDFReport`, `renderPDF`, `startNewPage`, `drawSection`, `generateMarkdown`, `generatePlainText`
+- **ExportService.swift** (275 lines) · types: `DocumentSnapshot`, `Section`, `Action`, `TranscriptLine`, `ExportService`
+  functions: `make`, `withoutTranscript`, `currentRecord`, `snapshot`, `generatePDFReport`, `renderPDF`, `startNewPage`, `drawSection`, `generateMarkdown`, `generatePlainText`
 - **ExportServiceProtocol.swift** (31 lines) · types: `ExportError`, `ExportServiceProtocol`
   functions: `generatePDFReport`, `generateMarkdown`, `generatePlainText`
 
@@ -789,7 +789,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 - **SpeechTranscriptionServiceProtocol.swift** (80 lines) · types: `LiveTranscriptSegment`, `LiveTranscriptChunk`, `SpeechTranscriptionError`, `SpeechTranscriptionServiceProtocol`
   functions: `requestAuthorization`, `startLiveTranscription`, `stopLiveTranscription`, `transcribeAudioFile`
 
-### `MeetMind/Services/Vidur/` — 13 files, 80 functions
+### `MeetMind/Services/Vidur/` — 13 files, 82 functions
 
 - **AppleIntelligenceAnswerer.swift** (53 lines) · types: `AppleIntelligenceAnswerer`, `AnswerError`
   functions: `answer`, `isNotDiscussed`
@@ -811,25 +811,25 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `records`, `turns`, `record`, `line`
 - **VidurStructuredAnswerer.swift** (205 lines) · types: `VidurFactLine`, `VidurTaskFact`, `VidurMeetingFacts`, `VidurStructuredAnswerer`
   functions: `make`, `checkpointTurn`, `line`, `merged`, `cleanAgendaLine`, `locate`, `parseEvidence`, `durationText`
-- **VidurTieredAnswerService.swift** (363 lines) · types: `VidurTieredAnswerService`, `Searched`
-  functions: `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
+- **VidurTieredAnswerService.swift** (386 lines) · types: `VidurTieredAnswerService`, `Services`, `Searched`
+  functions: `use`, `isModelInstalled`, `prewarm`, `stream`, `run`, `search`, `look`, `decorated`, `rephrased`, `rephraseIsFast`, `answerLanguage`, `ragRetrieval`, `liveRefine`, `ragRefine`, `allowsTaskWord`, `liveRephrase`, `appleRefine`
 - **VidurTieredTypes.swift** (174 lines) · types: `VidurAnswerStage`, `VidurAnswerTier`, `VidurAnswerUpdate`, `VidurWiderScope`, `Kind`, `VidurTieredRequest`, `VidurRefineInput`, `VidurRephraseInput`, `VidurTieredHooks`, `VidurStreamGate`
   functions: `withScopeNote`, `shouldEmit`
 - **VidurTransliteration.swift** (67 lines) · types: `VidurTransliteration`
   functions: `skeleton`, `push`, `isDevanagari`
 
-### `MeetMind/ViewModels/` — 9 files, 158 functions
+### `MeetMind/ViewModels/` — 9 files, 159 functions
 
-- **ActionItemsViewModel.swift** (475 lines) · types: `ActionItemFilterScope`, `ActionItemGrouping`, `SheetMode`, `ActionItemGroupSection`, `ActionItemsViewModel`
+- **ActionItemsViewModel.swift** (478 lines) · types: `ActionItemFilterScope`, `ActionItemGrouping`, `SheetMode`, `ActionItemGroupSection`, `ActionItemsViewModel`
   functions: `isWaitingOnOthers`, `availableMeetings`, `createAction`, `presentCreateSheet`, `fetchActionItems`, `loadActionItems`, `toggleCompletion`, `hasStrikethrough`, `badgeColorHex`, `assigneeDisplayName`, `formatDueDate`, `isOverdue`, `dueDateBadgeColorHex`, `openCreateSheet`, `openEditSheet`, `saveActionItem`, `syncAllToAppleReminders`, `deleteActionItem`, `setModelContext`, `cancelSheet`, `destinationForTask`, `syncPendingToAppleReminders`, `syncToAppleReminders`, `setFilterScope`, `setGrouping`, `bulkComplete`
-- **HomeViewModel.swift** (395 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
+- **HomeViewModel.swift** (399 lines) · types: `MeetingBadgeConfig`, `HomeViewModel`
   functions: `setModelContext`, `fetchMeetings`, `partitionMeetings`, `addMeeting`, `recencyDate`, `savedRecordingDate`, `setFilter`, `setSearchText`, `clearFiltersAndSearch`, `toggleFavorite`, `starColorToken`, `requestDeleteConfirmation`, `cancelDeleteConfirmation`, `confirmDelete`, `deleteMeeting`, `moveMeetingToFolder`, `moveMeeting`, `addTag`, `removeTag`, `meetings`, `transitionStatus`, `formatMeetingDuration`, `generateSharePayload`, `badgeConfiguration`, `beginSwipeGesture`, `cancelSwipeGesture`
 - **LiveRecordingViewModel.swift** (542 lines) · types: `LiveRecordingViewModel`
   functions: `startSession`, `prepareSession`, `leaveSession`, `startRecording`, `waitUntilRecordingStarted`, `simulateTimerTick`, `updateWaveformLevels`, `simulateAudioPowerUpdate`, `updateMeetingTitle`, `simulateSpeechChunk`, `receiveLiveTranscriptChunk`, `pauseSession`, `pause`, `pauseRecording`, `resumeSession`, `resume`, `resumeRecording`, `receiveInterruption`, `handleAudioSessionInterruption`
 - **MeetingDetailViewModel.swift** (264 lines) · types: `MeetingDetailViewModel`
   functions: `loadMeeting`, `selectTab`, `renameMeeting`, `generateCopyableSummaryText`, `formattedMinutes`, `add`, `syncReviewedTasksToReminders`, `deleteMeeting`, `setPlaybackRate`
-- **MeetingSetupViewModel.swift** (210 lines) · types: `MeetingSetupViewModel`
-  functions: `setModelContext`, `populateDefaultTemplates`, `presentSheet`, `dismissSheet`, `selectSetupOption`
+- **MeetingSetupViewModel.swift** (218 lines) · types: `MeetingSetupViewModel`
+  functions: `use`, `setModelContext`, `populateDefaultTemplates`, `presentSheet`, `dismissSheet`, `selectSetupOption`
 - **OnboardingViewModel.swift** (235 lines) · types: `OnboardingViewModel`, `OnboardingStage`, `OnboardingSlide`
   functions: `continueLocally`, `advanceSlide`, `regressSlide`, `skipCarousel`, `saveProfileAndContinue`, `skipProfileSetup`, `startVoiceBaselineRecording`, `stopVoiceBaselineRecording`, `skipVoiceBaseline`, `permissionStatus`, `isPermissionGranted`, `refreshPermissions`, `requestPermission`, `requestAllPermissions`, `completeOnboarding`
 - **ProcessingPipelineViewModel.swift** (390 lines) · types: `ModelDownloadProgress`, `ModelDownloadProgressAccumulator`, `PipelineStatus`, `StageExecutionState`, `PipelineStep`, `ProcessingStage`, `ProcessingPipelineViewModel`
@@ -872,7 +872,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 - **ActionCompletionConfirmation.swift** (146 lines) · types: `ActionCompletionRequest`, `ActionCompletionConfirmation`
   functions: `toggle`, `body`, `title`, `message`, `confirm`, `undo`, `showUndo`, `undoBar`, `confirmsActionCompletion`
-- **ActionItemsConsoleView.swift** (256 lines) · types: `ActionItemsConsoleView`
+- **ActionItemsConsoleView.swift** (258 lines) · types: `ActionItemsConsoleView`
   functions: `taskDetail`, `handleToggle`
 - **ActionTaskDetailView.swift** (353 lines) · types: `ActionTaskDetailView`
   functions: `meetingCard`, `save`, `remove`
@@ -997,11 +997,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `recipientRow`, `loadPackage`, `loadThumbnail`, `send`, `mailFinished`, `activityFinished`, `printPDF`
 - **MinutesSentFixtureView.swift** (46 lines) · types: `MinutesSentFixtureView`
   functions: `prepare`
-- **MinutesSentView.swift** (144 lines) · types: `MinutesSentView`, `MeetingRecordInitials`
+- **MinutesSentView.swift** (145 lines) · types: `MinutesSentView`, `MeetingRecordInitials`
   functions: `runTimeline`, `announce`, `planNextMeeting`, `initials`
 - **MinutesShareFlow.swift** (256 lines) · types: `MinutesShareRequest`, `MinutesShareFlowModifier`, `MinutesShareFormat`, `MinutesShareAttachment`, `MinutesShareFormatError`
   functions: `body`, `begin`, `beginExternal`, `makePackage`, `completeFromSheet`, `handle`, `finish`, `shareSheetDidDismiss`, `presentSentIfPending`, `safeName`
-- **MinutesShareOutcome.swift** (165 lines) · types: `MinutesShareOutcome`, `MinutesSentState`, `MinutesSendPlan`, `MinutesFollowUpDraft`
+- **MinutesShareOutcome.swift** (166 lines) · types: `MinutesShareOutcome`, `MinutesSentState`, `MinutesSendPlan`, `MinutesFollowUpDraft`
   functions: `fromMail`, `fromActivity`, `make`, `sentMessage`, `nameList`, `sendSheetNotice`, `candidates`, `defaultSelection`, `buttonTitle`, `accessibilityLabel`, `disabledReason`
 - **SharedMinutesViews.swift** (165 lines) · types: `OpenSharedMinutesView`, `SharedMinutesView`, `Block`
   functions: `field`, `menuTitle`
@@ -1024,7 +1024,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 ### `MeetMind/Views/Diagnostics/` — 4 files, 31 functions
 
-- **EvaluationRunView.swift** (38 lines) · types: `EvaluationRunView`
+- **EvaluationRunView.swift** (39 lines) · types: `EvaluationRunView`
   functions: `start`
 - **HindiPipelineSmokeView.swift** (346 lines) · types: `HindiScriptLine`, `HindiSmokeDialogue`, `HindiPipelineSmokeView`, `HindiSmokeReport`, `CapturedSpeech`, `SpeechCaptureStore`, `HindiSpeechFixture`
   functions: `start`, `line`, `hasDevanagari`, `emit`, `append`, `finish`, `render`, `pickVoices`, `capture`, `bufferCallback`, `samples`, `resample`, `write`
@@ -1038,7 +1038,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `filtered`, `row`, `detail`
 - **HomeCards.swift** (347 lines) · types: `HomeSectionHeader`, `UpNextMeetingCard`, `WeekMeetingCard`, `RecentMeetingsCard`, `HomeDateTile`, `HomeAvatarStack`, `UpNextBackground`, `CreateMenuLabel`, `GlassCircleButtonStyle`
   functions: `body`
-- **HomeDashboardView.swift** (334 lines) · types: `HomeDashboardView`
+- **HomeDashboardView.swift** (337 lines) · types: `HomeDashboardView`
   functions: `startQuickMeeting`, `thisWeekMeetings`, `openMeeting`, `recentLine`, `recentSubtitle`, `recentStatusColor`, `seriesSubtitle`
 - **RecentMeetingPresenter.swift** (109 lines) · types: `RecentMeetingTone`, `RecentMeetingLine`, `RecentMeetingPresenter`, `StatusPart`
   functions: `title`, `line`, `durationText`, `statusPart`, `processingPart`, `completedPart`
@@ -1051,16 +1051,16 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `status`, `letterheadImage`, `update`, `selectMeetingType`, `selectTemplate`, `selectCustomTemplate`, `selectFormat`, `selectLetterhead`, `setSection`, `moveSections`, `setAttendance`, `deleteCustomTemplate`, `deleteCustomLetterhead`, `showNotice`, `showError`, `body`, `minutesAlerts`
 - **MinutesStudioPages.swift** (288 lines) · types: `MinutesMeetingTypeView`, `MinutesTemplatesView`, `MinutesFormatView`, `MinutesLetterheadView`
   functions: `importPhoto`
-- **MinutesStudioView.swift** (137 lines) · types: `MinutesStudioRoute`, `MinutesStudioView`, `MinutesValueRow`, `MinutesChoiceRow`
+- **MinutesStudioView.swift** (138 lines) · types: `MinutesStudioRoute`, `MinutesStudioView`, `MinutesValueRow`, `MinutesChoiceRow`
   functions: `destination`
 
 ### `MeetMind/Views/Navigation/` — 4 files, 5 functions
 
-- **MainTabView.swift** (83 lines) · types: `MainTabView`
+- **MainTabView.swift** (84 lines) · types: `MainTabView`
   functions: `destinationView`
 - **RootAlertModifier.swift** (34 lines) · types: `RootAlertModifier`
   functions: `body`
-- **RootSheetViews.swift** (107 lines) · types: `RootEditActionItemSheet`, `RootExportMinutesSheet`, `RootAskAISheet`
+- **RootSheetViews.swift** (111 lines) · types: `RootEditActionItemSheet`, `RootExportMinutesSheet`, `RootAskAISheet`
 - **RootView.swift** (181 lines) · types: `RootView`
   functions: `recoveredMessage`, `openRecovered`, `sheetDestination`
 
@@ -1094,7 +1094,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `placeholder`, `save`
 - **LiveRecordingBackdrop.swift** (67 lines) · types: `LiveRecordingBackdrop`
   functions: `glow`, `updateAnimation`
-- **LiveRecordingView.swift** (569 lines) · types: `LiveRecordingView`
+- **LiveRecordingView.swift** (570 lines) · types: `LiveRecordingView`
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `beginRecording`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
 - **LiveTranscriptFeedView.swift** (174 lines) · types: `LiveTranscriptFeedView`
   functions: `segmentRow`, `bookmarkRow`, `jumpToLiveButton`, `requestScroll`, `scrollToBottom`, `timecode`
@@ -1136,7 +1136,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 - **AboutAndLicensesView.swift** (90 lines) · types: `AboutAndLicensesView`, `Component`
 - **ContactsDirectoryView.swift** (174 lines) · types: `ContactsDirectoryView`, `ContactDraft`, `ContactEditSheet`
   functions: `row`, `subtitle`, `save`
-- **ExportAllMinutesView.swift** (218 lines) · types: `ExportAllFormat`, `ExportAllMinutesView`, `ExportShareItem`
+- **ExportAllMinutesView.swift** (219 lines) · types: `ExportAllFormat`, `ExportAllMinutesView`, `ExportShareItem`
   functions: `countTitle`, `buttonTitle`, `rangeLine`, `startExport`, `build`, `write`
 - **LetterheadAndLogoView.swift** (194 lines) · types: `LetterheadAndLogoView`
   functions: `logoThumbnail`, `refreshPreview`, `importPhoto`, `importFile`
@@ -1193,7 +1193,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
   functions: `dismiss`, `timeRow`, `lengthText`, `optionRow`
 - **RepeatPickerSheets.swift** (107 lines) · types: `CustomRepeatSheet`, `RepeatPickerSheet`
   functions: `optionRow`
-- **ScheduleMeetingView.swift** (432 lines) · types: `ScheduleMeetingView`
+- **ScheduleMeetingView.swift** (433 lines) · types: `ScheduleMeetingView`
   functions: `openActionRow`, `rowLabel`, `dismissKeyboard`, `prepare`, `requestClose`, `save`, `finishAfterSave`
 
 ### `MeetMind/Views/Vidur/` — 10 files, 50 functions

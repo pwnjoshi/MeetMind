@@ -16,6 +16,8 @@ public final class AnalysisCoordinator {
     private let records: MeetingRecordStore
     /// Re-runs minutes from a saved transcript; not part of `AnalysisPipelineRunning`, so test fakes need not provide it.
     private let reprocessor: MeetingAnalysisPipeline
+    /// Remembered voices used to name speakers automatically.
+    private let voiceProfiles: VoiceProfileStore
     private let profilesProvider: @Sendable () throws -> [ModelProfile]
 
     public init(context: ModelContext, jobs: AnalysisJobStore = .shared,
@@ -23,6 +25,7 @@ public final class AnalysisCoordinator {
                 models: OfflineModelStore = .shared,
                 records: MeetingRecordStore = .shared,
                 reprocessor: MeetingAnalysisPipeline = .shared,
+                voiceProfiles: VoiceProfileStore = .shared,
                 profilesProvider: @escaping @Sendable () throws -> [ModelProfile] = { try OfflineModelStore.profiles() }) {
         self.context = context
         self.jobs = jobs
@@ -30,6 +33,7 @@ public final class AnalysisCoordinator {
         self.models = models
         self.records = records
         self.reprocessor = reprocessor
+        self.voiceProfiles = voiceProfiles
         self.profilesProvider = profilesProvider
     }
 
@@ -184,7 +188,7 @@ public final class AnalysisCoordinator {
             }
             if reviewedTurns.isEmpty {
                 // Known voices are named before the transcript is rebuilt, so the names carry through.
-                await SpeakerVoiceNaming.apply(result, to: meeting, context: context, records: records,
+                await SpeakerVoiceNaming.apply(result, to: meeting, context: context, store: voiceProfiles, records: records,
                                                pipeline: reprocessor)
                 replaceTranscript(of: meeting, with: result.turns)
             }

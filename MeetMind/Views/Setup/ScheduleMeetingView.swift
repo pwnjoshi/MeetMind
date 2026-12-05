@@ -6,6 +6,7 @@ public struct ScheduleMeetingView: View {
     @Bindable var viewModel: MeetingSetupViewModel
     public var onMeetingScheduled: ((Meeting) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appEnvironment) private var services
     @Query(sort: \Meeting.createdAt, order: .reverse) private var meetings: [Meeting]
 
     @State private var dateExpanded = false
@@ -299,7 +300,7 @@ public struct ScheduleMeetingView: View {
                 .frame(minHeight: 52)
                 Divider().padding(.leading, 68)
                 NavigationLink {
-                    AppleCalendarAccessView()
+                    AppleCalendarAccessView(service: services.calendar)
                 } label: {
                     rowLabel(
                         "Add to Apple Calendar",

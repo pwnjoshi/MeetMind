@@ -4,6 +4,7 @@ import SwiftData
 /// Meetings, Actions, and cross-meeting Search, each retaining its own stack.
 public struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.appEnvironment) private var services
     @Environment(AppState.self) private var appState
     @Environment(NavigationRouter.self) private var router
     @Query private var actionItems: [ActionItem]
@@ -41,7 +42,7 @@ public struct MainTabView: View {
 
     private var meetingsStack: some View {
         NavigationStack(path: Bindable(router).homePath) {
-            HomeDashboardView(modelContext: modelContext)
+            HomeDashboardView(modelContext: modelContext, services: services)
                 .navigationDestination(for: NavigationDestination.self) { destinationView(for: $0) }
         }
     }
@@ -75,7 +76,7 @@ public struct MainTabView: View {
         case .meetingDetail(let id), .meetingProcessing(let id):
             MeetingDetailContainerView(meetingId: id)
         case .liveRecording(let id):
-            LiveRecordingView(meetingId: id)
+            LiveRecordingView(meetingId: id, services: services)
         case .settings:
             SettingsView()
         }

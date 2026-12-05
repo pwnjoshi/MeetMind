@@ -47,11 +47,13 @@ public struct RootExportMinutesSheet: View {
     public let onDismiss: () -> Void
     @State private var viewModel: MeetingDetailViewModel
     
-    public init(meetingId: UUID, modelContext: ModelContext, onDismiss: @escaping () -> Void) {
+    init(meetingId: UUID, modelContext: ModelContext, services: AppEnvironment = .live,
+         onDismiss: @escaping () -> Void) {
         self.meetingId = meetingId
         self.modelContext = modelContext
         self.onDismiss = onDismiss
-        _viewModel = State(initialValue: MeetingDetailViewModel(meetingId: meetingId, modelContext: modelContext))
+        _viewModel = State(initialValue: MeetingDetailViewModel(meetingId: meetingId, modelContext: modelContext,
+                                                                services: services))
     }
     
     public var body: some View {
@@ -73,11 +75,13 @@ public struct RootAskAISheet: View {
     public let onDismiss: () -> Void
     @State private var viewModel: MeetingDetailViewModel
     
-    public init(meetingId: UUID, modelContext: ModelContext, onDismiss: @escaping () -> Void) {
+    init(meetingId: UUID, modelContext: ModelContext, services: AppEnvironment = .live,
+         onDismiss: @escaping () -> Void) {
         self.meetingId = meetingId
         self.modelContext = modelContext
         self.onDismiss = onDismiss
-        _viewModel = State(initialValue: MeetingDetailViewModel(meetingId: meetingId, modelContext: modelContext))
+        _viewModel = State(initialValue: MeetingDetailViewModel(meetingId: meetingId, modelContext: modelContext,
+                                                                services: services))
     }
     
     public var body: some View {

@@ -1,8 +1,31 @@
 import Foundation
 import OfflineEngineKit
+import os
 
 /// Answers a Vidur question in tiers: saved minutes and transcript matches first, then an on-device model.
 public enum VidurTieredAnswerService {
+    /// The engine and model store answers come from.
+    private struct Services: Sendable {
+        let engine: VidurAnswerEngine
+        let models: OfflineModelStore
+    }
+
+    /// The shared engine and model store until `MeetMindApp` hands over its environment's at launch.
+    private static let services = OSAllocatedUnfairLock(initialState: Services(engine: .shared, models: .shared))
+
+    /// Answers with `engine` and checks installs in `models` from now on.
+    static func use(engine: VidurAnswerEngine, models: OfflineModelStore) {
+        services.withLock { $0 = Services(engine: engine, models: models) }
+    }
+
+    private static var engine: VidurAnswerEngine { services.withLock { $0.engine } }
+    private static var models: OfflineModelStore { services.withLock { $0.models } }
+
+    /// True when the selected Vidur model is installed in the model store answers use.
+    static func isModelInstalled() async -> Bool {
+        await VidurAnswerService.isModelInstalled(models: models)
+    }
+
     /// Name of the engine Tier 2 will use on this iPhone.
     public static var activeEngineName: String {
         AppleIntelligenceAnswerer.isAvailable ? "Apple Intelligence on-device" : "Qwen on-device"
@@ -14,8 +37,8 @@ public enum VidurTieredAnswerService {
     /// active, the model is not installed, or the device is busy.
     public static func prewarm() async {
         guard VidurDeepAnswerSetting.isEnabled, !AppleIntelligenceAnswerer.isAvailable,
-              await VidurAnswerService.isModelInstalled() else { return }
-        await VidurAnswerEngine.shared.prewarm(model: VidurModel.selected)
+              await VidurAnswerService.isModelInstalled(models: models) else { return }
+        await engine.prewarm(model: VidurModel.selected)
     }
 
     public static func stream(_ request: VidurTieredRequest, hooks: VidurTieredHooks = .live) -> AsyncStream<VidurAnswerUpdate> {
@@ -224,7 +247,7 @@ public enum VidurTieredAnswerService {
         let info = ProcessInfo.processInfo
         guard !info.isLowPowerModeEnabled,
               info.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else { return false }
-        return await VidurAnswerEngine.shared.isWarm
+        return await engine.isWarm
     }
 
     /// A short follow-up in English ("and Neha?") keeps the language of the previous question.
@@ -261,10 +284,10 @@ public enum VidurTieredAnswerService {
                 throw CancellationError()
             } catch {
                 // Fall through to the downloaded model when Apple Intelligence declines or fails.
-                guard await VidurAnswerService.isModelInstalled() else { throw error }
+                guard await VidurAnswerService.isModelInstalled(models: models) else { throw error }
             }
         }
-        guard await VidurAnswerService.isModelInstalled() else {
+        guard await VidurAnswerService.isModelInstalled(models: models) else {
             throw OfflineError.unavailable("Vidur's local model is not downloaded. " + VidurAnswerService.unavailableHint)
         }
         return try await ragRefine(input, language: language)
@@ -283,7 +306,7 @@ public enum VidurTieredAnswerService {
             question: input.question, history: input.history, userName: input.selfNames.first ?? "", now: Date(),
             retrieval: retrieval, language: language)
         let allowTask = allowsTaskWord(question: input.question, retrieval: retrieval)
-        let result = try await VidurAnswerEngine.shared.answerRag(
+        let result = try await engine.answerRag(
             VidurRagRequest(input: promptInput), model: VidurModel.selected) { partial in
                 input.onPartial?(VidurAnswerPolish.polish(partial, allowTask: allowTask))
             }
@@ -327,7 +350,7 @@ public enum VidurTieredAnswerService {
 
     /// Says a verified quick answer naturally. Returns nil unless the reworded text keeps every fact.
     static func liveRephrase(_ input: VidurRephraseInput) async throws -> String? {
-        guard await VidurAnswerService.isModelInstalled() else { return nil }
+        guard await VidurAnswerService.isModelInstalled(models: models) else { return nil }
         let retrieval = ragRetrieval(question: input.question, sources: input.sources, facts: input.facts,
                                      history: input.history, selfNames: input.selfNames, limit: 3)
         guard !retrieval.isEmpty else { return nil }
@@ -335,7 +358,7 @@ public enum VidurTieredAnswerService {
         let promptInput = VidurRagPromptInput(
             question: input.question, history: input.history, userName: input.selfNames.first ?? "", now: Date(),
             retrieval: retrieval, language: language, verifiedAnswer: input.verifiedText)
-        let result = try await VidurAnswerEngine.shared.answerRag(
+        let result = try await engine.answerRag(
             VidurRagRequest(input: promptInput), model: VidurModel.selected) { partial in
                 input.onPartial?(VidurAnswerPolish.polish(partial, allowTask: true))
             }

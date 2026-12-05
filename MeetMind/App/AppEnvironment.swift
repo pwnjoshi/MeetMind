@@ -45,13 +45,18 @@ final class AppEnvironment {
     let connectivity: ConnectivityMonitor
     /// Planning details (recurrence, coordinator, calendar event) for scheduled meetings.
     let meetingPrep: MeetingPrepStore
+    /// The Apple Calendar connection for scheduled meetings.
+    let calendar: AppleCalendarService
+    /// The on-device model that answers Vidur questions.
+    let vidurEngine: VidurAnswerEngine
 
     init(pipeline: MeetingAnalysisPipeline, jobs: AnalysisJobStore, models: OfflineModelStore,
          records: MeetingRecordStore, autoStart: ProcessingAutoStart, continuedRun: ContinuedAnalysisRun,
          reviewStates: ReviewStateStore, approvals: MinutesApprovalStore, momSidecars: MoMSidecarStore,
          minutesStudio: MinutesStudioStore, voiceProfiles: VoiceProfileStore, taskResponses: TaskResponseStore,
          actionHistory: ActionCompletionHistory, signatures: SignatureStore, vidurPreferences: VidurPreferences,
-         vidurSessions: VidurSessionStore, connectivity: ConnectivityMonitor, meetingPrep: MeetingPrepStore) {
+         vidurSessions: VidurSessionStore, connectivity: ConnectivityMonitor, meetingPrep: MeetingPrepStore,
+         calendar: AppleCalendarService, vidurEngine: VidurAnswerEngine) {
         self.pipeline = pipeline
         self.jobs = jobs
         self.models = models
@@ -70,6 +75,8 @@ final class AppEnvironment {
         self.vidurSessions = vidurSessions
         self.connectivity = connectivity
         self.meetingPrep = meetingPrep
+        self.calendar = calendar
+        self.vidurEngine = vidurEngine
     }
 
     /// The services the shipping app runs with. This is the only place the app's `.shared` instances are gathered.
@@ -78,12 +85,12 @@ final class AppEnvironment {
         continuedRun: .shared, reviewStates: .shared, approvals: .shared, momSidecars: .shared,
         minutesStudio: .shared, voiceProfiles: .shared, taskResponses: .shared, actionHistory: .shared,
         signatures: .shared, vidurPreferences: .shared, vidurSessions: .shared, connectivity: .shared,
-        meetingPrep: .shared)
+        meetingPrep: .shared, calendar: .shared, vidurEngine: .shared)
 
     /// An analysis coordinator wired to this environment's pipeline, job, model and record stores.
     func analysisCoordinator(context: ModelContext) -> AnalysisCoordinator {
         AnalysisCoordinator(context: context, jobs: jobs, pipeline: pipeline, models: models,
-                            records: records, reprocessor: pipeline)
+                            records: records, reprocessor: pipeline, voiceProfiles: voiceProfiles)
     }
 
     /// A deletion coordinator that erases this environment's stores.

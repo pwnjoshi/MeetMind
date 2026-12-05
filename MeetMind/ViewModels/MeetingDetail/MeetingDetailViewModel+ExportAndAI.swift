@@ -6,7 +6,7 @@ import OfflineEngineKit
 extension MeetingDetailViewModel {
     public func exportPDF() throws -> Data {
         guard let meeting = meeting else { throw ExportError.emptyMeetingData }
-        return try (exportService ?? ExportService()).generatePDFReport(for: meeting)
+        return try (exportService ?? ExportService(records: services.records)).generatePDFReport(for: meeting)
     }
     
     public func exportMarkdown() -> String {

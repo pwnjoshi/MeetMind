@@ -102,7 +102,7 @@ public struct MeetingProcessingView: View {
         .tint(Theme.Colors.manentAccent)
         .safeAreaInset(edge: .bottom) { bottomBar }
         .navigationDestination(isPresented: $showsVidur) {
-            RootAskAISheet(meetingId: meetingId, modelContext: modelContext) { showsVidur = false }
+            RootAskAISheet(meetingId: meetingId, modelContext: modelContext, services: services) { showsVidur = false }
         }
         .navigationDestination(isPresented: $showsMinutes) {
             if let meeting {

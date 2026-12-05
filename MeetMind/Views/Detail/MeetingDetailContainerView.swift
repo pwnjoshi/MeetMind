@@ -26,7 +26,7 @@ public struct MeetingDetailContainerView: View {
     }
 
     private var resolution: MeetingLifecycleResolution? {
-        meeting.map { MeetingLifecycleResolver.resolve(meeting: $0, reviewState: reviewState) }
+        meeting.map { MeetingLifecycleResolver.resolve(meeting: $0, reviewState: reviewState, records: services.records) }
     }
 
     public var body: some View {
@@ -60,7 +60,7 @@ public struct MeetingDetailContainerView: View {
         do {
             let state = try reviewStore.record(for: meeting.id)
             reviewError = nil
-            let current = MeetingLifecycleResolver.resolve(meeting: meeting, reviewState: state)
+            let current = MeetingLifecycleResolver.resolve(meeting: meeting, reviewState: state, records: services.records)
             if current.isLegacyFinalized {
                 try reviewStore.bootstrapFinalization(
                     meetingID: meeting.id,

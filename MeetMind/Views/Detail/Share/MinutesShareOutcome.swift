@@ -146,8 +146,9 @@ enum MinutesSendPlan {
 /// Builds the follow-up draft used by "Plan Next Meeting", prefilled from the meeting that was just shared.
 enum MinutesFollowUpDraft {
     @MainActor
-    static func make(from meeting: Meeting?, modelContext: ModelContext) -> MeetingSetupViewModel {
-        let draft = MeetingSetupViewModel(modelContext: modelContext)
+    static func make(from meeting: Meeting?, modelContext: ModelContext,
+                     services: AppEnvironment = .live) -> MeetingSetupViewModel {
+        let draft = MeetingSetupViewModel(modelContext: modelContext).use(services)
         guard let meeting else { return draft }
         draft.title = meeting.seriesName ?? "\(meeting.title) follow-up"
         draft.scheduledSeriesID = meeting.seriesID

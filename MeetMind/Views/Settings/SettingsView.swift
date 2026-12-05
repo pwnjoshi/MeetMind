@@ -340,7 +340,7 @@ public struct SettingsView: View {
 
     private var connectionsSection: some View {
         Section {
-            NavigationLink { AppleCalendarAccessView() } label: {
+            NavigationLink { AppleCalendarAccessView(service: services.calendar) } label: {
                 SettingsRowLabel(title: "Apple Calendar", systemImage: "calendar",
                                  color: ProfilePalette.red, value: calendarAccess)
             }

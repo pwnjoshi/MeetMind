@@ -157,7 +157,7 @@ public struct ScheduledMeetingDetailView: View {
         }
         .sheet(isPresented: $showsCalendarAccess) {
             NavigationStack {
-                AppleCalendarAccessView()
+                AppleCalendarAccessView(service: services.calendar)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             PrepConfirmButton { showsCalendarAccess = false }
@@ -167,7 +167,7 @@ public struct ScheduledMeetingDetailView: View {
         }
         .sheet(isPresented: $showsVidur) {
             NavigationStack {
-                RootAskAISheet(meetingId: meeting.id, modelContext: context) { showsVidur = false }
+                RootAskAISheet(meetingId: meeting.id, modelContext: context, services: services) { showsVidur = false }
             }
         }
     }
@@ -472,7 +472,7 @@ public struct ScheduledMeetingDetailView: View {
 
     private func loadDraftIfNeeded() {
         guard draft == nil, !isDeleted else { return }
-        let vm = MeetingSetupViewModel(modelContext: context)
+        let vm = MeetingSetupViewModel(modelContext: context).use(services)
         let start = meeting.scheduledStartTime ?? meeting.createdAt
         vm.title = meeting.title
         vm.startDate = start

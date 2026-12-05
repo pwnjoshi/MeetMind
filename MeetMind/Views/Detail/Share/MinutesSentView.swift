@@ -5,6 +5,7 @@ import SwiftUI
 /// Sequence: halo fades in, the green disc springs in, the check draws on with a soft haptic, the recipient
 /// bubbles pop out one after another, then the text and buttons appear.
 struct MinutesSentView: View {
+    @Environment(\.appEnvironment) private var services
     let state: MinutesSentState
     let meeting: Meeting?
     let onBackToMeetings: () -> Void
@@ -125,7 +126,7 @@ struct MinutesSentView: View {
     }
 
     private func planNextMeeting() {
-        followUpDraft = MinutesFollowUpDraft.make(from: meeting, modelContext: modelContext)
+        followUpDraft = MinutesFollowUpDraft.make(from: meeting, modelContext: modelContext, services: services)
         showFollowUp = true
     }
 }

@@ -98,7 +98,7 @@ enum EvaluationRunner {
     /// Content-free diagnostics used by the CI preflight (Scripts/ci_sim_eval.py): whether this is the
     /// simulator, the memory the OS reports as available, and the state and folder name of every
     /// model the pipeline needs. The folder name is the real `<id>-<digest>` the app looks for.
-    static func reportEnvironment() async {
+    static func reportEnvironment(models: OfflineModelStore) async {
         #if targetEnvironment(simulator)
         let simulator = 1
         #else
@@ -115,8 +115,8 @@ enum EvaluationRunner {
                 line("model id=\(id) state=not_in_manifest dir=none")
                 continue
             }
-            let state = await OfflineModelStore.shared.readiness(profile)
-            let directory = (try? await OfflineModelStore.shared.directoryURL(for: profile))?.lastPathComponent ?? "unknown"
+            let state = await models.readiness(profile)
+            let directory = (try? await models.directoryURL(for: profile))?.lastPathComponent ?? "unknown"
             let label: String
             switch state {
             case .ready: label = "ready"
@@ -131,7 +131,8 @@ enum EvaluationRunner {
     }
 
     /// Returns true when every selected recording produced a result.
-    static func runAll(options: Options, status: (String) -> Void) async -> Bool {
+    static func runAll(options: Options, models: OfflineModelStore = .shared,
+                       status: (String) -> Void) async -> Bool {
         let root = evaluationRoot()
         let fileManager = FileManager.default
         let names = ((try? fileManager.contentsOfDirectory(atPath: root.path)) ?? []).sorted()
@@ -144,7 +145,7 @@ enum EvaluationRunner {
         let commit = Bundle.main.object(forInfoDictionaryKey: "ManentBuildCommit") as? String ?? "unknown"
         let device = deviceIdentifier()
         line("start folders=\(selected.count) commit=\(commit) device=\(device)")
-        await reportEnvironment()
+        await reportEnvironment(models: models)
         let scratch = fileManager.temporaryDirectory.appendingPathComponent("EvaluationScratch", isDirectory: true)
         try? fileManager.createDirectory(at: scratch, withIntermediateDirectories: true)
         var completed = 0

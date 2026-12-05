@@ -110,8 +110,12 @@ public final class HomeViewModel {
         "No meetings found for '\(selectedFilter.title)'"
     }
     
-    public init(modelContext: ModelContext? = nil) {
+    /// The services from the app's composition root.
+    @ObservationIgnored private let services: AppEnvironment
+
+    init(modelContext: ModelContext? = nil, services: AppEnvironment = .live) {
         self.modelContext = modelContext
+        self.services = services
         if modelContext == nil {
             if let container = try? ModelContainerFactory.createInMemoryContainer() {
                 self.ownedContainer = container
@@ -274,7 +278,7 @@ public final class HomeViewModel {
     public func deleteMeeting(_ meeting: Meeting) async throws {
         let id = meeting.id
         if let context = modelContext {
-            _ = try await DeletionCoordinator(modelContext: context).deleteMeeting(meeting)
+            _ = try await services.deletionCoordinator(modelContext: context).deleteMeeting(meeting)
         }
         inMemoryMeetings.removeAll { $0.id == id }
         upcomingMeetings.removeAll { $0.id == id }

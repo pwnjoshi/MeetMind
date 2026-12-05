@@ -91,18 +91,29 @@ public struct DocumentSnapshot: Equatable, Sendable {
 /// Turns a meeting or `DocumentSnapshot` into a PDF report, Markdown or plain text for sharing.
 public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
     private let pdfRenderer: (DocumentSnapshot) throws -> Data
+    /// Decided-by and attendance records; nil reads the shared store.
+    private let records: MeetingRecordStore?
 
-    public init() {
+    public init(records: MeetingRecordStore? = nil) {
         pdfRenderer = Self.renderPDF
+        self.records = records
     }
 
     /// Renderer injection makes failure behavior deterministic in tests.
     init(pdfRenderer: @escaping (DocumentSnapshot) throws -> Data) {
         self.pdfRenderer = pdfRenderer
+        records = nil
+    }
+
+    /// The meeting's record from the injected store, read on the main thread like the store requires.
+    private func snapshot(of meeting: Meeting) -> DocumentSnapshot {
+        guard let records, Thread.isMainThread else { return .make(from: meeting) }
+        let record = MainActor.assumeIsolated { records.record(for: meeting.id) }
+        return .make(from: meeting, record: record)
     }
 
     public func generatePDFReport(for meeting: Meeting) throws -> Data {
-        try generatePDFReport(snapshot: .make(from: meeting))
+        try generatePDFReport(snapshot: snapshot(of: meeting))
     }
 
     public func generatePDFReport(snapshot: DocumentSnapshot) throws -> Data {
@@ -193,7 +204,7 @@ public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
     }
 
     public func generateMarkdown(for meeting: Meeting) -> String {
-        generateMarkdown(snapshot: .make(from: meeting))
+        generateMarkdown(snapshot: snapshot(of: meeting))
     }
 
     public func generateMarkdown(snapshot: DocumentSnapshot) -> String {
@@ -229,7 +240,7 @@ public final class ExportService: ExportServiceProtocol, @unchecked Sendable {
     }
 
     public func generatePlainText(for meeting: Meeting) -> String {
-        generatePlainText(snapshot: .make(from: meeting))
+        generatePlainText(snapshot: snapshot(of: meeting))
     }
 
     public func generatePlainText(snapshot: DocumentSnapshot) -> String {

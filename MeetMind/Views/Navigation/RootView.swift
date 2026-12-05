@@ -146,7 +146,7 @@ public struct RootView: View {
     private func sheetDestination(for sheet: AppSheet) -> some View {
         switch sheet {
         case .newMeeting:
-            NewMeetingSheet(modelContext: modelContext) { meeting in
+            NewMeetingSheet(viewModel: MeetingSetupViewModel(modelContext: modelContext).use(services)) { meeting in
                 appState.activeSheet = nil
                 if meeting.status == .recording {
                     router.navigate(to: .liveRecording(id: meeting.id), in: .home)
@@ -154,12 +154,12 @@ public struct RootView: View {
             }
             .environment(\.modelContext, modelContext)
         case .scheduleMeeting:
-            ScheduleMeetingView(viewModel: MeetingSetupViewModel(modelContext: modelContext)) { _ in
+            ScheduleMeetingView(viewModel: MeetingSetupViewModel(modelContext: modelContext).use(services)) { _ in
                 appState.activeSheet = nil
             }
             .environment(\.modelContext, modelContext)
         case .audioImport:
-            AudioImportView(viewModel: MeetingSetupViewModel(modelContext: modelContext)) { meeting in
+            AudioImportView(viewModel: MeetingSetupViewModel(modelContext: modelContext).use(services)) { meeting in
                 appState.activeSheet = nil
                 router.navigate(to: .meetingDetail(id: meeting.id), in: .home)
             }
@@ -169,12 +169,12 @@ public struct RootView: View {
                 appState.activeSheet = nil
             }
         case .exportMinutes(let id):
-            RootExportMinutesSheet(meetingId: id, modelContext: modelContext) {
+            RootExportMinutesSheet(meetingId: id, modelContext: modelContext, services: services) {
                 appState.activeSheet = nil
             }
         case .askAIAssistant(let id):
             NavigationStack {
-                RootAskAISheet(meetingId: id, modelContext: modelContext) { appState.activeSheet = nil }
+                RootAskAISheet(meetingId: id, modelContext: modelContext, services: services) { appState.activeSheet = nil }
             }
         }
     }

@@ -184,7 +184,7 @@ public struct MinutesApprovalView: View {
             showsReviewAlert = true
             return
         }
-        pendingText = ExportService().generatePlainText(for: meeting)
+        pendingText = ExportService(records: services.records).generatePlainText(for: meeting)
         if MFMailComposeViewController.canSendMail() {
             pendingChannel = .mail
             showsMail = true

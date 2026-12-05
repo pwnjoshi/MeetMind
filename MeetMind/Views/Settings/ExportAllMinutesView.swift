@@ -41,6 +41,7 @@ enum ExportAllFormat: String, CaseIterable, Identifiable {
 /// Export all minutes. The user starts the export and chooses where it goes in the share sheet.
 @MainActor
 struct ExportAllMinutesView: View {
+    @Environment(\.appEnvironment) private var services
     @Query(sort: \Meeting.createdAt) private var meetings: [Meeting]
     @State private var format: ExportAllFormat = .combinedPDF
     @State private var range: ExportAllRange = .allTime
@@ -167,10 +168,10 @@ struct ExportAllMinutesView: View {
     }
 
     private func build(_ chosen: [Meeting], format: ExportAllFormat, transcripts: Bool) throws -> URL {
-        let service = ExportService()
+        let service = ExportService(records: services.records)
         var snapshots: [DocumentSnapshot] = []
         for meeting in chosen {
-            let snapshot = DocumentSnapshot.make(from: meeting)
+            let snapshot = DocumentSnapshot.make(from: meeting, record: services.records.record(for: meeting.id))
             snapshots.append(transcripts ? snapshot : snapshot.withoutTranscript())
         }
         guard !snapshots.isEmpty else { throw ExportError.emptyMeetingData }

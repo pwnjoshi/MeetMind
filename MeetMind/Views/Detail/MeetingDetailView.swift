@@ -63,7 +63,7 @@ public struct MeetingDetailView: View {
     private var lifecycleResolution: MeetingLifecycleResolution? {
         guard let meeting = viewModel.meeting else { return nil }
         let state = try? reviewStore.record(for: meeting.id)
-        return MeetingLifecycleResolver.resolve(meeting: meeting, reviewState: state)
+        return MeetingLifecycleResolver.resolve(meeting: meeting, reviewState: state, records: services.records)
     }
 
     private var recordStatus: MeetingRecordStatus {
@@ -231,7 +231,7 @@ public struct MeetingDetailView: View {
             }
         }
         .navigationDestination(isPresented: $showsStudio) {
-            if let meeting = viewModel.meeting { MinutesStudioView(meeting: meeting) }
+            if let meeting = viewModel.meeting { MinutesStudioView(meeting: meeting, services: services) }
         }
         .navigationDestination(isPresented: $showsApproval) {
             if let meeting = viewModel.meeting { MinutesApprovalView(meeting: meeting) }
@@ -436,7 +436,7 @@ public struct MeetingDetailView: View {
     }
 
     private func beginFollowUp(for meeting: Meeting) {
-        followUpDraft = MinutesFollowUpDraft.make(from: meeting, modelContext: modelContext)
+        followUpDraft = MinutesFollowUpDraft.make(from: meeting, modelContext: modelContext, services: services)
         showFollowUp = true
     }
 

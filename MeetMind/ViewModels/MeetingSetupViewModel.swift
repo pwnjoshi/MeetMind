@@ -37,6 +37,14 @@ public final class MeetingSetupViewModel {
     public var calendarSyncMessage: String?
     @ObservationIgnored public var prepStore: MeetingPrepStore = .shared
     @ObservationIgnored public var calendarService: CalendarServicing = AppleCalendarService.shared
+
+    /// Uses the app environment's meeting prep store and calendar instead of the shared defaults.
+    @discardableResult
+    func use(_ services: AppEnvironment) -> MeetingSetupViewModel {
+        prepStore = services.meetingPrep
+        calendarService = services.calendar
+        return self
+    }
     @ObservationIgnored var baselineSignature: String?
     public var endDate: Date = Date().addingTimeInterval(5400)
     public var agendaText: String = ""

@@ -27,14 +27,15 @@ public struct LiveRecordingView: View {
     public let meetingId: UUID
     private let automaticallyStartsSession: Bool
     
-    public init(
+    init(
         meetingId: UUID,
         viewModel: LiveRecordingViewModel? = nil,
         automaticallyStartsSession: Bool = true,
-        initiallyShowsFinishConfirmation: Bool = false
+        initiallyShowsFinishConfirmation: Bool = false,
+        services: AppEnvironment = .live
     ) {
         self.meetingId = meetingId
-        self._viewModel = State(initialValue: viewModel ?? LiveRecordingViewModel(meetingId: meetingId))
+        self._viewModel = State(initialValue: viewModel ?? LiveRecordingViewModel(meetingId: meetingId, services: services))
         self.automaticallyStartsSession = automaticallyStartsSession
         self._isFinishConfirmationPresented = State(initialValue: initiallyShowsFinishConfirmation)
     }

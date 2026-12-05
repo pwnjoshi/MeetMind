@@ -149,7 +149,7 @@ public final class MeetingDetailViewModel {
     let exportService: ExportServiceProtocol?
     private let remindersService: RemindersSyncServiceProtocol?
     /// The services from the app's composition root.
-    @ObservationIgnored private let services: AppEnvironment
+    @ObservationIgnored let services: AppEnvironment
     
     init(
         meeting: Meeting? = nil,
@@ -169,7 +169,7 @@ public final class MeetingDetailViewModel {
         }
         self.modelContext = modelContext
         self.playbackService = playbackService ?? AudioPlaybackService()
-        self.exportService = exportService ?? ExportService()
+        self.exportService = exportService ?? ExportService(records: services.records)
         self.remindersService = remindersService
         
         self.playbackRate = Self.sessionPlaybackRate
