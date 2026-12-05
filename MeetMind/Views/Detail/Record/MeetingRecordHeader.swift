@@ -33,10 +33,17 @@ enum MeetingRecordStatus: Equatable {
     }
 }
 
+/// The three pages of a meeting record, in the order the segmented control shows them.
+enum RecordSection: String, CaseIterable {
+    case minutes = "Minutes"
+    case actions = "Actions"
+    case decisions = "Decisions"
+}
+
 /// Title, date line, status and series pills, People card, review banner and the Minutes / Actions / Decisions control.
 struct MeetingRecordHeader: View {
     let viewModel: MeetingDetailViewModel
-    @Binding var section: String
+    @Binding var section: RecordSection
     let status: MeetingRecordStatus
     let pendingReviewCount: Int
     let actionCount: Int
@@ -52,8 +59,6 @@ struct MeetingRecordHeader: View {
     let onNameVoices: () -> Void
     let onReview: () -> Void
     let onError: (String) -> Void
-
-    static let sections = ["Minutes", "Actions", "Decisions"]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -107,76 +112,18 @@ struct MeetingRecordHeader: View {
     }
 
     private var reviewBanner: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "sparkles")
-                .font(.title3)
-                .foregroundStyle(Theme.Colors.manentAccent)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("NEW")
-                    .font(.caption2.bold())
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 1)
-                    .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .accessibilityHidden(true)
-                Text(pendingReviewCount == 1 ? "1 action needs your review" : "\(pendingReviewCount) actions need your review")
-                    .font(.subheadline.weight(.semibold))
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: onReview) {
-                Text("Review")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(Theme.Colors.manentAccent, in: Capsule())
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Review suggested actions")
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
-        .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        RecordNoticeBanner(
+            badge: "NEW",
+            message: pendingReviewCount == 1 ? "1 action needs your review" : "\(pendingReviewCount) actions need your review",
+            buttonTitle: "Review",
+            buttonAccessibilityLabel: "Review suggested actions",
+            action: onReview
+        )
     }
 
     /// "People changed after sharing. 5 people have the old version." with Send Correction.
     private var correctionBanner: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "sparkles")
-                .font(.title3)
-                .foregroundStyle(Theme.Colors.manentAccent)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("EDITED")
-                    .font(.caption2.bold())
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 1)
-                    .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .accessibilityHidden(true)
-                Text(correctionText)
-                    .font(.subheadline.weight(.semibold))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: onSendCorrection) {
-                Text("Send Correction")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(Theme.Colors.manentAccent, in: Capsule())
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        RecordNoticeBanner(badge: "EDITED", message: correctionText, buttonTitle: "Send Correction", action: onSendCorrection)
     }
 
     private var correctionText: String {
@@ -220,19 +167,19 @@ struct MeetingRecordHeader: View {
     /// part of the segment title ("Actions 5").
     private var segmentedControl: some View {
         Picker("Section", selection: $section) {
-            ForEach(Self.sections, id: \.self) { name in
-                Text(label(for: name)).tag(name)
+            ForEach(RecordSection.allCases, id: \.self) { section in
+                Text(label(for: section)).tag(section)
             }
         }
         .pickerStyle(.segmented)
         .controlSize(.large)
     }
 
-    private func label(for name: String) -> String {
-        switch name {
-        case "Actions": return actionCount > 0 ? "Actions \(actionCount)" : "Actions"
-        case "Decisions": return decisionCount > 0 ? "Decisions \(decisionCount)" : "Decisions"
-        default: return name
+    private func label(for section: RecordSection) -> String {
+        switch section {
+        case .actions: return actionCount > 0 ? "Actions \(actionCount)" : "Actions"
+        case .decisions: return decisionCount > 0 ? "Decisions \(decisionCount)" : "Decisions"
+        case .minutes: return section.rawValue
         }
     }
 
@@ -293,5 +240,51 @@ struct MeetingPeopleRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel("People, \(summary)")
         .accessibilityHint("Open people")
+    }
+}
+
+/// A tinted banner on the meeting record: a small badge, one line of text and a button on the right.
+struct RecordNoticeBanner: View {
+    let badge: String
+    let message: String
+    let buttonTitle: String
+    var buttonAccessibilityLabel: String?
+    let action: () -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "sparkles")
+                .font(.title3)
+                .foregroundStyle(Theme.Colors.manentAccent)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(badge)
+                    .font(.caption2.bold())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1)
+                    .background(Theme.Colors.manentAccent, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(message)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: action) {
+                Text(buttonTitle)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(Theme.Colors.manentAccent, in: Capsule())
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(buttonAccessibilityLabel ?? buttonTitle)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(Theme.Colors.manentAccent.opacity(0.1), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

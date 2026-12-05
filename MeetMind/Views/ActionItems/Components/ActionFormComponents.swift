@@ -26,7 +26,7 @@ struct ActionDuePill: View {
         Button {
             showsPopover = true
         } label: {
-            Text(dueDate.map { ActionListLogic.shortDate($0) } ?? "None")
+            Text(dueDate.map { ActionListLogic.weekdayDayMonth($0) } ?? "None")
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
@@ -34,7 +34,7 @@ struct ActionDuePill: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Due date")
-        .accessibilityValue(dueDate.map { ActionListLogic.shortDate($0) } ?? "None")
+        .accessibilityValue(dueDate.map { ActionListLogic.weekdayDayMonth($0) } ?? "None")
         .popover(isPresented: $showsPopover) {
             ActionDuePopover(dueDate: $dueDate) { showsPopover = false }
                 .presentationCompactAdaptation(.popover)

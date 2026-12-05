@@ -116,12 +116,12 @@ enum MeetingFollowUpLink {
     }
 
     /// "12 Nov": the day a meeting took place.
-    static func shortDate(of meeting: Meeting) -> String {
+    static func dayMonth(of meeting: Meeting) -> String {
         date(of: meeting).formatted(.dateTime.day().month(.abbreviated))
     }
 
     /// "Follows up on Design review \u{00B7} 12 Nov".
     static func pillText(for previous: Meeting) -> String {
-        "Follows up on \(previous.title) \u{00B7} \(shortDate(of: previous))"
+        "Follows up on \(previous.title) \u{00B7} \(dayMonth(of: previous))"
     }
 }

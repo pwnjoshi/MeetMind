@@ -60,7 +60,7 @@ struct TaskAssignmentResponseView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title)
                     if let due = item.dueDate {
-                        Text("Due \(ActionListLogic.shortDate(due))")
+                        Text("Due \(ActionListLogic.weekdayDayMonth(due))")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

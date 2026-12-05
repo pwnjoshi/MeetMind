@@ -325,7 +325,7 @@ struct ActionTaskDetailView: View {
     private var assignmentShareText: String {
         var lines = ["Task for \(ownerName): \(item.title)"]
         if let due = item.dueDate {
-            lines.append("Due \(ActionListLogic.shortDate(due))")
+            lines.append("Due \(ActionListLogic.weekdayDayMonth(due))")
         }
         if let meeting = item.meeting {
             lines.append("Meeting: \(meeting.title)")

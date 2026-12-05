@@ -152,7 +152,7 @@ final class MeetingFollowUpLinkTests: XCTestCase {
         let earlier = makeMeeting("Design review", daysAgo: 7)
         let text = MeetingFollowUpLink.pillText(for: earlier)
         XCTAssertTrue(text.hasPrefix("Follows up on Design review \u{00B7} "))
-        XCTAssertTrue(text.hasSuffix(MeetingFollowUpLink.shortDate(of: earlier)))
+        XCTAssertTrue(text.hasSuffix(MeetingFollowUpLink.dayMonth(of: earlier)))
     }
 
     // MARK: View model

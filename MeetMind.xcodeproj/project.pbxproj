@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */; };
+		1A00C11A2CEE000100000001 /* ExportAllSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11B2CEE000100000001 /* ExportAllSelection.swift */; };
+		1A00C11C2CEE000100000001 /* ContactsDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11D2CEE000100000001 /* ContactsDirectory.swift */; };
+		1A00C11E2CEE000100000001 /* RecordingNoticePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C11F2CEE000100000001 /* RecordingNoticePreferences.swift */; };
 		1A00C0512CEE000100000001 /* MeetingAnalysisPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C0522CEE000100000001 /* MeetingAnalysisPhase.swift */; };
 		1A00C1162CEE000100000001 /* MeetingAnalysisPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1172CEE000100000001 /* MeetingAnalysisPhaseTests.swift */; };
 		1A00C1142CEE000100000001 /* Data+SHA256.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1152CEE000100000001 /* Data+SHA256.swift */; };
@@ -425,6 +429,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/ProcessingAutoStart.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11B2CEE000100000001 /* ExportAllSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Export/ExportAllSelection.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11D2CEE000100000001 /* ContactsDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/People/ContactsDirectory.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C11F2CEE000100000001 /* RecordingNoticePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Preferences/RecordingNoticePreferences.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0522CEE000100000001 /* MeetingAnalysisPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Models/MeetingAnalysisPhase.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1172CEE000100000001 /* MeetingAnalysisPhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Models/MeetingAnalysisPhaseTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1152CEE000100000001 /* Data+SHA256.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Shared/Data+SHA256.swift"; sourceTree = SOURCE_ROOT; };
@@ -688,7 +696,7 @@
 		1B00C0532CEE000100000001 /* MinutesStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/MinutesStudio/MinutesStudioView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0552CEE000100000001 /* LiveNoteComposeBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/LiveNoteComposeBar.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0572CEE000100000001 /* MicrophoneUnavailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/MicrophoneUnavailableView.swift"; sourceTree = SOURCE_ROOT; };
-		1B00C0592CEE000100000001 /* NotesOnlyMinutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/NotesOnlyMinutes.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C0592CEE000100000001 /* NotesOnlyMinutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/MeetingRecord/NotesOnlyMinutes.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C05B2CEE000100000001 /* NotesOnlyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Recording/NotesOnlyView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C05D2CEE000100000001 /* SearchResultSectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Search/Components/SearchResultSectionsView.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C0612CEE000100000001 /* LocalRecordingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Settings/LocalRecordingsView.swift"; sourceTree = SOURCE_ROOT; };
@@ -866,6 +874,10 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */,
+				1B00C11B2CEE000100000001 /* ExportAllSelection.swift */,
+				1B00C11D2CEE000100000001 /* ContactsDirectory.swift */,
+				1B00C11F2CEE000100000001 /* RecordingNoticePreferences.swift */,
 				1B00C0522CEE000100000001 /* MeetingAnalysisPhase.swift */,
 				1B00C1152CEE000100000001 /* Data+SHA256.swift */,
 				1B00C1132CEE000100000001 /* SystemSheets.swift */,
@@ -1589,6 +1601,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */,
+				1A00C11A2CEE000100000001 /* ExportAllSelection.swift in Sources */,
+				1A00C11C2CEE000100000001 /* ContactsDirectory.swift in Sources */,
+				1A00C11E2CEE000100000001 /* RecordingNoticePreferences.swift in Sources */,
 				1A00C0512CEE000100000001 /* MeetingAnalysisPhase.swift in Sources */,
 				1A00C1142CEE000100000001 /* Data+SHA256.swift in Sources */,
 				1A00C1122CEE000100000001 /* SystemSheets.swift in Sources */,

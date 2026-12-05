@@ -135,7 +135,7 @@ enum MinutesDocumentBuilder {
         return formatter
     }()
 
-    private static let shortDateFormatter: DateFormatter = {
+    private static let dayMonthYearFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMM yyyy"
         return formatter
@@ -143,7 +143,8 @@ enum MinutesDocumentBuilder {
 
     static func dateLine(_ date: Date) -> String { dateLineFormatter.string(from: date) }
 
-    static func shortDate(_ date: Date) -> String { shortDateFormatter.string(from: date) }
+    /// "12 Nov 2026".
+    static func dayMonthYear(_ date: Date) -> String { dayMonthYearFormatter.string(from: date) }
 
     static func build(
         snapshot: MinutesMeetingSnapshot,
@@ -268,13 +269,13 @@ enum MinutesDocumentBuilder {
                 if numbered {
                     lines.append("\(index + 1). \(item.title)")
                     let owner = item.owner ?? "Unassigned"
-                    let due = item.due.map(shortDate) ?? "No deadline"
+                    let due = item.due.map(dayMonthYear) ?? "No deadline"
                     let status = item.isCompleted ? " · Done" : ""
                     lines.append("Owner: \(owner) · Deadline: \(due)\(status)")
                 } else {
                     var parts = [item.title]
                     if let owner = item.owner { parts.append(owner) }
-                    if let due = item.due { parts.append("Due \(shortDate(due))") }
+                    if let due = item.due { parts.append("Due \(dayMonthYear(due))") }
                     if item.isCompleted { parts.append("Done") }
                     lines.append(parts.joined(separator: " · "))
                 }

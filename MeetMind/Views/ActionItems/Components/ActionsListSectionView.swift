@@ -108,6 +108,6 @@ struct ActionsListRow: View {
         }
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: Date()), to: calendar.startOfDay(for: date)).day ?? 99
         if days > -7 && days < 7 { return date.formatted(.dateTime.weekday(.abbreviated)) }
-        return ActionListLogic.shortDate(date)
+        return ActionListLogic.weekdayDayMonth(date)
     }
 }

@@ -130,10 +130,11 @@ public enum ActionListLogic {
         if calendar.isDate(due, inSameDayAs: now) {
             return ActionDueInfo(text: "Today", isOverdue: false)
         }
-        return ActionDueInfo(text: shortDate(due), isOverdue: false)
+        return ActionDueInfo(text: weekdayDayMonth(due), isOverdue: false)
     }
 
-    public static func shortDate(_ date: Date) -> String {
+    /// "Thu, 12 Nov".
+    public static func weekdayDayMonth(_ date: Date) -> String {
         date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 

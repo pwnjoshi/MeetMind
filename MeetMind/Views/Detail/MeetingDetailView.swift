@@ -33,7 +33,7 @@ public struct MeetingDetailView: View {
     @State private var showsMoMEditor = false
     @State private var followUpDraft: MeetingSetupViewModel?
     @State private var showFollowUp = false
-    @State private var recordSection = "Minutes"
+    @State private var recordSection: RecordSection = .minutes
     @State private var transcriptRoute: TranscriptRoute?
     @State private var showsStudio = false
     @State private var showsApproval = false
@@ -508,7 +508,7 @@ public struct MeetingDetailView: View {
                     viewModel: viewModel,
                     section: $recordSection,
                     status: recordStatus,
-                    pendingReviewCount: recordSection == "Actions" ? 0 : suggestionCount,
+                    pendingReviewCount: recordSection == .actions ? 0 : suggestionCount,
                     actionCount: (content?.actions.count ?? 0) + suggestionCount,
                     decisionCount: content?.decisions.count ?? 0,
                     unnamedVoiceCount: unnamedVoiceCount,
@@ -521,10 +521,10 @@ public struct MeetingDetailView: View {
                     },
                     onOpenPeople: { showPeople = true },
                     onNameVoices: { showNameSpeakers = true },
-                    onReview: { recordSection = "Actions" },
+                    onReview: { recordSection = .actions },
                     onError: { actionError = $0 }
                 )
-                if recordSection == "Minutes", let meeting = viewModel.meeting,
+                if recordSection == .minutes, let meeting = viewModel.meeting,
                    viewModel.summary == nil, meeting.resolvedAudioFileURL != nil || !meeting.transcriptSegments.isEmpty {
                     Button { openTranscript() } label: {
                         HStack {
@@ -553,16 +553,16 @@ public struct MeetingDetailView: View {
                 // A short cross-fade between sections, as the system does when a segmented control changes content.
                 Group {
                     switch recordSection {
-                    case "Decisions":
+                    case .decisions:
                         MeetingDecisionsList(viewModel: viewModel)
-                    case "Actions":
+                    case .actions:
                         MeetingActionsList(viewModel: viewModel, onSyncReminders: {
                             Task {
                                 do { try await viewModel.syncReviewedTasksToReminders() }
                                 catch { actionError = error.localizedDescription }
                             }
                         })
-                    default:
+                    case .minutes:
                         if let meeting = viewModel.meeting {
                             MeetingMinutesView(meeting: meeting, viewModel: viewModel,
                                                onOpenPeople: { showPeople = true }, onOpenTranscript: openTranscript)
