@@ -29,28 +29,10 @@ struct LiveTranscriptFeedView: View {
                             emptyState
                         }
                         ForEach(segments) { segment in
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text("\(segment.speakerName) \u{00B7} \(Self.timecode(segment.startTime))")
-                                    .font(.footnote)
-                                    .foregroundStyle(Color(hex: "#8A8A8E"))
-                                Text(HindiScriptPreference.display(segment.text, raw: hindiScript))
-                                    .font(.callout)
-                                    .foregroundStyle(.white)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityElement(children: .combine)
+                            segmentRow(segment)
                         }
                         ForEach(Array(bookmarks.enumerated()), id: \.element.id) { index, mark in
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text("Bookmark \u{00B7} \(Self.timecode(mark.timestamp))")
-                                    .font(.footnote)
-                                    .foregroundStyle(Theme.Colors.warmAmber)
-                                Text("Bookmark \(index + 1)")
-                                    .font(.callout)
-                                    .foregroundStyle(Theme.Colors.warmAmber)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityElement(children: .combine)
+                            bookmarkRow(mark, number: index + 1)
                         }
                         if !interimText.isEmpty {
                             Text(HindiScriptPreference.display(interimText, raw: hindiScript))
@@ -80,23 +62,7 @@ struct LiveTranscriptFeedView: View {
                 )
 
                 if !isFollowing {
-                    Button {
-                        isFollowing = true
-                        scrollToBottom(proxy)
-                    } label: {
-                        Label("Jump to live", systemImage: "arrow.down")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.white.opacity(0.9))
-                            .padding(.horizontal, 14)
-                            .frame(minHeight: 44)
-                            .background(Color(hex: 0x1B2A6B).opacity(0.92), in: Capsule())
-                            .overlay(Capsule().stroke(Color.white.opacity(0.18), lineWidth: 0.75))
-                            .contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.bottom, 4)
-                    .transition(.opacity)
-                    .accessibilityHint("Scrolls to the newest caption and keeps following")
+                    jumpToLiveButton(proxy)
                 }
             }
             .onChange(of: segments.count) { _, _ in requestScroll(proxy) }
@@ -123,6 +89,53 @@ struct LiveTranscriptFeedView: View {
             }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: isFollowing)
         }
+    }
+
+    private func segmentRow(_ segment: LiveTranscriptSegmentItem) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("\(segment.speakerName) \u{00B7} \(Self.timecode(segment.startTime))")
+                .font(.footnote)
+                .foregroundStyle(Color(hex: "#8A8A8E"))
+            Text(HindiScriptPreference.display(segment.text, raw: hindiScript))
+                .font(.callout)
+                .foregroundStyle(.white)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func bookmarkRow(_ mark: BookmarkItem, number: Int) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("Bookmark \u{00B7} \(Self.timecode(mark.timestamp))")
+                .font(.footnote)
+                .foregroundStyle(Theme.Colors.warmAmber)
+            Text("Bookmark \(number)")
+                .font(.callout)
+                .foregroundStyle(Theme.Colors.warmAmber)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Shown once the person scrolls away from the newest caption.
+    private func jumpToLiveButton(_ proxy: ScrollViewProxy) -> some View {
+        Button {
+            isFollowing = true
+            scrollToBottom(proxy)
+        } label: {
+            Label("Jump to live", systemImage: "arrow.down")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.white.opacity(0.9))
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Color(hex: 0x1B2A6B).opacity(0.92), in: Capsule())
+                .overlay(Capsule().stroke(Color.white.opacity(0.18), lineWidth: 0.75))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .padding(.bottom, 4)
+        .transition(.opacity)
+        .accessibilityHint("Scrolls to the newest caption and keeps following")
     }
 
     private var emptyState: some View {

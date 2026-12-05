@@ -49,84 +49,10 @@ public struct NotesOnlyView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Button(action: onBack) {
-                    Image(systemName: "chevron.left")
-                        .scaledFont(size: 16, weight: .semibold, maximumScale: 1.3)
-                        .foregroundStyle(.primary)
-                        .frame(width: 44, height: 44)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
-                }
-                .accessibilityLabel("Back")
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Notes").font(.largeTitle.bold())
-                    Text("\(displayTitle) \u{00B7} No audio")
-                        .scaledFont(size: 15)
-                        .foregroundStyle(.secondary)
-                }
-
-                section("Discussion") {
-                    ZStack(alignment: .topLeading) {
-                        TextEditor(text: $discussion)
-                            .scrollContentBackground(.hidden)
-                            .frame(minHeight: 96)
-                            .accessibilityLabel("Discussion")
-                        if discussion.isEmpty {
-                            Text("What was discussed?")
-                                .foregroundStyle(.tertiary)
-                                .padding(.top, 8)
-                                .padding(.leading, 5)
-                                .allowsHitTesting(false)
-                        }
-                    }
-                }
-
-                section("Decisions") {
-                    ForEach($decisions) { $line in
-                        HStack(spacing: 8) {
-                            TextField("Decision", text: $line.text, axis: .vertical)
-                                .focused($focusedDecision, equals: line.id)
-                            Button {
-                                removeDecision(line.id)
-                            } label: {
-                                Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Remove decision")
-                        }
-                    }
-                    Button("Add Decision") {
-                        let line = DecisionLine()
-                        decisions.append(line)
-                        focusedDecision = line.id
-                    }
-                    .foregroundStyle(Theme.Colors.manentAccent)
-                    .frame(minHeight: 44, alignment: .leading)
-                }
-
-                section("Actions") {
-                    ForEach(actions) { action in
-                        HStack(alignment: .top, spacing: 8) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(action.title)
-                                if let detail = actionDetail(action) {
-                                    Text(detail).font(.footnote).foregroundStyle(.secondary)
-                                }
-                            }
-                            Spacer(minLength: 0)
-                            Button {
-                                actions.removeAll { $0.id == action.id }
-                            } label: {
-                                Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Remove action")
-                        }
-                    }
-                    Button("Add Action") { isAddingAction = true }
-                        .foregroundStyle(Theme.Colors.manentAccent)
-                        .frame(minHeight: 44, alignment: .leading)
-                }
+                header
+                discussionSection
+                decisionsSection
+                actionsSection
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -134,21 +60,7 @@ public struct NotesOnlyView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                save()
-            } label: {
-                Text("Review Minutes").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .tint(Theme.Colors.manentAccent)
-            .disabled(!draft.hasContent)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 8)
-            .background(Color(uiColor: .systemGroupedBackground))
-        }
+        .safeAreaInset(edge: .bottom) { reviewButton }
         .sheet(isPresented: $isAddingAction) {
             NotesOnlyActionSheet { actions.append($0) }
         }
@@ -160,6 +72,107 @@ public struct NotesOnlyView: View {
         } message: {
             Text(saveError ?? "")
         }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Button(action: onBack) {
+                Image(systemName: "chevron.left")
+                    .scaledFont(size: 16, weight: .semibold, maximumScale: 1.3)
+                    .foregroundStyle(.primary)
+                    .frame(width: 44, height: 44)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
+            }
+            .accessibilityLabel("Back")
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Notes").font(.largeTitle.bold())
+                Text("\(displayTitle) \u{00B7} No audio")
+                    .scaledFont(size: 15)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var discussionSection: some View {
+        section("Discussion") {
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: $discussion)
+                    .scrollContentBackground(.hidden)
+                    .frame(minHeight: 96)
+                    .accessibilityLabel("Discussion")
+                if discussion.isEmpty {
+                    Text("What was discussed?")
+                        .foregroundStyle(.tertiary)
+                        .padding(.top, 8)
+                        .padding(.leading, 5)
+                        .allowsHitTesting(false)
+                }
+            }
+        }
+    }
+
+    private var decisionsSection: some View {
+        section("Decisions") {
+            ForEach($decisions) { $line in
+                HStack(spacing: 8) {
+                    TextField("Decision", text: $line.text, axis: .vertical)
+                        .focused($focusedDecision, equals: line.id)
+                    removeButton(label: "Remove decision") { removeDecision(line.id) }
+                }
+            }
+            Button("Add Decision") {
+                let line = DecisionLine()
+                decisions.append(line)
+                focusedDecision = line.id
+            }
+            .foregroundStyle(Theme.Colors.manentAccent)
+            .frame(minHeight: 44, alignment: .leading)
+        }
+    }
+
+    private var actionsSection: some View {
+        section("Actions") {
+            ForEach(actions) { action in
+                HStack(alignment: .top, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(action.title)
+                        if let detail = actionDetail(action) {
+                            Text(detail).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    removeButton(label: "Remove action") { actions.removeAll { $0.id == action.id } }
+                }
+            }
+            Button("Add Action") { isAddingAction = true }
+                .foregroundStyle(Theme.Colors.manentAccent)
+                .frame(minHeight: 44, alignment: .leading)
+        }
+    }
+
+    private var reviewButton: some View {
+        Button {
+            save()
+        } label: {
+            Text("Review Minutes").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(Theme.Colors.manentAccent)
+        .disabled(!draft.hasContent)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 8)
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    private func removeButton(label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -187,7 +200,7 @@ public struct NotesOnlyView: View {
         let owner = action.owner.trimmingCharacters(in: .whitespacesAndNewlines)
         if !owner.isEmpty { parts.append(owner) }
         if let due = action.dueDate {
-            parts.append(due.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+            parts.append(ActionListLogic.weekdayDayMonth(due))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " \u{00B7} ")
     }

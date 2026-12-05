@@ -33,60 +33,8 @@ struct AddPeopleSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        PrepCard {
-                            Button(isSearching ? "Add Manually" : "New Person\u{2026}") { showsNewPerson = true }
-                                .foregroundStyle(Theme.Colors.manentAccent)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(16)
-                        }
-                        if isSearching {
-                            Text("Enter a name and email for someone who isn\u{2019}t in your contacts.")
-                                .font(.footnote)
-                                .foregroundStyle(PrepStyle.secondaryText)
-                                .padding(.horizontal, 16)
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: 8) {
-                        PrepSectionLabel(text: "Contacts")
-                        if contacts.isEmpty {
-                            Text(isSearching ? "No matches." : "People you add to meetings appear here.")
-                                .font(.footnote)
-                                .foregroundStyle(PrepStyle.secondaryText)
-                                .padding(.horizontal, 16)
-                        } else {
-                            PrepCard {
-                                ForEach(Array(contacts.enumerated()), id: \.element.id) { index, speaker in
-                                    Button { toggle(speaker) } label: {
-                                        HStack {
-                                            VStack(alignment: .leading, spacing: 2) {
-                                                Text(speaker.name).foregroundStyle(.primary)
-                                                if let email = speaker.email, !email.isEmpty {
-                                                    Text(email).font(.subheadline).foregroundStyle(PrepStyle.secondaryText)
-                                                }
-                                            }
-                                            Spacer()
-                                            if isSelected(speaker) {
-                                                Image(systemName: "checkmark").foregroundStyle(.primary)
-                                            }
-                                        }
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 10)
-                                        .contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityAddTraits(isSelected(speaker) ? .isSelected : [])
-                                    if index < contacts.count - 1 { Divider().padding(.leading, 16) }
-                                }
-                            }
-                        }
-                        if viewModel.isParticipantLimitReached {
-                            Text("Maximum participant limit (50) reached")
-                                .font(.footnote)
-                                .foregroundStyle(Theme.Colors.coralRed)
-                                .padding(.horizontal, 16)
-                        }
-                    }
+                    newPersonCard
+                    contactsSection
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -109,18 +57,86 @@ struct AddPeopleSheet: View {
         }
     }
 
-    private func isSelected(_ speaker: Speaker) -> Bool {
-        viewModel.participants.contains { selected in
+    /// Opens the New Person sheet; while searching it offers to add the typed name manually.
+    private var newPersonCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            PrepCard {
+                Button(isSearching ? "Add Manually" : "New Person\u{2026}") { showsNewPerson = true }
+                    .foregroundStyle(Theme.Colors.manentAccent)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+            }
+            if isSearching {
+                Text("Enter a name and email for someone who isn\u{2019}t in your contacts.")
+                    .font(.footnote)
+                    .foregroundStyle(PrepStyle.secondaryText)
+                    .padding(.horizontal, 16)
+            }
+        }
+    }
+
+    /// Known people with a tick for those already in the meeting, and the participant-limit warning.
+    private var contactsSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            PrepSectionLabel(text: "Contacts")
+            if contacts.isEmpty {
+                Text(isSearching ? "No matches." : "People you add to meetings appear here.")
+                    .font(.footnote)
+                    .foregroundStyle(PrepStyle.secondaryText)
+                    .padding(.horizontal, 16)
+            } else {
+                PrepCard {
+                    ForEach(Array(contacts.enumerated()), id: \.element.id) { index, speaker in
+                        contactRow(speaker)
+                        if index < contacts.count - 1 { Divider().padding(.leading, 16) }
+                    }
+                }
+            }
+            if viewModel.isParticipantLimitReached {
+                Text("Maximum participant limit (50) reached")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.Colors.coralRed)
+                    .padding(.horizontal, 16)
+            }
+        }
+    }
+
+    private func contactRow(_ speaker: Speaker) -> some View {
+        Button { toggle(speaker) } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(speaker.name).foregroundStyle(.primary)
+                    if let email = speaker.email, !email.isEmpty {
+                        Text(email).font(.subheadline).foregroundStyle(PrepStyle.secondaryText)
+                    }
+                }
+                Spacer()
+                if isSelected(speaker) {
+                    Image(systemName: "checkmark").foregroundStyle(.primary)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected(speaker) ? .isSelected : [])
+    }
+
+    /// The participant already in the meeting for this person: the same record, or the same non-empty email.
+    private func selectedParticipant(for speaker: Speaker) -> Speaker? {
+        viewModel.participants.first { selected in
             selected.id == speaker.id
                 || (selected.email?.lowercased()).map { !$0.isEmpty && $0 == speaker.email?.lowercased() } ?? false
         }
     }
 
+    private func isSelected(_ speaker: Speaker) -> Bool {
+        selectedParticipant(for: speaker) != nil
+    }
+
     private func toggle(_ speaker: Speaker) {
-        if let existing = viewModel.participants.first(where: { selected in
-            selected.id == speaker.id
-                || (selected.email?.lowercased()).map { !$0.isEmpty && $0 == speaker.email?.lowercased() } ?? false
-        }) {
+        if let existing = selectedParticipant(for: speaker) {
             viewModel.removeParticipant(existing)
         } else {
             viewModel.addParticipant(speaker)

@@ -450,7 +450,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift files, 2767 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift files, 2773 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 7 files, 30 functions
 
@@ -1077,7 +1077,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **PermissionRowView.swift** (93 lines) · types: `PermissionRowView`
 - **PrivacyGuaranteeCard.swift** (29 lines) · types: `PrivacyGuaranteeCard`
 
-### `MeetMind/Views/Recording/` — 15 files, 59 functions
+### `MeetMind/Views/Recording/` — 15 files, 63 functions
 
 - **LiveCapturesPanel.swift** (252 lines) · types: `LiveCapturesPanel`, `LiveCaptureTime`, `LiveCaptureImageLoader`, `LiveCaptureThumbnail`, `LiveCapturePhotoViewer`
   functions: `photoTile`, `noteRow`, `beginEditing`, `format`, `load`
@@ -1091,15 +1091,15 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
   functions: `glow`, `updateAnimation`
 - **LiveRecordingView.swift** (568 lines) · types: `LiveRecordingView`
   functions: `liveTranscriptCard`, `captureTool`, `updateIdleTimer`, `beginRecording`, `handleStop`, `retrySave`, `proceedToProcessing`, `showMeetingDetail`, `fetchMeeting`, `discardIfEmpty`, `leaveWithoutRecording`, `retryRecording`, `importRecording`
-- **LiveTranscriptFeedView.swift** (161 lines) · types: `LiveTranscriptFeedView`
-  functions: `requestScroll`, `scrollToBottom`, `timecode`
+- **LiveTranscriptFeedView.swift** (174 lines) · types: `LiveTranscriptFeedView`
+  functions: `segmentRow`, `bookmarkRow`, `jumpToLiveButton`, `requestScroll`, `scrollToBottom`, `timecode`
 - **MicrophonePermissionView.swift** (54 lines) · types: `MicrophonePermissionView`
 - **MicrophoneUnavailableView.swift** (109 lines) · types: `MicrophoneUnavailableView`
   functions: `optionRow`
 - **NameSpeakersView.swift** (357 lines) · types: `NameSpeakerSuggestion`, `NameSpeakersView`, `SameNameRequest`
   functions: `parse`, `finish`, `voiceCard`, `chips`, `chip`, `voiceMenu`, `requestAssign`, `assign`, `sharedName`, `voiceMatch`, `likelyPerson`, `matchedByVoice`, `displayName`, `run`
-- **NotesOnlyView.swift** (252 lines) · types: `NotesOnlyView`, `DecisionLine`, `NotesOnlyActionSheet`
-  functions: `section`, `removeDecision`, `actionDetail`, `save`
+- **NotesOnlyView.swift** (265 lines) · types: `NotesOnlyView`, `DecisionLine`, `NotesOnlyActionSheet`
+  functions: `removeButton`, `section`, `removeDecision`, `actionDetail`, `save`
 - **RecordingNoticeSheet.swift** (124 lines) · types: `RecordingNoticeSheet`, `RecordingNoticeSpeaker`
   functions: `choiceRow`, `speak`, `speechSynthesizer`, `finish`
 - **RecordingNoticesModifier.swift** (168 lines) · types: `RecordingNoticesModifier`, `RecordingNoticeBanner`
@@ -1140,7 +1140,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **MinutesLanguageView.swift** (55 lines) · types: `MinutesLanguageView`
 - **MinutesStudioSettingsView.swift** (116 lines) · types: `MinutesStudioSettingsView`
   functions: `templateCard`
-- **NameAndTitleView.swift** (197 lines) · types: `NameAndTitleView`, `Field`
+- **NameAndTitleView.swift** (213 lines) · types: `NameAndTitleView`, `Field`
   functions: `loadIfNeeded`, `loadPhoto`, `save`
 - **NotificationsInboxView.swift** (112 lines) · types: `NotificationsInboxView`
   functions: `open`, `dateText`
@@ -1148,7 +1148,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
   functions: `modelTitle`, `modelPurpose`, `formattedBytes`, `statusText`, `statusColor`, `primaryActionTitle`, `canDelete`, `refresh`, `requestDownload`, `performVerification`, `performDownload`, `delete`
 - **OrganizationDetailsView.swift** (36 lines) · types: `OrganizationDetailsView`
 - **ProfileEditorView.swift** (15 lines) · types: `ProfileEditorView`
-- **RecordingPlayerView.swift** (215 lines) · types: `RecordingPlayerModel`, `RecordingPlayerView`, `ProgressBars`
+- **RecordingPlayerView.swift** (228 lines) · types: `RecordingPlayerModel`, `RecordingPlayerView`, `ProgressBars`
   functions: `load`, `togglePlayback`, `skip`, `seek`, `sync`, `stop`, `rateTitle`
 - **SettingsComponents.swift** (369 lines) · types: `ProfilePalette`, `ProfileFormatting`, `ProfileStatistics`, `SettingsIconTile`, `SettingsRowLabel`, `SettingsMenuRow`, `ProfileSectionHeader`, `SettingsBanner`, `SettingsStatTile`, `SettingsProfileAvatar`
   functions: `profileSectionRows`, `cleaned`, `isValidName`, `shownOnMinutes`, `recordedDurationText`
@@ -1169,10 +1169,10 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 401 Swift 
 - **SettingsStorageAndCacheSection.swift** (39 lines) · types: `SettingsStorageAndCacheSection`
 - **SettingsThemeAndAppearanceSection.swift** (39 lines) · types: `SettingsThemeAndAppearanceSection`
 
-### `MeetMind/Views/Setup/` — 11 files, 41 functions
+### `MeetMind/Views/Setup/` — 11 files, 43 functions
 
-- **AddPeopleSheet.swift** (207 lines) · types: `AddPeopleSheet`, `NewPersonSheet`
-  functions: `isSelected`, `toggle`, `field`, `create`
+- **AddPeopleSheet.swift** (223 lines) · types: `AddPeopleSheet`, `NewPersonSheet`
+  functions: `contactRow`, `selectedParticipant`, `isSelected`, `toggle`, `field`, `create`
 - **AppleCalendarAccessView.swift** (97 lines) · types: `AppleCalendarAccessView`
   functions: `tapAccess`
 - **AudioImportView.swift** (244 lines) · types: `AudioImportView`

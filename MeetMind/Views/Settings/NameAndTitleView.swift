@@ -39,84 +39,11 @@ struct NameAndTitleView: View {
 
     var body: some View {
         Form {
-            Section {
-                PhotosPicker(selection: $selectedPhoto, matching: .images) {
-                    SettingsProfileAvatar(profile: draftProfile, size: 80)
-                        .overlay(alignment: .bottomTrailing) {
-                            Image(systemName: "camera.fill")
-                                .scaledFont(size: 12, weight: .semibold, maximumScale: 1.2)
-                                .foregroundStyle(.white)
-                                .frame(width: 28, height: 28)
-                                .background(ProfilePalette.accent, in: Circle())
-                                .overlay(Circle().strokeBorder(ProfilePalette.cardBackground, lineWidth: 2))
-                                .offset(x: 3, y: 3)
-                        }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Choose profile photo")
-                .frame(maxWidth: .infinity)
-
-                Text("Stored only on this iPhone")
-                    .font(.footnote)
-                    .foregroundStyle(ProfilePalette.secondaryText)
-                    .frame(maxWidth: .infinity)
-            }
-            .listRowBackground(Color.clear)
-
-            Section {
-                TextField("Full name", text: $name, axis: .vertical)
-                    .textContentType(.name)
-                    .lineLimit(1...4)
-                    .focused($focusedField, equals: .name)
-                    .submitLabel(.next)
-                    .onSubmit { focusedField = .role }
-            } header: {
-                Text("Name")
-            } footer: {
-                if hasLoaded && !isNameValid {
-                    Label("Enter a name containing at least one visible character.", systemImage: "exclamationmark.circle.fill")
-                        .foregroundStyle(ProfilePalette.red)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel("Name error. Enter a name containing at least one visible character.")
-                }
-            }
-
-            Section("Role") {
-                TextField("Role or title", text: $role, axis: .vertical)
-                    .textContentType(.jobTitle)
-                    .lineLimit(1...4)
-                    .focused($focusedField, equals: .role)
-                    .submitLabel(.next)
-                    .onSubmit { focusedField = .email }
-            }
-
-            Section("Contact") {
-                TextField("Email (optional)", text: $email)
-                    .textContentType(.emailAddress)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($focusedField, equals: .email)
-                    .submitLabel(.done)
-                    .onSubmit { focusedField = nil }
-            }
-
-            Section {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("SHOWN ON MINUTES AS")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(ProfilePalette.accent)
-                    Text(shownOnMinutes)
-                        .font(.headline)
-                        .foregroundStyle(ProfilePalette.primaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityElement(children: .combine)
-                .listRowBackground(ProfilePalette.accent.opacity(0.12))
-            } footer: {
-                Text("This sign-off is stored with your local profile. Your full values are saved without a length limit.")
-            }
+            photoSection
+            nameSection
+            roleSection
+            contactSection
+            signOffSection
         }
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(navigationTitle)
@@ -146,6 +73,95 @@ struct NameAndTitleView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(photoError ?? "")
+        }
+    }
+
+    private var photoSection: some View {
+        Section {
+            PhotosPicker(selection: $selectedPhoto, matching: .images) {
+                SettingsProfileAvatar(profile: draftProfile, size: 80)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "camera.fill")
+                            .scaledFont(size: 12, weight: .semibold, maximumScale: 1.2)
+                            .foregroundStyle(.white)
+                            .frame(width: 28, height: 28)
+                            .background(ProfilePalette.accent, in: Circle())
+                            .overlay(Circle().strokeBorder(ProfilePalette.cardBackground, lineWidth: 2))
+                            .offset(x: 3, y: 3)
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Choose profile photo")
+            .frame(maxWidth: .infinity)
+
+            Text("Stored only on this iPhone")
+                .font(.footnote)
+                .foregroundStyle(ProfilePalette.secondaryText)
+                .frame(maxWidth: .infinity)
+        }
+        .listRowBackground(Color.clear)
+    }
+
+    private var nameSection: some View {
+        Section {
+            TextField("Full name", text: $name, axis: .vertical)
+                .textContentType(.name)
+                .lineLimit(1...4)
+                .focused($focusedField, equals: .name)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .role }
+        } header: {
+            Text("Name")
+        } footer: {
+            if hasLoaded && !isNameValid {
+                Label("Enter a name containing at least one visible character.", systemImage: "exclamationmark.circle.fill")
+                    .foregroundStyle(ProfilePalette.red)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel("Name error. Enter a name containing at least one visible character.")
+            }
+        }
+    }
+
+    private var roleSection: some View {
+        Section("Role") {
+            TextField("Role or title", text: $role, axis: .vertical)
+                .textContentType(.jobTitle)
+                .lineLimit(1...4)
+                .focused($focusedField, equals: .role)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .email }
+        }
+    }
+
+    private var contactSection: some View {
+        Section("Contact") {
+            TextField("Email (optional)", text: $email)
+                .textContentType(.emailAddress)
+                .keyboardType(.emailAddress)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($focusedField, equals: .email)
+                .submitLabel(.done)
+                .onSubmit { focusedField = nil }
+        }
+    }
+
+    private var signOffSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("SHOWN ON MINUTES AS")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(ProfilePalette.accent)
+                Text(shownOnMinutes)
+                    .font(.headline)
+                    .foregroundStyle(ProfilePalette.primaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .listRowBackground(ProfilePalette.accent.opacity(0.12))
+        } footer: {
+            Text("This sign-off is stored with your local profile. Your full values are saved without a length limit.")
         }
     }
 

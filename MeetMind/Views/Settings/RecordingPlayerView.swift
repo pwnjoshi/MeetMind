@@ -73,95 +73,19 @@ struct RecordingPlayerView: View {
 
     private static let rates: [Float] = [0.75, 1.0, 1.25, 1.5, 2.0]
 
+    /// Position the slider and time label show: the drag position while scrubbing.
+    private var shownTime: TimeInterval { isScrubbing ? scrubTime : model.currentTime }
+    private var length: TimeInterval { max(model.duration, 1) }
+
     var body: some View {
-        let shownTime = isScrubbing ? scrubTime : model.currentTime
-        let length = max(model.duration, 1)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Saved on this iPhone").font(.subheadline).foregroundStyle(.secondary)
-                    ProgressBars(progress: shownTime / length)
-                        .frame(height: 48)
-                        .accessibilityHidden(true)
-                    Slider(
-                        value: Binding(get: { shownTime }, set: { scrubTime = $0 }),
-                        in: 0...length,
-                        onEditingChanged: { editing in
-                            if editing {
-                                scrubTime = model.currentTime
-                                isScrubbing = true
-                            } else {
-                                model.seek(to: scrubTime)
-                                isScrubbing = false
-                            }
-                        }
-                    )
-                    .disabled(!model.isLoaded)
-                    .accessibilityLabel("Playback position")
-                    HStack {
-                        Text(LocalRecordingStorage.formatted(duration: shownTime))
-                        Spacer()
-                        Text(LocalRecordingStorage.formatted(duration: model.duration))
-                    }
-                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
-                    HStack(spacing: 12) {
-                        Button { model.skip(by: -15) } label: {
-                            Image(systemName: "gobackward.15").frame(maxWidth: .infinity, minHeight: 48)
-                        }
-                        .buttonStyle(.bordered).accessibilityLabel("Back 15 seconds")
-                        Button { model.togglePlayback() } label: {
-                            Image(systemName: model.isPlaying ? "pause.fill" : "play.fill")
-                                .frame(maxWidth: .infinity, minHeight: 48)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityLabel(model.isPlaying ? "Pause" : "Play")
-                        Button { model.skip(by: 15) } label: {
-                            Image(systemName: "goforward.15").frame(maxWidth: .infinity, minHeight: 48)
-                        }
-                        .buttonStyle(.bordered).accessibilityLabel("Forward 15 seconds")
-                    }
-                    .disabled(!model.isLoaded)
-                    HStack {
-                        Text("Speed").foregroundStyle(.secondary)
-                        Spacer()
-                        Menu {
-                            Picker("Speed", selection: Binding(get: { model.rate }, set: { model.rate = $0 })) {
-                                ForEach(Self.rates, id: \.self) { value in
-                                    Text(Self.rateTitle(value)).tag(value)
-                                }
-                            }
-                        } label: {
-                            Text(Self.rateTitle(model.rate))
-                        }
-                    }
-                    .font(.subheadline)
-                }
-                .padding(16)
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
-
-                VStack(spacing: 0) {
-                    LabeledContent("Size", value: LocalRecordingStorage.formatted(bytes: fileBytes))
-                        .padding(.vertical, 12)
-                    Divider()
-                    LabeledContent("Availability", value: "On This iPhone")
-                        .padding(.vertical, 12)
-                }
-                .padding(.horizontal, 16)
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
-
+                playerCard
+                fileDetails
                 if let error = model.errorMessage {
                     Text(error).font(.footnote).foregroundStyle(.red)
                 }
-
-                Button {
-                    model.stop()
-                    appState?.activeTab = .home
-                    router?.navigate(to: .meetingDetail(id: meeting.id), in: .home)
-                } label: {
-                    Text("Open Meeting").frame(maxWidth: .infinity, minHeight: 36)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(router == nil)
+                openMeetingButton
             }
             .padding(16)
         }
@@ -181,6 +105,95 @@ struct RecordingPlayerView: View {
             }
         }
         .onDisappear { model.stop() }
+    }
+
+    /// Progress, scrubber, skip and play buttons, and the speed menu.
+    private var playerCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Saved on this iPhone").font(.subheadline).foregroundStyle(.secondary)
+            ProgressBars(progress: shownTime / length)
+                .frame(height: 48)
+                .accessibilityHidden(true)
+            Slider(
+                value: Binding(get: { shownTime }, set: { scrubTime = $0 }),
+                in: 0...length,
+                onEditingChanged: { editing in
+                    if editing {
+                        scrubTime = model.currentTime
+                        isScrubbing = true
+                    } else {
+                        model.seek(to: scrubTime)
+                        isScrubbing = false
+                    }
+                }
+            )
+            .disabled(!model.isLoaded)
+            .accessibilityLabel("Playback position")
+            HStack {
+                Text(LocalRecordingStorage.formatted(duration: shownTime))
+                Spacer()
+                Text(LocalRecordingStorage.formatted(duration: model.duration))
+            }
+            .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            HStack(spacing: 12) {
+                Button { model.skip(by: -15) } label: {
+                    Image(systemName: "gobackward.15").frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.bordered).accessibilityLabel("Back 15 seconds")
+                Button { model.togglePlayback() } label: {
+                    Image(systemName: model.isPlaying ? "pause.fill" : "play.fill")
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityLabel(model.isPlaying ? "Pause" : "Play")
+                Button { model.skip(by: 15) } label: {
+                    Image(systemName: "goforward.15").frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.bordered).accessibilityLabel("Forward 15 seconds")
+            }
+            .disabled(!model.isLoaded)
+            HStack {
+                Text("Speed").foregroundStyle(.secondary)
+                Spacer()
+                Menu {
+                    Picker("Speed", selection: Binding(get: { model.rate }, set: { model.rate = $0 })) {
+                        ForEach(Self.rates, id: \.self) { value in
+                            Text(Self.rateTitle(value)).tag(value)
+                        }
+                    }
+                } label: {
+                    Text(Self.rateTitle(model.rate))
+                }
+            }
+            .font(.subheadline)
+        }
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+    }
+
+    /// File size and where the recording is kept.
+    private var fileDetails: some View {
+        VStack(spacing: 0) {
+            LabeledContent("Size", value: LocalRecordingStorage.formatted(bytes: fileBytes))
+                .padding(.vertical, 12)
+            Divider()
+            LabeledContent("Availability", value: "On This iPhone")
+                .padding(.vertical, 12)
+        }
+        .padding(.horizontal, 16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+    }
+
+    private var openMeetingButton: some View {
+        Button {
+            model.stop()
+            appState?.activeTab = .home
+            router?.navigate(to: .meetingDetail(id: meeting.id), in: .home)
+        } label: {
+            Text("Open Meeting").frame(maxWidth: .infinity, minHeight: 36)
+        }
+        .buttonStyle(.borderedProminent)
+        .disabled(router == nil)
     }
 
     private var fileBytes: Int64 {
