@@ -175,6 +175,7 @@ The rule: views stay thin, view models hold screen state on `@MainActor`, servic
 | `NavigationRouter` | One navigation path per tab: `push`, `navigate`, `pop`, `popToRoot`, `handleDeepLink`, plus snapshot/restore of navigation state |
 | `MainTabView` | **Meetings** (`HomeDashboardView`), **Actions** (`ActionItemsConsoleView`, with a badge for pending items), **Search** (`SearchConsoleView`, uses the iOS 18+ search tab role). Settings opens from the profile button and is not a tab |
 | `RootView`, `RootSheetViews`, `RootAlertModifier` | Switch between onboarding and the main UI, and host app-wide sheets and alerts |
+| `AppEnvironment` | The composition root. `MeetMindApp` builds it once and puts it in the SwiftUI environment (`\.appEnvironment`). It holds the analysis pipeline, job store, model store, meeting record store and processing auto-start requests, and builds each `AnalysisCoordinator` |
 | `RecordingRecoveryCenter` | At launch, finds recordings cut off by a crash or kill (`RecordingTakeJournal`) and offers to recover them as a new meeting or delete them |
 
 ---
@@ -430,7 +431,7 @@ flowchart TD
 1. **The lifecycle still depends on strings.** `Meeting.analysisState` is a free-form string ("speakerReview", "paused", "failed") that `MeetingLifecycle` parses. A typo compiles fine and breaks routing silently. A typed enum mirrored from `AnalysisJobState` would remove this risk. The roadmap ([`architecture/roadmap-v2.md`](architecture/roadmap-v2.md)) lists this problem itself.
 2. **Test hooks ship in production view models.** `LiveRecordingViewModel`, `MeetingDetailViewModel` and `SettingsViewModel` still expose `simulate*` methods that only the unit tests call. Stage A of v2 asks for these to be removed or isolated (for example behind `#if DEBUG` or in a test-only extension).
 3. **Two generations of code coexist.** The old NaturalLanguage summariser has been removed, but the legacy `Summary` entity, the tab state in `MeetingDetailViewModel` that only tests use, and `ExportService` still exist alongside the newer `MeetingAnalysisCheckpoint` minutes, `MoMDocument` and `MoMPDFRenderer`. Two sources of truth for minutes is how exports drift from the on-screen document. Decide which path is canonical and delete the other.
-4. **No composition root yet.** Services default to `.shared` singletons (`MeetingAnalysisPipeline.shared`, `AnalysisJobStore.shared`, `OfflineModelStore.shared`). The v2 `AppEnvironment` would make dependency wiring explicit.
+4. **The composition root covers only the analysis services so far.** `AppEnvironment` (`App/AppEnvironment.swift`) is built once in `MeetMindApp` and passed down with `.environment(\.appEnvironment, …)`. It holds the analysis pipeline, the job store, the model store, the meeting record store and the processing auto-start requests, and it builds every `AnalysisCoordinator` the app uses. Views, the processing, recording and detail view models, and the background scheduler read these services from it. The `.shared` accessors stay as thin defaults so tests and helpers that build services directly still compile. Other stores (`ReviewStateStore`, `MoMSidecarStore`, `MinutesStudioStore`, `VoiceProfileStore`, the Vidur stores and `ContinuedAnalysisRun`) and some model and service helpers (`MinutesReview`, `MeetingAttendance`, `MoMDocument`, `MinutesDocumentBuilder`, `ExportService`, `DeletionCoordinator`, `SpeakerVoiceNaming`, `VidurAnswerService`, `EvaluationRunner`) still reach for `.shared`. Move them into `AppEnvironment` in the same way.
 5. **Schema migration.** SwiftData has no versioned schema yet (v2 Stage E). Add one, with real legacy-store fixtures, before changing any `@Model`.
 6. **Stale documents.** The original milestone plan has been removed; this file is the current description of the app.
 7. **Speed numbers are mostly not measured end to end.** `docs/VIDUR.md` says Vidur latency is calculated from per-token speeds. Before you quote numbers in a report or viva, measure them on the iPhone 15 (`Scripts/device_benchmark.py`) and report WER, speaker error and task precision/recall on a labelled golden set (`docs/EVALUATION.md`). Real multi-speaker Hinglish accuracy is the claim that most needs evidence.
@@ -456,7 +457,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 - **AppDiagnostics.swift** (16 lines) · types: `AppDiagnostics`
   functions: `requested`
-- **AppEnvironment.swift** (54 lines) · types: `AppEnvironment`, `AppEnvironmentKey`
+- **AppEnvironment.swift** (55 lines) · types: `AppEnvironment`, `AppEnvironmentKey`
   functions: `analysisCoordinator`
 - **AppState.swift** (125 lines) · types: `AppSheet`, `AppAlert`, `AppState`
   functions: `completeOnboarding`, `resetOnboarding`, `handleTabReselection`, `updateBadgeCount`, `presentSheet`, `dismissSheet`, `showAlert`, `dismissAlert`
@@ -532,7 +533,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 ### `MeetMind/Services/Analysis/` — 4 files, 68 functions
 
-- **AnalysisCoordinator.swift** (543 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
+- **AnalysisCoordinator.swift** (551 lines) · types: `AnalysisCoordinator`, `MeetingAnalysisRunning`
   functions: `prepare`, `snapshot`, `modelStatus`, `markModelsRequired`, `downloadAndVerify`, `enqueue`, `run`, `reached`, `commitTranscriptCheckpoint`, `repairPromptExampleLeaks`, `itemCount`, `unreviewedCorrections`, `minutesFields`, `reprocessMinutes`, `savedTurns`, `commitMinutes`, `applyMinutes`, `isPlaceholderAgenda`, `normalizedAgendaKey`, `replaceTranscript`, `fetchMeeting`, `requiredProfiles`, `persistPreparationFailure`, `sourceFingerprint`, `requiredSnapshot`, `mapFailure`, `uniqueTexts`
 - **AnalysisJobStore.swift** (397 lines) · types: `AnalysisJobState`, `AnalysisStage`, `AnalysisExecutionOwner`, `AnalysisRecoveryAction`, `AnalysisFailureCode`, `AnalysisFailure`, `AnalysisModelRequirement`, `AnalysisJobRecord`, `AnalysisJobLease`, `AnalysisJobStoreError`, `AnalysisJobStore`, `Envelope`
   functions: `stable`, `all`, `get`, `upsert`, `enqueue`, `claim`, `transition`, `setState`, `release`, `complete`, `fail`, `pause`, `remove`, `eraseAll`, `isEmpty`, `mutateLease`, `load`, `save`

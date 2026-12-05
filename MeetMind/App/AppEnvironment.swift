@@ -33,9 +33,10 @@ final class AppEnvironment {
     static let live = AppEnvironment(pipeline: .shared, jobs: .shared, models: .shared,
                                      records: .shared, autoStart: .shared)
 
-    /// An analysis coordinator wired to this environment's pipeline, job store and model store.
+    /// An analysis coordinator wired to this environment's pipeline, job, model and record stores.
     func analysisCoordinator(context: ModelContext) -> AnalysisCoordinator {
-        AnalysisCoordinator(context: context, jobs: jobs, pipeline: pipeline, models: models)
+        AnalysisCoordinator(context: context, jobs: jobs, pipeline: pipeline, models: models,
+                            records: records, reprocessor: pipeline)
     }
 }
 

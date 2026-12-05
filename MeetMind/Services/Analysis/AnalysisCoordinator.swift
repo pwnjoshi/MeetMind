@@ -12,16 +12,24 @@ public final class AnalysisCoordinator {
     private let jobs: AnalysisJobStore
     private let pipeline: any AnalysisPipelineRunning
     private let models: OfflineModelStore
+    /// Saved people, decisions and shares that minutes commits keep in step.
+    private let records: MeetingRecordStore
+    /// Re-runs minutes from a saved transcript; not part of `AnalysisPipelineRunning`, so test fakes need not provide it.
+    private let reprocessor: MeetingAnalysisPipeline
     private let profilesProvider: @Sendable () throws -> [ModelProfile]
 
     public init(context: ModelContext, jobs: AnalysisJobStore = .shared,
                 pipeline: any AnalysisPipelineRunning = MeetingAnalysisPipeline.shared,
                 models: OfflineModelStore = .shared,
+                records: MeetingRecordStore = .shared,
+                reprocessor: MeetingAnalysisPipeline = .shared,
                 profilesProvider: @escaping @Sendable () throws -> [ModelProfile] = { try OfflineModelStore.profiles() }) {
         self.context = context
         self.jobs = jobs
         self.pipeline = pipeline
         self.models = models
+        self.records = records
+        self.reprocessor = reprocessor
         self.profilesProvider = profilesProvider
     }
 
@@ -326,7 +334,7 @@ public final class AnalysisCoordinator {
 
     private func minutesFields(_ result: MeetingAnalysisCheckpoint, for meeting: Meeting)
         -> (reduced: ReducedMeetingAnalysis, overview: String, points: [String], decisions: [String], topicAgenda: String) {
-        let speakerNames = MeetingSpeakerNames(meeting: meeting, store: MeetingRecordStore.shared).assignedLabels
+        let speakerNames = MeetingSpeakerNames(meeting: meeting, store: records).assignedLabels
         let zone = TimeZone(identifier: meeting.analysisTimezone ?? "") ?? TimeZone.current
         let reduced = MeetingAnalysisReducer.reduce(result, participants: meeting.namedAttendees.map(\.name),
                                                     speakerNames: speakerNames,
@@ -363,7 +371,7 @@ public final class AnalysisCoordinator {
         OfflineProcessingGate.begin()
         defer { OfflineProcessingGate.end() }
         let corrections = Self.unreviewedCorrections(from: previousAnalysis, segments: meeting.orderedTranscriptSegments)
-        let result = try await MeetingAnalysisPipeline.shared.reprocessTranscript(
+        let result = try await reprocessor.reprocessTranscript(
             meetingID: meetingID, turns: turns, meetingDate: meeting.scheduledStartTime ?? meeting.createdAt,
             timezone: meeting.analysisTimezone ?? TimeZone.current.identifier, model: model,
             participants: meeting.namedAttendees.map(\.name), agenda: meeting.agendaText,
@@ -376,7 +384,7 @@ public final class AnalysisCoordinator {
         }
         let fields = minutesFields(result, for: current)
         let analysisData = try JSONEncoder().encode(fields.reduced.checkpoint)
-        let store = MeetingRecordStore.shared
+        let store = records
         let previousRecord = store.record(for: meetingID)
         var updatedRecord = previousRecord
         if !previousRecord.deciderIDs.isEmpty {
@@ -462,7 +470,7 @@ public final class AnalysisCoordinator {
         // Voice naming lives in MeetingRecordStore; the editor maps each diarization
         // label back to the person it was assigned to instead of recreating "Speaker N".
         MeetingPeopleEditor.replaceTranscript(of: meeting, with: turns, context: context,
-                                              store: MeetingRecordStore.shared)
+                                              store: records)
     }
 
     private func fetchMeeting(_ id: UUID) throws -> Meeting {
