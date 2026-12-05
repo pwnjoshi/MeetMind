@@ -431,7 +431,8 @@ public struct MeetingDetailView: View {
         guard let meeting = viewModel.meeting else { return nil }
         return MoMDocumentBuilder.current(meeting: meeting, allMeetings: allMeetings,
                                           userName: settings.userProfile?.name,
-                                          isFinalized: isFinalized)
+                                          isFinalized: isFinalized, store: services.momSidecars,
+                                          records: services.records, studio: services.minutesStudio)
     }
 
     private func beginFollowUp(for meeting: Meeting) {

@@ -191,7 +191,8 @@ struct MeetingVoiceSheet: View {
                 Button { pendingAssignee = person } label: {
                     MeetingPersonRow(initials: person.initials, colorHex: person.avatarColorHex, name: person.name,
                                      detail: MeetingPeopleDirectory.roleTitle(for: person, chairID: nil) + " \u{00B7} "
-                                        + MeetingAttendanceBook.status(of: person, in: meeting, record: record).label)
+                                        + MeetingAttendanceBook.status(of: person, in: meeting, record: record,
+                                                                                    sidecars: services.momSidecars, studio: services.minutesStudio).label)
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Assigns this voice to \(person.name)")

@@ -26,7 +26,8 @@ struct MeetingPeopleScreen: View {
     @State private var dismissalVersion = 0
 
     private var directory: MeetingPeopleDirectory {
-        MeetingPeopleDirectory(meeting: meeting, record: store.record(for: meeting.id))
+        MeetingPeopleDirectory(meeting: meeting, record: store.record(for: meeting.id),
+                               sidecars: services.momSidecars, studio: services.minutesStudio)
     }
 
     var body: some View {

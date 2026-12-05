@@ -26,10 +26,12 @@ struct MinutesShareCheck: Identifiable, Equatable {
 
     /// The checks for one meeting. `userName` is the person sharing, who never needs an email here.
     @MainActor
-    static func checks(for meeting: Meeting, record: MeetingRecordData, userName: String?) -> [MinutesShareCheck] {
+    static func checks(for meeting: Meeting, record: MeetingRecordData, userName: String?,
+                       sidecars: MoMSidecarStore = .shared, studio: MinutesStudioStore = .shared) -> [MinutesShareCheck] {
         var result: [MinutesShareCheck] = []
         for person in meeting.namedAttendees where person.name != userName {
-            let status = MeetingAttendanceBook.status(of: person, in: meeting, record: record)
+            let status = MeetingAttendanceBook.status(of: person, in: meeting, record: record,
+                                                      sidecars: sidecars, studio: studio)
             guard status.isPresent else { continue }
             let email = (person.email ?? "").trimmingCharacters(in: .whitespaces)
             if email.isEmpty && record.receivesMinutes(person.id) {
@@ -60,7 +62,8 @@ struct MinutesBeforeShareSheet: View {
     @State private var errorMessage: String?
 
     private var checks: [MinutesShareCheck] {
-        MinutesShareCheck.checks(for: meeting, record: store.record(for: meeting.id), userName: userName)
+        MinutesShareCheck.checks(for: meeting, record: store.record(for: meeting.id), userName: userName,
+                                 sidecars: services.momSidecars, studio: services.minutesStudio)
             .filter { !acknowledged.contains($0.id) }
     }
 

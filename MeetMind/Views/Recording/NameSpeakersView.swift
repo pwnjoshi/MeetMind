@@ -137,7 +137,8 @@ struct NameSpeakersView: View {
                 // Voices are learned only after the person agreed to remember them.
                 guard !labels.isEmpty, VoiceMemoryPreferences.isOn() else { return }
                 let meeting = meeting
-                Task { await SpeakerVoiceNaming.learn(labels: labels, meeting: meeting) }
+                Task { await SpeakerVoiceNaming.learn(labels: labels, meeting: meeting, store: services.voiceProfiles,
+                                                      records: services.records, pipeline: services.pipeline) }
             }
             .onChange(of: samplePlayer.errorMessage) { _, message in
                 guard let message else { return }
@@ -330,7 +331,7 @@ struct NameSpeakersView: View {
     }
 
     private func voiceMatch(_ row: MeetingVoiceRow) -> VoiceMatch? {
-        SpeakerVoiceNaming.match(forLabel: row.label, meetingID: meeting.id)
+        SpeakerVoiceNaming.match(forLabel: row.label, meetingID: meeting.id, store: services.voiceProfiles)
     }
 
     /// The person a voice sounds like, offered when the engine was not sure enough to name it.

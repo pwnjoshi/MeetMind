@@ -79,22 +79,24 @@ public enum MeetingAttendance: String, Codable, CaseIterable, Identifiable, Send
 @MainActor
 public enum MeetingAttendanceBook {
     /// The person's attendance, falling back to what older versions of the app recorded.
-    public static func status(of person: Speaker, in meeting: Meeting,
-                              record: MeetingRecordData) -> MeetingAttendance {
+    /// `sidecars` and `studio` hold what older versions recorded; the app passes its environment's stores.
+    static func status(of person: Speaker, in meeting: Meeting, record: MeetingRecordData,
+                       sidecars: MoMSidecarStore = .shared, studio: MinutesStudioStore = .shared) -> MeetingAttendance {
         if let stored = record.attendance[person.id.uuidString] { return stored }
         let key = person.id.uuidString
-        let studio = MinutesStudioStore.shared.config(for: meeting.id)?.attendance[key]
+        let studioStatus = studio.config(for: meeting.id)?.attendance[key]
         if meeting.absentParticipantIDs?.contains(person.id) == true {
-            if MoMSidecarStore.shared.sidecar(for: meeting.id).leaveGrantedIDs.contains(key) { return .leaveGranted }
-            if studio == .apologyReceived { return .apology }
+            if sidecars.sidecar(for: meeting.id).leaveGrantedIDs.contains(key) { return .leaveGranted }
+            if studioStatus == .apologyReceived { return .apology }
             return .absent
         }
-        return studio == .presentByVideo ? .video : .inPerson
+        return studioStatus == .presentByVideo ? .video : .inPerson
     }
 
     /// Saves `status` for `person` and keeps the older attendance stores in step.
-    public static func set(_ status: MeetingAttendance, for person: Speaker, in meeting: Meeting,
-                           context: ModelContext, store: MeetingRecordStore) throws {
+    static func set(_ status: MeetingAttendance, for person: Speaker, in meeting: Meeting,
+                    context: ModelContext, store: MeetingRecordStore,
+                    sidecars: MoMSidecarStore = .shared, studio: MinutesStudioStore = .shared) throws {
         let key = person.id.uuidString
         try store.update(meeting.id) { $0.attendance[key] = status }
 
@@ -107,23 +109,24 @@ public enum MeetingAttendanceBook {
         }
 
         // The formal minutes show leave separately from other absences.
-        try? MoMSidecarStore.shared.update(meeting.id) { sidecar in
+        try? sidecars.update(meeting.id) { sidecar in
             sidecar.leaveGrantedIDs.removeAll { $0 == key }
             if status == .leaveGranted { sidecar.leaveGrantedIDs.append(key) }
         }
 
         // Minutes Studio keeps its own copy for the documents it lays out.
-        if var config = MinutesStudioStore.shared.config(for: meeting.id) {
+        if var config = studio.config(for: meeting.id) {
             config.attendance[key] = status.studioStatus
-            MinutesStudioStore.shared.save(config, for: meeting.id)
+            studio.save(config, for: meeting.id)
         }
     }
 
     /// "7 present · 1 on leave" style summary for the record header.
-    public static func summary(for meeting: Meeting, record: MeetingRecordData) -> String {
+    static func summary(for meeting: Meeting, record: MeetingRecordData,
+                        sidecars: MoMSidecarStore = .shared, studio: MinutesStudioStore = .shared) -> String {
         let people = meeting.namedAttendees
         guard !people.isEmpty else { return "Add the people who were there" }
-        let statuses = people.map { status(of: $0, in: meeting, record: record) }
+        let statuses = people.map { status(of: $0, in: meeting, record: record, sidecars: sidecars, studio: studio) }
         let present = statuses.filter(\.isPresent).count
         let leave = statuses.filter { $0 == .leaveGranted }.count
         let away = statuses.count - present - leave

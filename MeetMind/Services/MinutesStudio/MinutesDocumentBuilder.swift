@@ -37,7 +37,7 @@ struct MinutesMeetingSnapshot: Equatable, Sendable {
     var decisionDeciders: [String?] = []
 
     @MainActor
-    static func make(from meeting: Meeting) -> MinutesMeetingSnapshot {
+    static func make(from meeting: Meeting, records: MeetingRecordStore = .shared) -> MinutesMeetingSnapshot {
         let participants = meeting.participants.map {
             MinutesParticipant(
                 id: $0.id,
@@ -45,7 +45,7 @@ struct MinutesMeetingSnapshot: Equatable, Sendable {
                 role: $0.role?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false ? $0.role : nil
             )
         }
-        let content = MeetingMinutesContent.make(from: meeting, record: MeetingRecordStore.shared.record(for: meeting.id))
+        let content = MeetingMinutesContent.make(from: meeting, record: records.record(for: meeting.id))
         let actions = content.actions.map {
             MinutesActionLine(title: $0.title, owner: $0.owner, due: $0.due, isCompleted: $0.isCompleted)
         }

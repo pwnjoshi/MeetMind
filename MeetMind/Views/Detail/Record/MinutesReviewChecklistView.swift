@@ -20,7 +20,7 @@ public struct MinutesReviewChecklistView: View {
     }
 
     private var content: MinutesReviewContentSnapshot {
-        MinutesReviewContentSnapshot.make(from: meeting)
+        MinutesReviewContentSnapshot.make(from: meeting, records: services.records)
     }
 
     private var reviewState: ReviewStateRecord {
@@ -177,7 +177,7 @@ public struct MinutesReviewChecklistView: View {
     }
 
     private func finalize() {
-        let currentContent = MinutesReviewContentSnapshot.make(from: meeting)
+        let currentContent = MinutesReviewContentSnapshot.make(from: meeting, records: services.records)
         let state: ReviewStateRecord
         do { state = try store.record(for: meeting.id) }
         catch { errorMessage = error.localizedDescription; return }

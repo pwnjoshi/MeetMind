@@ -112,7 +112,8 @@ struct MeetingPersonScreen: View {
     // MARK: Details
 
     private var detailsCard: some View {
-        let status = MeetingAttendanceBook.status(of: person, in: meeting, record: record)
+        let status = MeetingAttendanceBook.status(of: person, in: meeting, record: record,
+                                                  sidecars: services.momSidecars, studio: services.minutesStudio)
         let chairID = services.momSidecars.sidecar(for: meeting.id).chairpersonID
         let role = MeetingPeopleDirectory.roleTitle(for: person, chairID: chairID)
         return PeopleCard {
@@ -188,7 +189,8 @@ struct MeetingPersonScreen: View {
     private func attendanceButton(_ choice: MeetingAttendance, current: MeetingAttendance) -> some View {
         Button {
             run {
-                try MeetingAttendanceBook.set(choice, for: person, in: meeting, context: context, store: store)
+                try MeetingAttendanceBook.set(choice, for: person, in: meeting, context: context, store: store,
+                                              sidecars: services.momSidecars, studio: services.minutesStudio)
                 MeetingPeopleEditor.logChange("\(person.name) marked \(choice.label.lowercased())", meeting: meeting, store: store)
             }
         } label: {

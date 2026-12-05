@@ -65,6 +65,8 @@ public final class DeletionCoordinator {
     private let momSidecars: MoMSidecarStore
     private let voiceProfiles: VoiceProfileStore
     private let actionHistory: ActionCompletionHistory
+    private let pipeline: MeetingAnalysisPipeline
+    private let signatures: SignatureStore
     private let clearsSystemNotifications: Bool
     private let clearsLiveAnalysisPipeline: Bool
     private let interruptAfterJournalWrite: Bool
@@ -82,6 +84,7 @@ public final class DeletionCoordinator {
          approvals: MinutesApprovalStore, vidur: VidurPreferences, jobs: AnalysisJobStore,
          reviewStates: ReviewStateStore = .shared, momSidecars: MoMSidecarStore = .shared,
          voiceProfiles: VoiceProfileStore? = nil, actionHistory: ActionCompletionHistory? = nil,
+         pipeline: MeetingAnalysisPipeline = .shared, signatures: SignatureStore = .shared,
          fileManager: FileManager = .default, clearsSystemNotifications: Bool = true,
          clearsLiveAnalysisPipeline: Bool = true, interruptAfterJournalWrite: Bool = false) {
         self.context = context
@@ -102,6 +105,8 @@ public final class DeletionCoordinator {
         // Likewise for the done / not done history of tasks.
         self.actionHistory = actionHistory ?? ActionCompletionHistory(
             fileURL: ActionCompletionHistory.storeURL(applicationSupportRoot: inventory.applicationSupportRoot))
+        self.pipeline = pipeline
+        self.signatures = signatures
         self.fileManager = fileManager
         self.clearsSystemNotifications = clearsSystemNotifications
         self.clearsLiveAnalysisPipeline = clearsLiveAnalysisPipeline
@@ -207,7 +212,7 @@ public final class DeletionCoordinator {
 
         if clearsLiveAnalysisPipeline {
             for meetingID in journal.meetingIDs {
-                do { try await MeetingAnalysisPipeline.shared.discardCheckpointAndWait(meetingID: meetingID) }
+                do { try await pipeline.discardCheckpointAndWait(meetingID: meetingID) }
                 catch { failures.append(.init(artifact: "analysis checkpoint \(meetingID)", reason: error.localizedDescription)) }
             }
             if !failures.isEmpty { throw DeletionCoordinatorError.incomplete(deduplicated(failures)) }
@@ -277,7 +282,7 @@ public final class DeletionCoordinator {
             attempt("minutes review states") { try reviewStates.eraseAll() }
         attempt("minutes of meeting") { try momSidecars.eraseAll() }
         attempt("voice profiles") { try voiceProfiles.eraseAll() }
-        attempt("signature") { try SignatureStore.shared.eraseAll() }
+        attempt("signature") { try signatures.eraseAll() }
         OrganizationProfileStore().eraseAll(defaults: defaults)
             MeetingReplyDismissals.eraseAll(defaults: defaults)
             do { try await jobs.eraseAll() }

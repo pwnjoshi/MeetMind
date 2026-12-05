@@ -22,7 +22,7 @@ public enum SpeakerVoiceNaming {
     @discardableResult
     public static func apply(_ checkpoint: MeetingAnalysisCheckpoint, to meeting: Meeting, context: ModelContext,
                              store: VoiceProfileStore = .shared, records: MeetingRecordStore = .shared,
-                             defaults: UserDefaults = .standard,
+                             pipeline: MeetingAnalysisPipeline = .shared, defaults: UserDefaults = .standard,
                              config: VoiceMatchConfig = .standard) async -> [VoiceMatch] {
         guard let embeddings = checkpoint.speakerEmbeddings, !embeddings.isEmpty,
               let revision = checkpoint.speakerEmbeddingModel else { return [] }
@@ -47,7 +47,7 @@ public enum SpeakerVoiceNaming {
         let attendeeIDs: Set<UUID>? = meeting.namedAttendees.isEmpty ? nil : room
 
         await enrollSamples(for: attendeeIDs.map { Array($0) } ?? [], people: people, revision: revision,
-                            user: user, store: store)
+                            user: user, store: store, pipeline: pipeline)
 
         // Voices and people the user already settled in this meeting are not offered again.
         let assignments = records.record(for: meeting.id).voiceAssignments
@@ -83,9 +83,10 @@ public enum SpeakerVoiceNaming {
     /// passed in, so an automatic name nobody checked never reinforces itself. Voices with little speech,
     /// voices from an older diarization model and voices that do not sound like the person are skipped.
     public static func learn(labels: Set<String>, meeting: Meeting, store: VoiceProfileStore = .shared,
-                             records: MeetingRecordStore = .shared) async {
+                             records: MeetingRecordStore = .shared,
+                             pipeline: MeetingAnalysisPipeline = .shared) async {
         guard !labels.isEmpty, var record = store.record(for: meeting.id),
-              let current = await MeetingAnalysisPipeline.shared.diarizationModelRevision(),
+              let current = await pipeline.diarizationModelRevision(),
               current == record.modelRevision else { return }
         let assignments = records.record(for: meeting.id).voiceAssignments
         var changed = false
@@ -134,7 +135,8 @@ public enum SpeakerVoiceNaming {
 
     /// Builds profiles for attendees who recorded a voice sample but have none yet.
     private static func enrollSamples(for ids: [UUID], people: [UUID: Speaker], revision: String,
-                                      user: (name: String?, voiceURL: URL?), store: VoiceProfileStore) async {
+                                      user: (name: String?, voiceURL: URL?), store: VoiceProfileStore,
+                                      pipeline: MeetingAnalysisPipeline) async {
         var jobs: [(UUID, URL)] = []
         for id in ids.sorted(by: { $0.uuidString < $1.uuidString }) {
             guard jobs.count < enrollmentsPerRun, let person = people[id],
@@ -150,7 +152,7 @@ public enum SpeakerVoiceNaming {
             jobs.append((id, url))
         }
         for (id, url) in jobs {
-            guard let result = try? await MeetingAnalysisPipeline.shared.embedVoiceSample(url),
+            guard let result = try? await pipeline.embedVoiceSample(url),
                   result.modelRevision == revision else { continue }
             _ = try? store.learn(result.embedding, personID: id, revision: revision)
         }

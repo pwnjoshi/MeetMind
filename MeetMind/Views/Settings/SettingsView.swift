@@ -464,7 +464,7 @@ public struct SettingsView: View {
         Task { @MainActor in
             defer { isErasing = false }
             do {
-                _ = try await DeletionCoordinator(modelContext: modelContext).eraseAll()
+                _ = try await services.deletionCoordinator(modelContext: modelContext).eraseAll()
                 OrganizationProfileStore().eraseAll()
                 viewModel.userProfile = .defaultProfile
                 router?.popToRoot(on: .home)

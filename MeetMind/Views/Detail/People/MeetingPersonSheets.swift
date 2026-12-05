@@ -189,7 +189,8 @@ struct MeetingNewPersonSheet: View {
                 person = try MeetingPeopleEditor.addNewAttendee(name: name, email: email, role: role,
                                                                 meeting: meeting, context: context)
             }
-            try MeetingAttendanceBook.set(attendance, for: person, in: meeting, context: context, store: store)
+            try MeetingAttendanceBook.set(attendance, for: person, in: meeting, context: context, store: store,
+                                          sidecars: services.momSidecars, studio: services.minutesStudio)
             dismiss()
             onSaved()
         } catch {

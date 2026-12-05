@@ -5,6 +5,7 @@ import SwiftData
 /// Everything is edited in place: tap the title, the date line, the repeat or follows-up pill, the agenda
 /// or the people row. Changes save automatically when leaving the page or starting the recording.
 public struct ScheduledMeetingDetailView: View {
+    @Environment(\.appEnvironment) private var services
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -661,7 +662,7 @@ public struct ScheduledMeetingDetailView: View {
         isDeleted = true
         Task { @MainActor in
             do {
-                _ = try await DeletionCoordinator(modelContext: context).deleteMeeting(meeting)
+                _ = try await services.deletionCoordinator(modelContext: context).deleteMeeting(meeting)
                 dismiss()
             } catch {
                 isDeleted = false

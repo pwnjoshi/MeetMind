@@ -191,12 +191,13 @@ struct MeetingPeopleDirectory {
     /// Apology, absent or on leave.
     let away: [Person]
 
-    init(meeting: Meeting, record: MeetingRecordData) {
+    init(meeting: Meeting, record: MeetingRecordData, sidecars: MoMSidecarStore = .shared, studio: MinutesStudioStore = .shared) {
         unknownVoices = MeetingPeopleEditor.voices(in: meeting, record: record).filter { $0.assignedPersonID == nil }
-        let chairID = MoMSidecarStore.shared.sidecar(for: meeting.id).chairpersonID
+        let chairID = sidecars.sidecar(for: meeting.id).chairpersonID
         let people = meeting.namedAttendees.map { speaker in
             Person(speaker: speaker,
-                   attendance: MeetingAttendanceBook.status(of: speaker, in: meeting, record: record),
+                   attendance: MeetingAttendanceBook.status(of: speaker, in: meeting, record: record,
+                                                            sidecars: sidecars, studio: studio),
                    talkTime: MeetingPeopleEditor.talkTime(of: speaker, in: meeting),
                    lineCount: MeetingPeopleEditor.segments(of: speaker, in: meeting).count,
                    roleTitle: Self.roleTitle(for: speaker, chairID: chairID))

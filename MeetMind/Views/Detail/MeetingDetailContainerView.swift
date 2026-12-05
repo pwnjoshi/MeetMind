@@ -64,7 +64,7 @@ public struct MeetingDetailContainerView: View {
             if current.isLegacyFinalized {
                 try reviewStore.bootstrapFinalization(
                     meetingID: meeting.id,
-                    fingerprint: MinutesReviewContentSnapshot.make(from: meeting).fingerprint
+                    fingerprint: MinutesReviewContentSnapshot.make(from: meeting, records: services.records).fingerprint
                 )
             }
         } catch {

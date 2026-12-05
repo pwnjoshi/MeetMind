@@ -31,7 +31,8 @@ struct MinutesCorrectionSheet: View {
         meeting.namedAttendees.filter { person in
             person.name != userName && record.receivesMinutes(person.id)
                 && (person.email ?? "").trimmingCharacters(in: .whitespaces).isEmpty
-                && MeetingAttendanceBook.status(of: person, in: meeting, record: record).isPresent
+                && MeetingAttendanceBook.status(of: person, in: meeting, record: record,
+                                                sidecars: services.momSidecars, studio: services.minutesStudio).isPresent
         }
     }
 

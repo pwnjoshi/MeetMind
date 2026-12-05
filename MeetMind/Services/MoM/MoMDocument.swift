@@ -349,15 +349,16 @@ enum MoMDocumentBuilder {
 extension MoMDocumentBuilder {
     /// The document as it is right now, with its stored reference number (created on first use).
     static func current(meeting: Meeting, allMeetings: [Meeting], userName: String?, isFinalized: Bool,
-                        store: MoMSidecarStore = .shared) -> MoMDocumentModel {
+                        store: MoMSidecarStore = .shared, records: MeetingRecordStore = .shared,
+                        studio: MinutesStudioStore = .shared) -> MoMDocumentModel {
         let date = meeting.scheduledStartTime ?? meeting.createdAt
         let title = meeting.seriesName ?? meeting.title
         let sidecar = store.sidecar(for: meeting.id)
         let reference = (try? store.referenceNumber(for: meeting.id, title: title, date: date))
             ?? sidecar.referenceNumber ?? MoMReference.format(title: title, year: 0, sequence: 1)
-        return build(meeting: meeting, record: MeetingRecordStore.shared.record(for: meeting.id),
+        return build(meeting: meeting, record: records.record(for: meeting.id),
                      sidecar: store.sidecar(for: meeting.id), reference: reference, isFinalized: isFinalized,
                      userName: userName, seriesMeetings: seriesMeetings(of: meeting, in: allMeetings),
-                     studioConfig: MinutesStudioStore.shared.config(for: meeting.id))
+                     studioConfig: studio.config(for: meeting.id))
     }
 }

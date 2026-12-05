@@ -184,7 +184,8 @@ public final class AnalysisCoordinator {
             }
             if reviewedTurns.isEmpty {
                 // Known voices are named before the transcript is rebuilt, so the names carry through.
-                await SpeakerVoiceNaming.apply(result, to: meeting, context: context)
+                await SpeakerVoiceNaming.apply(result, to: meeting, context: context, records: records,
+                                               pipeline: reprocessor)
                 replaceTranscript(of: meeting, with: result.turns)
             }
             let warning = await pipeline.speakerWarning()

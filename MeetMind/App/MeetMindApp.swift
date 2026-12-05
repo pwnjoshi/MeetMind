@@ -185,7 +185,7 @@ struct MeetMindApp: App {
     private func resumeDeletion(using container: ModelContainer) async {
         deletionRecoveryError = nil
         do {
-            _ = try await DeletionCoordinator(modelContext: container.mainContext).resumePendingDeletionIfNeeded()
+            _ = try await services.deletionCoordinator(modelContext: container.mainContext).resumePendingDeletionIfNeeded()
             deletionRecoveryComplete = true
         } catch {
             deletionRecoveryComplete = false

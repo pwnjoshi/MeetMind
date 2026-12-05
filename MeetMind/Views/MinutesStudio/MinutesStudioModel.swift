@@ -9,20 +9,22 @@ import UIKit
 final class MinutesStudioModel {
     let meeting: Meeting
     let store: MinutesStudioStore
+    let records: MeetingRecordStore
     private(set) var config: MinutesStudioConfig
 
     @ObservationIgnored private var cachedLetterheadID: String?
     @ObservationIgnored private var cachedLetterheadImage: UIImage?
 
-    init(meeting: Meeting, store: MinutesStudioStore = .shared) {
+    init(meeting: Meeting, store: MinutesStudioStore = .shared, records: MeetingRecordStore = .shared) {
         self.meeting = meeting
         self.store = store
+        self.records = records
         self.config = store.config(for: meeting.id) ?? .standard()
     }
 
     // MARK: Derived values
 
-    var snapshot: MinutesMeetingSnapshot { MinutesMeetingSnapshot.make(from: meeting) }
+    var snapshot: MinutesMeetingSnapshot { MinutesMeetingSnapshot.make(from: meeting, records: records) }
 
     var templateName: String { store.templateName(for: config.templateID) }
 

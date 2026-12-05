@@ -209,7 +209,8 @@ struct MeetingPeopleRow: View {
 
     /// "7 present · 1 on leave".
     private var summary: String {
-        MeetingAttendanceBook.summary(for: meeting, record: services.records.record(for: meeting.id))
+        MeetingAttendanceBook.summary(for: meeting, record: services.records.record(for: meeting.id),
+                                      sidecars: services.momSidecars, studio: services.minutesStudio)
     }
 
     var body: some View {

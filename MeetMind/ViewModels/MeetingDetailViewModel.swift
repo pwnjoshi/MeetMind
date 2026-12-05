@@ -254,7 +254,7 @@ public final class MeetingDetailViewModel {
     public func deleteMeeting() async throws {
         guard let meeting, let modelContext else { return }
         playbackService?.stop()
-        _ = try await DeletionCoordinator(modelContext: modelContext).deleteMeeting(meeting)
+        _ = try await services.deletionCoordinator(modelContext: modelContext).deleteMeeting(meeting)
     }
     
     public func setPlaybackRate(_ rate: Float) {

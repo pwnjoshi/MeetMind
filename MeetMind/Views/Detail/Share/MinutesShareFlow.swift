@@ -119,7 +119,8 @@ struct MinutesShareFlowModifier: ViewModifier {
         bodyText = shareText?() ?? viewModel.exportPlainText()
         activityFile = nil
         if let meeting, !MinutesShareCheck.checks(for: meeting, record: services.records.record(for: meeting.id),
-                                                  userName: userName).isEmpty {
+                                                  userName: userName, sidecars: services.momSidecars,
+                                                  studio: services.minutesStudio).isEmpty {
             showChecks = true
         } else {
             showSend = true
