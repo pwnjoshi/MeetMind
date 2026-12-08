@@ -15,7 +15,8 @@ import OfflineEngineKit
 ///   Meetings tab.
 /// - `MANENT_DIAG_REPROCESS=1`: rewrite that meeting's minutes first, exactly as More > Reprocess Minutes does.
 ///
-/// The log says only whether a meeting was found and whether reprocessing succeeded; it never writes the title or any
+/// The log says only whether a meeting was found, whether reprocessing succeeded (with the error's own message when
+/// it did not) and the minutes steps' timings; it never writes the title or any
 /// meeting content.
 @MainActor
 enum DiagnosticMeetingLauncher {
@@ -59,8 +60,13 @@ enum DiagnosticMeetingLauncher {
                 try await services.analysisCoordinator(context: context).reprocessMinutes(meetingID: id, model: VidurModel.selected)
                 log.notice("diagnostic launch: reprocess finished")
             } catch {
-                log.error("diagnostic launch: reprocess failed")
+                // The error's type and the app's own message for it; neither carries meeting text.
+                let kind = String(describing: type(of: error))
+                log.error("diagnostic launch: reprocess failed \(kind, privacy: .public): \(error.localizedDescription, privacy: .public)")
             }
+            // Which minutes steps ran and how long each took, plus whether the GPU was allowed (content-free).
+            let timings = await services.pipeline.stageTimings().logDescription
+            log.notice("diagnostic launch: \(timings, privacy: .public) gpu=\(ComputeEnvironment.gpuAvailable, privacy: .public)")
         }
         // Give the root view a moment to restore its own navigation first, so it does not replace this one.
         try? await Task.sleep(for: .seconds(1))
