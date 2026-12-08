@@ -2,7 +2,7 @@
  "about": "Invented fact sets for tuning the minutes summary pass (LocalLanguageModel.writeSummary). Each case is the JSON object SummaryFacts.json() sends to the model; empty lists are left out, exactly as the app does. 'expect' lists words a good summary should contain (any case); 'forbid' lists words it must not contain. Invented names and wording only; never add recorded meeting text here.",
  "cases": [
   {
-   "id": "product-review-no-decisions",
+   "id": "garden-app-no-decisions",
    "facts": {
     "people": [
      "Lena",
@@ -11,22 +11,22 @@
      "Ravi"
     ],
     "discussion": [
-     "The team reviewed the app's user interface and its target users.",
-     "We should focus on the technical aspects of growing the app using SwiftUI.",
-     "A cross-functional team such as students working on projects could use the app."
+     "The team reviewed the volunteer app's signup screen and its early adopters.",
+     "We should focus on the offline map for the app.",
+     "Volunteer groups that rotate tasks could use the app."
     ],
     "followUp": [
-     "Iris will go further on the user flow",
-     "The team will look for some good designs",
-     "Lena will continue focusing more on the models",
-     "Omar will continue research on the target users"
+     "Iris will go further on the signup screen",
+     "The team will collect some sample layouts from similar apps",
+     "Lena will continue focusing more on the plant database",
+     "Omar will continue research on the early adopters"
     ],
     "open": [
-     "Whether to do the processing during the recording or after it"
+     "Whether to run the sync step during the walk or after it"
     ]
    },
    "expect": [
-    "user interface",
+    "signup screen",
     "Iris",
     "Lena",
     "Omar"
@@ -256,21 +256,21 @@
      "Iris"
     ],
     "discussion": [
-     "We should focus on the technical aspects of growing the app using SwiftUI."
+     "We should focus on the offline map for the app."
     ],
     "followUp": [
-     "Lena will look for good designs",
-     "Ravi will continue focusing on the models",
+     "Lena will collect some sample layouts",
+     "Ravi will continue focusing on the plant database",
      "Omar will continue the research",
-     "Iris will proceed with the proof of concept"
+     "Iris will proceed with the prototype"
     ],
     "open": [
-     "Whether to do the processing part",
-     "Whether to do all the things later on"
+     "Whether to run the sync step",
+     "Whether to leave the extras for later"
     ]
    },
    "expect": [
-    "SwiftUI",
+    "offline map",
     "Lena",
     "Ravi",
     "Omar",

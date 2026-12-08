@@ -4,11 +4,11 @@ import Foundation
 ///
 /// A meeting's voices are named by people (Name Speakers, People) or by voice memory, and either can put an existing
 /// name on a new voice, which merges the two people's lines. The conversation gives that away: someone is addressed by
-/// name ("Iris, what is that?") and the reply is credited to someone else. Nothing changes on its own; the People
+/// name ("Iris, where are you with it?") and the reply is credited to someone else. Nothing changes on its own; the People
 /// screen shows the reply and the person decides which lines to move.
 @MainActor
 enum MeetingVoiceChecks {
-    /// Lines that answered someone addressed by a different name: "Iris, what is that?" followed by lines credited to
+    /// Lines that answered someone addressed by a different name: "Iris, where are you with it?" followed by lines credited to
     /// Omar. Those lines are probably Iris's, merged into Omar's when a voice was named.
     struct AnsweredByOther: Identifiable, Hashable {
         /// The name that was addressed ("Iris").
@@ -32,7 +32,7 @@ enum MeetingVoiceChecks {
     static let maxReplyLines = 12
 
     /// Replies credited to someone other than the person addressed. The addressed name must come up in at least two
-    /// lines of the meeting, so a misheard name in one question ("How about you, Anna?") is not offered. A name that
+    /// lines of the meeting, so a misheard name in one question ("What about you, Anya?") is not offered. A name that
     /// already belongs to someone who speaks in the meeting is left out: that person answered for themselves elsewhere.
     static func answeredByOther(lines: [Line], speakingNames: Set<String>) -> [(name: String, speakerID: UUID,
                                                                              speakerName: String, indices: [Int])] {
@@ -100,7 +100,7 @@ enum MeetingVoiceChecks {
         "and", "but", "basically", "actually", "however", "great", "thanks", "sorry", "hello", "hi", "first", "next"
     ]
 
-    /// "Iris, what is that?" / "How about you, Iris?" / "And Omar, you continue" -> the name.
+    /// "Iris, where are you with it?" / "What about you, Iris?" / "And Omar, you continue" -> the name.
     static func vocative(in text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let patterns = [

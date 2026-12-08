@@ -38,7 +38,7 @@ extension MeetingAnalysisReducer {
             }
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
             // The person giving an instruction is not the one doing it. The model often names the speaker of
-            // "Also look for some good designs"; unless the line is the speaker's own promise, that is a guess.
+            // "Also look for some sample layouts"; unless the line is the speaker's own promise, that is a guess.
             if let chosen = owner, let speakerName, sameOwner(chosen, speakerName), !isFirstPersonLine(sentence) {
                 owner = nil
             }
@@ -52,8 +52,8 @@ extension MeetingAnalysisReducer {
             if isFirstPersonLine(sentence), !owners.contains(where: { namedIn(sentence, $0) }) {
                 owner = label.flatMap { speakerNames[$0] }
             }
-            // "and looks for some good designs" continues "I would recommend that Iris goes further on the user flow"
-            // when the same person said both: it is the same request, so it has the same owner.
+            // "and looks for some sample layouts" continues "I would recommend that Iris goes further on the signup
+            // screen" when the same person said both: it is the same request, so it has the same owner.
             if owner == nil, isContinuation(sentence), let previous, label != nil, previous.label == label,
                let inherited = previous.owner {
                 owner = inherited

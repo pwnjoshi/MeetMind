@@ -115,8 +115,8 @@ public enum MeetingAnalysisReducer {
         }
 
         var discussion = deduplicatePoints(discussionCandidates).compactMap { point -> SupportedPoint? in
-            let text = strippedSpeakerPrefix(point.text)
-            guard !isDiscussionNoise(text, turns: verifiedTurns) else { return nil }
+            let text = teamVoice(strippedSpeakerPrefix(point.text))
+            guard !isDiscussionNoise(text, turns: verifiedTurns), !isInstructionOrFragment(text) else { return nil }
             return SupportedPoint(text: text, evidence: point.evidence)
         }
         // Points from the discussion pass that still hold come first. A per-chunk point is kept only when it cites

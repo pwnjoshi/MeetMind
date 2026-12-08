@@ -880,7 +880,11 @@ public actor MeetingAnalysisPipeline {
             var originals: [String: AnalysisTurn] = [:]
             for turn in spoken where originals[turn.id] == nil { originals[turn.id] = turn }
             let lines = english.map { turn in
-                MinutesDiscussionWriter.Line(turnID: turn.id, speaker: turn.speaker.flatMap { names[$0] }, text: turn.text)
+                // A label that is already a person's name ("Lena") is used as it is; a generic one ("S1") only when
+                // the conversation tells who it is.
+                MinutesDiscussionWriter.Line(turnID: turn.id, speaker: turn.speaker.flatMap { label in
+                    names[label] ?? (SpeakerNameInference.isGenericLabel(label) ? nil : label)
+                }, text: turn.text)
             }
             do {
                 var written: [SupportedPoint] = []

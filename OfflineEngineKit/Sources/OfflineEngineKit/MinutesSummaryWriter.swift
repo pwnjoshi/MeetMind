@@ -157,8 +157,8 @@ enum MinutesSummaryWriter {
     /// A claim that something was decided. "did not resolve" and "not yet agreed" are not claims.
     private static let decisionWords =
         #"(?i)(?<!not )(?<!n't )(?<!not yet )\b(?:decid\w*|decision\w*|agree\w*|resolv\w*|approv\w*|finali[sz]\w*)\b"#
-    /// Filler that sounds like a summary but says nothing: "Follow-up actions were assigned to each individual, with
-    /// the goal of completing the necessary tasks." Applied only to sentences that name nobody.
+    /// Filler that sounds like a summary but says nothing: "Follow-up work was shared out to each participant, with
+    /// the goal of finishing the necessary steps." Applied only to sentences that name nobody.
     private static let vague =
         #"(?i)\b(?:each individual|every individual|individual tasks|the necessary tasks|necessary steps|various tasks|specific tasks|with the goal of|clear division|all necessary|ensure that all|each participant|every participant)\b"#
     private static let calendarWords: Set<String> = [

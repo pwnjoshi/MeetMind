@@ -165,8 +165,9 @@ python -X utf8 Scripts/task_eval/discussion_eval.py --llama-dir <llama.cpp b1249
 ```
 
 Runs `LocalLanguageModel.writeDiscussion` on the invented transcripts in `discussion_cases.json` and checks each point
-with a mirror of `MinutesDiscussionWriter.isSupported`. Baseline (Qwen3 1.7B Q4_K_M, 5 cases): 13/24 points kept,
-8/10 expected words present, 0 forbidden words (the injected instruction in `untrusted-line` is always dropped).
+with a mirror of `MinutesDiscussionWriter.isSupported`. The cases were rewritten as invented meetings after these numbers were taken; rerun the script for a current baseline.
+Last baseline on the earlier cases (Qwen3 1.7B Q4_K_M, 5 cases): 13/24 points kept, 8/10 expected words present,
+0 forbidden words (the injected instruction in `untrusted-line` is always dropped).
 
 ## Summary pass on a PC
 
@@ -183,7 +184,8 @@ app would use, how many sentences the checks dropped, the expected words present
 checks mirror the Swift ones; keep the two in step. Add a case to `summary_facts.json` (invented names only) for
 every kind of meeting that produced a poor summary.
 
-Baseline (Qwen3 1.7B Q4_K_M, 9 cases): 8/9 paragraphs used (the ninth carries an injected instruction and falls
+Last baseline on the earlier cases, before two were rewritten as invented meetings (rerun for a current one)
+(Qwen3 1.7B Q4_K_M, 9 cases): 8/9 paragraphs used (the ninth carries an injected instruction and falls
 back to the template), 5/36 sentences dropped, 27/27 expected words present, 0 forbidden words.
 
 ## Manual full evaluation (simulator, synthetic meetings)

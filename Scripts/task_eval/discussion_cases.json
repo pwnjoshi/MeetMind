@@ -2,47 +2,47 @@
  "about": "Invented transcripts for tuning the discussion pass (LocalLanguageModel.writeDiscussion). Each line is [speaker, text]. 'expect' lists words good points should contain; 'forbid' lists words no kept point may contain. Invented names and wording only; never add recorded meeting text here.",
  "cases": [
   {
-   "id": "product-review",
+   "id": "garden-app",
    "lines": [
     [
      "Lena",
-     "Okay, so let's look at the app. Omar, what is the target user right now?"
+     "Okay, so let's look at the app. Omar, who are the early adopters right now?"
     ],
     [
      "Omar",
-     "Right now we are thinking of students and small teams who record their meetings."
+     "Right now we are thinking of gardeners and small clubs who share their plots."
     ],
     [
      "Lena",
-     "And another option is a cross-functional team, like students working on projects."
+     "And another option is volunteer groups that rotate tasks, like neighbours sharing one plot."
     ],
     [
      "Omar",
-     "Where there's more cross interaction, the accuracy of the app matters more."
+     "Where there are more frequent hand-offs, the reminders matter more."
     ],
     [
      "Iris",
-     "Should we do the processing part during the recording, or should we do,"
+     "Should we run the sync step during the walk, or should we do,"
     ],
     [
      "Lena",
-     "Should we do all the things later on? Let's think about it."
+     "Should we leave the extras for later? Let's think about it."
     ],
     [
      "Lena",
-     "Iris, I recommend you go further on the user flow and look for some good designs."
+     "Iris, I recommend you go further on the signup screen and collect some sample layouts from similar apps."
     ],
     [
      "Lena",
-     "We should focus on the technical aspects of growing the app using SwiftUI."
+     "We should focus on the offline map for the app."
     ],
     [
      "Ravi",
-     "I tested two models last week, the smaller one is faster but less accurate."
+     "I tested two map styles last week, the simpler one is faster but less detailed."
     ],
     [
      "Lena",
-     "Ravi, continue focusing more on the models. And Omar, you continue the research, right?"
+     "Ravi, continue focusing more on the plant database. And Omar, you continue the research, right?"
     ],
     [
      "Lena",
@@ -50,9 +50,9 @@
     ]
    ],
    "expect": [
-    "students",
-    "accuracy",
-    "models"
+    "gardeners",
+    "reminders",
+    "map styles"
    ],
    "forbid": [
     "decided",

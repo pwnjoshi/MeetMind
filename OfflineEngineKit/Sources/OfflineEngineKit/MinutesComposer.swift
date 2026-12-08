@@ -162,8 +162,8 @@ enum MinutesComposer {
         "build", "create", "add", "remove", "change", "finalize", "confirm", "approve", "decided", "done"
     ]
 
-    /// A work subject as the overview names it: "the user flow", but "good designs" and "models" without an article,
-    /// and a name or acronym ("SwiftUI", "POC") as it is.
+    /// A work subject as the overview names it: "the signup screen", but "sample layouts" and "plot photos" without
+    /// an article, and a name or acronym ("GPS", "API") as it is.
     static func withArticle(_ topic: String) -> String {
         let trimmed = topic.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let first = trimmed.first else { return trimmed }
@@ -174,8 +174,8 @@ enum MinutesComposer {
         return "the " + trimmed
     }
 
-    /// Subjects named by the agreed work, for an overview when nobody stated an agenda: "Do the UI part" -> "UI",
-    /// "Go further on the user flow and look for designs" -> "user flow". The leading verbs, determiners and
+    /// Subjects named by the agreed work, for an overview when nobody stated an agenda: "Do the sync part" -> "sync",
+    /// "Go further on the signup screen and look for layouts" -> "signup screen". The leading verbs, determiners and
     /// words like "part" are dropped; a phrase still longer than four words is left out.
     static func workTopics(_ titles: [String]) -> [String] {
         var topics: [String] = []

@@ -451,7 +451,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-08: 403 Swift files, 2765 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-08: 403 Swift files, 2767 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 8 files, 32 functions
 
@@ -1217,7 +1217,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-08: 403 Swift 
   functions: `row`
 - **VidurStyle.swift** (27 lines) · types: `VidurStyle`
 
-### `OfflineEngineKit/` — 55 files, 678 functions
+### `OfflineEngineKit/` — 55 files, 680 functions
 
 - **ActionExtraction+Deadlines.swift** (46 lines)
   functions: `splitDeadline`
@@ -1264,12 +1264,12 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-08: 403 Swift 
   functions: `migrateSavedSelection`, `excludingUnresolvedCaptions`
 - **MeetingAnalysisPipeline+Chunking.swift** (185 lines)
   functions: `findTasks`, `modelCall`, `mark`, `fittedAnalysisChunks`, `fit`, `assignSpeakers`, `splitTurns`, `analysisChunks`, `inputBytes`
-- **MeetingAnalysisPipeline.swift** (1040 lines) · types: `MeetingAnalysisPipeline`
+- **MeetingAnalysisPipeline.swift** (1044 lines) · types: `MeetingAnalysisPipeline`
   functions: `defaultResourceGate`, `checkpointURL`, `preparationDirectory`, `preAnalysisURL`, `loadPreAnalysis`, `savePreAnalysis`, `removePreAnalysis`, `preparationURL`, `prepareRecordingChunk`, `speechRequest`, `preparedWindows`, `transcribeReusingPreparedWindows`, `isCaptionDisagreement`, `isUncoveredCaption`, `retryCaptionDisagreements`, `words`, `confirm`, `preAnalyzeRecording`, `discardCheckpoint`, `waitForRecordingWork`, `discardCheckpointAndWait`, `answer`, `rankedQuestionChunks`, `score`, `savedCheckpoint`, `removeCheckpoint`, `modelReadiness`, `missingModels`, `diarizationModelRevision`, `embedVoiceSample`, `requiredProfiles`, `run`, `elapsedMs`, `save`, `reprocessTranscript`, `analyzeTranscript`, `currentSession`, `analyzeOnce`, `analyzeChunk`, `writeDiscussion`, `translate`, `translateOnce`, `checkConditions`
 - **MeetingAnalysisReducer+Certainty.swift** (83 lines)
   functions: `clauseKey`, `isUndecidedSentence`, `isWorkRequest`, `isNonCommittalSentence`
-- **MeetingAnalysisReducer+Discussion.swift** (66 lines)
-  functions: `strippedSpeakerPrefix`, `isDiscussionNoise`, `openQuestionText`, `isClippedTaskTitle`
+- **MeetingAnalysisReducer+Discussion.swift** (110 lines)
+  functions: `strippedSpeakerPrefix`, `isDiscussionNoise`, `openQuestionText`, `teamVoice`, `isInstructionOrFragment`, `isClippedTaskTitle`
 - **MeetingAnalysisReducer+Grounding.swift** (156 lines) · types: `Grounding`, `Focus`
   functions: `glossSentences`, `gloss`, `sentences`, `focus`, `hasRelevantEvidence`, `isUndecidedPoint`, `isRequestOnly`, `focusKeys`, `sharesFocus`, `deduplicateOpenIssues`, `isGroundedCommitment`
 - **MeetingAnalysisReducer+OpenMatters.swift** (167 lines)

@@ -5,21 +5,21 @@ import XCTest
 @MainActor
 final class MeetingVoiceChecksTests: XCTestCase {
     func testVocatives() {
-        XCTAssertEqual(MeetingVoiceChecks.vocative(in: "Iris, what is that?"), "Iris")
+        XCTAssertEqual(MeetingVoiceChecks.vocative(in: "Iris, where are you with it?"), "Iris")
         XCTAssertEqual(MeetingVoiceChecks.vocative(in: "And Omar, you continue with the pilot."), "Omar")
-        XCTAssertEqual(MeetingVoiceChecks.vocative(in: "How about you, Lena?"), "Lena")
+        XCTAssertEqual(MeetingVoiceChecks.vocative(in: "What about you, Lena?"), "Lena")
         XCTAssertNil(MeetingVoiceChecks.vocative(in: "Okay, so let's start."))
-        XCTAssertNil(MeetingVoiceChecks.vocative(in: "Sir, I am looking at the user segment."))
+        XCTAssertNil(MeetingVoiceChecks.vocative(in: "Sir, I am looking at the volunteer roster."))
         XCTAssertNil(MeetingVoiceChecks.vocative(in: "The budget is final."))
     }
 
     func testTheNameUsedJustBeforeAVoiceSpeaksIsSuggested() {
         let lines: [(voice: String?, text: String)] = [
             ("lead", "Then we have Iris with us."),
-            ("lead", "Iris, what is that?"),
-            ("v5", "I have been checking all the UI flows."),
-            ("lead", "Thanks. How about you, Omar?"),
-            ("v4", "I am narrowing down the user segment.")
+            ("lead", "Iris, where are you with it?"),
+            ("v5", "I have been sketching the plot map."),
+            ("lead", "Thanks. What about you, Omar?"),
+            ("v4", "I am narrowing down the volunteer roster.")
         ]
         // Voice 5 is wrongly named Omar; the meeting addressed it as Iris.
         XCTAssertEqual(MeetingVoiceChecks.addressedName(voiceKey: "v5", lines: lines, currentName: "Omar"), "Iris")
@@ -36,11 +36,11 @@ final class MeetingVoiceChecksTests: XCTestCase {
         }
         let lines = [
             line(lead, "Lena", "Then we have Iris with us."),
-            line(nil, nil, "Iris, what is that?"),
-            line(omar, "Omar", "I have been checking all the UI flows."),
-            line(omar, "Omar", "Mostly the onboarding screens."),
-            line(lead, "Lena", "Good. How about you, Anya?"),
-            line(omar, "Omar", "I am narrowing down the user segment."),
+            line(nil, nil, "Iris, where are you with it?"),
+            line(omar, "Omar", "I have been sketching the plot map."),
+            line(omar, "Omar", "Mostly the plot labels."),
+            line(lead, "Lena", "Good. What about you, Anya?"),
+            line(omar, "Omar", "I am narrowing down the volunteer roster."),
             line(lead, "Lena", "And Omar, you continue the research.")
         ]
         let found = MeetingVoiceChecks.answeredByOther(lines: lines, speakingNames: ["lena", "omar"])
