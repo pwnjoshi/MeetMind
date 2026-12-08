@@ -38,8 +38,11 @@ enum DiagnosticMeetingLauncher {
     }
 
     /// The newest meeting whose title contains the fragment, ignoring case.
-    static func newestMeeting(matching fragment: String, in meetings: [Meeting]) -> Meeting? {
+    static func newestMeeting(matching fragment: String, in meetings: [Meeting], recordedOnly: Bool = false) -> Meeting? {
         meetings.filter { $0.title.localizedCaseInsensitiveContains(fragment) }
+            // A repeating meeting has scheduled copies with the same title and no transcript; reprocessing needs one
+            // that was recorded.
+            .filter { !recordedOnly || ($0.status == .completed && !$0.transcriptSegments.isEmpty) }
             .max { ($0.scheduledStartTime ?? $0.createdAt) < ($1.scheduledStartTime ?? $1.createdAt) }
     }
 
@@ -49,7 +52,7 @@ enum DiagnosticMeetingLauncher {
         guard let request = request() else { return }
         let context = container.mainContext
         let meetings = (try? context.fetch(FetchDescriptor<Meeting>())) ?? []
-        guard let meeting = newestMeeting(matching: request.titleFragment, in: meetings) else {
+        guard let meeting = newestMeeting(matching: request.titleFragment, in: meetings, recordedOnly: request.reprocess) else {
             log.notice("diagnostic launch: no matching meeting")
             return
         }

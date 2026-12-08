@@ -22,4 +22,14 @@ final class DiagnosticMeetingLauncherTests: XCTestCase {
                        newer.id)
         XCTAssertNil(DiagnosticMeetingLauncher.newestMeeting(matching: "Lisbon", in: [older, newer, other]))
     }
+
+    func testReprocessingPicksTheRecordedCopyOfARepeatingMeeting() {
+        let recorded = Meeting(title: "Garden club", createdAt: Date(timeIntervalSince1970: 1_000), status: .completed)
+        recorded.addTranscriptSegment(TranscriptSegment(text: "The seed swap is on Saturday.", startTime: 0, endTime: 3))
+        let scheduled = Meeting(title: "Garden club", createdAt: Date(timeIntervalSince1970: 2_000), status: .scheduled)
+        XCTAssertEqual(DiagnosticMeetingLauncher.newestMeeting(matching: "Garden club", in: [recorded, scheduled])?.id,
+                       scheduled.id)
+        XCTAssertEqual(DiagnosticMeetingLauncher.newestMeeting(matching: "Garden club", in: [recorded, scheduled],
+                                                              recordedOnly: true)?.id, recorded.id)
+    }
 }
