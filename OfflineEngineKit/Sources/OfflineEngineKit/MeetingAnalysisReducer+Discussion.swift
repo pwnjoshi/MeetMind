@@ -20,7 +20,7 @@ extension MeetingAnalysisReducer {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return true }
         if trimmed.hasSuffix("?") { return true }
-        // "Iris, where are you with it?" or "Omar, you continue with the prototype." An opener such as "Basically," is not a name.
+        // "Iris, where are you with it?" or "Omar, you continue with the compost survey." An opener such as "Basically," is not a name.
         if let lead = MinutesRegex.firstMatch(#"^\p{Lu}[\p{L}'\-]{1,20}(?=,\s)"#, in: trimmed) {
             let word = lead.lowercased()
             if !word.hasSuffix("ly"), !sentenceOpeners.contains(word) { return true }
@@ -41,8 +41,8 @@ extension MeetingAnalysisReducer {
         "currently", "initially", "later", "earlier", "tomorrow", "yesterday", "unfortunately", "fortunately"
     ]
 
-    /// An open issue as a subject rather than half a question: "Should we run the sync step now or should we do," ->
-    /// "Whether to run the sync step now." Text that is neither a "Should we ..." question nor cut off is returned
+    /// An open issue as a subject rather than half a question: "Should we hold the medal ceremony now or should we do," ->
+    /// "Whether to hold the medal ceremony now." Text that is neither a "Should we ..." question nor cut off is returned
     /// unchanged; nil when nothing meaningful is left.
     static func openQuestionText(_ text: String) -> String? {
         let original = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -58,7 +58,7 @@ extension MeetingAnalysisReducer {
         return value + "."
     }
 
-    /// "We should focus on the tech side." -> "The team should focus on the tech side." Minutes are written in the
+    /// "We should sort out the referee rota." -> "The team should sort out the referee rota." Minutes are written in the
     /// third person; other text is returned unchanged.
     static func teamVoice(_ text: String) -> String {
         let forms: [(String, String)] = [
@@ -72,8 +72,8 @@ extension MeetingAnalysisReducer {
         return text
     }
 
-    /// True for a line that tells someone what to do ("Carry on with the prototype.") or has no main verb ("Mixed
-    /// teams such as volunteers sharing tasks."). Neither reads as a discussion point; work belongs in Actions.
+    /// True for a line that tells someone what to do ("Carry on with the raffle.") or has no main verb ("Older
+    /// players such as captains coaching juniors."). Neither reads as a discussion point; work belongs in Actions.
     /// Words are tagged with the system's NaturalLanguage tagger; a verb after "to" or ending in "-ing" is not a main
     /// verb. Hindi or very short text is left to the other checks.
     static func isInstructionOrFragment(_ text: String) -> Bool {
@@ -88,7 +88,7 @@ extension MeetingAnalysisReducer {
             return true
         }
         guard let first = words.first else { return false }
-        // "Carry on with the prototype." starts with a verb and has no subject.
+        // "Carry on with the raffle." starts with a verb and has no subject.
         if first.tag == .verb, !first.word.lowercased().hasSuffix("ing"), first.word.first?.isUppercase == true {
             return true
         }

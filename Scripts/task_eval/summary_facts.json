@@ -2,7 +2,7 @@
  "about": "Invented fact sets for tuning the minutes summary pass (LocalLanguageModel.writeSummary). Each case is the JSON object SummaryFacts.json() sends to the model; empty lists are left out, exactly as the app does. 'expect' lists words a good summary should contain (any case); 'forbid' lists words it must not contain. Invented names and wording only; never add recorded meeting text here.",
  "cases": [
   {
-   "id": "garden-app-no-decisions",
+   "id": "junior-tournament-no-decisions",
    "facts": {
     "people": [
      "Lena",
@@ -11,22 +11,22 @@
      "Ravi"
     ],
     "discussion": [
-     "The team reviewed the volunteer app's signup screen and its early adopters.",
-     "We should focus on the offline map for the app.",
-     "Volunteer groups that rotate tasks could use the app."
+     "Twelve junior teams have signed up for the tournament, mostly from nearby schools.",
+     "We should sort out the referee rota for the weekend.",
+     "The east pitch drains badly after heavy rain."
     ],
     "followUp": [
-     "Iris will go further on the signup screen",
-     "The team will collect some sample layouts from similar apps",
-     "Lena will continue focusing more on the plant database",
-     "Omar will continue research on the early adopters"
+     "Iris will print the fixture cards",
+     "The team will put up posters in the clubhouse",
+     "Lena will keep chasing the kit supplier",
+     "Omar will confirm the first-aid cover"
     ],
     "open": [
-     "Whether to run the sync step during the walk or after it"
+     "Whether to hold the medal ceremony after each round or at the end"
     ]
    },
    "expect": [
-    "signup screen",
+    "fixture cards",
     "Iris",
     "Lena",
     "Omar"
@@ -256,21 +256,21 @@
      "Iris"
     ],
     "discussion": [
-     "We should focus on the offline map for the app."
+     "We should sort out the referee rota for the weekend."
     ],
     "followUp": [
-     "Lena will collect some sample layouts",
-     "Ravi will continue focusing on the plant database",
-     "Omar will continue the research",
-     "Iris will proceed with the prototype"
+     "Lena will print the fixture cards",
+     "Ravi will keep chasing the kit supplier",
+     "Omar will confirm the first-aid cover",
+     "Iris will book the minibus"
     ],
     "open": [
-     "Whether to run the sync step",
-     "Whether to leave the extras for later"
+     "Whether to hold the medal ceremony after each round",
+     "Whether to add a raffle"
     ]
    },
    "expect": [
-    "offline map",
+    "referee rota",
     "Lena",
     "Ravi",
     "Omar",

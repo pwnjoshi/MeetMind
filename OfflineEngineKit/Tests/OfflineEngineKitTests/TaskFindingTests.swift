@@ -301,8 +301,8 @@ final class TaskFindingTests: XCTestCase {
     }
 
     func testNarratedTitleBecomesTheInstruction() {
-        XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Recommend that Maya goes further on the checkout flow", names: ["Maya"]),
-                       "Go further on the checkout flow")
+        XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Recommend that Maya goes through the delivery rota", names: ["Maya"]),
+                       "Go through the delivery rota")
         XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Rahul will be handling the model evaluation", names: ["Rahul"]),
                        "Handle the model evaluation")
         XCTAssertEqual(MeetingAnalysisReducer.cleanFindingTitle("Continue with the vendor shortlist", names: ["Neha"]),
@@ -346,23 +346,23 @@ final class TaskFindingTests: XCTestCase {
 
     func testTheOnePersonNamedInTheLineIsTheOwner() {
         let names = ["Maya", "Neha", "Dev"]
-        XCTAssertEqual(MeetingAnalysisReducer.soleNamedPerson("However, I would recommend that Maya looks at the rival apps.", names: names), "Maya")
+        XCTAssertEqual(MeetingAnalysisReducer.soleNamedPerson("However, I would recommend that Maya looks at the overdue loans.", names: names), "Maya")
         XCTAssertNil(MeetingAnalysisReducer.soleNamedPerson("Share them with Neha before the review.", names: names))
         XCTAssertNil(MeetingAnalysisReducer.soleNamedPerson("Dev, you take the dashboard, and Neha will do the import.", names: names))
-        let sentence = "However, I would recommend that Maya looks at the rival apps first."
+        let sentence = "However, I would recommend that Maya looks at the overdue loans first."
         let turns = [turn("t1", sentence, at: 0), turn("t2", "And Neha, you continue your survey.", at: 5)]
-        let reduced = reduce(turns, findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Look at the rival apps", owner: "Neha")],
+        let reduced = reduce(turns, findings: [TaskFinding(turnID: "t1", sentence: sentence, title: "Look at the overdue loans", owner: "Neha")],
                              participants: names)
-        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Maya" && $0.title.lowercased().contains("rival") }, describe(reduced))
+        XCTAssertTrue(reduced.tasks.contains { $0.owner == "Maya" && $0.title.lowercased().contains("overdue") }, describe(reduced))
     }
 
     func testTidyTitleRemovesSpokenFiller() {
-        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Continue focusing more on the models, right, which is more suitable"),
-                       "Continue focusing more on the models")
-        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Continue your research and narrow down your user segment"),
-                       "Continue research and narrow down user segment")
-        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Do the the model finding part whatever we discussed about you"),
-                       "Do the model finding part")
+        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Continue stacking more of the trays, right, which is quicker"),
+                       "Continue stacking more of the trays")
+        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Check your shelves and sort out your returns pile"),
+                       "Check shelves and sort out returns pile")
+        XCTAssertEqual(MeetingAnalysisReducer.tidyTaskTitle("Do the the score sheet part whatever we discussed about you"),
+                       "Do the score sheet part")
     }
 
     func testSelfReferenceIsNotATask() {

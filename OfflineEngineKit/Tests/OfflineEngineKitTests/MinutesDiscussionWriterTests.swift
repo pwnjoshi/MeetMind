@@ -12,8 +12,8 @@ final class MinutesDiscussionWriterTests: XCTestCase {
 
     func testAGroundedRewriteIsKept() {
         XCTAssertTrue(MinutesDiscussionWriter.isSupported(
-            "Omar mentioned that the early adopters are gardeners and small clubs who share plots.",
-            sources: ["Right now we are thinking of gardeners and small clubs who share their plots."],
+            "Omar mentioned that twelve teams have signed up, mostly from nearby schools.",
+            sources: ["Twelve teams have signed up, mostly under-elevens from the nearby schools."],
             speakers: ["Omar"], people: ["Lena", "Omar"]))
         XCTAssertTrue(MinutesDiscussionWriter.isSupported(
             "Meera compared the fees of Stripe and the other vendor's 2.9 percent.",
@@ -22,27 +22,27 @@ final class MinutesDiscussionWriterTests: XCTestCase {
     }
 
     func testPointsThatAttributeAddOrBelongElsewhereAreDropped() {
-        let source = ["Where there are more frequent hand-offs, the timing of the reminders matters more."]
+        let source = ["The east pitch drains badly, so games there stall after heavy rain."]
         // Lena did not speak the cited line and is not named in it.
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Lena noted that timing matters more with frequent hand-offs.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Lena noted that games on the east pitch stall after heavy rain.",
                                                            sources: source, speakers: ["Omar"], people: ["Lena", "Omar"]))
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar noted that timing matters 30 percent more.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar noted that games on the east pitch stall 30 percent more.",
                                                            sources: source, speakers: ["Omar"], people: ["Omar"]))
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar said his reminders need better timing with frequent hand-offs.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar said his pitch drains badly after heavy rain.",
                                                            sources: source, speakers: ["Omar"], people: ["Omar"]))
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar decided that timing matters more with frequent hand-offs.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar decided that the east pitch drains badly after heavy rain.",
                                                            sources: source, speakers: ["Omar"], people: ["Omar"]))
         XCTAssertFalse(MinutesDiscussionWriter.isSupported("Tara asked Ishaan to check the crash logs today.",
                                                            sources: ["Ishaan, can you check the crash logs today?"],
                                                            speakers: ["Tara"], people: ["Tara", "Ishaan"]))
-        let advice = ["Omar, focus more on plant photos that are clear and sharp for the guide."]
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar was advised to focus more on clear and sharp plant photos.",
+        let advice = ["Omar, put the fixture cards near the clubhouse door so parents see them."]
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar was advised to put the fixture cards near the clubhouse door.",
                                                            sources: advice, speakers: ["Lena"], people: ["Lena", "Omar"]))
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar should focus more on clear and sharp plant photos.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("Omar should put the fixture cards near the clubhouse door.",
                                                            sources: advice, speakers: ["Lena"], people: ["Lena", "Omar"]))
         XCTAssertFalse(MinutesDiscussionWriter.isSupported(source[0], sources: source, speakers: ["Omar"], people: ["Omar"]),
                        "a line repeated as it was spoken is speech, not a point")
-        XCTAssertFalse(MinutesDiscussionWriter.isSupported("We should look at the timing of the reminders with frequent hand-offs.",
+        XCTAssertFalse(MinutesDiscussionWriter.isSupported("We should look at the drainage of the east pitch.",
                                                            sources: source, speakers: ["Omar"], people: ["Omar"]))
     }
 
@@ -73,41 +73,41 @@ final class MinutesDiscussionWriterTests: XCTestCase {
 
     func testTheReducerListsCheckedPointsFirstAndDropsTheRest() {
         let turns = [
-            turn("t0", "Right now we are thinking of gardeners and small clubs who share their plots.", speaker: "S1"),
-            turn("t1", "I tested two map styles last week, the simpler one is faster but less detailed.", speaker: "S2", at: 5)
+            turn("t0", "Twelve teams have signed up, mostly under-elevens from the nearby schools.", speaker: "S1"),
+            turn("t1", "I priced two kinds of goal nets last week, the heavier one lasts longer but costs more.", speaker: "S2", at: 5)
         ]
         var saved = MeetingAnalysisCheckpoint(sourceSignature: "discussion-fixture", stage: .completed, turns: turns,
                                               speakers: [], analysis: [LocalAnalysisResult(discussion: [], decisions: [], tasks: [])],
                                               analyzedChunks: 1)
         saved.writtenDiscussion = [
-            SupportedPoint(text: "The early adopters under consideration were gardeners and small clubs who share plots.",
+            SupportedPoint(text: "Twelve junior teams have signed up so far, mostly from nearby schools.",
                            evidence: [SourceEvidence(turnID: "t0", quote: turns[0].text)]),
-            SupportedPoint(text: "Two map styles were tested, and the simpler one was faster but less detailed.",
+            SupportedPoint(text: "Two kinds of goal nets were priced, and the heavier one lasts longer but costs more.",
                            evidence: [SourceEvidence(turnID: "t1", quote: turns[1].text)]),
-            SupportedPoint(text: "The team decided to use the simpler map style.",
+            SupportedPoint(text: "The team decided to buy the heavier goal nets.",
                            evidence: [SourceEvidence(turnID: "t1", quote: turns[1].text)])
         ]
         let reduced = MeetingAnalysisReducer.reduce(saved)
         XCTAssertEqual(reduced.discussion.map(\.text), [
-            "The early adopters under consideration were gardeners and small clubs who share plots.",
-            "Two map styles were tested, and the simpler one was faster but less detailed."
+            "Twelve junior teams have signed up so far, mostly from nearby schools.",
+            "Two kinds of goal nets were priced, and the heavier one lasts longer but costs more."
         ])
     }
 
     // MARK: - Fallback points
 
     func testInstructionsAndFragmentsAreNotDiscussionPoints() {
-        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Carry on with the prototype."))
-        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Mixed teams such as volunteers sharing tasks."))
-        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Closer review to check the speed of the tool."))
+        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Carry on with the raffle."))
+        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Older players such as captains coaching juniors."))
+        XCTAssertTrue(MeetingAnalysisReducer.isInstructionOrFragment("Fresh oranges for the players at half time."))
         XCTAssertFalse(MeetingAnalysisReducer.isInstructionOrFragment("The pilot moved to two more schools."))
         XCTAssertFalse(MeetingAnalysisReducer.isInstructionOrFragment("Stripe has lower fees than the other vendor."))
         XCTAssertFalse(MeetingAnalysisReducer.isInstructionOrFragment("The team reviewed the watering rota."))
     }
 
     func testFirstPersonPlansAreWrittenForTheTeam() {
-        XCTAssertEqual(MeetingAnalysisReducer.teamVoice("We should focus on the offline map for the app."),
-                       "The team should focus on the offline map for the app.")
+        XCTAssertEqual(MeetingAnalysisReducer.teamVoice("We should sort out the referee rota for the weekend."),
+                       "The team should sort out the referee rota for the weekend.")
         XCTAssertEqual(MeetingAnalysisReducer.teamVoice("we need to test on older phones."),
                        "The team needs to test on older phones.")
         XCTAssertEqual(MeetingAnalysisReducer.teamVoice("The budget is final."), "The budget is final.")
@@ -116,8 +116,8 @@ final class MinutesDiscussionWriterTests: XCTestCase {
     // MARK: - Open questions
 
     func testOpenQuestionsBecomeSubjects() {
-        XCTAssertEqual(MeetingAnalysisReducer.openQuestionText("Should we run the sync step now or should we do,"),
-                       "Whether to run the sync step now.")
+        XCTAssertEqual(MeetingAnalysisReducer.openQuestionText("Should we hold the medal ceremony now or should we do,"),
+                       "Whether to hold the medal ceremony now.")
         XCTAssertEqual(MeetingAnalysisReducer.openQuestionText("Should we move the launch to March?"),
                        "Whether to move the launch to March.")
         XCTAssertNil(MeetingAnalysisReducer.openQuestionText("Should we, or should we do"))

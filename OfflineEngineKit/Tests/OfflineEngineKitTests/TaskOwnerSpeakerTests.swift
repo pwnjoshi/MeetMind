@@ -10,16 +10,16 @@ final class TaskOwnerSpeakerTests: XCTestCase {
 
     func testTheLeadGivingAnInstructionIsNotItsOwnerAndASplitRequestKeepsItsOwner() {
         let turns = [
-            turn("t1", "However, I would recommend that Iris goes further on the signup screen.", at: 0),
-            turn("t2", "and looks for some sample layouts from similar apps.", at: 3),
-            turn("t3", "Also check the pricing pages of similar apps.", at: 6),
+            turn("t1", "However, I would recommend that Iris goes through the seed packets.", at: 0),
+            turn("t2", "and looks for some spare pots in the shed.", at: 3),
+            turn("t3", "Also check the tool labels in the shed.", at: 6),
             turn("t4", "I will draft the summary for the team.", at: 9)
         ]
         // The model named the speaker, Lena, for every line.
         let findings = [
             TaskFinding(turnID: "t1", sentence: turns[0].text, title: "recommend", owner: "Lena"),
-            TaskFinding(turnID: "t2", sentence: turns[1].text, title: "look for some sample layouts", owner: "Lena"),
-            TaskFinding(turnID: "t3", sentence: turns[2].text, title: "check the pricing pages of similar apps", owner: "Lena"),
+            TaskFinding(turnID: "t2", sentence: turns[1].text, title: "look for some spare pots", owner: "Lena"),
+            TaskFinding(turnID: "t3", sentence: turns[2].text, title: "check the tool labels in the shed", owner: "Lena"),
             TaskFinding(turnID: "t4", sentence: turns[3].text, title: "draft the summary for the team", owner: "Lena")
         ]
         let tasks = MeetingAnalysisReducer.tasksFromFindings(findings, turns: turns, floor: [],
@@ -45,7 +45,7 @@ final class TaskOwnerSpeakerTests: XCTestCase {
     }
 
     func testContinuationsAndSameOwner() {
-        XCTAssertTrue(MeetingAnalysisReducer.isContinuation("and looks for some sample layouts from similar apps."))
+        XCTAssertTrue(MeetingAnalysisReducer.isContinuation("and looks for some spare pots in the shed."))
         XCTAssertTrue(MeetingAnalysisReducer.isContinuation("also checks the crash logs"))
         XCTAssertFalse(MeetingAnalysisReducer.isContinuation("Also check the pricing pages."))
         XCTAssertFalse(MeetingAnalysisReducer.isContinuation("and the budget is final."))

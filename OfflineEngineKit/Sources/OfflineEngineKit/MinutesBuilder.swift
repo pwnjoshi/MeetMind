@@ -708,7 +708,7 @@ enum MinutesBuilder {
                 })
                 topicEvidence = work.flatMap(\.evidence)
                 // "the billing screen and pilot" when every subject takes "the"; otherwise each carries its own
-                // article: "the signup screen, sample layouts and plot photos".
+                // article: "the seed swap, spare pots and plot photos".
                 let articled = topicTitles.map(MinutesComposer.withArticle)
                 if !zip(topicTitles, articled).allSatisfy({ "the " + $0 == $1 }) {
                     topicTitles = articled

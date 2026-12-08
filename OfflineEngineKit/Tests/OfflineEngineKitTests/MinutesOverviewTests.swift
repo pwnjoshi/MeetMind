@@ -22,12 +22,12 @@ final class MinutesOverviewTests: XCTestCase {
     // MARK: - Context sentences
 
     private let overviewTurns = [
-        "And then we can organically grow it using the shared component library.",
+        "And then we can gradually widen it with the spare shelving from the storeroom.",
         "Meera has been testing the checkout prototype with early users.",
         "Revenue forecasts depend on the pilot results from two retailers.",
         "Dev, please send the pricing draft by Friday."
     ]
-    private let copied = "And then we can organically grow it using the shared component library."
+    private let copied = "And then we can gradually widen it with the spare shelving from the storeroom."
     private let namesMeera = "Meera is running early user trials of the checkout prototype."
     private let good = "Forecasting revenue hinges on how the retailer pilots turn out."
 
@@ -51,7 +51,7 @@ final class MinutesOverviewTests: XCTestCase {
             XCTAssertNil(MinutesRegex.firstMatch(#"(?i)^(?:and|so|also|but|then)\b"#, in: statement), statement)
             XCTAssertFalse(overviewTurns.contains(statement), "copies the transcript: \(statement)")
         }
-        XCTAssertFalse(reduced.executiveSummary.contains("organically"))
+        XCTAssertFalse(reduced.executiveSummary.contains("gradually"))
         XCTAssertFalse(reduced.executiveSummary.contains("Meera is running"))
         XCTAssertEqual(reduced.minutes.summaryStatements.first { $0.text == good }?.evidence.map(\.turnID), ["t2"])
     }
@@ -101,12 +101,12 @@ final class MinutesOverviewTests: XCTestCase {
 
     func testOverviewSkipsInstructionsRecapsAndClippedFragments() {
         XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext(
-            "Basically searching for every layout possible to integrate or making it more better."))
-        XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext("So that'll reduce the development curve here."))
+            "Basically stacking every tray possible onto the cart before noon."))
+        XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext("So that'll save the bakers some time here."))
         XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext(
-            "Also look for some good designs and see your rivals because the layout matters a lot."))
+            "Also look at the old order forms before the stocktake on Monday."))
         XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext(
-            "So given this, we understand that Ishaan and Tara are working on the sketches."))
+            "So given this, the stall will open an hour earlier."))
         XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext("The vendor list is still being..."))
         XCTAssertFalse(MeetingAnalysisReducer.isSummaryContext("Okay."))
         XCTAssertTrue(MeetingAnalysisReducer.isSummaryContext(
@@ -138,24 +138,24 @@ final class MinutesOverviewTests: XCTestCase {
 
     func testOverviewGroupsFollowUpsWithoutOwnersOrDeadlines() {
         let lines = [
-            turn("flow", "Ishaan, please refine the checkout flow by Friday.", at: 0),
-            turn("designs", "Tara, please review rival app designs.", at: 5),
-            turn("proto", "Kabir, please continue the pricing prototype.", at: 10)
+            turn("flow", "Ishaan, please refine the delivery rota by Friday.", at: 0),
+            turn("designs", "Tara, please review the supplier price lists.", at: 5),
+            turn("proto", "Kabir, please continue the sourdough trial.", at: 10)
         ]
         let tasks = [
-            SuggestedTask(title: "Refine the checkout flow", category: "Follow-up", owner: "Ishaan",
+            SuggestedTask(title: "Refine the delivery rota", category: "Follow-up", owner: "Ishaan",
                           deadlineText: "by Friday", priority: nil, evidence: [source(lines[0])]),
-            SuggestedTask(title: "Review rival app designs", category: "Follow-up", owner: "Tara",
+            SuggestedTask(title: "Review the supplier price lists", category: "Follow-up", owner: "Tara",
                           deadlineText: nil, priority: nil, evidence: [source(lines[1])]),
-            SuggestedTask(title: "Continue the pricing prototype, right", category: "Follow-up", owner: "Kabir",
+            SuggestedTask(title: "Continue the sourdough trial, right", category: "Follow-up", owner: "Kabir",
                           deadlineText: nil, priority: nil, evidence: [source(lines[2])])
         ]
         let minutes = MinutesBuilder.build(.init(turns: lines, hindi: HindiAnalysis(), decisions: [], discussion: [],
             rankedDiscussion: [], openIssues: [], tasks: tasks, participants: ["Ishaan", "Tara", "Kabir"],
             speakerNames: [:], meetingDate: nil, timeZone: utc))
 
-        let expected = "Follow-up work covers refining the checkout flow, reviewing rival app designs and "
-            + "continuing the pricing prototype."
+        let expected = "Follow-up work covers refining the delivery rota, reviewing the supplier price lists and "
+            + "continuing the sourdough trial."
         let followUp = minutes.summaryStatements.first { $0.text.hasPrefix("Follow-up work") }
         XCTAssertEqual(followUp?.text, expected, minutes.executiveSummary)
         XCTAssertEqual(Set(followUp?.evidence.map(\.turnID) ?? []), ["flow", "designs", "proto"])
@@ -219,12 +219,12 @@ final class MinutesOverviewTests: XCTestCase {
 
     func testWorkTopicsNameTheSubjectsOfTheWork() {
         let topics = MinutesComposer.workTopics([
-            "Do the UI part",
-            "Go further on the checkout flow and look for some good designs of rival apps",
-            "Continue research and narrow down the buyer segment",
+            "Do the icing part",
+            "Look further into the delivery rota and look for some cheaper flour suppliers from nearby mills",
+            "Keep on looking and finish the cake menu",
             "Continue with the pilot"
         ])
-        XCTAssertEqual(topics, ["UI", "checkout flow", "buyer segment", "pilot"])
+        XCTAssertEqual(topics, ["icing", "delivery rota", "cake menu", "pilot"])
     }
 
     func testSummaryNamesTheSubjectsWhenNoAgendaWasStated() {

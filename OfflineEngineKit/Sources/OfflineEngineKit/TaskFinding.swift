@@ -55,7 +55,7 @@ struct TaskStepCounts: Codable, Equatable, Sendable {
 }
 
 /// How the task steps wait out heat. At iOS thermal state "serious" the model refuses work. Skipping the steps then
-/// leaves only the transcript rules, which miss assignments that name nobody ("you can take the UI part"), so the
+/// leaves only the transcript rules, which miss assignments that name nobody ("you can take the seed order"), so the
 /// steps wait for the phone to cool instead. After `limit` they stop waiting and the call is allowed to fail.
 struct TaskStepCooling: Sendable {
     var isTooWarm: @Sendable () -> Bool = { DeviceConditions.isTooWarm }

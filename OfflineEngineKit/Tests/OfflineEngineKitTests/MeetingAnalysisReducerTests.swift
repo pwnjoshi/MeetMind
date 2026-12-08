@@ -50,11 +50,11 @@ final class MeetingAnalysisReducerTests: XCTestCase {
     }
 
     func testMeetingReviewKeepsNamedFollowUpsAndDropsOpeningChatterFromOverview() {
-        let opening = "Okay, so you all have been working on the project."
+        let opening = "Okay, so you all have been planning the bake sale."
         let turns = [
             AnalysisTurn(id: "t1", text: opening, start: 0, end: 3, speaker: nil),
-            AnalysisTurn(id: "t2", text: "Rahul, you can continue focusing on model accuracy.", start: 30, end: 34, speaker: nil),
-            AnalysisTurn(id: "t3", text: "And Maya, you continue with POC, right?", start: 35, end: 38, speaker: nil)
+            AnalysisTurn(id: "t2", text: "Rahul, you can continue sorting the bread orders.", start: 30, end: 34, speaker: nil),
+            AnalysisTurn(id: "t3", text: "And Maya, you continue with the cake stall, right?", start: 35, end: 38, speaker: nil)
         ]
         let discussion = SupportedPoint(text: opening, evidence: [SourceEvidence(turnID: "t1", quote: opening)])
         let result = LocalAnalysisResult(discussion: [discussion], decisions: [], tasks: [])

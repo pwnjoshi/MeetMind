@@ -43,16 +43,16 @@ final class MinutesSummaryWriterTests: XCTestCase {
 
     func testFillerIsDroppedAndANegatedDecisionIsNotAClaim() {
         let sparse = SummaryFacts(people: ["Lena", "Omar"], discussion: ["The team reviewed the watering rota."],
-                                  followUp: ["Lena will collect some sample layouts", "Omar will continue the research"],
-                                  open: ["Whether to run the sync step"])
+                                  followUp: ["Lena will collect some spare pots", "Omar will continue the compost survey"],
+                                  open: ["Whether to water before dawn"])
         let draft = "The meeting covered the watering rota. "
             + "Follow-up work was shared out to each participant, with the goal of finishing the necessary steps. "
-            + "Lena will collect some sample layouts, and Omar will continue the research. "
-            + "The meeting did not resolve whether to run the sync step."
+            + "Lena will collect some spare pots, and Omar will continue the compost survey. "
+            + "The meeting did not resolve whether to water before dawn."
         XCTAssertEqual(MinutesSummaryWriter.verify(draft, facts: sparse, turns: []),
-                       "The meeting covered the watering rota. Lena will collect some sample layouts, and Omar will continue "
-                       + "the research. The meeting did not resolve whether to run the sync step.")
-        // Filler next to names still says who does what, so it stays.
+                       "The meeting covered the watering rota. Lena will collect some spare pots, and Omar will continue "
+                       + "the compost survey. The meeting did not resolve whether to water before dawn.")
+        // Filler next to names still names the people with work, so it stays.
         XCTAssertTrue(MinutesSummaryWriter.isSupported("The specific tasks went to Lena and Omar.", facts: sparse, turns: []))
     }
 
@@ -138,33 +138,33 @@ final class MinutesSummaryWriterTests: XCTestCase {
     // MARK: - Rule fixes in the template overview and Discussion
 
     func testATrailingCommaDoesNotBecomeCommaFullStop() {
-        XCTAssertEqual(MeetingAnalysisReducer.polished("Should we run the sync step now or should we do,"),
-                       "Should we run the sync step now or should we do.")
+        XCTAssertEqual(MeetingAnalysisReducer.polished("Should we water the beds now or should we do,"),
+                       "Should we water the beds now or should we do.")
     }
 
     func testMeetingTalkIsNotAnOverviewSentence() {
         let names = MinutesBuilder.OverviewNames()
-        XCTAssertFalse(MinutesBuilder.isUsableOverviewSentence("We should focus on the offline map for the app.",
+        XCTAssertFalse(MinutesBuilder.isUsableOverviewSentence("We should focus on the compost bins this spring.",
                                                                turns: [], names: names))
         XCTAssertFalse(MinutesBuilder.isUsableOverviewSentence("The action item is to plant the new beds.", turns: [], names: names))
     }
 
     func testAVerbOnlyTitleNamesNoSubjectAndArticlesFitEachTopic() {
-        XCTAssertEqual(MinutesComposer.workTopics(["Recommend", "Look for some sample layouts",
-                                                   "Continue focusing more on the plant database"]),
-                       ["sample layouts", "plant database"])
-        XCTAssertEqual(MinutesComposer.withArticle("signup screen"), "the signup screen")
-        XCTAssertEqual(MinutesComposer.withArticle("sample layouts"), "sample layouts")
+        XCTAssertEqual(MinutesComposer.workTopics(["Recommend", "Look for some spare pots",
+                                                   "Keep working on the seed swap"]),
+                       ["spare pots", "seed swap"])
+        XCTAssertEqual(MinutesComposer.withArticle("seed swap"), "the seed swap")
+        XCTAssertEqual(MinutesComposer.withArticle("spare pots"), "spare pots")
         XCTAssertEqual(MinutesComposer.withArticle("UI"), "UI")
-        XCTAssertEqual(MinutesComposer.executiveSummary(names: ["Lena", "Omar"], topics: ["the signup screen", "sample layouts"],
+        XCTAssertEqual(MinutesComposer.executiveSummary(names: ["Lena", "Omar"], topics: ["the seed swap", "spare pots"],
                                                         decisionPhrases: [], tasks: [], openSubjects: [],
                                                         sharedArticle: false),
-                       "Lena and Omar discussed the signup screen and sample layouts.")
+                       "Lena and Omar discussed the seed swap and spare pots.")
     }
 
     func testDiscussionKeepsPointsAndDropsSpeech() {
         XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("Iris, where are you with it?", turns: []))
-        XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("Omar, you continue with the prototype.", turns: []))
+        XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("Omar, you continue with the compost survey.", turns: []))
         XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("We will meet again at the next meeting on Monday.", turns: []))
         XCTAssertTrue(MeetingAnalysisReducer.isDiscussionNoise("The action item is to plant the new beds.", turns: []))
         XCTAssertFalse(MeetingAnalysisReducer.isDiscussionNoise("The pilot moved to two more schools.", turns: []))

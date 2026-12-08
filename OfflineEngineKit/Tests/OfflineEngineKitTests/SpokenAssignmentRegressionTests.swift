@@ -78,16 +78,16 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
 
     func testVocativeYouCanWithUnlistedVerbAssignsOwner() {
         knownGap("'you can' + a verb outside the action list (focus) is not a rule") {
-            let reduced = reduce([turn("t1", "Arjun, you can focus more on the pricing model, which suits us better.", speaker: "S1", at: 0)])
-            assertTask(owner: "Arjun", about: ["pricing"], in: reduced)
+            let reduced = reduce([turn("t1", "Arjun, you can focus more on the kit room, which needs it most.", speaker: "S1", at: 0)])
+            assertTask(owner: "Arjun", about: ["kit"], in: reduced)
         }
     }
 
     func testRecommendThatNameAssignsOwner() {
         knownGap("'I would recommend that <Name> <verb>s' is not a rule") {
-            let reduced = reduce([turn("t1", "However, I would recommend that Maya reviews the onboarding flow and checks two rival apps.",
+            let reduced = reduce([turn("t1", "However, I would recommend that Maya reviews the library catalogue and checks two nearby branches.",
                                        speaker: "S1", at: 0)])
-            assertTask(owner: "Maya", about: ["onboarding"], in: reduced)
+            assertTask(owner: "Maya", about: ["catalogue"], in: reduced)
         }
     }
 
@@ -136,10 +136,10 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
     func testTeamRoundupGivesEveryNamedPersonATask() {
         knownGap("only one of four roundup phrasings is covered") {
             let reduced = reduce([
-                turn("t1", "However, I would recommend that Maya goes deeper on the checkout flow and rival storefronts.", speaker: "S1", at: 0),
-                turn("t2", "Arjun, you can continue focusing on the ranking service.", speaker: "S1", at: 5),
-                turn("t3", "And Neha, you continue your survey and narrow down the target schools.", speaker: "S1", at: 10),
-                turn("t4", "And Rahul, you continue with the billing prototype, right?", speaker: "S1", at: 15)
+                turn("t1", "However, I would recommend that Maya goes through the fixture list and the away kits.", speaker: "S1", at: 0),
+                turn("t2", "Arjun, you can continue booking the pitches.", speaker: "S1", at: 5),
+                turn("t3", "And Neha, you continue the membership drive and sign up the junior players.", speaker: "S1", at: 10),
+                turn("t4", "And Rahul, you continue with the kit order, right?", speaker: "S1", at: 15)
             ])
             let owners = Set(reduced.tasks.compactMap(\.owner))
             XCTAssertEqual(owners, ["Maya", "Arjun", "Neha", "Rahul"], describe(reduced))
@@ -179,11 +179,11 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
     func testTemplateDecisionWithoutSettlementIsDropped() {
         knownGap("a model decision whose quote settles nothing is kept as an adopted resolution") {
             let turns = [
-                turn("t1", "Also compare the rival checkout pages, because the payment screen matters a lot.", speaker: "S1", at: 0),
+                turn("t1", "Also compare the two caterers, because the lunch menu needs sorting.", speaker: "S1", at: 0),
                 turn("t2", "Later the team could port it to Kotlin.", speaker: "S1", at: 5)
             ]
             let model = LocalAnalysisResult(discussion: [], decisions: [
-                point("The Figma approach for the payment screen is approved.", turn: "t1", quote: "the payment screen matters a lot"),
+                point("The buffet option for the lunch menu is approved.", turn: "t1", quote: "the lunch menu needs sorting"),
                 point("The plan to port the app to Kotlin is approved.", turn: "t2", quote: "port it to Kotlin")
             ], tasks: [])
             let reduced = reduce(turns, model: model)
@@ -197,7 +197,7 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
         knownGap("a budget proposal ending in a question became an adopted decision") {
             let turns = [
                 turn("t1", "So Arjun, let us keep 45,000 aside for the pilot, how does that sound?", speaker: "S1", at: 0),
-                turn("t2", "I'd rather talk about who does what first.", speaker: "S2", at: 5)
+                turn("t2", "I'd rather settle the venue first.", speaker: "S2", at: 5)
             ]
             let model = LocalAnalysisResult(discussion: [], decisions: [
                 point("The pilot and a budget of 45,000 are approved.", turn: "t1", quote: "keep 45,000 aside for the pilot")
@@ -212,13 +212,13 @@ final class SpokenAssignmentRegressionTests: XCTestCase {
     func testLaterSwapOverridesFirstAssignment() {
         knownGap("a later swap of two people's work must replace the first assignment") {
             let turns = [
-                turn("t1", "Neha, can you complete the interface redesign?", speaker: "S1", at: 0),
-                turn("t2", "Actually I want the interface work, and Neha should get the backend. Can you reassign it?", speaker: "S2", at: 5),
-                turn("t3", "Alright, that works. Arjun, you will do the interface work and Neha will do the model research.", speaker: "S1", at: 10)
+                turn("t1", "Neha, can you complete the match reports?", speaker: "S1", at: 0),
+                turn("t2", "Actually I want the match reports, and Neha should get the kit inventory. Can you reassign it?", speaker: "S2", at: 5),
+                turn("t3", "Alright, that works. Arjun, you will do the match reports and Neha will do the kit inventory.", speaker: "S1", at: 10)
             ]
             let reduced = reduce(turns, participants: ["Neha", "Arjun"])
-            assertTask(owner: "Arjun", about: ["interface"], in: reduced)
-            XCTAssertFalse(reduced.tasks.contains { $0.owner == "Neha" && $0.title.lowercased().contains("interface") },
+            assertTask(owner: "Arjun", about: ["match"], in: reduced)
+            XCTAssertFalse(reduced.tasks.contains { $0.owner == "Neha" && $0.title.lowercased().contains("match") },
                            describe(reduced))
         }
     }

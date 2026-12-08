@@ -2,57 +2,57 @@
  "about": "Invented transcripts for tuning the discussion pass (LocalLanguageModel.writeDiscussion). Each line is [speaker, text]. 'expect' lists words good points should contain; 'forbid' lists words no kept point may contain. Invented names and wording only; never add recorded meeting text here.",
  "cases": [
   {
-   "id": "garden-app",
+   "id": "junior-tournament",
    "lines": [
     [
      "Lena",
-     "Okay, so let's look at the app. Omar, who are the early adopters right now?"
+     "Okay, let's start with the junior tournament. Omar, how many teams have signed up so far?"
     ],
     [
      "Omar",
-     "Right now we are thinking of gardeners and small clubs who share their plots."
+     "Twelve teams have signed up, mostly under-elevens from the nearby schools."
     ],
     [
      "Lena",
-     "And another option is volunteer groups that rotate tasks, like neighbours sharing one plot."
+     "Two of the visiting coaches asked whether parents can watch from the touchline."
     ],
     [
      "Omar",
-     "Where there are more frequent hand-offs, the reminders matter more."
+     "The east pitch drains badly, so games there stall after heavy rain."
     ],
     [
      "Iris",
-     "Should we run the sync step during the walk, or should we do,"
+     "Should we hold the medal ceremony after each round, or should we do,"
     ],
     [
      "Lena",
-     "Should we leave the extras for later? Let's think about it."
+     "Should we add a raffle as well? Let's think about it."
     ],
     [
      "Lena",
-     "Iris, I recommend you go further on the signup screen and collect some sample layouts from similar apps."
+     "Iris, please print the fixture cards and pin them up in the clubhouse."
     ],
     [
      "Lena",
-     "We should focus on the offline map for the app."
+     "We should sort out the referee rota for the weekend."
     ],
     [
      "Ravi",
-     "I tested two map styles last week, the simpler one is faster but less detailed."
+     "I priced two kinds of goal nets last week, the heavier one lasts longer but costs more."
     ],
     [
      "Lena",
-     "Ravi, continue focusing more on the plant database. And Omar, you continue the research, right?"
+     "Ravi, keep chasing the kit supplier. And Omar, you confirm the first-aid cover, right?"
     ],
     [
      "Lena",
-     "We will resume the next meeting tomorrow at 11 am."
+     "We will meet again on Thursday at 6 pm."
     ]
    ],
    "expect": [
-    "gardeners",
-    "reminders",
-    "map styles"
+    "schools",
+    "east pitch",
+    "goal nets"
    ],
    "forbid": [
     "decided",

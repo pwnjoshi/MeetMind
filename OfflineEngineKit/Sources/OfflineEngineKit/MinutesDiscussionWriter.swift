@@ -3,7 +3,7 @@ import Foundation
 /// The discussion pass: the language model rewrites what the meeting talked about as minutes-style points, each citing
 /// the transcript lines it came from, and every point is then checked against those lines.
 ///
-/// The per-chunk minutes model often returns a spoken line instead of a point ("And Omar, you carry on with the prototype,
+/// The per-chunk minutes model often returns a spoken line instead of a point ("And Omar, you carry on with the raffle,
 /// right?"), and the reducer rightly drops those, which can leave Discussion nearly empty. This pass reads the
 /// transcript (English, or the checked English of Hindi turns) a window at a time and writes up to five points per
 /// window. `isSupported` keeps a point only when its words come from the lines it cites, it adds no name, number or

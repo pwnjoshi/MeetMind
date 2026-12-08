@@ -38,7 +38,7 @@ extension MeetingAnalysisReducer {
             }
             var owner = TaskFindingPlanner.verifiedOwner(finding.owner, names: owners)
             // The person giving an instruction is not the one doing it. The model often names the speaker of
-            // "Also look for some sample layouts"; unless the line is the speaker's own promise, that is a guess.
+            // "Also look for some spare pots"; unless the line is the speaker's own promise, that is a guess.
             if let chosen = owner, let speakerName, sameOwner(chosen, speakerName), !isFirstPersonLine(sentence) {
                 owner = nil
             }
@@ -47,13 +47,13 @@ extension MeetingAnalysisReducer {
             if let addressed = openingName(sentence, names: owners) ?? soleNamedPerson(sentence, names: owners) {
                 owner = addressed
             }
-            // "I should take the UI part" belongs to whoever said it. With no name in the line, a different person
+            // "I should take the seed order" belongs to whoever said it. With no name in the line, a different person
             // chosen by the model is a guess, so the owner is the speaker's name when known and otherwise left empty.
             if isFirstPersonLine(sentence), !owners.contains(where: { namedIn(sentence, $0) }) {
                 owner = label.flatMap { speakerNames[$0] }
             }
-            // "and looks for some sample layouts" continues "I would recommend that Iris goes further on the signup
-            // screen" when the same person said both: it is the same request, so it has the same owner.
+            // "and looks for some spare pots in the shed" continues "I would recommend that Iris goes through the
+            // seed packets" when the same person said both: it is the same request, so it has the same owner.
             if owner == nil, isContinuation(sentence), let previous, label != nil, previous.label == label,
                let inherited = previous.owner {
                 owner = inherited
@@ -103,7 +103,7 @@ extension MeetingAnalysisReducer {
 
     /// Turns a model title that narrates the assignment into the instruction itself: drops people's names and a
     /// leading "recommend that", "assign", "will be", and puts the first verb in its base form.
-    /// "Recommend that Maya goes further on the checkout flow" -> "Go further on the checkout flow".
+    /// "Recommend that Maya goes through the delivery rota" -> "Go through the delivery rota".
     static func cleanFindingTitle(_ title: String, names: [String]) -> String {
         var text = title
         for name in names where !name.isEmpty {
@@ -197,7 +197,7 @@ extension MeetingAnalysisReducer {
     }
 
     /// True when the speaker is the one who will do the work: "I'll send it", "Actually, I want that I should take
-    /// the UI". "I want you to ..." asks someone else, so it is not one.
+    /// the seed order". "I want you to ..." asks someone else, so it is not one.
     static func isFirstPersonLine(_ sentence: String) -> Bool {
         let text = ActionExtractor.core(sentence).lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
         let lead = #"^(?:(?:actually|honestly|basically|personally)[,]?\s+)?"#
