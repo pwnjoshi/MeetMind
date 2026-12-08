@@ -451,7 +451,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift files, 2765 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-08: 403 Swift files, 2765 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 8 files, 32 functions
 
@@ -596,7 +596,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-05: 403 Swift 
 
 ### `MeetMind/Services/Diagnostics/` — 2 files, 11 functions
 
-- **DiagnosticMeetingLauncher.swift** (70 lines) · types: `DiagnosticMeetingLauncher`, `Request`
+- **DiagnosticMeetingLauncher.swift** (76 lines) · types: `DiagnosticMeetingLauncher`, `Request`
   functions: `request`, `newestMeeting`, `runIfRequested`
 - **EvaluationRunner.swift** (189 lines) · types: `EvaluationRunner`, `Options`, `LabelContext`
   functions: `line`, `options`, `evaluationRoot`, `audioFile`, `labelContext`, `deviceIdentifier`, `reportEnvironment`, `runAll`
