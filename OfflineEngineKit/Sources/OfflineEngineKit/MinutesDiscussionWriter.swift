@@ -31,19 +31,33 @@ enum MinutesDiscussionWriter {
         var result: [[Line]] = []
         var current: [Line] = []
         var characters = 0
+        var previousCharacters = 0
         for line in lines where !line.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            let size = line.text.count + (line.speaker?.count ?? 7) + 8
+            let size = size(of: line)
             if !current.isEmpty && (current.count >= maxLinesPerWindow || characters + size > maxCharactersPerWindow) {
                 result.append(current)
+                previousCharacters = characters
                 current = []
                 characters = 0
             }
             current.append(line)
             characters += size
         }
-        if !current.isEmpty { result.append(current) }
+        // A few closing lines ("Alright, perfect." "9pm works.") give the model nothing to write about, and it then
+        // copies the example from its instructions. They join the window before when that still fits.
+        if !current.isEmpty, !result.isEmpty, current.count < minTailLines,
+           previousCharacters + characters <= maxCharactersPerWindow {
+            result[result.count - 1] += current
+        } else if !current.isEmpty {
+            result.append(current)
+        }
         return Array(result.prefix(maxWindows))
     }
+
+    /// Fewer closing lines than this are folded into the window before.
+    static let minTailLines = 8
+
+    private static func size(of line: Line) -> Int { line.text.count + (line.speaker?.count ?? 7) + 8 }
 
     /// "L3 [Lena] The pilot moved to two schools." Unknown speakers read "[Speaker]".
     static func promptLines(_ window: [Line]) -> [String] {

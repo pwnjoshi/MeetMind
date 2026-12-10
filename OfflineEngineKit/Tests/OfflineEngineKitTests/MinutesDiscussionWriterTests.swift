@@ -51,10 +51,20 @@ final class MinutesDiscussionWriterTests: XCTestCase {
                                                                 text: "Line number \($0) about the pilot schools.") }
         let windows = MinutesDiscussionWriter.windows(lines)
         XCTAssertEqual(windows.flatMap { $0 }.map(\.turnID), lines.map(\.turnID))
-        XCTAssertTrue(windows.allSatisfy { $0.count <= MinutesDiscussionWriter.maxLinesPerWindow })
+        XCTAssertTrue(windows.allSatisfy { $0.count <= MinutesDiscussionWriter.maxLinesPerWindow + MinutesDiscussionWriter.minTailLines })
         let prompt = MinutesDiscussionWriter.promptLines(Array(lines.prefix(2)))
         XCTAssertEqual(prompt, ["L1 [Lena] Line number 1 about the pilot schools.",
                                 "L2 [Speaker] Line number 2 about the pilot schools."])
+    }
+
+    func testAFewClosingLinesJoinTheWindowBefore() {
+        let lines = (1...62).map { MinutesDiscussionWriter.Line(turnID: "t\($0)", speaker: "Lena", text: "Short line \($0).") }
+        let windows = MinutesDiscussionWriter.windows(lines)
+        XCTAssertEqual(windows.map(\.count), [30, 32])
+        XCTAssertEqual(windows.flatMap { $0 }.map(\.turnID), lines.map(\.turnID))
+
+        let longer = (1...70).map { MinutesDiscussionWriter.Line(turnID: "t\($0)", speaker: nil, text: "Short line \($0).") }
+        XCTAssertEqual(MinutesDiscussionWriter.windows(longer).map(\.count), [30, 30, 10])
     }
 
     func testAnswerLinesMapToWholeOriginalTurns() {

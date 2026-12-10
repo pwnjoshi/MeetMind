@@ -37,6 +37,7 @@ enum NameMentions {
         "however", "meanwhile", "moreover", "therefore", "anyway", "honestly", "firstly", "secondly", "lastly",
         "overall", "additionally", "otherwise", "indeed", "welcome", "congratulations", "namaskar", "pranam",
         "dear", "gentlemen", "ladies", "listen", "look", "see", "hold", "stop", "exactly", "absolutely",
+        "oh", "ooh", "ah", "aha", "uh", "um", "umm", "erm", "huh", "hey", "yay", "ouch", "whoa",
         "definitely", "certainly", "alright", "cheers", "regards", "personally", "generally", "technically",
         "ideally", "hopefully", "unfortunately", "fortunately", "obviously", "clearly", "simply", "seriously",
         "frankly", "likewise", "besides", "still", "thankyou", "thank", "thanks", "thaink", "thainks", "thenk", "thenks", "shukriya", "dhanyavad", "dhanyawad", "wow", "hmm", "oops", "pune", "mumbai", "delhi",
@@ -59,7 +60,7 @@ enum NameMentions {
 
     private static let fillers: Set<String> = {
         var set = HindiMeetingExtractor.leadFillers
-        for word in ["hey", "chalo", "dear", "hmm", "but", "now", "next", "alright", "hai", "thik", "okay", "ok"] {
+        for word in ["hey", "chalo", "dear", "hmm", "but", "now", "next", "alright", "hai", "thik", "okay", "ok", "oh", "ah", "uh", "um"] {
             set.insert(word)
         }
         return set

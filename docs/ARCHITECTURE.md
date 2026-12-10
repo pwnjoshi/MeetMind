@@ -451,7 +451,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-09: 403 Swift files, 2767 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-10: 403 Swift files, 2768 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 8 files, 32 functions
 
@@ -1217,7 +1217,7 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-09: 403 Swift 
   functions: `row`
 - **VidurStyle.swift** (27 lines) · types: `VidurStyle`
 
-### `OfflineEngineKit/` — 55 files, 680 functions
+### `OfflineEngineKit/` — 55 files, 681 functions
 
 - **ActionExtraction+Deadlines.swift** (46 lines)
   functions: `splitDeadline`
@@ -1286,9 +1286,9 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-09: 403 Swift 
   functions: `resolved`, `deferred`, `open`, `replacingSummary`
 - **MinutesDates.swift** (175 lines) · types: `DueDateResolver`, `NextMeetingFinder`
   functions: `resolve`, `shifted`, `dayNumber`, `monthNumber`, `explicitDate`, `pad`, `format`, `isNextMeetingReference`, `find`
-- **MinutesDiscussionWriter.swift** (182 lines) · types: `MinutesDiscussionWriter`, `Line`
-  functions: `windows`, `promptLines`, `points`, `stem`, `words`, `isSupported`, `verified`
-- **MinutesNames.swift** (291 lines) · types: `MinutesRegex`, `NameMention`, `Kind`, `NameMentions`, `SpeakerNameInference`, `AttendeeSuggester`, `Entry`
+- **MinutesDiscussionWriter.swift** (196 lines) · types: `MinutesDiscussionWriter`, `Line`
+  functions: `windows`, `size`, `promptLines`, `points`, `stem`, `words`, `isSupported`, `verified`
+- **MinutesNames.swift** (292 lines) · types: `MinutesRegex`, `NameMention`, `Kind`, `NameMentions`, `SpeakerNameInference`, `AttendeeSuggester`, `Entry`
   functions: `replace`, `firstMatch`, `matches`, `isNameToken`, `displayName`, `scan`, `isGenericLabel`, `infer`, `rank`, `suggest`, `record`
 - **MinutesSummaryWriter.swift** (209 lines) · types: `SummaryFacts`, `MinutesSummaryWriter`
   functions: `json`, `make`, `addPerson`, `verify`, `split`, `repeats`, `stem`, `words`, `isSupported`
