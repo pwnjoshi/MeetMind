@@ -451,7 +451,7 @@ flowchart TD
 
 ## Appendix A — Complete type and function catalog
 
-Generated from the source by `Scripts/docs_catalog.py` on 2026-12-10: 403 Swift files, 2768 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
+Generated from the source by `Scripts/docs_catalog.py` on 2026-12-11: 403 Swift files, 2768 `func` declarations (app target + OfflineEngineKit; tests excluded). Each line lists the file, its line count, the types it declares, and every function name it declares (overloads shown once). Regenerate rather than hand-edit.
 
 ### `MeetMind/App/` — 8 files, 32 functions
 
@@ -1221,11 +1221,11 @@ Generated from the source by `Scripts/docs_catalog.py` on 2026-12-10: 403 Swift 
 
 - **ActionExtraction+Deadlines.swift** (46 lines)
   functions: `splitDeadline`
-- **ActionExtraction+EnglishRequests.swift** (182 lines) · types: `RuleKind`, `Rule`
+- **ActionExtraction+EnglishRequests.swift** (189 lines) · types: `RuleKind`, `Rule`
   functions: `englishRuleSpecs`, `add`, `englishRules`, `captures`, `activeFromProgressive`, `capitalizingAttendees`, `extract`, `makeTask`
 - **ActionExtraction+HindiRequests.swift** (154 lines) · types: `Light`, `Person`, `Tail`
   functions: `add`, `hinglishTask`
-- **ActionExtraction.swift** (337 lines) · types: `ExtractionContext`, `ActionExtractor`, `Reply`
+- **ActionExtraction.swift** (339 lines) · types: `ExtractionContext`, `ActionExtractor`, `Reply`
   functions: `tasks`, `isRefusedRequest`, `sentencePieces`, `splitRunOn`, `replies`, `replyWindow`, `wordCount`, `isCancellation`, `isCancelled`, `isRefusal`, `isAcceptance`, `replace`, `core`, `isDevanagari`, `isGenericSpeakerLabel`, `resolveOwner`, `startsWithVerb`, `baseFormFirstVerb`, `isVerbWord`
 - **AnalysisTypes.swift** (172 lines) · types: `OfflineAnalysisContract`, `AnalysisTurn`, `SourceEvidence`, `SuggestedTask`, `SupportedPoint`, `LocalAnalysisResult`, `CodingKeys`, `AnalysisStageTimings`
   functions: `sanitized`, `grounded`, `keep`, `copiesPromptExample`, `validate`

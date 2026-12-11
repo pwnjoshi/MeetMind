@@ -240,6 +240,8 @@ enum ActionExtractor {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         text = text.trimmingCharacters(in: CharacterSet(charactersIn: ".!?\u{0964}\u{2026}\"\u{201C}\u{201D} "))
         text = replace(#"^(?:action\s+items?|action|todo|to-do|task|follow[- ]?up)\s*[:\-]\s*"#, in: text)
+        // Hesitation sounds anywhere ("i will work on the uh budget") are not words of the task.
+        text = replace(#"(?i)(?<![\p{L}'])(?:u+h+|u+m+|e+r+m+|h+m+)(?![\p{L}'])[,]?\s*"#, in: text)
         text = replace(#"^(?:(?:okay|ok|so|and|also|alright|right|then|well|now|yeah|yes|sure|great|cool|perfect|actually|haan|haanji|achha|accha|toh|chalo|ji|hi|hey|hello|namaste)[,]?\s+)+"#, in: text)
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
     }

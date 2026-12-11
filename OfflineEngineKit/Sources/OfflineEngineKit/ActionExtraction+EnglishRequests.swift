@@ -46,6 +46,11 @@ extension ActionExtractor {
         add([#"^(?i:i'll|i\s+will|i'm\s+going\s+to|i\s+am\s+going\s+to|let\s+me)\s+(.+)$"#], .selfAction)
         // "Maya, send the deck by Friday"
         add(["^", name, #",\s+(.+)$"#], .ownerAction)
+        // Whisper often drops the punctuation, so a promise can sit mid-sentence: "the venue part i will call the
+        // caterer". Tried last, and not after a word that makes it a clause ("what I will do", "because I will be").
+        add([#"(?i)^.{1,80}?[\s,](?<!\bwhat\s)(?<!\bwhen\s)(?<!\bthat\s)(?<!\bwhether\s)(?<!\bhow\s)(?<!\bwhere\s)"#,
+             #"(?<!\bbecause\s)(?<!\bsince\s)(?<!\bas\s)(?<!\buntil\s)(?<!\bbefore\s)(?<!\bafter\s)(?<!\bonce\s)(?<!\bwhile\s)"#,
+             #"(?:i'll|i\s+will|i'm\s+going\s+to|i\s+am\s+going\s+to)\s+(.+)$"#], .selfAction)
         return specs
     }
 
@@ -146,12 +151,14 @@ extension ActionExtractor {
                       let task = makeTask(action: nil, object: object, owner: owner, evidence: evidence) else { continue }
                 return task
             case .selfAction:
-                guard groups.count >= 2, startsWithVerb(groups[1]) else { continue }
-                let (rest, _) = splitDeadline(groups[1])
+                // A spoken tag at the end ("..., all right") is not part of the work.
+                let promised = replace(#"(?i)[,\s]+(?:all\s+right|alright|okay|ok|right)$"#, in: groups[1])
+                guard groups.count >= 2, startsWithVerb(promised) else { continue }
+                let (rest, _) = splitDeadline(promised)
                 let words = rest.split(whereSeparator: { $0.isWhitespace }).map { String($0).lowercased() }
                 if words.dropFirst().allSatisfy({ pronounObjects.contains($0.trimmingCharacters(in: .punctuationCharacters)) }) { continue }
                 let owner = turn.speaker.flatMap { context.speakerNames[$0] }
-                guard let task = makeTask(action: groups[1], object: nil, owner: owner, evidence: evidence) else { continue }
+                guard let task = makeTask(action: promised, object: nil, owner: owner, evidence: evidence) else { continue }
                 return task
             }
         }
