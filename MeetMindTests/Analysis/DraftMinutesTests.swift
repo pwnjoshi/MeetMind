@@ -64,7 +64,7 @@ final class DraftMinutesTests: XCTestCase {
         }
         XCTAssertEqual(meeting.status, .completed)
         XCTAssertEqual(meeting.analysisPhase, .completed)
-        XCTAssertTrue(meeting.minutesNeedFinalization)
+        XCTAssertEqual(meeting.minutesNeedFinalization, true)
         XCTAssertFalse(DraftMinutesState.isImproving(meeting))
         XCTAssertFalse(ScreenWakeLock.shared.isHeld, "the run releases the wake lock when it ends")
     }
