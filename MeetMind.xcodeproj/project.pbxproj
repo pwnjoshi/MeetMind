@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A00C1252CEE000100000001 /* MinutesReprocessing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1262CEE000100000001 /* MinutesReprocessing.swift */; };
+		1A00C1242CEE000100000001 /* ScreenWakeLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1252CEE000100000001 /* ScreenWakeLock.swift */; };
+		1A00C1262CEE000100000001 /* ImprovingMinutesLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1272CEE000100000001 /* ImprovingMinutesLine.swift */; };
+		1A00C1282CEE000100000001 /* DraftMinutesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1292CEE000100000001 /* DraftMinutesTests.swift */; };
 		1A00C1222CEE000100000001 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1232CEE000100000001 /* AppEnvironment.swift */; };
 		1A00C1202CEE000100000001 /* TranscriptSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1212CEE000100000001 /* TranscriptSearch.swift */; };
 		1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */; };
@@ -431,6 +435,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B00C1262CEE000100000001 /* MinutesReprocessing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/MinutesReprocessing.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1252CEE000100000001 /* ScreenWakeLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/ScreenWakeLock.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1272CEE000100000001 /* ImprovingMinutesLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Record/ImprovingMinutesLine.swift"; sourceTree = SOURCE_ROOT; };
+		1B00C1292CEE000100000001 /* DraftMinutesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMindTests/Analysis/DraftMinutesTests.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1232CEE000100000001 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/App/AppEnvironment.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1212CEE000100000001 /* TranscriptSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Views/Detail/Transcript/TranscriptSearch.swift"; sourceTree = SOURCE_ROOT; };
 		1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeetMind/Services/Analysis/ProcessingAutoStart.swift"; sourceTree = SOURCE_ROOT; };
@@ -878,6 +886,9 @@
 		1D0000032CEE000100000001 /* MeetMind */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1262CEE000100000001 /* MinutesReprocessing.swift */,
+				1B00C1252CEE000100000001 /* ScreenWakeLock.swift */,
+				1B00C1272CEE000100000001 /* ImprovingMinutesLine.swift */,
 				1B00C1232CEE000100000001 /* AppEnvironment.swift */,
 				1B00C1212CEE000100000001 /* TranscriptSearch.swift */,
 				1B00C1192CEE000100000001 /* ProcessingAutoStart.swift */,
@@ -1248,6 +1259,7 @@
 		1D0000042CEE000100000001 /* MeetMindTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B00C1292CEE000100000001 /* DraftMinutesTests.swift */,
 				1B00C1172CEE000100000001 /* MeetingAnalysisPhaseTests.swift */,
 				1B00C0FC2CEE000100000001 /* MeetingVoiceChecksTests.swift */,
 				1B00C0FB2CEE000100000001 /* ActionCompletionHistoryTests.swift */,
@@ -1607,6 +1619,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1252CEE000100000001 /* MinutesReprocessing.swift in Sources */,
+				1A00C1242CEE000100000001 /* ScreenWakeLock.swift in Sources */,
+				1A00C1262CEE000100000001 /* ImprovingMinutesLine.swift in Sources */,
 				1A00C1222CEE000100000001 /* AppEnvironment.swift in Sources */,
 				1A00C1202CEE000100000001 /* TranscriptSearch.swift in Sources */,
 				1A00C1182CEE000100000001 /* ProcessingAutoStart.swift in Sources */,
@@ -1937,6 +1952,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A00C1282CEE000100000001 /* DraftMinutesTests.swift in Sources */,
 				1A00C1162CEE000100000001 /* MeetingAnalysisPhaseTests.swift in Sources */,
 				1A00C0FB2CEE000100000001 /* MeetingVoiceChecksTests.swift in Sources */,
 				1A00C0FA2CEE000100000001 /* ActionCompletionHistoryTests.swift in Sources */,

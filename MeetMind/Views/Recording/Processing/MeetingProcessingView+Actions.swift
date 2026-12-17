@@ -171,7 +171,6 @@ extension MeetingProcessingView {
         busy = true
         preparingSpeakers = speakersOnly
         processingError = nil
-        UIApplication.shared.isIdleTimerDisabled = true
         let id = meetingId
         viewModel.onOfflineStageChanged = { stage in
             services.continuedRun.report(stage, meetingID: id)
@@ -185,7 +184,6 @@ extension MeetingProcessingView {
                                                           work: work) else {
             busy = false
             preparingSpeakers = false
-            UIApplication.shared.isIdleTimerDisabled = false
             processingError = "Another meeting is processing. This one can start when it finishes."
             return
         }
@@ -196,11 +194,13 @@ extension MeetingProcessingView {
     /// write the minutes. Returns false when the run stopped early (models missing, paused or failed).
     @MainActor
     private func runAnalysis(download: Bool, speakersOnly: Bool) async -> Bool {
+        // Covers the model download too; the coordinator holds its own lock while the meeting is processed.
+        let wake = ScreenWakeLock.shared.hold()
         defer {
             busy = false
             preparingSpeakers = false
             downloading = false
-            UIApplication.shared.isIdleTimerDisabled = false
+            wake.release()
         }
         do {
             try viewModel.prepareForProduction(context: modelContext, settings: settings, services: services)

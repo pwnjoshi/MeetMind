@@ -59,7 +59,8 @@ public struct LiveRecordingView: View {
             } catch { viewModel.errorMessage = error.localizedDescription }
         }
         .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = false
+            // Processing that starts right after Stop keeps the screen awake through the wake lock.
+            ScreenWakeLock.shared.allowSleep()
             if automaticallyStartsSession { viewModel.leaveSession() }
         }
     }
@@ -459,7 +460,7 @@ public struct LiveRecordingView: View {
         case .preparing, .recording, .paused, .interrupted:
             UIApplication.shared.isIdleTimerDisabled = true
         case .idle, .stopping, .stopped, .stoppedUnsaved, .saveFailed, .saved:
-            UIApplication.shared.isIdleTimerDisabled = false
+            ScreenWakeLock.shared.allowSleep()
         }
     }
 

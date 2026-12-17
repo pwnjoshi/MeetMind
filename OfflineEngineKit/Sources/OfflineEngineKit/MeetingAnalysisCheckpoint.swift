@@ -32,6 +32,21 @@ public enum MeetingAnalysisStage: String, Codable, Sendable {
     case transcription, speakers, analysis, completed
 }
 
+/// A point inside the minutes stage after which the checkpoint gives better minutes than before. The app shows a
+/// draft at each one, so minutes appear soon after the transcript and improve in place. Never stored.
+public enum MinutesDraftStep: String, Sendable, CaseIterable {
+    /// Transcript and speakers are ready; only the transcript rules have run.
+    case transcript
+    /// Every chunk has its model analysis.
+    case chunks
+    /// The task-finding pass finished.
+    case tasks
+    /// The discussion pass finished.
+    case discussion
+    /// The overview and summary passes finished; the final commit follows.
+    case summary
+}
+
 public struct TranscriptCorrection: Codable, Sendable {
     public let original: String
     public let alternative: String

@@ -83,6 +83,14 @@ public struct MeetingDetailView: View {
 
     private var isFinalized: Bool { lifecycleResolution?.state == .finalized }
 
+    /// Draft minutes opened while later minutes passes still run.
+    private var isImprovingMinutes: Bool {
+        guard let meeting = viewModel.meeting, DraftMinutesState.isImproving(meeting) else { return false }
+        return MinutesReprocessing.shared.contains(meeting.id)
+            || services.continuedRun.isRunning(meetingID: meeting.id)
+            || OfflineAnalysisBackgroundScheduler.isRunning(meetingID: meeting.id)
+    }
+
     /// Distinct people the user addressed across every Mail hand-off. Share-sheet hand-offs name no one.
     private static func sharedPeopleCount(_ record: MeetingRecordData) -> Int {
         var keys = Set<String>()
@@ -526,6 +534,12 @@ public struct MeetingDetailView: View {
                     onReview: { recordSection = .actions },
                     onError: { actionError = $0 }
                 )
+                if isImprovingMinutes {
+                    ImprovingMinutesLine(detail: "These are draft minutes. They update here as processing finishes.")
+                        .recordCard()
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
+                }
                 if recordSection == .minutes, let meeting = viewModel.meeting,
                    viewModel.summary == nil, meeting.resolvedAudioFileURL != nil || !meeting.transcriptSegments.isEmpty {
                     Button { openTranscript() } label: {
@@ -587,7 +601,8 @@ public struct MeetingDetailView: View {
     }
 }
 
-/// Reprocess-minutes UI: confirm alert, a blocking progress overlay while it runs, and a success alert.
+/// Reprocess-minutes UI: confirm alert and a success alert. While it runs the page is disabled so nothing is edited
+/// mid-run; the page's own "Improving minutes…" card shows progress and the drafts stay visible as they improve.
 @MainActor
 private struct ReprocessMinutesFeedback: ViewModifier {
     let isReprocessing: Bool
@@ -599,13 +614,6 @@ private struct ReprocessMinutesFeedback: ViewModifier {
         content
             .disabled(isReprocessing)
             .navigationBarBackButtonHidden(isReprocessing)
-            .overlay {
-                if isReprocessing {
-                    ProgressView("Reprocessing minutes…")
-                        .padding(20)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
-                }
-            }
             .alert("Reprocess minutes?", isPresented: $showConfirmation) {
                 Button("Cancel", role: .cancel) {}
                 Button("Reprocess", action: onConfirm)

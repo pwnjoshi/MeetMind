@@ -176,7 +176,8 @@ public struct MeetingProcessingView: View {
                 }
             }
         }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        // The run outlives this screen and keeps its own hold on the wake lock.
+        .onDisappear { ScreenWakeLock.shared.allowSleep() }
     }
 
     var meeting: Meeting? { meetings.first { $0.id == meetingId } }
@@ -308,6 +309,7 @@ public struct MeetingProcessingView: View {
         } else if busy {
             panel(highlight: true) {
                 runningHeader(detail: downloadDetailText)
+                draftMinutesRow
                 if preparingSpeakers {
                     Button("Pause speaker review", systemImage: "pause.fill") { operation?.cancel() }
                 } else {
@@ -321,6 +323,7 @@ public struct MeetingProcessingView: View {
         } else if let backgroundStatus = OfflineAnalysisBackgroundScheduler.status(for: meetingId) {
             panel(highlight: true) {
                 runningHeader(detail: backgroundStatus)
+                draftMinutesRow
                 if services.continuedRun.isRunning(meetingID: meetingId) {
                     Button("Pause", systemImage: "pause.fill") {
                         services.continuedRun.cancel(meetingID: meetingId)
@@ -503,9 +506,24 @@ public struct MeetingProcessingView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         } else {
+            // With the screen locked iOS moves the run to the background, which is slower and skips model steps.
+            Label("Keep Manent open to finish faster", systemImage: "iphone")
+                .font(.footnote.weight(.semibold))
             Text("You can close the app. We\u{2019}ll notify you when it\u{2019}s ready.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    /// Draft minutes are shown as soon as the transcript rules or a model pass produce them; later passes
+    /// keep improving the same minutes while this row is up.
+    @ViewBuilder
+    private var draftMinutesRow: some View {
+        if let meeting, DraftMinutesState.isImproving(meeting) {
+            Divider()
+            ImprovingMinutesLine(detail: "A first draft is ready. It updates as each step finishes.")
+            Button("Open Draft", systemImage: "doc.text") { showsMinutes = true }
+                .buttonStyle(.bordered)
         }
     }
 

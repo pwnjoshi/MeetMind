@@ -547,6 +547,23 @@ public actor MeetingAnalysisPipeline {
                     participants: [String] = [], agenda: String? = nil,
                     liveCaptionEvidence: [AnalysisTurn],
                     progress: @Sendable (MeetingAnalysisStage) async -> Void) async throws -> MeetingAnalysisCheckpoint {
+        try await run(meetingID: meetingID, audio: audio, meetingDate: meetingDate, timezone: timezone,
+                      languageCode: languageCode, model: model, stopAfterSpeakers: stopAfterSpeakers,
+                      reviewedTurns: reviewedTurns, participants: participants, agenda: agenda,
+                      liveCaptionEvidence: liveCaptionEvidence, progress: progress, draftReady: { _, _ in })
+    }
+
+    /// `draftReady` receives the checkpoint after each minutes pass (`MinutesDraftStep`), so the app can show
+    /// minutes before the later passes finish. It is awaited, so drafts arrive in order and before `.completed`.
+    public func run(meetingID: UUID, audio: URL, meetingDate: Date, timezone: String, languageCode: String? = nil,
+                    model: VidurModel = .fast,
+                    stopAfterSpeakers: Bool = false,
+                    reviewedTurns: [AnalysisTurn] = [],
+                    participants: [String] = [], agenda: String? = nil,
+                    liveCaptionEvidence: [AnalysisTurn],
+                    progress: @Sendable (MeetingAnalysisStage) async -> Void,
+                    draftReady: @Sendable (MeetingAnalysisCheckpoint, MinutesDraftStep) async -> Void)
+        async throws -> MeetingAnalysisCheckpoint {
         guard !running else { throw OfflineError.unavailable("Another meeting is being analyzed. Pause it before starting this one.") }
         running = true
         activeMeetingID = meetingID
@@ -662,7 +679,7 @@ public actor MeetingAnalysisPipeline {
                 uniquingKeysWith: { first, _ in first })
             checkpoint = try await analyzeTranscript(checkpoint, profile: profiles[2],
                 meetingDate: meetingDate, timezone: timezone, participants: participants,
-                agenda: agenda, preAnalyzed: preAnalyzed, save: save)
+                agenda: agenda, preAnalyzed: preAnalyzed, save: save, draftReady: draftReady)
             removePreAnalysis(meetingID: meetingID)
         }
         try Task.checkCancellation()
@@ -671,10 +688,13 @@ public actor MeetingAnalysisPipeline {
         return checkpoint
     }
 
-    /// Generate fresh minutes from saved transcript turns without touching recording checkpoints.
+    /// Generate fresh minutes from saved transcript turns without touching recording checkpoints. `draftReady`
+    /// receives the checkpoint after each minutes pass, as in `run`.
     public func reprocessTranscript(meetingID: UUID, turns: [AnalysisTurn], meetingDate: Date, timezone: String,
                                     model: VidurModel, participants: [String], agenda: String?,
-                                    corrections: [TranscriptCorrection]? = nil) async throws -> MeetingAnalysisCheckpoint {
+                                    corrections: [TranscriptCorrection]? = nil,
+                                    draftReady: @Sendable (MeetingAnalysisCheckpoint, MinutesDraftStep) async -> Void
+                                        = { _, _ in }) async throws -> MeetingAnalysisCheckpoint {
         guard !running else { throw OfflineError.unavailable("Another meeting is being analyzed. Try again after it finishes.") }
         guard !turns.isEmpty else { throw OfflineError.unavailable("A saved transcript is required to reprocess minutes.") }
         running = true
@@ -692,7 +712,8 @@ public actor MeetingAnalysisPipeline {
             turns: turns, speakers: [], analysis: [], analyzedChunks: 0)
         initial.transcriptCorrections = corrections
         let result = try await analyzeTranscript(initial, profile: profile, meetingDate: meetingDate,
-            timezone: timezone, participants: participants, agenda: agenda, preAnalyzed: [:]) { _ in }
+            timezone: timezone, participants: participants, agenda: agenda, preAnalyzed: [:],
+            save: { _ in }, draftReady: draftReady)
         try Task.checkCancellation()
         if discardActiveCheckpoint { throw CancellationError() }
         guard lastAnalysisFallbackChunks == 0 else {
@@ -704,11 +725,15 @@ public actor MeetingAnalysisPipeline {
     private func analyzeTranscript(_ initial: MeetingAnalysisCheckpoint, profile: ModelProfile,
                                    meetingDate: Date, timezone: String, participants: [String], agenda: String?,
                                    preAnalyzed: [String: LocalAnalysisResult],
-                                   save: (MeetingAnalysisCheckpoint) throws -> Void) async throws -> MeetingAnalysisCheckpoint {
+                                   save: (MeetingAnalysisCheckpoint) throws -> Void,
+                                   draftReady: @Sendable (MeetingAnalysisCheckpoint, MinutesDraftStep) async -> Void
+                                       = { _, _ in }) async throws -> MeetingAnalysisCheckpoint {
         var checkpoint = initial
         func elapsedMs(_ start: Date) -> Int { Int(Date().timeIntervalSince(start) * 1_000) }
         let minutesStarted = Date()
         defer { lastStageTimings.minutesMs = elapsedMs(minutesStarted) }
+        // Transcript-rule minutes need no model, so they are offered before the model loads.
+        await draftReady(checkpoint, .transcript)
         await backend.releaseSpeechEngine()
         let folder = try await backend.verifiedFolder(profile)
         // Optional so the old model is freed before a replacement loads; two
@@ -836,6 +861,8 @@ public actor MeetingAnalysisPipeline {
             checkpoint.analyzedChunks = index + 1
             try save(checkpoint)
         }
+        try Task.checkCancellation()
+        await draftReady(checkpoint, .chunks)
         if let session, !ComputeEnvironment.needsReload(session.placement),
            var comparisons = checkpoint.transcriptCorrections, !comparisons.isEmpty {
             let contexts = comparisons.map { comparison in
@@ -869,6 +896,7 @@ public actor MeetingAnalysisPipeline {
                                                                 session: session, participants: participants)
             lastStageTimings.taskStepMs = elapsedMs(started)
             try save(checkpoint)
+            await draftReady(checkpoint, .tasks)
         }
         // The discussion pass rewrites what was talked about as minutes-style points, before the overview and summary
         // passes, so both read the better points. It reads the English of Hindi turns; evidence quotes the spoken turn.
@@ -900,6 +928,7 @@ public actor MeetingAnalysisPipeline {
             }
             lastStageTimings.discussionStepMs = elapsedMs(started)
             try save(checkpoint)
+            await draftReady(checkpoint, .discussion)
         }
         if let session, !ComputeEnvironment.needsReload(session.placement) {
             let reduced = MeetingAnalysisReducer.reduce(checkpoint, participants: participants,
@@ -964,6 +993,8 @@ public actor MeetingAnalysisPipeline {
                     }
                 }
             }
+            try Task.checkCancellation()
+            await draftReady(checkpoint, .summary)
         }
         checkpoint.stage = .completed
         try save(checkpoint)

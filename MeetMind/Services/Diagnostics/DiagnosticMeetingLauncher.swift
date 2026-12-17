@@ -13,7 +13,8 @@ import OfflineEngineKit
 ///
 /// - `MANENT_DIAG_MEETING`: part of a meeting title, any case. The newest matching meeting is opened on the
 ///   Meetings tab.
-/// - `MANENT_DIAG_REPROCESS=1`: rewrite that meeting's minutes first, exactly as More > Reprocess Minutes does.
+/// - `MANENT_DIAG_REPROCESS=1`: then rewrite that meeting's minutes, exactly as More > Reprocess Minutes does. The
+///   meeting is opened first, so screenshots show the draft minutes improving while the passes run.
 ///
 /// The log says only whether a meeting was found, whether reprocessing succeeded (with the error's own message when
 /// it did not) and the minutes steps' timings; it never writes the title or any
@@ -46,7 +47,7 @@ enum DiagnosticMeetingLauncher {
             .max { ($0.scheduledStartTime ?? $0.createdAt) < ($1.scheduledStartTime ?? $1.createdAt) }
     }
 
-    /// Runs the request once the store is open: optionally reprocesses, then opens the meeting.
+    /// Runs the request once the store is open: opens the meeting, then optionally reprocesses it.
     static func runIfRequested(container: ModelContainer, services: AppEnvironment, appState: AppState,
                                router: NavigationRouter) async {
         guard let request = request() else { return }
@@ -57,6 +58,10 @@ enum DiagnosticMeetingLauncher {
             return
         }
         let id = meeting.id
+        // Give the root view a moment to restore its own navigation first, so it does not replace this one.
+        try? await Task.sleep(for: .seconds(1))
+        appState.activeTab = .home
+        router.homePath = [.meetingDetail(id: id)]
         if request.reprocess {
             log.notice("diagnostic launch: reprocessing")
             do {
@@ -71,9 +76,5 @@ enum DiagnosticMeetingLauncher {
             let timings = await services.pipeline.stageTimings().logDescription
             log.notice("diagnostic launch: \(timings, privacy: .public) gpu=\(ComputeEnvironment.gpuAvailable, privacy: .public)")
         }
-        // Give the root view a moment to restore its own navigation first, so it does not replace this one.
-        try? await Task.sleep(for: .seconds(1))
-        appState.activeTab = .home
-        router.homePath = [.meetingDetail(id: id)]
     }
 }

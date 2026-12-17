@@ -385,6 +385,34 @@ final class TaskFindingTests: XCTestCase {
 
     // MARK: Pipeline with a scripted model
 
+    func testReprocessHandsOverADraftAfterEachPassInOrder() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("draft-steps-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let pipeline = MeetingAnalysisPipeline(backend: TaskStepBackend(root: root), checkpointRoot: root)
+        let turns = [
+            turn("t1", "The library sale raised enough for new shelves.", at: 0),
+            turn("t2", "So I want you to shortlist two carpenters for the shelves.", speaker: "S2", at: 5)
+        ]
+        let log = DraftStepLog()
+        let checkpoint = try await pipeline.reprocessTranscript(meetingID: UUID(), turns: turns,
+            meetingDate: Date(timeIntervalSince1970: 1_700_000_000), timezone: "UTC", model: .fast,
+            participants: ["Imogen", "Tariq"], agenda: nil,
+            draftReady: { draft, step in await log.add(step, analyzedChunks: draft.analyzedChunks) })
+
+        let drafts = await log.entries
+        let steps = drafts.map(\.step)
+        XCTAssertEqual(steps.first, .transcript, "the transcript-rule draft comes before the model loads")
+        XCTAssertEqual(drafts.first?.analyzedChunks, 0)
+        XCTAssertTrue(steps.contains(.chunks))
+        XCTAssertTrue(steps.contains(.tasks))
+        XCTAssertEqual(steps.last, .summary)
+        let order = MinutesDraftStep.allCases
+        XCTAssertEqual(steps, steps.sorted { order.firstIndex(of: $0)! < order.firstIndex(of: $1)! }, "\(steps)")
+        XCTAssertEqual(Set(steps).count, steps.count, "each pass hands over one draft: \(steps)")
+        XCTAssertEqual(checkpoint.stage, .completed)
+    }
+
     func testPipelineRunsBothStepsAndKeepsOnlyListedOwners() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("task-steps-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -578,4 +606,10 @@ private struct TaskStepSession: MeetingAnalysisSession {
         }
         return TaskLineReview(kind: .assignment, title: "Draft the onboarding email", owner: "Mallory")
     }
+}
+
+/// Draft steps in the order the pipeline handed them over.
+private actor DraftStepLog {
+    private(set) var entries: [(step: MinutesDraftStep, analyzedChunks: Int)] = []
+    func add(_ step: MinutesDraftStep, analyzedChunks: Int) { entries.append((step, analyzedChunks)) }
 }

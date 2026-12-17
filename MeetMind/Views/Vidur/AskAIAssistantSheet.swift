@@ -179,11 +179,13 @@ public struct AskAIAssistantSheet: View {
             guard phase == .background else { return }
             onDismiss()
         }
-        .onChange(of: busy) { _, isBusyNow in UIApplication.shared.isIdleTimerDisabled = isBusyNow }
+        .onChange(of: busy) { _, isBusyNow in
+            if isBusyNow { UIApplication.shared.isIdleTimerDisabled = true } else { ScreenWakeLock.shared.allowSleep() }
+        }
         .onDisappear {
             answerTask?.cancel()
             persistConversation()
-            UIApplication.shared.isIdleTimerDisabled = false
+            ScreenWakeLock.shared.allowSleep()
         }
     }
 
